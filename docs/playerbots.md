@@ -11,14 +11,14 @@ activation PR #5. GitHub assigns actual PR numbers; those planned sequence numbe
 do not reserve repository PR numbers. Follow the change titles when reconciling
 the dependency.
 
-The proposed PR #3 production Tutorial Island skip is **absent** from `main` at
-`ef073dca06fb373a71ccf974fadf4d09170b0d71`; GitHub also returned 404 for PR #3
-when implementation began. This PR does not add that player-facing feature.
-Offline character provisioning executes the existing packed
-`[label,tutorial_complete]` in pinned Content, with production enabled and staff
-level zero. Before combining this work with PR #3, verify that its skip delegates
-to that same label (or update this integration to its reviewed common initializer)
-and rerun both acceptance commands. Compatibility with an absent PR is not claimed.
+The [production Tutorial Island skip](tutorial-skip.md) delegates to the same
+unchanged `[label,tutorial_complete]` used by native offline provisioning. Both
+paths use production mode, normal authentication and staff level zero. The guide
+requires initial post-design state 1 on Tutorial Island and rechecks it after the
+choice. Generated characters already have permanent tutorial state 1000, so the
+guide cannot grant them starter supplies again. Resume and audit never replay
+completion against a ready character. See [the combined acceptance evidence](tutorial-skip-validation.md)
+for player-facing and foundation regression results.
 
 ## Identity catalog
 

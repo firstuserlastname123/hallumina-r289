@@ -7,6 +7,7 @@ import path from 'node:path';
 import { manifest, root, verify } from './verify-upstreams.mjs';
 import { assertStopped, lock, runtimeInfo } from './runtime-lib.mjs';
 import { nativeClientWithRsa } from './native-rsa.mjs';
+import { applyTutorialOverlay } from '../hallumina/tutorial-skip.mjs';
 
 const command = process.argv[2];
 assert(['prepare', 'build', 'start', 'smoke'].includes(command), 'Usage: node scripts/runtime.mjs prepare|build|start|smoke');
@@ -47,6 +48,7 @@ if (command === 'prepare') {
     fs.chmodSync(runtime, 0o700);
     archive('engine', ['data/config/private.pem', 'data/config/public.pem']);
     archive('content');
+    applyTutorialOverlay(runtime);
     fs.symlinkSync(path.join(root, 'engine/node_modules'), path.join(engine, 'node_modules'), 'dir');
     const configDir = path.join(engine, 'data/config');
     fs.mkdirSync(configDir, { recursive: true, mode: 0o700 });
@@ -80,6 +82,7 @@ if (command === 'prepare') {
     assert.equal(config.engine?.revision, 289, 'Runtime must use revision 289.');
     assert.equal(config.build?.srcDir, '../content', 'Runtime Engine and Content must remain siblings.');
     if (command === 'build') {
+        applyTutorialOverlay(runtime);
         runSync('npm', ['run', 'build'], engine);
     } else if (command === 'smoke') {
         const { smoke } = await import('./smoke.mjs');

@@ -62,17 +62,11 @@ async function poll(label, timeout, fn) {
     }
     throw new Error(`${label}: timed out after ${timeout}ms (phase ${currentPhase}); inspect result.json, script logs and server logs in ${evidenceDir}`);
 }
-function production(value) {
-    assert(!server, 'Stop the world before changing fixture configuration.');
-    config.node.production = value;
-    fs.writeFileSync(path.join(engine, 'data/config/world.json'), JSON.stringify(config, null, 2) + '\n', { mode: 0o600 });
-}
-async function startServer(fixture = false) {
+async function startServer() {
     const file = path.join(evidenceDir, `server-${Date.now()}.log`);
     const fd = fs.openSync(file, 'wx', 0o600);
     const env = { ...process.env };
     delete env.HALLUMINA_UPSTREAM_TUTORIAL_FIXTURE;
-    if (fixture) env.HALLUMINA_UPSTREAM_TUTORIAL_FIXTURE = '1';
     const child = spawn(process.execPath, [path.join(root, 'scripts/runtime.mjs'), 'start'], { cwd: root, env, detached: true, stdio: ['ignore', fd, fd] });
     fs.closeSync(fd);
     server = { child, file, error: null, closed: null };
@@ -205,7 +199,7 @@ async function fixture(account = credentials.first) {
     await page.waitForFunction(() => rs2b0t.reader.modals().main === -1, undefined, { timeout: 10_000 });
     assert(await page.evaluate(() => __rs2b0t.Npcs.query().name('RuneScape Guide').nearest()?.interact('Talk-to')), 'Tutorial guide Talk-to unavailable.');
     await page.waitForFunction(() => __rs2b0t.ChatDialog.canContinue(), undefined, { timeout: 10_000 });
-    assert((await page.evaluate(() => __rs2b0t.ChatDialog.texts().join(' '))).includes('skip the tutorial'), 'Upstream skip dialogue was not offered.');
+    assert((await page.evaluate(() => __rs2b0t.ChatDialog.texts().join(' '))).includes('skip the tutorial'), 'Production guide skip dialogue was not offered.');
     await page.evaluate(() => __rs2b0t.ChatDialog.continue());
     await page.waitForFunction(() => __rs2b0t.ChatDialog.options().includes('Yes please.'), undefined, { timeout: 10_000 });
     await page.evaluate(() => __rs2b0t.ChatDialog.chooseOption('Yes please.'));
@@ -236,13 +230,11 @@ try {
         evidence.browserErrors = [];
         page.on('pageerror', error => evidence.browserErrors.push(error.message));
     });
-    await phase('upstream tutorial fixture only', async () => {
-        production(false);
-        await startServer(true);
+    await phase('production guide skip and native starter supplies', async () => {
+        await startServer();
         await fixture();
         if (process.argv.includes('--fisher')) await fixture(credentials.second);
         await stopServer();
-        production(true);
         evidence.snapshots.fixtureSave = inspect(credentials.first, 'fixture-save');
         const save = evidence.snapshots.fixtureSave;
         assert.equal(save.tutorial, 1000);
@@ -436,7 +428,6 @@ try {
     catch (error) { evidence.cleanupLogoutError = error.message; }
     await browser?.close();
     try { await stopServer(); } catch (error) { evidence.shutdownError = error.message; failure ??= error; evidence.result = 'FAIL'; }
-    if (config && !config.node.production) production(true);
     persist();
 }
 console.log(JSON.stringify({ result: evidence.result, durationMs: evidence.durationMs, woodcutting: evidence.woodcutting, banking: evidence.banking, fisher: evidence.fisher?.result ?? 'NOT_REQUESTED', evidenceDir }));

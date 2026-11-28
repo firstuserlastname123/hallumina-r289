@@ -35,8 +35,7 @@ bash scripts/install.sh
 export HALLUMINA_RUNTIME_DIR="$(mktemp -d /tmp/hallumina-r289.XXXXXX)/world"
 node scripts/runtime.mjs prepare
 node scripts/runtime.mjs build
-node scripts/runtime.mjs smoke
-# Optional authenticated gameplay and original bot deployment, while stopped:
+# Authenticated gameplay and original bot deployment, before any server start:
 node scripts/accounts.mjs init --offline-sql
 node scripts/deploy-rs2b0t.mjs
 node scripts/runtime.mjs start
@@ -44,7 +43,9 @@ node scripts/runtime.mjs start
 
 Open <http://localhost:8888/rs2.cgi>. Stop with Ctrl+C and wait for
 `Server shutdown complete`. `smoke` starts and stops its own server; run it while
-the runtime is stopped. Configuration and persistence live in the external runtime,
+the runtime is stopped. For bootstrap-only smoke, use a separate fresh runtime:
+it opens SQLite, so account initialization must run before the first start/smoke.
+Configuration and persistence live in the external runtime,
 never the source checkout. Preparation refuses to overwrite an existing directory.
 The Hallumina launcher confines upstream TCP/HTTP/WebSocket services and workers
 to IPv4 loopback. Always use this launcher; direct upstream entrypoints bind all
@@ -52,6 +53,9 @@ interfaces. This remains a local development setup, with no public deployment.
 
 Read [development guidance](docs/development.md), [rs2b0t setup](docs/rs2b0t.md),
 [validation results](docs/validation.md) and [upgrade policy](docs/upstream-updates.md).
+New players can optionally skip Tutorial Island with the RuneScape Guide in
+normal production mode. See [eligibility and safe existing-world deployment](docs/tutorial-skip.md).
+
 See [authenticated gameplay, fixtures and persistence](docs/gameplay.md) and
 [PR #2 acceptance evidence](docs/pr2-validation.md) for tested behavior and limits.
 For stopped-world account and native character provisioning, see the

@@ -1,5 +1,9 @@
 # Playerbot foundation validation — 2026-11-28
 
+For the subsequent production guide skip and combined foundation regression,
+see [tutorial-skip validation](tutorial-skip-validation.md). Statements below
+about an absent tutorial-skip PR describe the historical foundation baseline.
+
 The original implementation evidence is retained below. Current PR #3 review
 correction runs and the population-design update are recorded in
 [Review corrections](#review-corrections).
