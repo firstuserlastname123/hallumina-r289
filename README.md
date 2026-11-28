@@ -54,3 +54,7 @@ Read [development guidance](docs/development.md), [rs2b0t setup](docs/rs2b0t.md)
 [validation results](docs/validation.md) and [upgrade policy](docs/upstream-updates.md).
 See [authenticated gameplay, fixtures and persistence](docs/gameplay.md) and
 [PR #2 acceptance evidence](docs/pr2-validation.md) for tested behavior and limits.
+For stopped-world account and native character provisioning, see the
+[playerbot foundation](docs/playerbots.md) and its
+[validation evidence](docs/playerbot-validation.md). Population activation is a
+separate development stage.
