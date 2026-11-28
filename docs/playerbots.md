@@ -356,15 +356,21 @@ The following is a design contract, not configuration consumed by this PR:
 }
 ```
 
-The initial concurrent maximum target is **100**, configurable and independent
-of the catalog size or the engine's theoretical slot count. Larger populations
-may be explicitly stress-tested later; running all 1,000 is not the default.
+The **100 simultaneously active bots** in this example are an initial operating
+target and the limit for that starting configuration, not an architectural
+ceiling. The future scheduler must support configurable population targets
+potentially reaching **1,000 active bots**, subject to measured capacity, available
+identities, native player slots and reserved human headroom. Raising the target
+requires staged validation; neither 100 nor 1,000 is established safe capacity.
+Running all 1,000 is not the default, and changing a target must not immediately
+activate the additional population.
 With automatic activation disabled, server initialization activates **zero**
 bots. Only after an administrator explicitly enables future automatic activation
 and the pilot/health gates pass should startup admit up to the configured 50
 eligible characters. After ten minutes of stable operation, admit at most ten
-more, repeating 50 → 60 → 70 → 80 → 90 → 100. Reset the stable interval after
-each admission batch; delays and failures must not accumulate a burst of overdue
+more, repeating 50 → 60 → 70 → 80 → 90 → 100 for the initial profile. Higher
+configured targets must use the same gradual admission policy. Reset the stable
+interval after each admission batch; delays and failures must not accumulate a burst of overdue
 activations. Stop below the target when too few eligible accounts or slots exist.
 
 Fifty is a proposed operating target, **not tested safe capacity**. First validate
@@ -372,7 +378,7 @@ one server-resident player and its normal save/logout path, then use an explicit
 small pilot configuration such as initialTarget=1, activationBatchSize=1 and
 maxActive=5. Measure those controlled batches before permitting the larger
 50/10/100 profile. This foundation's browser sessions and 1,000 stored-character
-test do not validate either 50 or 100 autonomous players.
+test do not validate 50, 100 or 1,000 autonomous players.
 
 ### Admission, health and pressure handling
 
@@ -386,7 +392,11 @@ recent measurement window with configurable thresholds and human-player headroom
   memory limits and remaining capacity.
 - Native player-slot availability, reserved capacity for humans and in-flight
   activations. Active bots plus pending admission reservations must never exceed
-  maxActive, even when activation requests overlap.
+  the configured maxActive, even when activation requests overlap. Validate that
+  target against the engine's usable slots and required human headroom.
+- Local player density, including configurable bot limits per zone/region,
+  human-player concentrations and observer/update costs. A healthy global count
+  does not justify crowding a single bank, training area or spawn region.
 - Pending saves and login/logout operations, account-session exclusivity and
   readiness of the world/login service.
 - Unhandled bot errors and recent failed activations; repeated failure must
@@ -396,6 +406,14 @@ Missing/stale metrics or a failed gate delay additional activation. Thresholds
 must be calibrated with the pilot measurements; this PR assigns no untested
 safe CPU/RSS/p95 values. Keep errors/failed sessions separate from target shortfall
 so the scheduler cannot compensate for an error storm by rapidly admitting more.
+
+Admission throttling must separately limit batch size, login rate and concurrent
+in-flight activations. Reaching a higher configured target, including a potential
+1,000, must not bypass those limits or replay missed batches in a burst. Pause
+admissions whenever performance, save/session backlogs or density gates fail;
+resume gradually only after the recovery window passes. Density controls should
+defer admissions to crowded regions or choose eligible offline characters in
+less crowded saved locations, while retaining each character's native progress.
 
 For sustained pressure, the next lifecycle should select bots for graceful
 deactivation through normal logout, native serialization/save flushing and login-
@@ -413,7 +431,7 @@ The scheduler should eventually vary session lengths and activity by time of day
 let bots log off after completing activities, and select eligible offline
 characters as others leave. Fair/weighted selection can account for recent
 sessions, cooldowns, archetype preferences and home regions instead of keeping
-the same 100 permanently online. Previously progressed characters are reused;
+a permanently fixed online cohort. Previously progressed characters are reused;
 rotation does not create accounts, rename identities, reset XP/items/quests or
 reinitialize saves. Offline periods of hours or days are normal.
 
@@ -421,8 +439,9 @@ Choose characters whose saved locations/preferences produce varied starting
 regions; a preferred home is not permission to teleport/reset a progressed
 character at login. Use normal future gameplay for travel. Bans, disabled flags,
 corrupt saves and accounts already controlled by a human client remain ineligible.
-The same upper bound applies during rotation, startup, recovery and manual future
-activation requests. Implementation of these policies belongs to the next PR.
+The configured active-population limit, admission throttles and density gates
+apply during rotation, startup, recovery and manual future activation requests.
+Implementation of these policies belongs to the next PR.
 
 | Concern | A: server-managed entities | B: lightweight protocol clients |
 | --- | --- | --- |
@@ -430,7 +449,7 @@ activation requests. Implementation of these policies belongs to the next PR.
 | Compatibility | Requires a narrow lifecycle integration with this pin | Requires complete r289 handshake, RSA, ISAAC and state tracking |
 | Memory/CPU | Avoids client scene/cache decoding, socket and packet work; normal server simulation remains | Adds per-session protocol/state work; can avoid browser rendering but cannot omit necessary state |
 | Save integrity | Must use login-service ownership, native save/flush and normal logout; never a parallel game state | Existing account service/save flow already owns sessions |
-| Concurrent bots | Shares 2,046 engine slots with humans; proposed default bot cap is 100 with gradual admission and human headroom | Same bot cap/world limit plus sockets, buffers and client runners |
+| Concurrent bots | Shares 2,046 engine slots with humans; initial operating target 100, configurable potentially toward 1,000 with gradual/throttled admission, density controls and human headroom | Same configured population, density and world limits plus sockets, buffers and client runners |
 | Chat/trading | Must invoke normal protected interaction/scripts and social/session services | Can issue ordinary chat/trade packets once the relevant state model is implemented |
 | Troubleshooting | Direct entity/script inspection, but lifecycle/timeout mistakes affect the server | Packet traces and isolated client processes, but protocol/state bugs add another layer |
 
@@ -469,6 +488,6 @@ save/logout/restart, then add bounded scheduling and load measurements.
 Start with one active player, then small measured batches before permitting the
 proposed 50/10/100 operating profile. Measure tick duration/p95/overruns, CPU, RSS,
 NPC load, observer density and save/session latency. Neither 1,000 stored
-characters nor the engine slot limit establishes that 50 or 100 concurrent
+characters nor the engine slot limit establishes that 50, 100 or 1,000 concurrent
 simulated players will meet the 600ms tick budget. Option B remains a useful independent protocol test tool
 if a stable server lifecycle extension proves impractical.
