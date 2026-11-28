@@ -52,7 +52,15 @@ function checkDesign(player, design) {
 
 function load(username, raw) {
     assert(PlayerLoading.verify(new Packet(raw)), 'Native save checksum/header invalid');
-    return PlayerLoading.load(username, new Packet(raw), null);
+    const packet = new Packet(raw);
+    const player = PlayerLoading.load(username, packet, null);
+    assert.equal(packet.pos, raw.length - 4, 'Native loader did not consume the complete save payload.');
+    // Current-version saves must survive the native serializer without losing
+    // unknown/duplicate fields or out-of-capacity slots. This compares this save
+    // with its own decode/encode, never with the original provisioning bytes.
+    const header = new Packet(raw); header.pos = 2;
+    if (header.g2() === PlayerLoading.SAV_VERSION) assert(Buffer.from(player.save()).equals(raw), 'Native save contains structurally invalid or lossy fields.');
+    return player;
 }
 
 function snapshot(player) {
@@ -78,7 +86,7 @@ try {
         assert(/^[a-z0-9](?:[a-z0-9_]{0,10}[a-z0-9])?$/.test(item.username));
         if (request.operation === 'inspect') {
             try {
-                const player = load(item.username, fs.readFileSync(item.file));
+                const player = load(item.username, Buffer.from(item.save, 'base64'));
                 checkDesign(player, { gender: player.gender, body: player.body, colors: player.colors });
                 assert(player.x > 0 && player.x < 16384 && player.z > 0 && player.z < 16384 && player.level < 4, 'Invalid coordinates');
                 assert(player.stats.every(value => value >= 0), 'Invalid skill experience');

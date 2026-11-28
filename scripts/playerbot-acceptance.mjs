@@ -161,7 +161,7 @@ try {
             });
         });
     } else {
-        await phase('25-account integration, collisions, retries and interrupted-save recovery', () => { command('scripts/playerbots.integration.test.mjs', [], { timeout: 240_000, nodeArgs: ['--test'] }); });
+        await phase('25-account integration, collisions, retries and interrupted-save recovery', () => { command('scripts/playerbots.integration.test.mjs', [], { timeout: 360_000, nodeArgs: ['--test'] }); });
         await phase('unchanged original rs2b0t deployment', () => { command('scripts/deploy-rs2b0t.mjs'); command('scripts/verify-deployment.mjs'); });
         await stopped(store => {
             const rows = store.db.prepare("SELECT * FROM bots.playerbot WHERE enabled=1 AND provisioning_state='ready' ORDER BY created_at LIMIT 2").all();

@@ -1,5 +1,9 @@
 # Playerbot foundation validation — 2026-11-28
 
+The original implementation evidence is retained below. Current PR #3 review
+correction runs and the population-design update are recorded in
+[Review corrections](#review-corrections).
+
 Executed in external disposable Cloud runtimes using Node 24.22.3, Bun 1.4.5,
 locked Engine TypeScript 5.8.3 and rs2b0t TypeScript 5.9.3. No existing Ubuntu
 world, production account, production key or real human save was accessed.
@@ -180,3 +184,102 @@ and its source evidence are in [the architecture documentation](playerbots.md#fu
 It identifies required slot, session ownership, timeout, observer and save/logout
 integration work rather than claiming activation already works. No PR merge or
 automatic merge is authorized by these results.
+
+## Review corrections
+
+The review keeps the account schema, registry schema, catalog, native character
+initializer and all three upstream pins. It adds full directory-ancestry checks,
+Linux directory-descriptor anchoring and replacement checks at file-operation
+boundaries; ready-character native validation on resume; and the administrator
+`enable --id UUID` command. Enable validates the registered account/save and
+refuses current bans/staff privileges, then changes only eligibility metadata.
+It does not activate a character or change normal authentication.
+
+The expanded tests replace save/state directories with outside symlinks using
+stale runtime information, and replace the save directory immediately after
+staging, before publication. They verify no outside files are created/changed,
+and preserve ordinary non-bot fixtures. A native API fixture changes a newly
+created bot's XP/levels, inventory, equipment, bank, quest state and position;
+resume and enable accept that save despite its changed provisioning hash.
+Checksum corruption and checksum-valid structural corruption both fail without
+rewriting the ready save. API and CLI tests also cover invalid IDs, repeated
+enable, operation locking, bans and staff permissions. No production-style
+Ubuntu runtime or pre-existing real player data was used.
+
+### Executed correction checks
+
+| Command/check | Actual result |
+| --- | --- |
+| `node --test scripts/guards.test.mjs scripts/playerbots.test.mjs` | PASS; 9 tests, 0 failures/skips; 2.951s on the final unit run, including parent-traversal refusal |
+| Fresh standalone integration, `/tmp/hallumina-review-integration2` | PASS; 16 tests, 0 failures/skips; 130.314s; prepared/built/migrated with the documented fresh-runtime procedure |
+| Full small acceptance, `/tmp/hallumina-review-small` | PASS; 25 characters, all 16 integration tests, native login/movement/logout/restart comparison, original native/rs2b0t/negative-auth/MultiBox checks; 363.659s |
+| Full bulk acceptance, `/tmp/hallumina-review-bulk` | PASS; 1,000 characters, complete native audits, validated ready resume with 1,000 existing/0 new/0 failed, two starts/stops, exact metadata/save preservation and unchanged non-bot account/save; 194.127s total |
+| Engine `tsc --noEmit -p engine`, `npm run lint` | PASS; lint retains 13 existing warnings and zero errors |
+| rs2b0t `bun run typecheck`, `bun run lint` | PASS |
+| Complete unmodified rs2b0t `bun test` | **FAIL, known baseline**; 12,448 pass, 355 upstream skips, 2 JiveDragons paint failures; 853 files, 133.38s |
+| Fresh isolated `runtime.mjs prepare/build/smoke`, `/tmp/hallumina-review-smoke` | PASS; content build 22.732s, native web/assets/config/TCP greeting and graceful saved-state shutdown/exit 0 |
+| Exact pin/source verification and whitespace checks | PASS; no gitlink or upstream source changes |
+
+The first standalone correction run at `/tmp/hallumina-review-integration`
+reported 13 passes and 2 failures (one failing subtest plus its parent suite).
+The new metadata comparison expected a plain object while `node:sqlite` returned
+a row with a null prototype; all field values matched. The assertion now compares
+the same field-object representation on both sides. The separate fresh corrected
+run above includes the full corruption/enable/CLI tests and passes. The failed
+runtime and log were retained; it was neither reset nor reused for acceptance.
+
+The two upstream full-suite failures have the same names and cause described in
+the historical baseline section. No upstream test or original rs2b0t script was
+modified, disabled or narrowed to produce a passing result.
+
+The fresh small-world phases passed: build/schema 26.993s; expanded integration
+142.960s; unchanged client deployment 15.328s; login/manual movement/logout
+27.797s; full restart and authoritative save comparison 24.426s; and original
+browser regressions 126.098s. The final audit found 25 ready characters, 25 valid
+saves, two preserved non-bot fixtures, one informational quarantined partial
+stage and zero integrity issues. The generated character, native browser scene
+and two-profile MultiBox screenshots were visually inspected. Evidence is at
+`/tmp/hallumina-review-small-evidence/result.json`, its stage logs and the
+runtime's existing acceptance JSON/screenshots; it remains private and untracked.
+
+Both requested full scenarios ran from new, separate paths:
+
+```sh
+HALLUMINA_RUNTIME_DIR=/tmp/hallumina-review-small \
+  node scripts/playerbot-acceptance.mjs
+HALLUMINA_RUNTIME_DIR=/tmp/hallumina-review-bulk \
+  node scripts/playerbot-acceptance.mjs --bulk
+```
+
+The bulk run created 1,000 native accounts/saves in approximately 127.1s (about
+7.9 accounts/second including bcrypt and durable publication). Full audit,
+distribution and validated retry took 12.390s; two server starts/stops took
+18.935s; final audit/comparison took 6.660s. Both audits checked all 1,000 native
+saves with zero issues. The exact archetype distribution and all account IDs/save
+references remained consistent. Final storage is unchanged from the initial bulk
+test: 932,000 save bytes, 770,048 registry bytes, 249,856 native database bytes
+(including one non-bot fixture), and a 32-byte key; total 1,951,936 bytes, about
+1.86 MiB. No population account was activated. Evidence is at
+`/tmp/hallumina-review-bulk-evidence/result.json` and its per-stage logs.
+
+### Population design and limits
+
+[The future design](playerbots.md#proposed-scheduler-configuration-for-the-next-pr)
+now separates 1,000 **stored** identities from **enabled** eligibility and native
+**active** sessions. Proposed configurable defaults are automatic activation off,
+initial target 50, additional batches of 10 every 10 stable minutes, and a maximum
+of 100 active bots. A one-bot pilot and small controlled batches must precede that
+larger operating profile. Health gates cover average/p95 tick duration and 600ms
+overruns, CPU, memory, human slot headroom, pending saves/session operations,
+errors and failed activations. The design includes graceful saved-state
+deactivation, hysteresis/cooldowns and rotating progressed characters over varied
+sessions/time-of-day preferences. No scheduler or autonomous behavior is added.
+
+Path checks require an administrator-owned local Linux runtime and no external
+filesystem writers during the existing operation lock. They do not claim to
+sandbox a hostile same-owner/root process that can move open directories, alter
+mounts or race SQLite's own journal paths. Ready saves are verified against the
+pinned native format and their own lossless decode/encode for version 7, never
+their original provisioning digest. That original digest remains an unfinished-
+provisioning recovery check. Existing non-SQLite/shared-login/WAL limitations
+remain. Nothing in these tests establishes 50/100-bot concurrent capacity.

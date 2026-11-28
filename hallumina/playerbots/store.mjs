@@ -7,53 +7,41 @@ import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { root } from '../../scripts/verify-upstreams.mjs';
 import { loadCatalog, distribution, toSafeName } from './catalog.mjs';
+import { RuntimePaths, assertAncestry } from './paths.mjs';
+export { assertAncestry };
 
 export const digest = data => createHash('sha256').update(data).digest('hex');
 const now = () => new Date().toISOString();
 const fingerprint = row => digest(JSON.stringify([row.id, row.username, row.password]));
 export const statePath = info => path.join(info.runtime, 'playerbots');
 
-function noLinks(file) {
-    const stat = fs.lstatSync(file);
-    assert(!stat.isSymbolicLink(), `Refusing playerbot state symlink: ${file}`);
-    if (stat.isDirectory()) for (const name of fs.readdirSync(file)) noLinks(path.join(file, name));
-}
-function syncDirectory(directory) {
-    const fd = fs.openSync(directory, 'r');
-    try { fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
-}
-function privateWrite(file, data) {
-    const fd = fs.openSync(file, 'wx', 0o600);
-    try { fs.writeFileSync(fd, data); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
-    syncDirectory(path.dirname(file));
-}
-function makeDirectory(directory) {
-    if (fs.existsSync(directory)) return;
-    makeDirectory(path.dirname(directory));
-    fs.mkdirSync(directory, { mode: 0o700 });
-    syncDirectory(path.dirname(directory));
-}
-function transaction(db, fn) {
+function transaction({ db, paths }, fn) {
+    paths.validate();
     db.exec('BEGIN IMMEDIATE');
     try { const result = fn(); db.exec('COMMIT'); return result; }
     catch (error) { if (db.isTransaction) db.exec('ROLLBACK'); throw error; }
 }
 
-export function openStore(info, { write = false } = {}) {
+export function openStore(info, { write = false, create = write } = {}) {
     const { engine, config } = info;
     assert(config.db.backend === 'sqlite' && config.login.enabled && config.node.production && !config.node.debug && !config.db.verbose && !config.easyStartup, 'Use the normal authenticated production SQLite runtime.');
     assert.equal(config.node.profile, 'main', 'This foundation supports the main profile only.');
     assert(!process.env.HALLUMINA_UPSTREAM_TUTORIAL_FIXTURE, 'Playerbots never use the development tutorial fixture.');
-    assert.equal(fs.readFileSync(path.join(info.runtime, '.hallumina-operation.lock'), 'utf8').trim(), String(process.pid), 'Acquire the Hallumina operation lock before opening playerbot state.');
-    const accountFile = path.join(engine, 'db.sqlite');
-    assert(fs.existsSync(accountFile), 'Initialize the upstream account database first.');
-    const state = statePath(info), registry = path.join(state, 'registry.sqlite');
-    if (fs.existsSync(state)) {
-        noLinks(state);
-        assert.equal(fs.statSync(state).mode & 0o077, 0, 'Playerbot directory must be private (0700).');
-    }
-    const db = new DatabaseSync(accountFile, { readOnly: !write });
+    assert.equal(engine, path.join(info.runtime, 'engine'), 'Engine must be inside the selected runtime.');
+    const paths = new RuntimePaths(info.runtime);
+    let db;
     try {
+        assert.equal(paths.read(path.join(info.runtime, '.hallumina-operation.lock')).toString().trim(), String(process.pid), 'Acquire the Hallumina operation lock before opening playerbot state.');
+        const accountFile = path.join(engine, 'db.sqlite');
+        paths.pinDatabase(accountFile);
+        paths.walk(path.join(engine, 'data/players'));
+        const state = statePath(info), registry = path.join(state, 'registry.sqlite');
+        if (paths.stat(state)) {
+            paths.walk(state);
+            assert.equal(paths.stat(state).mode & 0o077, 0, 'Playerbot directory must be private (0700).');
+        }
+        assert(!write || create || paths.stat(registry), 'No Hallumina playerbot registry exists.');
+        db = new DatabaseSync(paths.entry(accountFile), { readOnly: !write });
         db.exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON');
         const columns = db.prepare('PRAGMA table_info(account)').all().map(row => row.name);
         for (const name of ['id', 'username', 'password', 'registration_date', 'staffmodlevel', 'members', 'banned_until']) assert(columns.includes(name), `Missing upstream account column: ${name}`);
@@ -62,20 +50,21 @@ export function openStore(info, { write = false } = {}) {
             assert.equal(db.prepare('PRAGMA journal_mode').get().journal_mode, 'delete', 'Atomic attached provisioning requires DELETE journals. Review WAL conversion separately while stopped.');
             assert.equal(db.prepare('SELECT count(*) AS n FROM account_login WHERE logged_in <> 0').get().n, 0, 'Account service still reports online players; investigate stale/live sessions before provisioning.');
             db.exec('PRAGMA synchronous=FULL');
-            makeDirectory(state);
-            assert.equal(fs.statSync(state).dev, fs.statSync(engine).dev, 'Registry and native saves must share a filesystem for exclusive publication.');
+            paths.directory(state, true);
+            assert.equal(paths.stat(state).dev, paths.stat(engine).dev, 'Registry and native saves must share a filesystem for exclusive publication.');
         }
-        let hasRegistry = fs.existsSync(registry);
+        let hasRegistry = Boolean(paths.stat(registry));
         if (write || hasRegistry) {
-            if (!hasRegistry) privateWrite(registry, '');
+            if (!hasRegistry) paths.writeNew(registry, '');
+            paths.pinDatabase(registry);
             // URI mode=ro also prevents recovery/schema writes by read-only tools.
-            const uri = pathToFileURL(registry).href + (write ? '' : '?mode=ro');
+            const uri = pathToFileURL(paths.entry(registry)).href + (write ? '' : '?mode=ro');
             db.prepare('ATTACH DATABASE ? AS bots').run(uri);
             const version = db.prepare('PRAGMA bots.user_version').get().user_version;
-            if (write && version === 0) {
+            if (write && create && version === 0) {
                 assert.equal(db.prepare("SELECT count(*) AS n FROM bots.sqlite_master WHERE type='table'").get().n, 0, 'Unrecognized registry; refusing to migrate.');
                 const schema = fs.readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
-                transaction(db, () => db.exec(schema.replace(/CREATE TABLE /g, 'CREATE TABLE bots.').replace('PRAGMA user_version', 'PRAGMA bots.user_version')));
+                transaction({ db, paths }, () => db.exec(schema.replace(/CREATE TABLE /g, 'CREATE TABLE bots.').replace('PRAGMA user_version', 'PRAGMA bots.user_version')));
             } else assert.equal(version, 1, 'Unsupported playerbot registry schema.');
             if (write) {
                 assert.equal(db.prepare('PRAGMA bots.journal_mode').get().journal_mode, 'delete');
@@ -83,12 +72,18 @@ export function openStore(info, { write = false } = {}) {
             }
             hasRegistry = true;
         }
-        return { ...info, state, db, hasRegistry, write, close: () => db.close() };
-    } catch (error) { db.close(); throw error; }
+        return { ...info, state, db, paths, hasRegistry, write, close: () => { try { db.close(); } finally { paths.close(); } } };
+    } catch (error) { db?.close(); paths.close(); throw error; }
 }
 
 export function native(info, operation, items) {
     if (!items.length) return [];
+    info.paths?.validate();
+    if (operation === 'inspect') items = items.map(({ file, ...item }) => {
+        if (!file) return item;
+        assert(info.paths, 'Native save reads require checked runtime paths.');
+        return { ...item, save: info.paths.read(file).toString('base64') };
+    });
     const env = { ...process.env };
     // Node's test runner propagates its binary child protocol in this variable.
     // Native helpers return ordinary JSON; inheriting it can deadlock large writes.
@@ -100,6 +95,7 @@ export function native(info, operation, items) {
     const marker = '\nHALLUMINA_NATIVE_RESULT=';
     const offset = result.stdout?.lastIndexOf(marker) ?? -1;
     assert(!result.error && result.status === 0 && offset >= 0, `Native ${operation} failed: ${result.error?.message ?? result.stderr?.slice(-4000) ?? result.status}`);
+    info.paths?.validate();
     const rows = JSON.parse(result.stdout.slice(offset + marker.length).trim());
     assert.equal(rows.length, items.length);
     rows.forEach((row, index) => assert.equal(row.username, items[index].username));
@@ -109,16 +105,9 @@ export function native(info, operation, items) {
 function occupied(store) {
     const names = new Set(store.db.prepare('SELECT username FROM account').all().map(row => toSafeName(row.username)));
     if (store.hasRegistry) for (const row of store.db.prepare('SELECT username FROM bots.batch_item').all()) names.add(row.username);
-    const walk = directory => {
-        if (!fs.existsSync(directory)) return;
-        for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-            const file = path.join(directory, entry.name);
-            assert(!entry.isSymbolicLink(), 'Refusing save symlink');
-            if (entry.isDirectory()) walk(file);
-            else if (/\.sav$/i.test(entry.name)) names.add(toSafeName(entry.name.slice(0, -4)));
-        }
-    };
-    walk(path.join(store.engine, 'data/players'));
+    store.paths.walk(path.join(store.engine, 'data/players'), (file, stat) => {
+        if (stat.isFile() && /\.sav$/i.test(file)) names.add(toSafeName(path.basename(file).slice(0, -4)));
+    });
     return names;
 }
 
@@ -135,13 +124,14 @@ export function preview(store, { count = 25, archetype, seed = randomBytes(16).t
 
 function keyFor(store, create = false) {
     const file = path.join(store.state, 'credentials.key');
-    if (create && !fs.existsSync(file)) {
+    if (create && !store.paths.stat(file)) {
         assert.equal(store.db.prepare('SELECT count(*) AS n FROM bots.playerbot').get().n, 0, 'Credential key missing; restore it from the stopped backup.');
-        privateWrite(file, randomBytes(32));
+        store.paths.writeNew(file, randomBytes(32));
     }
-    const stat = fs.lstatSync(file);
+    const stat = store.paths.stat(file);
+    assert(stat, 'Credential key missing; restore it from the stopped backup.');
     assert(stat.isFile() && !stat.isSymbolicLink() && stat.nlink === 1 && (stat.mode & 0o077) === 0, 'Credential key must be a private regular file.');
-    const key = fs.readFileSync(file);
+    const key = store.paths.read(file);
     assert.equal(key.length, 32, 'Invalid credential key');
     return key;
 }
@@ -167,6 +157,7 @@ const preferences = {
     casual: ['exploration', 'fishing'], social: ['social', 'skills'], wilderness: ['exploration', 'combat']
 };
 function ownedAccount(store, row) {
+    assert(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(row.id), 'Invalid playerbot UUID.');
     const account = store.db.prepare('SELECT * FROM account WHERE id=?').get(row.account_id);
     assert(account && account.username === row.username && fingerprint(account) === row.account_fingerprint, 'Native account identity/hash differs; audit and recover from backup, never adopt an unrelated account.');
     assert.equal(account.staffmodlevel, 0, 'Playerbot account has staff privileges.');
@@ -178,34 +169,51 @@ function saveLocation(store, row) {
     return path.join(store.engine, row.save_ref);
 }
 
+// Validate progressed characters with the pinned native loader, never with the
+// initial provisioning digest. One helper process covers the entire ready batch.
+function readyCharacters(store, rows) {
+    const results = new Map(), checks = [];
+    for (const row of rows) {
+        try {
+            assert.equal(row.provisioning_state, 'ready', 'Character provisioning is incomplete.');
+            ownedAccount(store, row);
+            const file = saveLocation(store, row);
+            assert(store.paths.stat(file)?.isFile(), 'Ready character save missing; audit, never reset.');
+            checks.push({ username: row.username, save: store.paths.read(file).toString('base64') });
+        } catch (error) { results.set(row.username, { valid: false, error: error.message }); }
+    }
+    try { for (const result of native(store, 'inspect', checks)) results.set(result.username, result); }
+    catch (error) { for (const item of checks) results.set(item.username, { valid: false, error: error.message }); }
+    return results;
+}
+
 async function publish(store, row, generated, hooks) {
     ownedAccount(store, row);
     const raw = Buffer.from(generated.save, 'base64');
     assert.equal(digest(raw), row.initial_save_sha256, 'Regenerated native save differs; inspect pins/cache before retrying.');
     const target = saveLocation(store, row), directory = path.dirname(target);
-    makeDirectory(directory);
+    const { paths } = store;
+    paths.directory(directory, true);
     const stageDir = path.join(store.state, 'staging');
-    makeDirectory(stageDir);
+    paths.directory(stageDir, true);
     const stage = path.join(stageDir, row.id + '.sav');
-    if (fs.existsSync(target)) {
-        assert.equal(digest(fs.readFileSync(target)), row.initial_save_sha256, 'Pending save differs; never overwrite it.');
+    if (paths.stat(target)) {
+        assert.equal(digest(paths.read(target)), row.initial_save_sha256, 'Pending save differs; never overwrite it.');
     } else {
-        if (fs.existsSync(stage) && digest(fs.readFileSync(stage)) !== row.initial_save_sha256) {
+        if (paths.stat(stage) && digest(paths.read(stage)) !== row.initial_save_sha256) {
             // A crash can interrupt a private staging write. Preserve those bytes;
             // the pending row and native digest authorize regenerating only its stage.
             const quarantine = path.join(store.state, 'quarantine');
-            makeDirectory(quarantine);
-            fs.renameSync(stage, path.join(quarantine, row.id + '-' + randomUUID() + '.sav'));
-            syncDirectory(quarantine); syncDirectory(stageDir);
+            paths.directory(quarantine, true);
+            paths.rename(stage, path.join(quarantine, row.id + '-' + randomUUID() + '.sav'));
         }
-        if (!fs.existsSync(stage)) privateWrite(stage, raw);
+        if (!paths.stat(stage)) paths.writeNew(stage, raw);
         await hooks.afterStage?.(row);
-        fs.linkSync(stage, target); // exclusive publication: EEXIST can never replace a human save
-        syncDirectory(directory);
+        paths.link(stage, target);
     }
     await hooks.afterPublish?.(row);
-    transaction(store.db, () => store.db.prepare("UPDATE bots.playerbot SET provisioning_state='ready', last_error=NULL WHERE id=?").run(row.id));
-    if (fs.existsSync(stage)) { fs.unlinkSync(stage); syncDirectory(stageDir); }
+    transaction(store, () => store.db.prepare("UPDATE bots.playerbot SET provisioning_state='ready', last_error=NULL WHERE id=?").run(row.id));
+    if (paths.stat(stage)) paths.unlink(stage);
 }
 
 export async function provision(store, { batch, count, archetype, seed, resume = false, hooks = {}, progress = () => {} }) {
@@ -221,7 +229,7 @@ export async function provision(store, { batch, count, archetype, seed, resume =
         assert(!resume, 'Unknown batch; use create with an explicit count.');
         assert(count !== undefined, 'Supply --count for a new batch.');
         const plan = preview(store, { count, archetype, seed });
-        transaction(store.db, () => {
+        transaction(store, () => {
             store.db.prepare('INSERT INTO bots.batch VALUES (?,?,?,?,?)').run(batch, count, plan.seed, archetype ?? null, now());
             const insert = store.db.prepare('INSERT INTO bots.batch_item (batch_id,username,ordinal) VALUES (?,?,?)');
             plan.identities.forEach((entry, i) => insert.run(batch, entry.username, i));
@@ -232,6 +240,7 @@ export async function provision(store, { batch, count, archetype, seed, resume =
     await hooks.afterPlan?.(items);
     const identities = new Map(loadCatalog().map(entry => [entry.username, entry]));
     const rows = new Map(store.db.prepare('SELECT * FROM bots.playerbot WHERE batch_id=?').all(batch).map(row => [row.username, row]));
+    const ready = readyCharacters(store, [...rows.values()].filter(row => row.provisioning_state === 'ready'));
     const todo = items.filter(item => item.outcome !== 'skipped' && rows.get(item.username)?.provisioning_state !== 'ready');
     const generated = new Map(native(store, 'generate', todo.map(item => ({ username: item.username, appearance: rows.has(item.username) ? JSON.parse(rows.get(item.username).appearance_json) : undefined }))).map(row => [row.username, row]));
     const { hashSync } = await import(pathToFileURL(path.join(root, 'engine/node_modules/bcrypt-ts/dist/node.js')));
@@ -242,11 +251,11 @@ export async function provision(store, { batch, count, archetype, seed, resume =
         try {
             if (row?.provisioning_state === 'ready') {
                 ownedAccount(store, row);
-                assert(fs.existsSync(saveLocation(store, row)), 'Ready character save missing; audit, never reset.');
+                assert(ready.get(row.username)?.valid, ready.get(row.username)?.error ?? 'Ready character validation failed.');
                 const retainedStage = path.join(store.state, 'staging', row.id + '.sav');
-                if (fs.existsSync(retainedStage)) {
-                    assert.equal(digest(fs.readFileSync(retainedStage)), row.initial_save_sha256, 'Retained stage differs; investigate before removing it.');
-                    fs.unlinkSync(retainedStage); syncDirectory(path.dirname(retainedStage));
+                if (store.paths.stat(retainedStage)) {
+                    assert.equal(digest(store.paths.read(retainedStage)), row.initial_save_sha256, 'Retained stage differs; investigate before removing it.');
+                    store.paths.unlink(retainedStage);
                 }
                 report.existing++;
                 continue;
@@ -260,7 +269,7 @@ export async function provision(store, { batch, count, archetype, seed, resume =
                 const timestamp = now();
                 const sealed = seal(key, password, id + ':' + item.username);
                 // Account + metadata are one attached SQLite transaction. Never upsert an account.
-                row = transaction(store.db, () => {
+                row = transaction(store, () => {
                     const collision = store.db.prepare('SELECT username FROM account').all().some(account => toSafeName(account.username) === item.username);
                     const files = occupied({ ...store, hasRegistry: false });
                     if (collision || files.has(item.username)) {
@@ -284,7 +293,8 @@ export async function provision(store, { batch, count, archetype, seed, resume =
             await publish(store, row, generated.get(item.username), hooks);
             report.successful++;
         } catch (error) {
-            if (row) store.db.prepare('UPDATE bots.playerbot SET last_error=? WHERE id=?').run(error.message, row.id);
+            // A replaced directory must not redirect even the error journal.
+            try { store.paths.validate(); if (row) store.db.prepare('UPDATE bots.playerbot SET last_error=? WHERE id=?').run(error.message, row.id); } catch { /* report in memory; leave unsafe paths untouched */ }
             report.failed++;
             report.errors.push({ username: item.username, error: error.message });
         } finally { progress({ processed: report.successful + report.existing + report.skipped + report.failed, total: items.length }); }
@@ -304,8 +314,23 @@ export function list(store, { archetype, status } = {}) {
 
 export function disable(store, id) {
     assert(store.write && typeof id === 'string');
-    assert.equal(store.db.prepare('UPDATE bots.playerbot SET enabled=0 WHERE id=?').run(id).changes, 1, 'Unknown playerbot ID');
+    transaction(store, () => assert.equal(store.db.prepare('UPDATE bots.playerbot SET enabled=0 WHERE id=?').run(id).changes, 1, 'Unknown playerbot ID'));
     return { id, enabled: false, automation_state: 'dormant' };
+}
+
+export function enable(store, id) {
+    assert(store.write && store.hasRegistry && typeof id === 'string', 'A writable Hallumina playerbot registry is required.');
+    const row = store.db.prepare('SELECT * FROM bots.playerbot WHERE id=?').get(id);
+    assert(row, 'Unknown playerbot ID');
+    const result = readyCharacters(store, [row]).get(row.username);
+    assert(result?.valid, result?.error ?? 'Character validation failed.');
+    transaction(store, () => {
+        const account = ownedAccount(store, row);
+        assert(!(account.banned_until !== null && new Date(account.banned_until) > new Date()), 'Banned playerbot accounts cannot be enabled.');
+        assert.equal(row.automation_state, 'dormant');
+        store.db.prepare('UPDATE bots.playerbot SET enabled=1 WHERE id=? AND enabled=0').run(id);
+    });
+    return { id, enabled: true, automation_state: 'dormant' };
 }
 
 export function audit(store) {
@@ -336,13 +361,13 @@ export function audit(store) {
             loginCredential(store, row); // authenticate encrypted credential, never print it
             const file = saveLocation(store, row);
             if (row.provisioning_state !== 'ready') issues.push({ type: 'pending_provisioning', username: row.username, batch: row.batch_id });
-            if (!fs.existsSync(file)) issues.push({ type: 'missing_save', username: row.username });
-            else checks.push({ username: row.username, file });
+            if (!store.paths.stat(file)) issues.push({ type: 'missing_save', username: row.username });
+            else checks.push({ username: row.username, save: store.paths.read(file).toString('base64') });
         } catch (error) { issues.push({ type: 'account_or_metadata', username: row.username, error: error.message }); }
     }
     for (const result of native(store, 'inspect', checks)) if (!result.valid) issues.push({ type: 'invalid_native_save', username: result.username, error: result.error });
     const staging = path.join(store.state, 'staging');
-    if (fs.existsSync(staging)) for (const file of fs.readdirSync(staging)) {
+    if (store.paths.stat(staging)) for (const file of fs.readdirSync(store.paths.directory(staging).anchor)) {
         const row = rows.find(row => file === row.id + '.sav');
         issues.push({ type: row ? 'retained_staging' : 'orphan_staging', file, batch: row?.batch_id });
     }
@@ -351,5 +376,5 @@ export function audit(store) {
     return { ok: issues.length === 0, accounts: accounts.length, playerbots: rows.length,
         ready: rows.filter(row => row.provisioning_state === 'ready').length, nativeSavesChecked: checks.length,
         unregisteredAccounts: accounts.filter(account => !rows.some(row => row.account_id === account.id)).length,
-        quarantinedFiles: fs.existsSync(path.join(store.state, 'quarantine')) ? fs.readdirSync(path.join(store.state, 'quarantine')).length : 0, issues };
+        quarantinedFiles: store.paths.stat(path.join(store.state, 'quarantine')) ? fs.readdirSync(store.paths.directory(path.join(store.state, 'quarantine')).anchor).length : 0, issues };
 }

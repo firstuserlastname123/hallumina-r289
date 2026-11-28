@@ -4,16 +4,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { root } from './verify-upstreams.mjs';
 import { runtimeInfo, lock, assertStopped } from './runtime-lib.mjs';
 import { loadCatalog, toSafeName } from '../hallumina/playerbots/catalog.mjs';
-import { openStore, preview, provision, list, audit, disable, digest, loginCredential, native } from '../hallumina/playerbots/store.mjs';
+import { openStore, preview, provision, list, audit, disable, enable, digest, loginCredential, native } from '../hallumina/playerbots/store.mjs';
 
-test('disposable native SQLite provisioning and crash recovery', { timeout: 180_000 }, async t => {
+test('disposable native SQLite provisioning and crash recovery', { timeout: 300_000 }, async t => {
     const info = runtimeInfo();
     assert.equal(JSON.parse(fs.readFileSync(path.join(info.runtime, 'playerbot-acceptance-marker.json'))).purpose, 'fresh-playerbot-acceptance');
-    const release = lock(info.runtime);
+    let release = lock(info.runtime);
     await assertStopped(info.config);
     let store;
     const { hashSync, compareSync } = await import(pathToFileURL(path.join(root, 'engine/node_modules/bcrypt-ts/dist/node.js')));
@@ -96,6 +97,20 @@ test('disposable native SQLite provisioning and crash recovery', { timeout: 180_
                     // Preserve this synthetic collision fixture; only then retry.
                     fs.renameSync(target, path.join(info.runtime, 'preserved-publication-collision.sav'));
                 }
+                if (hook === 'afterStage') {
+                    const directory = path.dirname(path.join(info.engine, row.save_ref));
+                    const outside = fs.mkdtempSync(info.runtime + '-publication-outside-');
+                    fs.writeFileSync(path.join(outside, 'human.sav'), 'outside save stays intact', { mode: 0o600 });
+                    const blocked = await provision(store, { batch: hook, resume: true, hooks: { afterStage: () => {
+                        fs.renameSync(directory, directory + '-held');
+                        fs.symlinkSync(outside, directory);
+                    } } });
+                    try {
+                        assert.equal(blocked.failed, 1);
+                        assert.deepEqual(fs.readdirSync(outside), ['human.sav']);
+                        assert.equal(fs.readFileSync(path.join(outside, 'human.sav'), 'utf8'), 'outside save stays intact');
+                    } finally { fs.unlinkSync(directory); fs.renameSync(directory + '-held', directory); }
+                }
                 const result = await provision(open(true), { batch: hook, resume: true });
                 assert.equal(result.successful, 1); assert.equal(result.failed, 0);
                 assert.equal(store.db.prepare('SELECT account_id FROM bots.playerbot WHERE batch_id=?').get(hook).account_id, id);
@@ -137,6 +152,111 @@ test('disposable native SQLite provisioning and crash recovery', { timeout: 180_
             assert.equal(list(store, { status: 'disabled' }).length, 1);
             assert(list(store).every(row => row.automation_state === 'dormant' && row.last_activation_at === null));
             assert(list(store).every(row => !('credential_sealed' in row)));
+        });
+        await t.test('stale runtime info cannot follow save/state directory symlinks before provisioning', async () => {
+            const protectedFiles = [accountFile, path.join(store.state, 'registry.sqlite'), humanFile];
+            const before = protectedFiles.map(file => digest(fs.readFileSync(file)));
+            const outside = fs.mkdtempSync(info.runtime + '-directory-outside-');
+            fs.writeFileSync(path.join(outside, 'human.sav'), 'outside human fixture', { mode: 0o600 });
+            store.close(); store = null;
+            for (const relative of ['engine', 'engine/data', 'engine/data/players', 'engine/data/players/main', 'playerbots', 'playerbots/staging']) {
+                const directory = path.join(info.runtime, relative);
+                fs.renameSync(directory, directory + '-held'); fs.symlinkSync(outside, directory);
+                try {
+                    await assert.rejects(async () => {
+                        const suspect = openStore(info, { write: true });
+                        try { await provision(suspect, { batch: 'twenty', resume: true }); }
+                        finally { suspect.close(); }
+                    }, /symlink|replaced|Unsafe/);
+                    assert.deepEqual(fs.readdirSync(outside), ['human.sav']);
+                    assert.equal(fs.readFileSync(path.join(outside, 'human.sav'), 'utf8'), 'outside human fixture');
+                } finally { fs.unlinkSync(directory); fs.renameSync(directory + '-held', directory); }
+                assert.deepEqual(protectedFiles.map(file => digest(fs.readFileSync(file))), before);
+            }
+            open(true);
+        });
+        await t.test('ready resume and enable accept native progression, reject corruption, and preserve all saves', async () => {
+            // Use a later identity so the browser acceptance pair still starts at
+            // the original Lumbridge position. Only this disposable bot is edited.
+            const row = store.db.prepare("SELECT * FROM bots.playerbot WHERE batch_id='twenty' ORDER BY account_id DESC LIMIT 1").get();
+            const file = path.join(info.engine, row.save_ref);
+            const env = { ...process.env }; delete env.NODE_TEST_CONTEXT;
+            const result = spawnSync(process.execPath, ['--import', 'tsx', path.join(root, 'scripts/fixtures/playerbot-progress.mjs')], {
+                cwd: info.engine, env, encoding: 'utf8', timeout: 30_000,
+                input: JSON.stringify({ username: row.username, save: fs.readFileSync(file).toString('base64') })
+            });
+            assert.equal(result.status, 0, result.stderr);
+            const fixtures = JSON.parse(result.stdout.slice(result.stdout.lastIndexOf('\nHALLUMINA_FIXTURE=') + '\nHALLUMINA_FIXTURE='.length));
+            const progressed = Buffer.from(fixtures.progressed, 'base64');
+            assert.notEqual(digest(progressed), row.initial_save_sha256);
+            fs.writeFileSync(file, progressed); // simulate a normal native save after progress
+            const [state] = native(store, 'inspect', [{ username: row.username, file }]);
+            assert(state.valid); assert.equal(state.xpTenths[8], 2000); assert.equal(state.levels[8], 3);
+            assert.deepEqual(state.location, { x: 3223, z: 3222, level: 0 });
+            assert.equal(state.permanentVars.cookquest, 1);
+            assert.equal(state.inventories.bank.find(Boolean).count, 37);
+            assert.equal(state.inventories.worn[3].id, 1351);
+            const healthy = await provision(store, { batch: 'twenty', resume: true });
+            assert.equal(healthy.existing, 20); assert.equal(healthy.failed, 0);
+            assert.equal(digest(fs.readFileSync(file)), digest(progressed));
+            disable(store, row.id);
+            const before = store.db.prepare('SELECT * FROM bots.playerbot WHERE id=?').get(row.id);
+            const accountBefore = store.db.prepare('SELECT * FROM account WHERE id=?').get(row.account_id);
+            assert.equal(enable(store, row.id).enabled, true);
+            assert.deepEqual({ ...store.db.prepare('SELECT * FROM bots.playerbot WHERE id=?').get(row.id) }, { ...before, enabled: 1 });
+            assert.equal(enable(store, row.id).automation_state, 'dormant'); // repeated enable is harmless
+            assert.deepEqual(store.db.prepare('SELECT * FROM account WHERE id=?').get(row.account_id), accountBefore);
+            assert.equal(digest(fs.readFileSync(file)), digest(progressed));
+            assert.throws(() => enable(store, 'ffffffff-ffff-ffff-ffff-ffffffffffff'), /Unknown playerbot ID/);
+            assert.throws(() => enable(store, 'invalid-id'), /Unknown playerbot ID/);
+            for (const kind of ['corrupt', 'structural']) {
+                disable(store, row.id);
+                const damaged = Buffer.from(fixtures[kind], 'base64'); fs.writeFileSync(file, damaged);
+                const disabled = store.db.prepare('SELECT * FROM bots.playerbot WHERE id=?').get(row.id);
+                assert.throws(() => enable(store, row.id), /checksum|payload|structurally invalid/);
+                assert.deepEqual(store.db.prepare('SELECT * FROM bots.playerbot WHERE id=?').get(row.id), disabled);
+                const report = await provision(store, { batch: 'twenty', resume: true });
+                assert.equal(report.failed, 1); assert.equal(report.existing, 19);
+                assert.equal(digest(fs.readFileSync(file)), digest(damaged));
+                fs.writeFileSync(file, progressed); // restore only this owned test fixture
+            }
+            for (const [column, value, expected] of [['banned_until', '2999-01-01T00:00:00Z', /Banned/], ['staffmodlevel', 2, /staff privileges/]]) {
+                store.db.prepare(`UPDATE account SET ${column}=? WHERE id=?`).run(value, row.account_id);
+                try { assert.throws(() => enable(store, row.id), expected); }
+                finally { store.db.prepare(`UPDATE account SET ${column}=? WHERE id=?`).run(accountBefore[column], row.account_id); }
+                assert.equal(store.db.prepare('SELECT enabled FROM bots.playerbot WHERE id=?').get(row.id).enabled, 0);
+            }
+            enable(store, row.id);
+            assert.equal(digest(fs.readFileSync(file)), digest(progressed));
+        });
+        await t.test('enable CLI validates IDs and saves, repeats safely, and respects the operation lock', () => {
+            const row = store.db.prepare("SELECT * FROM bots.playerbot WHERE batch_id='single'").get();
+            const file = path.join(info.engine, row.save_ref), original = fs.readFileSync(file);
+            const env = { ...process.env }; delete env.NODE_TEST_CONTEXT;
+            const invoke = args => spawnSync(process.execPath, [path.join(root, 'scripts/playerbots.mjs'), 'enable', ...args], { cwd: root, env, encoding: 'utf8', timeout: 45_000 });
+            const locked = invoke(['--id', row.id]);
+            assert.equal(locked.status, 1); assert(locked.stderr.includes('Runtime is locked'));
+            const command = args => {
+                store.close(); store = null; release();
+                try { return invoke(args); }
+                finally { release = lock(info.runtime); open(true); }
+            };
+            disable(store, row.id);
+            for (let retry = 0; retry < 2; retry++) {
+                const result = command(['--id', row.id]);
+                assert.equal(result.status, 0, result.stderr);
+                assert.deepEqual(JSON.parse(result.stdout), { id: row.id, enabled: true, automation_state: 'dormant' });
+            }
+            assert.equal(command(['--id', 'invalid']).status, 1);
+            assert.equal(command(['--id', 'ffffffff-ffff-ffff-ffff-ffffffffffff']).status, 1);
+            disable(store, row.id);
+            const corrupt = Buffer.from(original); corrupt[10] ^= 1; fs.writeFileSync(file, corrupt);
+            try {
+                const result = command(['--id', row.id]);
+                assert.equal(result.status, 1); assert(result.stderr.includes('checksum'));
+                assert.equal(store.db.prepare('SELECT enabled FROM bots.playerbot WHERE id=?').get(row.id).enabled, 0);
+                assert.equal(digest(fs.readFileSync(file)), digest(corrupt));
+            } finally { fs.writeFileSync(file, original); }
         });
         await t.test('stale online accounts and playerbot state aliases refuse mutations', () => {
             const id = list(store)[0].account_id;
