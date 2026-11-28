@@ -9,6 +9,8 @@
 *.sqlite*
 *.db
 *.db-*
+*.sav
+credentials.json
 data/
 players/
 saves/
