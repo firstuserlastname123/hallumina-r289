@@ -7,7 +7,7 @@
     "id": 10,
     "port": 43594,
     "members": true,
-    "production": false,
+    "production": true,
     "debug": false,
     "xpRate": 1
   },

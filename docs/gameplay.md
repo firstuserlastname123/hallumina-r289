@@ -59,30 +59,20 @@ or saves. A failed initialization is left for inspection; choose a new runtime
 rather than deleting data. Existing worlds require a stopped backup and a
 separately reviewed migration, not `init`, `db:reset` or `sqlite:reset`.
 
-## Tutorial and disposable upstream fixture
+## Optional production tutorial skip
 
-Normally complete Tutorial Island using native controls. PR #2 also exercises
-the **existing** guide's local skip dialogue, at
-`content/scripts/tutorial/scripts/guides/runescape_guide.rs2`. This is a test
-fixture, not evidence of tutorial completion through all its mechanics.
+After accepting character appearance, speak to the RuneScape Guide. Choose
+“Yes please.” to finish Tutorial Island through the original native completion
+procedure, or “No, thank you.” to continue the unchanged tutorial. The choice is
+available only at the initial post-design stage on Tutorial Island, with normal
+production mode and authentication. No development mode or fixture flag is needed.
+Completed characters cannot use it again. Starter supplies include the usual
+18 inventory entries and 25 coins in the bank; these are grants, not earned XP.
 
-For this fixture only, stop and back up the disposable runtime, edit its
-`engine/data/config/world.json` to set `node.production=false`, then explicitly run:
-
-```sh
-HALLUMINA_UPSTREAM_TUTORIAL_FIXTURE=1 node scripts/runtime.mjs start
-```
-
-Accept character design, talk to the RuneScape Guide, Continue, and choose
-“Yes please.” to skip. The unchanged content gives starter items, sets tutorial
-state, moves the character to Lumbridge and puts 25 coins in its bank. These
-items/state are fixture grants, never earned-XP evidence. No save editing,
-teleport commands, `give`, `maxme` or injected character state is involved.
-Upstream grants developer privileges while `production=false`, so use only these
-disposable accounts. Log out, stop normally, restore `node.production=true`,
-unset the fixture variable, and restart **before measuring gameplay**. The
-launcher refuses this mode without the explicit environment flag. There is no
-default template change and authentication remains enabled throughout.
+See [the overlay, eligibility, stopped-world deployment and rollback guide](tutorial-skip.md)
+for applying this feature to an existing world without rewriting saves or keys.
+The historical development fixture flag remains for disposable regression work
+only; production gameplay must keep `node.production=true` and `node.debug=false`.
 
 ## Saves, shutdown and restart
 
@@ -139,7 +129,7 @@ node scripts/script-acceptance.mjs --offline-sql
 Omit `--offline-sql` to use the upstream Prisma migration CLI. The harness owns
 only a **new** external runtime, builds its real cache and local rs2b0t bundles,
 creates private random credentials, completes the supported guide-skip dialogue,
-logs out and restarts in normal production mode before measuring gameplay.
+and logs out and restarts before measuring gameplay, with production mode enabled throughout.
 It records the fixture grants separately, including its net/tools, food, runes
 and 25 banked coins; no logs or Woodcutting XP are granted.
 
