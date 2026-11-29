@@ -142,7 +142,7 @@ const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) =
     return [file, source];
 }));
 export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
-export const supportFiles = ['Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+export const supportFiles = ['Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
 const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));

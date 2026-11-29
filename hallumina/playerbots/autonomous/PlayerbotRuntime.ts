@@ -103,7 +103,7 @@ export class PlayerbotRuntime {
             const controller = this.sessions.get(request.id ?? '')?.controller;
             assert(controller instanceof Woodcutting, 'woodcutter_not_active');
             if (request.command === 'activity-pause') controller.paused = true;
-            else controller.resume(world.currentTick);
+            else controller.resume(world.currentTick,this.sessions.get(request.id ?? '')?.player);
             return { ok: true, ...this.status() };
         }
         if (request.command === 'status' || request.command === 'failures') return { ok: true, ...this.status() };

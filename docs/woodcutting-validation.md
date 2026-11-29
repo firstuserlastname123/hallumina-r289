@@ -18,9 +18,47 @@ axe and 17 unrelated occupied slots. No XP, logs or destination is injected into
 the authenticated scenario. All travel occurs through native movement. All
 measured worlds use the normal 600ms tick interval, ordinary rights and XP rate 1.
 
+Recovered safety validation on resumption: the captured-transport circuit runs
+all 8,141 native NPCs with normal AI and world cleanup. It collected eleven logs,
+banked ten, returned, reached level 3 and retained full health with no native
+errors or detected threat (518 simulated ticks). Thirteen equipment/resource
+failure scenarios pass, including level-15 oak and a level-30 willow profile with
+native combat-level hunting exemption. Five focused combat/relocation/save cases
+pass with zero unresolved sessions. Combat variables and fault positions in that
+focused fixture are explicitly synthetic setup; the retreat itself uses native
+collision movement. Original raw save files remain unchanged.
+
+A fresh real authenticated run also reached Draynor at level 3, collected eleven
+logs/275 XP, banked ten, and returned (tick 572, HP10, zero threats/script errors).
+The combined harness subsequently failed because the stationary human observer
+hit the pinned client's five-minute idle logout. Its full-loop result is retained,
+its overall result remains FAIL. The driver now supplies ordinary mouse movement
+during observation and records map/scene diagnostics on failure. It does not
+modify the client's idle clock or relax the human Woodcutting/banking assertions.
+
 The full driver, browser capture and endurance results are recorded after the
 campaign completes. Do not infer a completed acceptance from the passing build
 and fixture results below.
+
+The historical `6fc1ed1102169137365e649e69782e47869606bd`
+**authenticated native autosave endurance** run lasted 918.763s,
+crossed native tick 1500 and observed the published save at tick 1502 while the
+character remained active and its authenticated ownership was held. It earned
+30 native logs and **750 XP**, reached level 7, completed three native deposits,
+and retained all 30 logs in the persistent bank. All 15 staged support modules from that
+runtime were verified byte-for-byte against that commit on resumption. This
+evidence predates the safety revision. Autosave and subsequent graceful
+logout both contained 7500 XP tenths. Failed saves, unresolved sessions and native
+script errors were all zero. See the [curated native counters](evidence/woodcutting-autosave.json).
+
+Across all 1502 chronological ticks, mean/p95/p99/max were
+**57.38 / 197 / 342 / 601ms**, including one tick overrun. Sampled world-process
+CPU mean/peak were **6.25 / 137.07%**, RSS peak **914.83MiB**. CPU 100% means one
+core; RSS includes native worker threads. This shared host also ran other
+disposable validation processes/builds. These are observed workload measurements,
+not an isolated capacity comparison. Chronological windows were merged without
+dropping slow ticks; displayed status p95/p99 otherwise use a rolling 512-tick
+window. No claim about 100 simultaneous woodcutters follows from this test.
 
 ## Executed source, simulation and fault checks
 
@@ -70,6 +108,13 @@ progression and run the native woodcutting scripts for every reward.
   result remains FAIL. A fresh browser inspection found native scene locations;
   the helper now moves before rediscovery instead of relying on a stale stationary
   client resource snapshot. This does not change rs2b0t or native game content.
+- A later authenticated attempt earned ten logs and 250 XP, then a native Mime
+  random event moved it to `(2008,4764,0)` during bank travel. This destination
+  matches pinned `macro events/scripts/general/macro_event_mime.rs2`. It stopped
+  with `UNSUPPORTED_LOCATION`, retained ten logs/axe/XP, saved normally and was
+  not teleported back or reset. Its full-loop attempt failed; this is genuine
+  authenticated relocation-recovery evidence. Completing arbitrary random events
+  is outside this activity's scope and may require manual native gameplay.
 - An original 16-test provisioning integration run had 14 passing checks and a
   native 20-save inspection subprocess timeout (180s), causing its nested test
   and parent group to fail. A direct ready-batch recheck subsequently validated

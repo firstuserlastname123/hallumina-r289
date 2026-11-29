@@ -63,7 +63,7 @@ than inference from a requested action. Human Players have no observer callback.
 `DbRowType` rows. Columns are resolved by native names. Supported products are
 normal, oak and willow logs; location IDs, skill requirements, XP and supported
 axes come from compiled content. The cache holds immutable resource metadata,
-not an imaginary tree population. A bounded 40-by-35-tile training-area search
+not an imaginary tree population. A bounded 35-by-71-tile training-area search
 uses zones' `getAllLocsSafe`, then dynamic identity is checked again by the native
 handler and dispatcher. Depletion, another player's success and respawn therefore
 affect every player through the same world objects.
@@ -89,21 +89,47 @@ explicitly inject in-memory setup and leave original saves unchanged.
 
 ## Banking and travel
 
-Supported circuit: **Lumbridge surface → Draynor east-side trees → Draynor bank
-booth → training**. Approach waypoints are `(3223,3237)`, `(3201,3237)`,
-`(3184,3236)`, `(3163,3238)`, `(3140,3238)`, `(3121,3238)`, `(3100,3240)`,
-`(3100,3250)`, all level 0. Native collision determines the route between each.
-Some intermediate routes contain turns; endpoints must match exactly. Stairs,
-gates, arbitrary city-to-city travel and Lumbridge's upper-floor bank are not
-supported. No obstacle is removed, bypassed or automatically teleported through.
-An obstructed segment fails with cooldown and eventually a reported waiting state.
+Supported circuit: **Lumbridge surface → northern Draynor approach → trees →
+Draynor bank booth → training**. All waypoints are on floor 0:
+`(3223,3237)`, `(3201,3237)`, `(3184,3236)`, `(3163,3238)`, `(3142,3238)`,
+`(3142,3264)`, `(3118,3264)`, `(3100,3264)`, `(3100,3253)`. Native collision
+finds the path between exact endpoints. The northward turn at x3142 avoids the
+jail guards east of Draynor. Stairs, gates and arbitrary city-to-city routes are
+unsupported. No obstacle is removed and no coordinate is rewritten on login.
 
-The training area is x 3080–3119, z 3226–3260, floor 0. Its approach permission
-also covers x 3110–3250, z 3210–3252, floor 0, including the measured surface
-paths. This permission belongs to assigned woodcutters; Wander's original region
-checks and configuration stay intact. A saved character in this corridor can
-rejoin the activity after restart. Saved positions are never rewritten on login.
-Other starting regions retain Wander; no unsupported route is promised.
+The discovery area is x3076–3110, z3226–3296, floor 0; approach permission covers
+x3110–3250, z3210–3276. Safety further filters resources, booths and **every tile**
+of native paths. Wander's existing region checks remain separate and unchanged.
+A saved character can rejoin only from the permitted surface corridor.
+
+`Safety.ts` loads static hunting metadata once from the actual World NPCs,
+`NpcType` and `HuntType`. In the open Draynor area it conservatively excludes
+spawn envelopes with radius `wanderrange + huntrange`, respecting the native
+outside-Wilderness combat-level exception. Known hazards include jail guards
+around `(3109–3127,3237–3249)`, young dark wizards around `(3084–3085,3236–3238)`
+and the highwayman near `(3110,3295)`. Low-level characters therefore avoid the
+southern willow cluster; the level-30 willow fixture explicitly uses an ordinary
+stronger combat profile to exercise the native hunting exception. WC level alone
+does not make that location safe. Lumbridge walls/river make simple circular
+spawn envelopes overestimate reachable threats, so its fixed approach is tested
+with native NPC AI. One successful trip is not a risk-free route guarantee.
+
+Native `%lastcombat` / `%aggressive_npc` identify a recent active NPC attacker.
+The controller cancels resource/bank requests and enters `EVADING_NATIVE_THREAT`.
+It chooses a nearby supported refuge beyond the attacker's range, then requests
+ordinary native collision movement. Each escape step must avoid entering another
+hazard and must not move closer to a hunt center while inside its envelope.
+No safe candidate or path produces `REFUGE_UNREACHABLE`; arrival produces
+`NATIVE_THREAT`. Both wait for operator inspection/resume. Native scripts retain
+all damage, pursuit, movement restrictions, death and item-loss behavior.
+
+Unsupported native random-event relocation waits with `UNSUPPORTED_LOCATION`.
+It is saved in place; managed reactivation may refuse the region until a human
+recovers through ordinary gameplay. A changed non-resource inventory/equipment
+signature waits with `INVENTORY_CHANGED`; explicit resume acknowledges the current
+state without editing items. A missing axe waits or retrieves an already banked
+axe through the original bank interface. There is no replacement tool, death
+recovery, random-event solver, combat protection or world random-event switch.
 
 Real Draynor `bankbooth` locations (type 2213) at x3091/z3242,3243,3245 are found
 from live zones. Public op 2 dispatches `[oploc2,bankbooth]` and native `openbank`.

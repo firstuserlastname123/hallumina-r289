@@ -34,13 +34,24 @@ node scripts/playerbot-runtime.mjs shutdown 300
 ```
 
 Status includes the reason for waiting and actual native XP, level, inventory
-space and bank resource counts. `MISSING_TOOL` does not generate an axe.
+space, hitpoints and bank resource counts. `MISSING_TOOL` does not generate an axe.
 `INVENTORY_BLOCKED`, `BANK_FULL_OR_REJECTED`, `BANK_REJECTED`,
-`BANK_UNREACHABLE`, `UNSUPPORTED_LOCATION` and exhausted `ROUTE_UNREACHABLE`
+`BANK_UNREACHABLE`, `UNSUPPORTED_LOCATION`, `INVENTORY_CHANGED`,
+`NATIVE_THREAT`, `REFUGE_UNREACHABLE` and exhausted `ROUTE_UNREACHABLE`
 require inspection before resume. Ordinary depletion/interruption and temporary
 resource absence recover with bounded cooldowns. Resume clears a waiting decision,
 not character state. A native random-event dialogue other than level-up may need
-manual resolution; no generic quest/random-event solver is provided.
+manual resolution; no generic quest/random-event solver is provided. A native
+relocation is saved in place and may prevent managed login until a human returns
+through ordinary gameplay. Lost equipment is never replaced automatically.
+
+The measured approach turns north at `(3142,3238)` and crosses to Draynor at
+z3264, avoiding the jail guards. Native hunt metadata excludes dangerous resource
+and bank paths; low-level characters avoid the southern willows, dark wizards
+and northern highwayman. Recent native combat stops resource decisions. A safe
+reachable refuge is attempted through ordinary movement; otherwise the controller
+waits. Inspect health, location and equipment before resuming. Passing the route
+test does not establish that native gameplay is risk-free.
 
 The exact circuit and source entrypoints are in [the design](woodcutting-design.md).
 Evidence and limits are in [validation](woodcutting-validation.md). Five mixed

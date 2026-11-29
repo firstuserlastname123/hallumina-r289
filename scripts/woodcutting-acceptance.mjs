@@ -19,6 +19,7 @@ const evidenceDir = runtime + '-evidence'; fs.mkdirSync(evidenceDir, { mode: 0o7
 const evidence = { started: new Date().toISOString(), pins: manifest.upstreams, phases: [], result: 'RUNNING' };
 const write = (name, value) => fs.writeFileSync(path.join(evidenceDir, name), JSON.stringify(value, null, 2) + '\n', { mode: 0o600 });
 let info, server, browser, bot, botCredential, credentials, db;
+let observerInputAt=0;
 const started = performance.now();
 function command(script, args = [], options = {}) {
     const file = path.join(evidenceDir, `${path.basename(script)}-${Date.now()}.log`), fd = fs.openSync(file, 'wx', 0o600);
@@ -40,6 +41,9 @@ async function poll(label, fn, timeout = 40_000) {
     const deadline = Date.now() + timeout;
     while (Date.now() < deadline) {
         if (server) assert(server.child.exitCode === null && server.child.signalCode === null, `Server exited during ${label}; see ${server.file}`);
+        // An observing human still needs ordinary browser input: the native client
+        // sends IDLE_TIMER after five minutes without mouse/keyboard activity.
+        if(observer && Date.now()-observerInputAt>20_000){await observer.mouse.move(400+(Math.floor(Date.now()/20_000)%2),100);observerInputAt=Date.now();}
         const result = await fn(); if (result) return result;
         await delay(200);
     }
@@ -98,7 +102,11 @@ async function pageFor(account) {
     assert(await page.evaluate(c => rs2b0t.actions.login(c.username, c.password), account));
     return page;
 }
-async function scene(page) { await page.waitForFunction(() => rs2b0t.client.ingame && rs2b0t.client.sceneState === 2 && rs2b0t.reader.statsReady(), undefined, { timeout: 30_000 }); await delay(1000); }
+async function scene(page) {
+    try {await page.waitForFunction(() => rs2b0t.client.ingame && rs2b0t.client.sceneState === 2 && rs2b0t.reader.statsReady(), undefined, { timeout: 30_000 });}
+    catch(error){write('scene-failure.json',await page.evaluate(()=>{const c=globalThis.rs2b0t?.client;return c?{ingame:c.ingame,sceneState:c.sceneState,level:c.minusedlevel,base:[c.mapBuildBaseX,c.mapBuildBaseZ],player:rs2b0t.reader.worldTile(),statsReady:rs2b0t.reader.statsReady(),idleMs:performance.now()-c.idleTimer}:null;}));throw error;}
+    await delay(1000);
+}
 async function logout(page) {
     await page.evaluate(async () => { rs2b0t.setAutoLogin(false); rs2b0t.actions.closeModal(); await __rs2b0t.Game.openSideTab(10); });
     await delay(400); assert(await page.evaluate(() => rs2b0t.actions.ifButton(2458)));
@@ -160,7 +168,7 @@ try {
         const {chromium}=createRequire(path.join(root,'rs2b0t/package.json'))('playwright-core');
         browser=await chromium.launch({executablePath:process.env.HALLUMINA_CHROMIUM_BIN??'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
         observer=await pageFor(credentials.first);await scene(observer);
-        await walk(observer,[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3174,z:3236},{x:3163,z:3238},{x:3153,z:3238},{x:3144,z:3237},{x:3140,z:3238},{x:3133,z:3241},{x:3130,z:3238},{x:3121,z:3238},{x:3112,z:3242},{x:3103,z:3237},{x:3100,z:3240},{x:3100,z:3250}]);
+        await walk(observer,[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3174,z:3236},{x:3163,z:3238},{x:3153,z:3238},{x:3144,z:3237},{x:3142,z:3238},{x:3143,z:3244},{x:3144,z:3254},{x:3142,z:3264},{x:3130,z:3264},{x:3118,z:3264},{x:3107,z:3264},{x:3100,z:3264},{x:3102,z:3255},{x:3100,z:3253}]);
         assert(await observer.evaluate(()=>rs2b0t.actions.setCameraYaw(1024)));
         await poll('browser observes native woodcutting animation',async()=>{
             const s=await control('status');record(s);
@@ -170,14 +178,22 @@ try {
         },180_000);
         await poll('real inventory-to-bank-to-resource cycle',async()=>{
             const s=await control('status');record(s);const a=woodcutter(s);assert(a && a.metrics.nativeScriptErrors===0);
-            if(a.reason && ['BANK_UNREACHABLE','BANK_REJECTED','BANK_FULL_OR_REJECTED','UNSUPPORTED_LOCATION','INVENTORY_BLOCKED'].includes(a.reason))throw new Error(a.reason);
+            if(a.reason && ['BANK_UNREACHABLE','BANK_REJECTED','BANK_FULL_OR_REJECTED','UNSUPPORTED_LOCATION','INVENTORY_BLOCKED','INVENTORY_CHANGED','MISSING_TOOL','NATIVE_THREAT','REFUGE_UNREACHABLE'].includes(a.reason))throw new Error(a.reason);
             return a.metrics.logsDeposited>=10 && a.metrics.logsCollected>a.metrics.logsDeposited?s:false;
         },600_000);
         evidence.fullLoop=await control('status');
-        await walk(observer,[{x:3100,z:3240}]);
+        await walk(observer,[{x:3097,z:3253}]);
         const humanXp=await observer.evaluate(()=>rs2b0t.reader.stat(8).xp);
-        const humanTree=await observer.evaluate(()=>rs2b0t.reader.locs().filter(l=>[1276,1278].includes(l.id)).sort((a,b)=>a.distance-b.distance)[0]);
-        assert(humanTree);
+        let humanTree;const discovery=[];
+        for(let attempt=0;attempt<3 && !humanTree;attempt++){
+            await scene(observer);
+            const current=await observer.evaluate(()=>{const c=rs2b0t.client;const locs=rs2b0t.reader.locs();return {sceneState:c.sceneState,level:c.minusedlevel,base:[c.mapBuildBaseX,c.mapBuildBaseZ],player:rs2b0t.reader.worldTile(),count:locs.length,trees:locs.filter(l=>[1276,1278].includes(l.id))};});
+            discovery.push(current);humanTree=current.trees.filter(l=>l.tile.z>=3250 && l.tile.x<=3110).sort((a,b)=>a.distance-b.distance)[0];
+            // Moving one tile invalidates the native reader's distance/scene memo.
+            if(!humanTree)await walk(observer,[{x:3097+attempt%2,z:3253}]);
+        }
+        write('human-tree-discovery.json',discovery);
+        assert(humanTree,'No visible native tree after bounded fresh-scene discovery; see human-tree-discovery.json');
         assert(await observer.evaluate(l=>{const c=rs2b0t.client;return rs2b0t.input.interactLoc(l.tile.x-c.mapBuildBaseX,l.tile.z-c.mapBuildBaseZ,l.typecode,1);},humanTree));
         await observer.waitForFunction(xp=>rs2b0t.reader.stat(8).xp>xp,humanXp,{timeout:120_000});
         evidence.humanCompetition={beforeXp:humanXp,after:await observer.evaluate(()=>rs2b0t.reader.stat(8)),tree:humanTree};
@@ -192,8 +208,8 @@ try {
         const client=await pageFor(botCredential);await scene(client);
         evidence.clientInventory=await client.evaluate(()=>rs2b0t.reader.inventory());write('client-inventory.json',evidence.clientInventory);
         assert(evidence.clientInventory.some(item=>item.id===1511));await client.screenshot({path:path.join(evidenceDir,'native-inventory-logs.png')});
-        await walk(client,[{x:3100,z:3240},{x:3098,z:3247},{x:3093,z:3247},{x:3092,z:3243}]);
-        const booth=await client.evaluate(()=>rs2b0t.reader.locs().find(l=>l.id===2213 && l.tile.z===3243));assert(booth);
+        await walk(client,[{x:3097,z:3253},{x:3093,z:3247},{x:3092,z:3245}]);
+        const booth=await client.evaluate(()=>rs2b0t.reader.locs().find(l=>l.id===2213 && l.tile.z===3245));assert(booth);
         assert(await client.evaluate(l=>{const c=rs2b0t.client;return rs2b0t.input.interactLoc(l.tile.x-c.mapBuildBaseX,l.tile.z-c.mapBuildBaseZ,l.typecode,2);},booth));
         await client.waitForFunction(()=>rs2b0t.reader.bankComId()!==-1,undefined,{timeout:20_000});
         evidence.nativeBank=await client.evaluate(()=>rs2b0t.reader.bankItems());assert(evidence.nativeBank.some(item=>item.id===1511 && item.count>=10));
@@ -217,7 +233,10 @@ try {
         assert.deepEqual(evidence.restarted.inventories.bank,evidence.savedAfterBrowser.inventories.bank);
         const unrelated=save=>save.inventories.inv.filter(item=>item && !['logs','oak_logs','willow_logs'].includes(item.name));
         assert.deepEqual(unrelated(evidence.restarted),unrelated(evidence.savedAfterBrowser));
-        assert.deepEqual(evidence.restarted.permanentVars,evidence.savedAfterBrowser.permanentVars);
+        // The pinned native logout trigger updates its map-clock field on every logout.
+        const {last_logout:beforeLogout,...beforeVars}=evidence.savedAfterBrowser.permanentVars;
+        const {last_logout:afterLogout,...afterVars}=evidence.restarted.permanentVars;
+        assert.deepEqual(afterVars,beforeVars);assert(Number.isInteger(beforeLogout) && Number.isInteger(afterLogout));
         assert(evidence.restarted.xpTenths[8]>evidence.savedAfterBrowser.xpTenths[8]);
     });
     await phase('25 authenticated players with five woodcutters, shared resources and acknowledged shutdown',async()=>{

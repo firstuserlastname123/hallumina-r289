@@ -1,5 +1,6 @@
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
+import NpcType from '#/cache/config/NpcType.js';
 import type Player from '#/engine/entity/Player.js';
 import type Loc from '#/engine/entity/Loc.js';
 import World from '#/engine/World.js';
@@ -7,8 +8,9 @@ import { Banking } from './Banking.js';
 import type { ActivityConfig } from './ActivityConfig.js';
 import type { BehaviorController, BehaviorState } from './Behavior.js';
 import { acknowledgeWoodcuttingLevel, cancelAction, locationAction } from './NativeActions.js';
-import { axes, nearbyLocations, resourceCount, treeKey, treeMetadata, usableAxe } from './Resources.js';
-import { approach, distance, inTraining, permittedTravel, routePermitted, training, trainingAnchor, Travel, type Tile } from './Travel.js';
+import { axes, nearbyLocations, protectedItems, resourceCount, treeKey, treeMetadata, usableAxe } from './Resources.js';
+import { nativeAttacker, safeTile } from './Safety.js';
+import { approach, distance, inTraining, permittedTravel, refuge, routePermitted, training, trainingAnchor, Travel, type Tile } from './Travel.js';
 
 export class Woodcutting implements BehaviorController {
     readonly activity='woodcutting';
@@ -27,15 +29,19 @@ export class Woodcutting implements BehaviorController {
     private previousXp: number;
     private previousLevel: number;
     private previousLogs: number;
+    private protectedItems: string;
+    private escaping=false;
+    private escapeTarget: Tile=refuge;
     private deposited=0;
     private scriptNames=new Set<string>();
-    metrics={treesSelected:0,successfulInteractions:0,failedInteractions:0,logsCollected:0,xpTenthsEarned:0,levelsGained:0,bankTrips:0,successfulDeposits:0,logsDeposited:0,interruptions:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,stateTicks:{} as Record<string,number>};
+    metrics={treesSelected:0,successfulInteractions:0,failedInteractions:0,logsCollected:0,xpTenthsEarned:0,levelsGained:0,bankTrips:0,completedBankTrips:0,successfulDeposits:0,logsDeposited:0,interruptions:0,nativeThreats:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,stateTicks:{} as Record<string,number>};
     constructor(player: Player,private config: ActivityConfig['woodcutting'],private budget: ()=>boolean,private discover: ()=>boolean,private event: (name:string,extra?:Record<string,unknown>)=>void,random: ()=>number,tick: number) {
         this.next=tick+1+Math.floor(random()*12); this.travel=new Travel(budget);
         this.previousXp=player.stats[8]; this.previousLevel=player.baseLevels[8]; this.previousLogs=resourceCount(player); this.lastGain=tick;
+        this.protectedItems=protectedItems(player);
     }
     snapshot(player: Player) {
-        return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,xpTenths:player.stats[8],level:player.baseLevels[8],freeSlots:player.invFreeSpace(InvType.INV),logs:resourceCount(player),tool:usableAxe(player)??null,bankResources:Object.fromEntries([...new Set([...treeMetadata().values()].map(t=>t.product))].map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};
+        return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,xpTenths:player.stats[8],level:player.baseLevels[8],hitpoints:player.levels[3],freeSlots:player.invFreeSpace(InvType.INV),logs:resourceCount(player),tool:usableAxe(player)??null,bankResources:Object.fromEntries([...new Set([...treeMetadata().values()].map(t=>t.product))].map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};
     }
     nativeScript(name: string,aborted: boolean) {
         if (aborted) { this.metrics.nativeScriptErrors++; this.reason='NATIVE_SCRIPT_ERROR'; }
@@ -54,8 +60,26 @@ export class Woodcutting implements BehaviorController {
         this.metrics.levelsGained+=Math.max(0,level-this.previousLevel);
         this.previousXp=xp; this.previousLogs=logs; this.previousLevel=level;
         if (this.paused) { if (this.state!=='ACTIVITY_WAITING' || this.reason!=='PAUSED') this.wait(player,tick,'PAUSED',true); return; }
-        if (this.reason==='NATIVE_SCRIPT_ERROR') { this.wait(player,tick,this.reason,true); return; }
+        if (this.reason==='NATIVE_SCRIPT_ERROR') { if(this.state!=='ACTIVITY_WAITING')this.wait(player,tick,this.reason,true); return; }
         if (!permittedTravel(player)) { if (this.reason!=='UNSUPPORTED_LOCATION') this.wait(player,tick,'UNSUPPORTED_LOCATION',true); return; }
+        if (!this.bank && this.protectedItems!==protectedItems(player)) { if(this.reason!=='INVENTORY_CHANGED')this.wait(player,tick,'INVENTORY_CHANGED',true);return; }
+        const attacker=nativeAttacker(player);
+        if (!this.escaping && this.reason!=='NATIVE_THREAT' && this.reason!=='REFUGE_UNREACHABLE' && (attacker || !safeTile(player,player))) {
+            this.stop(player);this.target=undefined;this.route=undefined;this.bank=undefined;this.deposited=0;
+            this.escaping=true;this.metrics.nativeThreats++;this.reason='NATIVE_THREAT';this.next=tick;
+            const candidates=[...approach,{x:3090,z:3272,level:0},{x:3080,z:3280,level:0}];
+            const destination=candidates.filter(tile=>safeTile(tile,player) && distance(player,tile)<=48 && (!attacker || distance(attacker,tile)>NpcType.get(attacker.type).maxrange+2)).sort((a,b)=>distance(player,a)-distance(player,b))[0];
+            this.event('native_threat_recovery',{x:player.x,z:player.z,hitpoints:player.levels[3],npcType:attacker?.type??null});
+            if(!destination) { this.escaping=false;this.wait(player,tick,'REFUGE_UNREACHABLE',true);return; }
+            this.escapeTarget=destination;
+        }
+        if (this.escaping) {
+            this.state='EVADING_NATIVE_THREAT';
+            if (!player.delayed && !player.activeScript) player.clearPendingAction();
+            const result=this.travel.tick(player,tick,this.escapeTarget,true);
+            if(result!=='waiting') { this.escaping=false;this.wait(player,tick,result==='arrived'?'NATIVE_THREAT':'REFUGE_UNREACHABLE',true); }
+            return;
+        }
         if (tick<this.next || player.delayed) return;
         if (acknowledgeWoodcuttingLevel(player)) { this.next=tick+2; return; }
         if (player.protect || player.activeScript) return;
@@ -67,7 +91,7 @@ export class Woodcutting implements BehaviorController {
             this.metrics.logsDeposited+=this.bank.deposited-before;
             this.metrics.successfulDeposits+=this.bank.deposits-this.deposited; this.deposited=this.bank.deposits;
             this.state=player.containsModalInterface()?'DEPOSIT_ITEMS':'TRAVEL_TO_BANK';
-            if (result==='complete') { this.bank=undefined; this.deposited=0; this.state='RETURN_TO_TRAINING'; this.route=[trainingAnchor]; this.event('bank_cycle_completed'); }
+            if (result==='complete') { this.bank=undefined; this.deposited=0; this.protectedItems=protectedItems(player); this.metrics.completedBankTrips++; this.state='RETURN_TO_TRAINING'; this.route=[trainingAnchor]; this.event('bank_cycle_completed'); }
             else if (result!=='working') this.wait(player,tick,result,true);
             return;
         }
@@ -106,7 +130,7 @@ export class Woodcutting implements BehaviorController {
         const metadata=treeMetadata();
         const candidates=nearbyLocations(training.minX,training.maxX,training.minZ,training.maxZ).filter(loc=>{
             const data=metadata.get(loc.type);
-            return data && data.level<=player.levels[8] && data.axes.has(axe!) && (!ObjType.get(data.product).members || player.members) && !this.cooldown.has(treeKey(loc));
+            return data && data.level<=player.levels[8] && data.axes.has(axe!) && (!ObjType.get(data.product).members || player.members) && safeTile(loc,player) && !this.cooldown.has(treeKey(loc));
         });
         const occupants=Array.from(World.playerLoop.all());
         const score=(loc: Loc)=>{
@@ -116,6 +140,7 @@ export class Woodcutting implements BehaviorController {
         candidates.sort((a,b)=>score(a)-score(b));
         const loc=candidates[0];
         if (!loc) { this.wait(player,tick,'NO_SUITABLE_RESOURCE'); return; }
+        if (distance(player,loc)>48) { this.route=[trainingAnchor]; this.state='TRAVEL_TO_RESOURCE'; return; }
         if (!this.budget()) { this.next=tick+1; return; }
         const type=loc.type,key=treeKey(loc);
         this.metrics.treesSelected++;
@@ -133,5 +158,5 @@ export class Woodcutting implements BehaviorController {
         this.next=permanent ? Number.POSITIVE_INFINITY : tick+Math.min(200,30+this.failures*20);
         this.event('activity_waiting',{reason,retryTick:Number.isFinite(this.next)?this.next:null});
     }
-    resume(tick: number) { this.paused=false; this.reason=null; this.next=tick+1; this.state='FIND_RESOURCE'; }
+    resume(tick: number,player?: Player) { this.paused=false; this.escaping=false; this.reason=null; this.next=tick+1; this.state='FIND_RESOURCE'; if(player)this.protectedItems=protectedItems(player); }
 }

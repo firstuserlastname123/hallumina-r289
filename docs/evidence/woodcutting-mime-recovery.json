@@ -1,0 +1,19 @@
+{
+  "category": "authenticated native relocation recovery",
+  "inferredNativeEvent": "Mime; exact destination matches pinned macro_event_mime.rs2",
+  "location": {
+    "x": 2008,
+    "z": 4764,
+    "level": 0
+  },
+  "xpTenths": 2500,
+  "level": 3,
+  "inventoryLogs": 10,
+  "axePreserved": true,
+  "activity": "ACTIVITY_WAITING",
+  "reason": "UNSUPPORTED_LOCATION",
+  "failedSaves": 0,
+  "unresolvedSessions": 0,
+  "nativeScriptErrors": 0,
+  "fullLoopAttempt": "FAIL; preserved for manual native event completion"
+}

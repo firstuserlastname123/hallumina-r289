@@ -5,6 +5,7 @@ import type Loc from '#/engine/entity/Loc.js';
 import { bankVisible, cancelAction, inventoryAction, locationAction } from './NativeActions.js';
 import { axes, nearbyLocations, resourceIds } from './Resources.js';
 import { distance, routePermitted, training } from './Travel.js';
+import { safeTile } from './Safety.js';
 
 export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED';
 export class Banking {
@@ -26,7 +27,7 @@ export class Banking {
         if (this.protectedItems!==this.protectedSnapshot(player)) { cancelAction(player); return 'INVENTORY_CHANGED'; }
         if (!this.booth) {
             if (!this.discover()) return 'working';
-            this.booth=nearbyLocations(training.minX,training.maxX,training.minZ,training.maxZ).filter(loc=>LocType.get(loc.type).debugname==='bankbooth').sort((a,b)=>distance(player,a)-distance(player,b))[0];
+            this.booth=nearbyLocations(training.minX,training.maxX,training.minZ,training.maxZ).filter(loc=>LocType.get(loc.type).debugname==='bankbooth' && safeTile(loc,player)).sort((a,b)=>distance(player,a)-distance(player,b) || Math.hypot(player.x-a.x,player.z-a.z)-Math.hypot(player.x-b.x,player.z-b.z))[0];
             if (!this.booth) return 'BANK_UNREACHABLE';
         }
         if (!bankVisible(player)) {
