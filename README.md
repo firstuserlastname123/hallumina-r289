@@ -1,8 +1,10 @@
 # Hallumina r289
 
-The [autonomous playerbot pilot](docs/autonomous-playerbots.md) adds a default-off,
-single-character headless runtime through validated staged Engine hooks. Existing
-account provisioning remains a stopped-world operation.
+The [autonomous population runtime](docs/playerbot-population.md) adds default-off
+multi-character sessions, gradual admission, independent native walking and
+acknowledged group logout through validated staged Engine hooks. The existing
+[single-character pilot](docs/autonomous-playerbots.md) remains compatible.
+Account provisioning remains a stopped-world operation.
 
 A self-hosted revision **289** server built from pinned LostCityRS Engine-TS
 and Content, with authenticated local gameplay and the original rs2b0t/MultiBox.
@@ -64,5 +66,5 @@ See [authenticated gameplay, fixtures and persistence](docs/gameplay.md) and
 [PR #2 acceptance evidence](docs/pr2-validation.md) for tested behavior and limits.
 For stopped-world account and native character provisioning, see the
 [playerbot foundation](docs/playerbots.md) and its
-[validation evidence](docs/playerbot-validation.md). Population activation is a
-separate development stage.
+[validation evidence](docs/playerbot-validation.md). See [population measurements and acceptance](docs/playerbot-population-validation.md)
+for verified concurrency, policy settings and remaining limits.

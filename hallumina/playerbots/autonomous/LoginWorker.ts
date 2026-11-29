@@ -1,11 +1,16 @@
 import type { LoginClient } from '#/server/login/LoginClient.js';
-import { registeredBot, pilotEnabled, uuid } from './Accounts.js';
+import { registeredBot, pilotEnabled, uuid, populationInventory } from './Accounts.js';
 
 type Port = { postMessage(message: any): void };
 export async function notifyHeadlessReady(client: LoginClient, port: Port) {
     if (pilotEnabled()) port.postMessage({ type: 'headless_ready', success: await client.headlessReady() });
 }
 export async function handleHeadlessRequest(client: LoginClient, port: Port, message: any): Promise<boolean> {
+    if (message.type === 'headless_inventory') {
+        try { port.postMessage({ type: 'headless_inventory', success: true, ...populationInventory(), service: await client.headlessStats() }); }
+        catch { port.postMessage({ type: 'headless_inventory', success: false }); }
+        return true;
+    }
     if (message.type === 'headless_abort') {
         const success = uuid(message.token) && await client.headlessAbort(message.id, message.token);
         port.postMessage({ type: 'headless_abort', token: message.token, success }); return true;

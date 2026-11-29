@@ -93,7 +93,7 @@ if (command === 'prepare') {
         const overlay = inspectPlayerbotOverlay(runtime);
         assert(overlay.every(file => file.enabled) || overlay.every(file => file.pristine), 'Older or interrupted playerbot overlay; install the current version while stopped.');
         if (overlay[0].enabled) verifyPlayerbotOverlay(runtime);
-        if (process.env.HALLUMINA_PLAYERBOT_PILOT === '1') assert(overlay[0].enabled && config.login.enabled, 'Pilot requires the installed overlay and authenticated gameplay configuration.');
+        if (process.env.HALLUMINA_PLAYERBOT_PILOT === '1' || process.env.HALLUMINA_PLAYERBOT_POPULATION === '1') assert(overlay[0].enabled && config.login.enabled, 'Pilot requires the installed overlay and authenticated gameplay configuration.');
         // Direct app entrypoint: upstream npm start performs an unfrozen install.
         const entry = config.login.enabled ? path.join(root, 'hallumina/gameplay-entry.mjs') : 'src/app.ts';
         const child = spawn(process.execPath, ['--import', path.join(root, 'hallumina/loopback.mjs'), '--import', 'tsx', entry], { cwd: engine, stdio: 'inherit' });

@@ -102,23 +102,23 @@ test('failed automatic rollback is explicit, blocks startup verification and can
         assert(inspectPlayerbotOverlay(runtime).every(file => file.pristine));
     } finally { fs.rmSync(runtime, { recursive: true }); }
 });
-test('recognized PR5 v1 installation upgrades safely; unknown edits remain refused', () => {
+for (const [revision, manifestFile] of [['04ab94d', 'playerbot-overlay-v1.json'], ['4826e1d', 'playerbot-overlay-pr5.json']]) {
+test(`recognized PR5 ${revision} installation upgrades safely; unknown edits remain refused`, () => {
     const runtime = fixture();
-    const legacy = JSON.parse(fs.readFileSync(path.join(root, 'hallumina/playerbot-overlay-v1.json')));
+    const legacy = JSON.parse(fs.readFileSync(path.join(root, 'hallumina', manifestFile)));
     const hash = bytes => createHash('sha256').update(bytes).digest('hex');
     try {
-        for (const [file, { patched }] of Object.entries(overlaySources)) {
-            const old = patched.replace('headlessAbort(headlessId: string', 'headlessAbort(username: string')
-                .replace("type: 'headless_abort', headlessId, headlessSession", "type: 'headless_abort', username, headlessSession")
-                .replace(/^ +if \(!this\.headless\.canAcquire\(msg\)\).*\n/m, '')
-                .replaceAll('this.headless.ownershipTime(msg, account)', 'toDbDate(new Date())')
-                .replace('await this.headless.acquired(msg)', 'this.headless.acquired(msg)');
+        const historical = execFileSync('git', ['show', revision + ':hallumina/playerbot-overlay.mjs'], { cwd: root, encoding: 'utf8' });
+        const functions = historical.slice(historical.indexOf('function once('), historical.indexOf('const originals =')).replace('export function patchedSource', 'function patchedSource');
+        const patchHistorical = new Function('assert', functions + '; return patchedSource;')(assert);
+        for (const [file, { original }] of Object.entries(overlaySources)) {
+            const old = patchHistorical(file, original);
             assert.equal(hash(old), legacy.engine[file]); fs.writeFileSync(path.join(runtime, 'engine', file), old);
         }
         fs.mkdirSync(path.join(runtime, 'engine/src/hallumina'));
-        for (const name of supportFiles) {
+        for (const name of Object.keys(legacy.support)) {
             const relative = name === 'paths.mjs' ? 'hallumina/playerbots/paths.mjs' : 'hallumina/playerbots/autonomous/' + name;
-            const old = execFileSync('git', ['show', '04ab94d:' + relative], { cwd: root });
+            const old = execFileSync('git', ['show', revision + ':' + relative], { cwd: root });
             assert.equal(hash(old), legacy.support[name]); fs.writeFileSync(path.join(runtime, 'engine/src/hallumina', name), old);
         }
         assert.throws(() => verifyPlayerbotOverlay(runtime), /current|differs/);
@@ -126,3 +126,4 @@ test('recognized PR5 v1 installation upgrades safely; unknown edits remain refus
         applyPlayerbotOverlay(runtime, false); assert(inspectPlayerbotOverlay(runtime).every(file => file.pristine));
     } finally { fs.rmSync(runtime, { recursive: true }); }
 });
+}

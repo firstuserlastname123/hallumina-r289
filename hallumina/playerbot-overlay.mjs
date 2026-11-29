@@ -24,16 +24,19 @@ export function patchedSource(file, source) {
         source = "import PlayerbotRuntime from '#/hallumina/PlayerbotRuntime.js';\n" + source;
         source = once(source, '    lastAttempt: number;\n', '    lastAttempt: number;\n    headlessSession?: string;\n');
         source = once(source, '        if (startCycle) {\n', '        PlayerbotRuntime.start(this);\n\n        if (startCycle) {\n');
+        source = once(source, '            this.cycleStats[WorldStat.CYCLE] = Date.now() - start; // set the main logic stat here, before telemetry.', '            PlayerbotRuntime.recordWorldTick(Date.now() - start);\n            this.cycleStats[WorldStat.CYCLE] = Date.now() - start; // set the main logic stat here, before telemetry.');
         source = once(source, '            this.processPlayers();', '            PlayerbotRuntime.tick(this);\n            this.processPlayers();');
         // Both native input and simulation error handlers must stop a managed entity.
         const catchBlock = '                console.error(err);\n                if (isClientConnected(player)) {';
         assert.equal(source.split(catchBlock).length, 4);
         source = source.split(catchBlock).join('                console.error(err);\n                PlayerbotRuntime.fail(player);\n                if (isClientConnected(player)) {');
-        source = once(source, 'if (this.shutdown || this.currentTick - player.lastResponse >= World.TIMEOUT_NO_RESPONSE)', 'if (this.shutdown || (PlayerbotRuntime.manages(player) ? PlayerbotRuntime.expired(player, this.currentTick) : this.currentTick - player.lastResponse >= World.TIMEOUT_NO_RESPONSE))');
+        source = once(source, 'if (this.shutdown || this.currentTick - player.lastResponse >= World.TIMEOUT_NO_RESPONSE)', 'if ((this.shutdown && !PlayerbotRuntime.manages(player)) || (PlayerbotRuntime.manages(player) ? PlayerbotRuntime.expired(player, this.currentTick) : this.currentTick - player.lastResponse >= World.TIMEOUT_NO_RESPONSE))');
         source = once(source, '} else if (this.currentTick - player.lastConnected >= World.TIMEOUT_NO_CONNECTION)', '} else if (!PlayerbotRuntime.manages(player) && this.currentTick - player.lastConnected >= World.TIMEOUT_NO_CONNECTION)');
         source = once(source, '                    save: request.save\n', '                    save: request.save,\n                    headlessSession: request.headlessSession\n');
         source = once(source, '        player: for (const player of this.newPlayers) {', '        player: for (const player of this.newPlayers) {\n            if (!PlayerbotRuntime.admit(this, player, this.getNextPlayerSlot() !== -1)) continue;');
         source = once(source, '            player.onLogin();', '            try {\n                player.onLogin();\n                PlayerbotRuntime.entered(player);\n            } catch (error) {\n                if (!PlayerbotRuntime.manages(player)) throw error;\n                PlayerbotRuntime.admissionError(this, player);\n                continue;\n            }');
+        source = once(source, "                player.addSessionLog(LoggerEventType.ENGINE, 'Player force removed!');", "                if (PlayerbotRuntime.manages(player)) continue;\n                player.addSessionLog(LoggerEventType.ENGINE, 'Player force removed!');");
+        source = once(source, '        if (duration > 2) {', '        if (duration > 2 && PlayerbotRuntime.settled()) {');
         source = once(source, 'if (online === 0 && this.logoutRequests.size === 0)', 'if (online === 0 && this.logoutRequests.size === 0 && PlayerbotRuntime.settled())');
         source = once(source, '                save: player.save()\n', '                save: player.save(),\n                headlessSession: PlayerbotRuntime.token(player)\n');
         source = once(source, '    onLoginMessage(msg: GenericLoginThreadResponse) {', "    headlessRequest(message: unknown) { this.loginThread.postMessage(message); }\n\n    onLoginMessage(msg: GenericLoginThreadResponse) {\n        if (PlayerbotRuntime.onMessage(this, msg)) return;");
@@ -58,7 +61,14 @@ export function patchedSource(file, source) {
         assert.equal(source.split(saveField).length, 3);
         source = source.split('\n').map(line => line.trim() === saveField.trim()
             ? line.slice(0, line.indexOf('save:')) + 'headlessSession,\n' + line : line).join('\n');
-        source = once(source, '    // in case the player is stuck logged-in', `    public async headlessReady() {
+        source = once(source, '    // in case the player is stuck logged-in', `    public async headlessStats() {
+        await this.connect();
+        if (!this.wsr) return {};
+        const reply = await this.wsr.fetchSync({ type: 'headless_stats', nodeId: this.nodeId, profile: Environment.node.profile });
+        return reply.error ? {} : reply.result.stats ?? {};
+    }
+
+    public async headlessReady() {
         await this.connect();
         if (!this.wsr) return false;
         const reply = await this.wsr.fetchSync({ type: 'headless_ready', nodeId: this.nodeId, profile: Environment.node.profile });
@@ -119,9 +129,10 @@ const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) =
     return [file, source];
 }));
 export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
-export const supportFiles = ['Accounts.ts', 'Behavior.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+export const supportFiles = ['Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
+const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));
 const legacy = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-v1.json', import.meta.url)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const failedMarker = runtime => path.join(runtime, '.hallumina-playerbot-install-failed.json');
@@ -141,7 +152,7 @@ export function inspectPlayerbotOverlay(requested, { recovering = false } = {}) 
     return Object.entries(overlaySources).map(([relative, sources]) => {
         const file = path.join(runtime, 'engine', relative); assert(regular(file), `Missing staged source: ${relative}`);
         const text = fs.readFileSync(file, 'utf8');
-        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative], `Unexpected staged source: ${relative}`);
+        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative], `Unexpected staged source: ${relative}`);
         return { file, ...sources, enabled: text === sources.patched, pristine: text === sources.original };
     });
 }
@@ -151,7 +162,7 @@ function supportPreflight(runtime) {
     const files = supportFiles.map(name => {
         const file = path.join(directory, name), present = regular(file);
         const bytes = present ? fs.readFileSync(file) : null, expected = supportSource(name);
-        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name], `Unexpected staged support module: ${name}`);
+        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name], `Unexpected staged support module: ${name}`);
         return { file, bytes, expected };
     });
     return { directory, stat, files };
