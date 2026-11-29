@@ -5,8 +5,9 @@ import { createHash, createDecipheriv } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import Environment from '#/util/Environment.js';
 import { RuntimePaths } from './paths.mjs';
+import { populationEnabled } from './Population.js';
 
-export const pilotEnabled = () => process.env.HALLUMINA_PLAYERBOT_PILOT === '1';
+export const pilotEnabled = () => process.env.HALLUMINA_PLAYERBOT_PILOT === '1' || populationEnabled();
 export const uuid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 export type Identity = { id: string; username: string; account_id: number; account_fingerprint: string; credential_sealed: string; save_ref: string };
 
@@ -97,4 +98,41 @@ export function durableSave(username: string, raw: Buffer, token: string) {
         fs.renameSync(paths.entry(temporary), paths.entry(file));
         fs.fsyncSync(paths.directory(path.dirname(file)).fd);
     } finally { paths.close(); }
+}
+
+// No credentials or native save decoding in the world tick. Full identity and
+// ownership validation still runs separately for each authentication request.
+export function populationInventory() {
+    requirePilot();
+    const paths = new RuntimePaths(path.dirname(process.cwd()));
+    let registry: DatabaseSync | undefined, accounts: DatabaseSync | undefined;
+    try {
+        const file = path.join(path.dirname(process.cwd()), 'playerbots/registry.sqlite');
+        const accountFile = path.join(process.cwd(), 'db.sqlite');
+        paths.pinDatabase(file); paths.pinDatabase(accountFile);
+        registry = new DatabaseSync(paths.entry(file), { readOnly: true });
+        accounts = new DatabaseSync(paths.entry(accountFile), { readOnly: true });
+        registry.exec('PRAGMA busy_timeout=500'); accounts.exec('PRAGMA busy_timeout=500');
+        assert.equal(registry.prepare('PRAGMA user_version').get()!.user_version, 1, 'registry_version');
+        const stored = Number(registry.prepare('SELECT count(*) AS n FROM playerbot').get()!.n);
+        const enabled = Number(registry.prepare('SELECT count(*) AS n FROM playerbot WHERE enabled=1').get()!.n);
+        const identities: { id: string; username: string }[] = [], ineligible: { id: string; reason: string }[] = [];
+        const accountQuery = accounts.prepare('SELECT id,username,password,staffmodlevel,banned_until FROM account WHERE id=?');
+        for (const row of registry.prepare("SELECT * FROM playerbot WHERE enabled=1 AND provisioning_state='ready' ORDER BY id").all()) {
+            let reason = '';
+            const account = accountQuery.get(row.account_id);
+            if (!uuid(row.id) || typeof row.username !== 'string' || !/^[a-z0-9_]{1,12}$/.test(row.username) || row.save_ref !== `data/players/main/${row.username}.sav`) reason = 'invalid_identity';
+            else if (!account || account.username !== row.username) reason = 'account_missing_or_replaced';
+            else if (account.staffmodlevel !== 0) reason = 'privileged_account';
+            else if (account.banned_until && new Date(String(account.banned_until)).getTime() > Date.now()) reason = 'banned_account';
+            else if (createHash('sha256').update(JSON.stringify([account.id, account.username, account.password])).digest('hex') !== row.account_fingerprint) reason = 'account_fingerprint_changed';
+            else {
+                const stat = paths.stat(path.join(process.cwd(), String(row.save_ref)));
+                if (!stat?.isFile() || stat.nlink !== 1) reason = 'existing_native_save_required';
+            }
+            if (reason) ineligible.push({ id: String(row.id), reason });
+            else identities.push({ id: String(row.id), username: String(row.username) });
+        }
+        paths.validate(); return { stored, enabled, identities, ineligible };
+    } finally { registry?.close(); accounts?.close(); paths.close(); }
 }

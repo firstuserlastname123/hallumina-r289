@@ -6,22 +6,63 @@ import { randomUUID } from 'node:crypto';
 import type Player from '#/engine/entity/Player.js';
 import { PlayerLoading } from '#/engine/entity/PlayerLoading.js';
 import Packet from '#/io/Packet.js';
+import VarPlayerType from '#/cache/config/VarPlayerType.js';
 import { pilotEnabled, requirePilot, uuid } from './Accounts.js';
-import { Wander, inPilotArea, type BehaviorController } from './Behavior.js';
+import { Wander, type BehaviorController } from './Behavior.js';
+import { configuration, populationEnabled, Pressure, Samples } from './Population.js';
+import { inside, pilotRegion, regionAt, seededRandom, type Region } from './Regions.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Phase = 'ACTIVATING' | 'IDLE' | 'WANDERING' | 'DEACTIVATING';
-type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; };
-type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; };
+type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; enteredAt?: number; saveAt?: number; };
+type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: { id: string; username: string }[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
 
 export class PlayerbotRuntime {
-    private session: Session | null = null;
+    private sessions = new Map<string, Session>();
+    private tokens = new Map<string, Session>();
+    private players = new Map<Player, Session>();
+    // PR5 fixture/CLI compatibility; population lifecycle never uses this view.
+    private get session(): Session | null { return this.sessions.values().next().value ?? null; }
+    private config = configuration();
+    private pressure = new Pressure(this.config);
+    private target = populationEnabled() ? this.config.initialTarget : 0;
+    private paused = false;
+    private shuttingDown = false;
+    private inventory: { id: string; username: string }[] = [];
+    private inventoryAt = 0;
+    private inventoryPending = false;
+    private inventoryRequestedAt = 0;
+    private ineligible: { id: string; reason: string }[] = [];
+    private stored = 0;
+    private enabledIdentities = 0;
+    private service: Record<string, number> = {};
+    private failures = new Map<string, { attempts: number; retryAt: number; reason: string; blocked: boolean }>();
+    private cooldowns = new Map<string, number>();
+    private excluded = new Set<string>();
+    private batchRemaining = 0;
+    private batchAt = 0;
+    private nextAdmissionAt = 0;
+    private nextDrainAt = 0;
+    private routesLeft = 0;
+    private routeAfter: string | null = null;
+    private lastLocations = new Map<string, { x: number; z: number; level: number }>();
+    private routeTick = -1;
+    private tickSamples = new Samples();
+    private authSamples = new Samples();
+    private logoutSamples = new Samples();
+    private overruns = 0;
+    private fullTickMs = 0;
+    private pendingSaveTimes = new Map<string, number>();
+    private cpuAt = process.cpuUsage();
+    private cpuTime = Date.now();
+    private cpuPercent = 0;
+    private finalAnnouncement = false;
     private ready = false;
     private world?: NativeWorld;
     private ticks = 0;
     private lastSummary = 0;
     private lastSummaryTime = Date.now();
-    private metrics = { successfulActivations: 0, failedActivations: 0, movementAttempts: 0, movementFailures: 0, completedMoves: 0, completedLogouts: 0, failedSaves: 0, controllerErrors: 0, controllerMs: 0, maxControllerMs: 0, maxWorldTickMs: 0, stateTicks: {} as Record<string, number> };
+    private metrics = { successfulActivations: 0, failedActivations: 0, failedLogins: 0, admissionDeferrals: 0, movementAttempts: 0, movementFailures: 0, completedMoves: 0, completedLogouts: 0, failedSaves: 0, controllerErrors: 0, controllerMs: 0, maxControllerMs: 0, maxWorldTickMs: 0, stateTicks: {} as Record<string, number> };
     constructor(private now: () => number = Date.now) {}
 
     start(world: NativeWorld) {
@@ -43,38 +84,87 @@ export class PlayerbotRuntime {
                 catch (error) { socket.end(JSON.stringify({ ok: false, error: error instanceof Error ? error.message : 'control_failed' }) + '\n'); }
             });
         });
-        server.on('error', () => { this.event('control_error'); this.stop('control_error'); });
+        server.on('error', () => { this.event('control_error'); this.target = 0; this.paused = true; for (const session of this.sessions.values()) this.stop('control_error', session); });
         server.listen({ path: socketPath }, () => { fs.chmodSync(socketPath, 0o600); this.event('pilot_control_ready'); });
         process.once('exit', () => { try { fs.unlinkSync(socketPath); } catch { /* no socket after failed listen */ } });
     }
 
-    private control(request: { command?: string; id?: string }) {
+    private control(request: { command?: string; id?: string; target?: number; seconds?: number }) {
         const world = this.world!;
-        assert(Object.keys(request).every(key => ['command', 'id'].includes(key)), 'invalid_control_fields');
-        if (request.command === 'status') return { ok: true, ...this.status() };
-        if (request.command === 'deactivate') { this.stop('administrator'); return { ok: true, ...this.status() }; }
+        assert(Object.keys(request).every(key => ['command', 'id', 'target', 'seconds'].includes(key)), 'invalid_control_fields');
+        if (request.command === 'status' || request.command === 'failures') return { ok: true, ...this.status() };
+        if (request.command === 'shutdown') {
+            assert(Number.isSafeInteger(request.seconds) && request.seconds! >= 1, 'invalid_shutdown_seconds');
+            assert((world.shutdownTick ?? -1) === -1, 'shutdown_already_scheduled');
+            world.rebootTimer(Math.ceil(request.seconds! * 1000 / world.tickRate));
+            this.shuttingDown = true; this.target = 0; return { ok: true, ...this.status() };
+        }
+        if (request.command === 'target') {
+            assert(populationEnabled(), 'population_mode_required');
+            assert(Number.isSafeInteger(request.target) && request.target! >= 0, 'invalid_target');
+            assert(!this.shuttingDown && (world.shutdownTick ?? -1) === -1, 'world_shutting_down');
+            this.target = request.target!; this.batchAt = 0; this.excluded.clear(); return { ok: true, ...this.status() };
+        }
+        if (request.command === 'pause' || request.command === 'resume') {
+            this.paused = request.command === 'pause'; return { ok: true, ...this.status() };
+        }
+        if (request.command === 'drain') { this.target = 0; this.paused = true; return { ok: true, ...this.status() }; }
+        if (request.command === 'deactivate') {
+            if (request.id) {
+                const s = this.sessions.get(request.id); assert(s, 'identity_not_active');
+                this.excluded.add(s.id); this.target = Math.max(0, this.target - 1); this.stop('administrator', s);
+            } else if (populationEnabled()) { this.target = 0; this.paused = true; }
+            else this.stop('administrator');
+            return { ok: true, ...this.status() };
+        }
         assert.equal(request.command, 'activate', 'unknown_control_command');
         assert(uuid(request.id), 'invalid_identity'); assert(this.ready, 'login_service_not_ready');
-        assert(!world.shutdownSoon, 'world_shutting_down'); assert(!this.session, 'pilot_capacity_reserved');
-        this.session = { id: request.id, token: randomUUID(), username: '', phase: 'ACTIVATING', desired: true, leaseTick: world.currentTick + 10, requestedAt: this.now(), abortAt: 0, aborting: false, progressTick: world.currentTick, lastPosition: '', loginReceived: false, abortAttempts: 0, retryAt: 0, recovery: null };
-        this.event('activation_requested');
-        world.headlessRequest({ type: 'headless_login', id: this.session.id, token: this.session.token });
+        assert(!this.shuttingDown && (world.shutdownTick ?? -1) === -1 && !world.shutdownSoon, 'world_shutting_down');
+        assert(!this.sessions.has(request.id), 'identity_capacity_reserved');
+        if (!populationEnabled()) assert(!this.session, 'pilot_capacity_reserved');
+        else {
+            assert(!this.paused && !this.pressure.paused, 'admissions_paused');
+            assert(this.inventory.some(item => item.id === request.id), 'identity_not_in_eligible_inventory');
+            assert(!this.failures.get(request.id)?.blocked && (this.cooldowns.get(request.id) ?? 0) <= this.now(), 'identity_cooldown_or_blocked');
+            assert((this.service.operations ?? 0) < this.config.maxOperationHistory - this.config.maxConcurrentActivations, 'token_history_full');
+            assert(this.capacity() > 0 && this.inFlight() < this.config.maxConcurrentActivations, 'admission_capacity_reserved');
+            this.target = Math.max(this.target, this.sessions.size + 1); this.excluded.delete(request.id);
+        }
+        this.activate(request.id);
         return { ok: true, ...this.status() };
+    }
+
+    private activate(id: string) {
+        const username = this.inventory.find(item => item.id === id)?.username ?? '';
+        assert(!username || !Array.from(this.sessions.values()).some(s => s.username === username), 'username_capacity_reserved');
+        const s: Session = { id, token: randomUUID(), username, phase: 'ACTIVATING', desired: true, leaseTick: this.world!.currentTick + 10, requestedAt: this.now(), abortAt: 0, aborting: false, progressTick: this.world!.currentTick, lastPosition: '', loginReceived: false, abortAttempts: 0, retryAt: 0, recovery: null };
+        this.sessions.set(id, s); this.tokens.set(s.token, s);
+        this.event('activation_requested', {}, s);
+        this.world!.headlessRequest({ type: 'headless_login', id: s.id, token: s.token });
     }
 
     status() {
         const s = this.session;
         return { enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
-            active: s?.player?.isActive ? 1 : 0, pendingActivation: s?.phase === 'ACTIVATING' ? 1 : 0,
-            pendingDeactivation: s?.phase === 'DEACTIVATING' ? 1 : 0, state: s?.phase ?? 'OFFLINE',
+            active: Array.from(this.sessions.values()).filter(current => current.player?.isActive).length, pendingActivation: this.inFlight(),
+            pendingDeactivation: Array.from(this.sessions.values()).filter(current => current.phase === 'DEACTIVATING').length, state: s?.phase ?? 'OFFLINE',
             id: s?.id ?? null, username: s?.username ?? null, slot: s?.player?.slot ?? null,
             location: s?.player ? { x: s.player.x, z: s.player.z, level: s.player.level } : null,
             ownershipUnresolved: Boolean(s?.aborting), recovery: s?.recovery ?? null,
-            cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics };
+            cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics,
+            desiredPopulation: this.target, stored: this.stored, enabledIdentities: this.enabledIdentities,
+            eligible: this.inventory.length, ineligible: this.ineligible, queuedActivations: Math.max(0, Math.min(this.target, this.inventory.length) - this.sessions.size),
+            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery })),
+            failures: Array.from(this.failures, ([id, failure]) => ({ id, ...failure })),
+            paused: this.paused, pressure: this.pressure.reason, shuttingDown: this.shuttingDown,
+            humans: this.world ? Array.from(this.world.playerLoop.all()).filter(player => !this.manages(player)).length : 0,
+            regions: Object.fromEntries(Array.from(this.sessions.values()).filter(current => current.region).reduce((counts, current) => counts.set(current.region!.id, (counts.get(current.region!.id) ?? 0) + 1), new Map<string, number>())),
+            unresolvedSessions: Array.from(this.sessions.values()).filter(current => current.aborting || current.saveAt).length,
+            performance: { tick: this.tickSamples.summary(), tickWindow: this.tickSamples.window(), authentication: this.authSamples.summary(), logout: this.logoutSamples.summary(), overruns: this.overruns, tickIntervalMs: this.world?.tickRate, cpuPercent: this.cpuPercent, memory: process.memoryUsage(), saveQueueAgeMs: this.saveAge(), nativeLoginQueue: this.world?.loginRequests?.size ?? 0, nativeSaveQueue: this.world?.logoutRequests?.size ?? 0 },
+            service: this.service, configuration: this.config };
     }
 
-    private event(event: string, extra: Record<string, unknown> = {}) {
-        const s = this.session;
+    private event(event: string, extra: Record<string, unknown> = {}, s = this.session) {
         console.log(JSON.stringify({ component: 'playerbot-runtime', event, id: s?.id, username: s?.username || undefined, tick: this.world?.currentTick ?? 0, state: s?.phase ?? 'OFFLINE', ...extra }));
     }
 
@@ -82,22 +172,26 @@ export class PlayerbotRuntime {
         if (!pilotEnabled()) return;
         this.world = world; this.ticks++;
         this.metrics.maxWorldTickMs = Math.max(this.metrics.maxWorldTickMs, world.lastCycleStats[0]);
-        const s = this.session;
-        this.metrics.stateTicks[s?.phase ?? 'OFFLINE'] = (this.metrics.stateTicks[s?.phase ?? 'OFFLINE'] ?? 0) + 1;
-        if (world.shutdownSoon) this.stop('world_shutdown');
-        if (s) {
-            if (s.phase === 'ACTIVATING' && this.now() - s.requestedAt > 30_000) { this.metrics.failedActivations++; this.stop('activation_timeout'); }
-            if (s.aborting && this.now() >= s.retryAt) this.abort();
+        if (populationEnabled()) this.reconcile(world);
+        if (world.shutdownSoon && !populationEnabled()) this.stop('world_shutdown');
+        if (this.routeTick !== world.currentTick) { this.routeTick = world.currentTick; this.routesLeft = this.pressure.paused ? 1 : this.config.routeBudgetPerTick; }
+        const ordered = Array.from(this.sessions.values());
+        const offset = this.routeAfter ? (ordered.findIndex(s => s.id === this.routeAfter) + 1) % (ordered.length || 1) : 0;
+        for (let index = 0; index < ordered.length; index++) {
+            const s = ordered[(index + offset) % ordered.length];
+            this.metrics.stateTicks[s.phase] = (this.metrics.stateTicks[s.phase] ?? 0) + 1;
+            if (s.phase === 'ACTIVATING' && this.now() - s.requestedAt > 30_000) { this.metrics.failedActivations++; this.recordFailure(s, 'activation_timeout'); this.stop('activation_timeout', s); }
+            if (s.aborting && this.now() >= s.retryAt) this.abort(s);
             const player = s.player;
             if (player?.isActive && s.desired && !player.loggingOut) {
+                s.leaseTick = world.currentTick + 10;
+                if (this.shuttingDown) { player.clearWaypoints(); continue; }
                 const position = `${player.x},${player.z},${player.level}`;
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
-                if (world.currentTick - s.progressTick > 100) this.stop('behavior_stalled');
+                if ((!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
                 const started = performance.now();
-                try {
-                    s.controller!.tick(player, world.currentTick); s.leaseTick = world.currentTick + 10;
-                    s.phase = s.controller!.state;
-                } catch { this.fail(player); }
+                try { s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state; }
+                catch { this.fail(player); }
                 const elapsed = performance.now() - started;
                 this.metrics.controllerMs += elapsed; this.metrics.maxControllerMs = Math.max(this.metrics.maxControllerMs, elapsed);
             }
@@ -108,61 +202,69 @@ export class PlayerbotRuntime {
         }
     }
 
-    manages(player: Player) { return this.session?.player === player; }
-    token(player: Player) { return this.manages(player) ? this.session!.token : undefined; }
-    expired(player: Player, tick: number) { return this.manages(player) && (!this.session!.desired || tick > this.session!.leaseTick); }
-    settled() { return !this.session; }
+    manages(player: Player) { return this.players.has(player); }
+    token(player: Player) { return this.players.get(player)?.token; }
+    expired(player: Player, tick: number) { const s = this.players.get(player); return Boolean(s && (!s.desired || tick > s.leaseTick)); }
+    settled() { return this.sessions.size === 0; }
 
-    private stop(reason: string) {
-        const s = this.session; if (!s || !s.desired) return;
-        this.event('deactivation_requested', { reason }); s.desired = false; s.phase = 'DEACTIVATING';
+    private stop(reason: string, s = this.session) {
+        if (!s || !s.desired) return;
+        this.event('deactivation_requested', { reason }, s); s.desired = false; s.phase = 'DEACTIVATING';
         s.player?.clearWaypoints();
         if (s.player?.isActive) s.player.requestLogout = true;
         else {
             if (s.player) this.world!.newPlayers.delete(s.player);
-            this.abort(); // token cancellation is authoritative even without a username/Player
+            this.abort(s); // token cancellation is authoritative even without a username/Player
         }
     }
 
-    fail(player: Player) { if (this.manages(player)) { this.metrics.controllerErrors++; this.event('unexpected_error'); this.stop('controller_or_simulation_error'); } }
+    fail(player: Player) { if (this.manages(player)) { this.metrics.controllerErrors++; this.recordFailure(this.players.get(player)!, 'controller_error'); this.event('unexpected_error', {}, this.players.get(player)); this.stop('controller_or_simulation_error', this.players.get(player)); } }
 
     admit(world: NativeWorld, player: Player, available: boolean) {
         if (!this.manages(player)) return true;
+        const s = this.players.get(player)!;
         const duplicate = Array.from(world.playerLoop.all()).some(other => other.username === player.username);
-        if (!this.session!.desired || world.shutdownSoon || world.logoutRequests.has(player.username) || duplicate || !available) {
-            this.metrics.failedActivations++; this.event('admission_refused', { reason: !available ? 'world_full' : 'world_or_session_unavailable' });
-            this.session!.desired = false; this.session!.phase = 'DEACTIVATING'; this.abort(); return false;
+        if (!s.desired || this.shuttingDown || world.shutdownSoon || world.logoutRequests.has(player.username) || duplicate || !available || (populationEnabled() && world.getTotalPlayers() >= world.players.length - 1 - this.config.humanSlotReserve)) {
+            this.metrics.failedActivations++; this.recordFailure(s, 'admission_refused'); this.event('admission_refused', { reason: !available ? 'world_full' : 'world_or_session_unavailable' }, s);
+            s.desired = false; s.phase = 'DEACTIVATING'; world.newPlayers.delete(player); this.abort(s); return false;
         }
         return true;
     }
 
     entered(player: Player) {
         if (!this.manages(player)) return;
-        const s = this.session!; s.phase = 'IDLE'; s.leaseTick = this.world!.currentTick + 10;
+        const s = this.players.get(player)!; s.enteredAt = this.now(); this.authSamples.add(this.now() - s.requestedAt); s.phase = 'IDLE'; s.leaseTick = this.world!.currentTick + 10;
         s.controller = new Wander((name, extra) => {
             if (name === 'movement_attempt') { this.metrics.movementAttempts++; return; }
             if (name === 'destination_unreachable') { this.metrics.movementFailures++; if (this.metrics.movementFailures % 10 !== 1) return; }
             if (name === 'movement_completed') this.metrics.completedMoves++;
-            this.event(name, extra);
-        });
-        this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level });
+            if (!populationEnabled()) this.event(name, extra, s);
+        }, seededRandom(s.id), s.region ?? pilotRegion, () => { if (this.routesLeft <= 0) return false; this.routesLeft--; this.routeAfter = s.id; return true; }, this.world!.currentTick);
+        this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level }, s);
     }
 
     admissionError(world: NativeWorld, player: Player) {
-        this.metrics.failedActivations++; this.event('native_login_trigger_failed');
-        this.session!.desired = false; this.session!.phase = 'DEACTIVATING';
+        const s = this.players.get(player)!;
+        this.metrics.failedActivations++; this.recordFailure(s, 'native_login_trigger_failed'); this.event('native_login_trigger_failed', {}, s);
+        s.desired = false; s.phase = 'DEACTIVATING';
         // Registration already allocated a slot. Remove via native cleanup/save, never abort ownership early.
         world.removePlayer(player);
     }
 
     saveSubmitted(player: Player) {
         if (!this.manages(player)) return;
-        this.session!.desired = false; this.session!.phase = 'DEACTIVATING'; this.event('save_submitted');
+        const s = this.players.get(player)!; s.saveAt = this.now();
+        s.desired = false; s.phase = 'DEACTIVATING'; this.event('save_submitted', {}, s);
     }
 
     onMessage(world: NativeWorld, message: Response): boolean {
         if (message.type === 'headless_ready') { this.ready = Boolean(message.success); return true; }
-        const s = this.session;
+        if (message.type === 'headless_inventory') {
+            this.inventoryPending = false; this.inventoryAt = this.now();
+            if (message.success) { this.inventory = message.identities ?? []; this.stored = message.stored ?? 0; this.enabledIdentities = message.enabled ?? 0; this.service = message.service ?? {}; this.ineligible = message.ineligible ?? []; }
+            return true;
+        }
+        const s = this.tokens.get(message.token ?? message.headlessSession ?? '');
         if (message.type === 'player_logout') {
             const buffered = message.username ? world.logoutRequests.get(message.username) : undefined;
             if (buffered?.headlessSession && buffered.headlessSession !== message.headlessSession) return true;
@@ -171,8 +273,8 @@ export class PlayerbotRuntime {
             if (message.headlessSession && (!s || message.headlessSession !== s.token || message.username !== s.username)) return true;
             if (s && message.username === s.username && message.headlessSession === s.token) {
                 if (s.player?.isActive || buffered?.headlessSession !== s.token) return true;
-                if (message.success) { this.metrics.completedLogouts++; this.event('logout_acknowledged'); this.finish(); }
-                else { this.metrics.failedSaves++; this.event('save_failed_retaining_ownership'); }
+                if (message.success) { this.metrics.completedLogouts++; this.logoutSamples.add(this.now() - (s.saveAt ?? this.now())); this.event('logout_acknowledged', {}, s); this.finish(s); }
+                else { this.metrics.failedSaves++; s.recovery = 'Native save failed; ownership retained pending retry.'; this.event('save_failed_retaining_ownership', {}, s); }
             }
             return false; // native code must also clear its logout buffer
         }
@@ -180,40 +282,129 @@ export class PlayerbotRuntime {
         if (!s || message.token !== s.token) return true;
         if (message.type === 'headless_abort') {
             if (!s.aborting || s.player?.isActive || (s.username && world.logoutRequests.get(s.username)?.headlessSession === s.token)) return true;
-            if (message.success) { this.event('unentered_session_released'); this.finish(); }
-            else { s.recovery = 'Restore connectivity to the same authoritative login service; ownership remains unresolved.'; this.event('abort_failed_retaining_reservation'); }
+            if (message.success) { this.event('unentered_session_released', {}, s); this.finish(s); }
+            else { s.recovery = 'Restore connectivity to the same authoritative login service; ownership remains unresolved.'; this.event('abort_failed_retaining_reservation', {}, s); }
             return true;
         }
         if (s.aborting || !s.desired || s.loginReceived) return true;
         s.loginReceived = true;
-        s.username = message.username ?? '';
+        const username = message.username ?? '';
+        if (username && Array.from(this.sessions.values()).some(other => other !== s && other.username === username)) { this.recordFailure(s, 'duplicate_username'); this.abort(s); return true; }
+        s.username = username;
         if (message.reply !== 0 || !message.save?.length) {
-            this.metrics.failedActivations++; this.event('activation_failed', { reply: message.reply, reason: message.reason });
-            this.abort(); return true;
+            this.metrics.failedActivations++; this.metrics.failedLogins++; this.recordFailure(s, message.reason ?? `login_reply_${message.reply}`); this.event('activation_failed', { reply: message.reply, reason: message.reason }, s);
+            this.abort(s); return true;
         }
-        this.event('account_session_acquired');
+        this.event('account_session_acquired', {}, s);
         try {
             assert.equal(message.staffmodlevel, 0, 'privileged_account');
             const raw = Buffer.from(message.save), packet = new Packet(raw);
             assert(PlayerLoading.verify(new Packet(raw)), 'invalid_save');
             const player = PlayerLoading.load(s.username, packet, null);
             assert(packet.pos === raw.length - 4 && Buffer.from(player.save()).equals(raw), 'lossy_save');
-            assert(inPilotArea(player.x, player.z, player.level), 'saved_location_outside_pilot_area');
-            s.player = player; player.session = s.token; player.staffModLevel = message.staffmodlevel!;
+            assert(player.vars[VarPlayerType.getId('tutorial')] === 1000, 'tutorial_incomplete');
+            this.lastLocations.set(s.id, { x: player.x, z: player.z, level: player.level });
+            s.region = populationEnabled() ? regionAt(player.x, player.z, player.level) : pilotRegion;
+            assert(s.region && inside(s.region, player.x, player.z, player.level), 'saved_location_outside_operating_regions');
+            if (populationEnabled()) {
+                const nearby = Array.from(world.playerLoop.all()).filter(other => other.level === player.level && Math.max(Math.abs(other.x - player.x), Math.abs(other.z - player.z)) <= this.config.localDensityRadius);
+                assert(nearby.length < this.config.localDensityLimit, 'saved_location_density');
+                assert(Array.from(this.sessions.values()).filter(other => other !== s && other.region?.id === s.region!.id).length < this.config.regionCapacity, 'region_capacity');
+            }
+            s.player = player; this.players.set(player, s); player.session = s.token; player.staffModLevel = message.staffmodlevel!;
             player.members = Boolean(message.members); player.muted_until = message.muted_until ? new Date(message.muted_until) : null;
             player.messageCount = message.messageCount ?? 0;
-            this.event('native_character_loaded', { x: player.x, z: player.z, level: player.level });
-            if (!s.desired || world.shutdownSoon) this.abort(); else world.newPlayers.add(player);
+            this.event('native_character_loaded', { x: player.x, z: player.z, level: player.level }, s);
+            if (!s.desired || this.shuttingDown || world.shutdownSoon || (world.shutdownTick ?? -1) !== -1) this.abort(s); else world.newPlayers.add(player);
         } catch (error) {
             this.metrics.failedActivations++;
             const reason = error instanceof Error && /^[a-z_]{1,60}$/.test(error.message) ? error.message : 'invalid_native_character';
-            this.event('native_load_refused', { reason }); this.abort();
+            this.recordFailure(s, reason); this.event('native_load_refused', { reason }, s); this.abort(s);
         }
         return true;
     }
 
-    private abort() {
-        const s = this.session!;
+    recordWorldTick(duration: number) {
+        if (!populationEnabled()) return;
+        this.fullTickMs = duration; this.tickSamples.add(duration);
+        if (this.world && this.world.tickRate > 0 && duration > this.world.tickRate) this.overruns++;
+    }
+    private inFlight() { return Array.from(this.sessions.values()).filter(s => s.phase === 'ACTIVATING' || s.aborting).length; }
+    private capacity() {
+        const world = this.world!;
+        return Math.max(0, world.players.length - 1 - world.getTotalPlayers() - this.inFlight() - this.config.humanSlotReserve - world.loginRequests.size);
+    }
+    private saveAge() {
+        for (const username of this.world?.logoutRequests.keys() ?? []) if (!this.pendingSaveTimes.has(username)) this.pendingSaveTimes.set(username, this.now());
+        for (const username of this.pendingSaveTimes.keys()) if (!this.world?.logoutRequests.has(username)) this.pendingSaveTimes.delete(username);
+        const times = [...this.pendingSaveTimes.values()];
+        return times.length ? Math.max(...times.map(time => this.now() - time)) : 0;
+    }
+    private recordFailure(s: Session, reason: string) {
+        const attempts = (this.failures.get(s.id)?.attempts ?? 0) + 1;
+        const transient = ['saved_location_density', 'region_capacity', 'admission_refused'].includes(reason);
+        if (transient) this.metrics.admissionDeferrals++;
+        this.failures.set(s.id, { attempts, retryAt: this.now() + this.config.retryCooldownSeconds * 1000 * Math.min(attempts, 5), reason, blocked: !transient && attempts > this.config.maxRetries });
+    }
+    private locationAvailable(id: string) {
+        const location = this.lastLocations.get(id);
+        if (!location) return true;
+        const region = regionAt(location.x, location.z, location.level);
+        if (!region) return true; // native load must report and bound invalid characters
+        const nearby = Array.from(new Set([...this.world!.playerLoop.all(), ...this.world!.newPlayers])).filter(other => other.level === location.level && Math.max(Math.abs(other.x - location.x), Math.abs(other.z - location.z)) <= this.config.localDensityRadius);
+        return nearby.length < this.config.localDensityLimit && Array.from(this.sessions.values()).filter(s => s.region?.id === region.id).length < this.config.regionCapacity;
+    }
+    private reconcile(world: NativeWorld) {
+        const now = this.now();
+        const tickMs = this.fullTickMs;
+        this.pressure.observe(tickMs, world.tickRate || 600, process.memoryUsage().rss, this.saveAge(), now);
+        if (now - this.cpuTime >= 1000) {
+            const usage = process.cpuUsage(this.cpuAt);
+            this.cpuPercent = (usage.user + usage.system) / ((now - this.cpuTime) * 10);
+            this.cpuAt = process.cpuUsage(); this.cpuTime = now;
+        }
+        if ((!this.inventoryPending && now - this.inventoryAt >= 5000) || (this.inventoryPending && now - this.inventoryRequestedAt >= 30000)) {
+            this.inventoryPending = true; this.inventoryRequestedAt = now;
+            world.headlessRequest({ type: 'headless_inventory' });
+        }
+        if (world.shutdownTick !== -1 || world.shutdownSoon) {
+            this.shuttingDown = true; this.target = 0;
+            const remaining = Math.max(0, (world.shutdownTick - world.currentTick) * 600 / 1000);
+            // The native UpdateRebootTimer already displays the five-minute,
+            // one-minute and thirty-second countdown on ordinary clients.
+            // Add only the final notice, which the native engine does not send.
+            if (remaining === 0 && !this.finalAnnouncement) {
+                this.finalAnnouncement = true; world.broadcastMes('Server maintenance now. Saving characters.');
+            }
+        }
+        const desired = Array.from(this.sessions.values()).filter(s => s.desired);
+        const excess = desired.length - this.target;
+        const rotate = !this.shuttingDown && !this.paused && this.config.rotationMinutes > 0 && excess === 0 && this.inventory.length > this.sessions.size && desired.some(s => s.enteredAt && now - s.enteredAt >= this.config.rotationMinutes * 60000);
+        if ((excess > 0 || rotate) && now >= this.nextDrainAt) {
+            let count = Math.min(excess > 0 ? excess : 1, this.config.drainBatchSize, Math.max(0, this.config.maxPendingDeactivations - Array.from(this.sessions.values()).filter(s => s.phase === 'DEACTIVATING').length));
+            for (const s of desired.sort((a, b) => (a.enteredAt ?? a.requestedAt) - (b.enteredAt ?? b.requestedAt))) {
+                if (count-- <= 0) break;
+                this.stop(this.shuttingDown ? 'world_shutdown' : rotate ? 'rotation' : 'population_reduction', s);
+            }
+            this.nextDrainAt = now + this.config.drainIntervalSeconds * 1000;
+        }
+        if (!this.ready || this.paused || this.shuttingDown || this.pressure.paused || this.sessions.size >= this.target || this.capacity() <= 0 || (this.service.operations ?? 0) >= this.config.maxOperationHistory - this.config.maxConcurrentActivations) return;
+        if (now >= this.batchAt) {
+            this.batchRemaining = this.config.activationBatchSize;
+            this.batchAt = now + this.config.activationIntervalSeconds * 1000;
+        }
+        if (!this.batchRemaining || now < this.nextAdmissionAt) return;
+        const eligible = this.inventory.filter(item => !this.sessions.has(item.id) && !this.excluded.has(item.id) && this.locationAvailable(item.id) && !this.failures.get(item.id)?.blocked && (this.failures.get(item.id)?.retryAt ?? 0) <= now && (this.cooldowns.get(item.id) ?? 0) <= now);
+        eligible.sort((a, b) => (this.cooldowns.get(a.id) ?? 0) - (this.cooldowns.get(b.id) ?? 0) || a.id.localeCompare(b.id));
+        while (eligible.length && this.batchRemaining > 0 && this.inFlight() < this.config.maxConcurrentActivations && this.sessions.size < this.target && this.capacity() > 0) {
+            this.activate(eligible.shift()!.id); this.batchRemaining--;
+            if (this.config.staggerWithinBatch) {
+                this.nextAdmissionAt = now + this.config.activationIntervalSeconds * 1000 / this.config.activationBatchSize; break;
+            }
+        }
+    }
+
+    private abort(s: Session) {
         if (s.player?.isActive || (s.username && this.world!.logoutRequests.get(s.username)?.headlessSession === s.token)) return;
         if (s.aborting && this.now() < s.retryAt) return;
         s.phase = 'DEACTIVATING'; s.desired = false; s.aborting = true; s.abortAt = this.now(); s.abortAttempts++;
@@ -221,10 +412,12 @@ export class PlayerbotRuntime {
         s.recovery = 'Awaiting authoritative token cancellation; restore connectivity to the same login service if replies remain unavailable.';
         this.world!.headlessRequest({ type: 'headless_abort', id: s.id, token: s.token });
     }
-    private finish() {
-        const player = this.session?.player;
+    private finish(s: Session) {
+        const player = s.player;
         if (player && !player.isActive) { this.world?.newPlayers.delete(player); player.cleanup(); }
-        this.event('playerbot_stopped'); this.session = null;
+        this.event('playerbot_stopped', {}, s); this.sessions.delete(s.id); this.tokens.delete(s.token); if (player) this.players.delete(player);
+        if (player && !s.aborting) this.lastLocations.set(s.id, { x: player.x, z: player.z, level: player.level });
+        this.cooldowns.set(s.id, this.now() + this.config.retryCooldownSeconds * 1000);
     }
 }
 

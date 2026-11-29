@@ -8,7 +8,7 @@ net.Server.prototype.listen = function (...args) {
     if (typeof args[0] === 'object' && args[0] !== null) {
         if ('path' in args[0]) {
             const runtime = process.env.HALLUMINA_RUNTIME_DIR;
-            if (process.env.HALLUMINA_PLAYERBOT_PILOT !== '1' || !runtime || !path.isAbsolute(runtime) ||
+            if ((process.env.HALLUMINA_PLAYERBOT_PILOT !== '1' && process.env.HALLUMINA_PLAYERBOT_POPULATION !== '1') || !runtime || !path.isAbsolute(runtime) ||
                 args[0].path !== path.join(runtime, 'playerbot-control.sock') || fs.realpathSync(runtime) !== runtime ||
                 (fs.statSync(runtime).mode & 0o077) !== 0) throw new Error('Only the private pilot control socket is allowed.');
             return listen.apply(this, args);

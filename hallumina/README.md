@@ -16,3 +16,7 @@ native persistence. See [pilot operation, deployment and rollback](../docs/auton
 
 Hallumina-specific orchestration and overlays belong here, keeping upstream
 repositories updateable. No population scheduler or broader gameplay AI is added.
+
+Multi-character population operation, configuration and stopped-world deployment:
+[population guide](../docs/playerbot-population.md). Both autonomous modes remain
+disabled by default; enabling population mode starts with target zero.

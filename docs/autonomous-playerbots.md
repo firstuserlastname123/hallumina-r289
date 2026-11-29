@@ -261,3 +261,9 @@ ownership without refreshing the optional hiscore index. Hiscore publication and
 independent/shared login-service operation need separate integration work. The
 acceptance runs exercise autosave/logout's shared durable-save validation through
 logout; they do not include a fifteen-minute autosave soak.
+
+## Multi-character population extension
+
+PR6 adds a separate opt-in population mode while preserving this one-character
+pilot. See [population operation and deployment](playerbot-population.md) and
+[measured validation](playerbot-population-validation.md).

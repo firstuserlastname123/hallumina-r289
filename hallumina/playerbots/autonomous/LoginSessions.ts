@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { configuration } from './Population.js';
 import type { DatabaseSync } from 'node:sqlite';
 import { toDbDate } from '#/db/query.js';
 import { PlayerLoading } from '#/engine/entity/PlayerLoading.js';
@@ -20,6 +21,7 @@ export class HeadlessSessions {
     private queues = new Map<string, Promise<void>>();
     private startup: Promise<void> = Promise.resolve();
     private definitionsLoaded = false;
+    private historyLimit = configuration().maxOperationHistory;
     constructor(private fault: (stage: string) => void = () => {}) {}
 
     private context(message: Message, operation: Operation) {
@@ -67,6 +69,7 @@ export class HeadlessSessions {
         if (this.leases.has(message.username!)) return false;
         if (!message.headlessId) return true;
         const operation = this.operations.get(message.socket!);
+        if (this.operations.size >= this.historyLimit) return false;
         if (!operation || operation.request !== message || operation.canceled || operation.completed || !this.context(message, operation)) return false;
         try {
             const identity = registeredBot(message.headlessId);
@@ -111,6 +114,9 @@ export class HeadlessSessions {
 
     async handle(message: Message, socket: Socket): Promise<boolean> {
         const reply = (response: number) => socket.send(JSON.stringify({ replyTo: message.replyTo, response }));
+        if (message.type === 'headless_stats') {
+            socket.send(JSON.stringify({ replyTo: message.replyTo, response: 0, stats: this.stats() })); return true;
+        }
         if (message.type === 'headless_ready') { reply(pilotEnabled() ? 0 : 7); return true; }
         if (message.type === 'player_force_logout' && this.leases.has(message.username!)) return true;
         const token = message.headlessSession;
@@ -174,6 +180,11 @@ export class HeadlessSessions {
             console.error(JSON.stringify({ component: 'playerbot-login', event: 'save_or_release_failed', username: lease.username })); reply(7);
         }
         return true;
+    }
+
+    stats() {
+        const operations = Array.from(this.operations.values());
+        return { operations: operations.length, pending: operations.filter(op => !op.finished).length, completed: operations.filter(op => op.completed).length, canceled: operations.filter(op => op.canceled).length, leases: this.leases.size, accountQueues: this.queues.size, historyLimit: this.historyLimit };
     }
 
     blocksUntokenedSave(message: Message) {
