@@ -65,10 +65,10 @@ export function patchedSource(file, source) {
         return !reply.error && reply.result.response === 0;
     }
 
-    public async headlessAbort(username: string, headlessSession: string) {
+    public async headlessAbort(headlessId: string, headlessSession: string) {
         await this.connect();
         if (!this.wsr) return false;
-        const reply = await this.wsr.fetchSync({ type: 'headless_abort', username, headlessSession, nodeId: this.nodeId, profile: Environment.node.profile });
+        const reply = await this.wsr.fetchSync({ type: 'headless_abort', headlessId, headlessSession, nodeId: this.nodeId, profile: Environment.node.profile });
         return !reply.error && reply.result.response === 0;
     }
 
@@ -97,7 +97,11 @@ export function patchedSource(file, source) {
         });
         assert.equal(replacements, 2);
         source = source.slice(0, start) + '                            let loginReply: Record<string, unknown>;\n' + deferred + source.slice(end);
-        source = once(source, '                        } finally {\n                            this.loginRequests.delete(safeName);', '                            this.headless.acquired(msg);\n                            s.send(JSON.stringify(loginReply));\n                        } finally {\n                            this.loginRequests.delete(safeName);');
+        source = once(source, '                            // Login is valid - update account table', '                            if (!this.headless.canAcquire(msg)) { this.rejectLoginForSafety(s, replyTo); return; }\n                            // Login is valid - update account table');
+        const loginStamp = 'login_time: toDbDate(new Date())';
+        assert.equal(source.split(loginStamp).length, 3);
+        source = source.split(loginStamp).join('login_time: this.headless.ownershipTime(msg, account)');
+        source = once(source, '                        } finally {\n                            this.loginRequests.delete(safeName);', '                            await this.headless.acquired(msg);\n                            s.send(JSON.stringify(loginReply));\n                        } finally {\n                            this.loginRequests.delete(safeName);');
         // Keep the native handler's original indentation relative to its new
         // serialized callback. These are whitespace-only integration changes.
         const wrapper = '                    await this.headless.serial(msg, async () => {\n';
@@ -118,38 +122,107 @@ export const overlaySources = Object.fromEntries(Object.entries(originals).map((
 export const supportFiles = ['Accounts.ts', 'Behavior.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
-export function inspectPlayerbotOverlay(requested) {
+const legacy = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-v1.json', import.meta.url)));
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const failedMarker = runtime => path.join(runtime, '.hallumina-playerbot-install-failed.json');
+function statOrNull(file) {
+    try { return fs.lstatSync(file); } catch (error) { if (error.code === 'ENOENT') return null; throw error; }
+}
+function regular(file) {
+    assertAncestry(file);
+    const stat = statOrNull(file);
+    if (stat) assert(stat.isFile() && stat.nlink === 1, `Unsafe overlay file: ${file}`);
+    return stat;
+}
+export function inspectPlayerbotOverlay(requested, { recovering = false } = {}) {
+    assertAncestry(requested);
     const runtime = externalPath(requested); assertAncestry(runtime);
+    if (!recovering) assert(!statOrNull(failedMarker(runtime)), 'Prior playerbot installation rollback failed; repair while stopped before startup.');
     return Object.entries(overlaySources).map(([relative, sources]) => {
-        const file = path.join(runtime, 'engine', relative); assertAncestry(file);
-        const stat = fs.lstatSync(file); assert(stat.isFile() && stat.nlink === 1, `Unsafe overlay file: ${file}`);
+        const file = path.join(runtime, 'engine', relative); assert(regular(file), `Missing staged source: ${relative}`);
         const text = fs.readFileSync(file, 'utf8');
-        assert(text === sources.original || text === sources.patched, `Unexpected staged source: ${relative}`);
-        return { file, ...sources, enabled: text === sources.patched };
+        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative], `Unexpected staged source: ${relative}`);
+        return { file, ...sources, enabled: text === sources.patched, pristine: text === sources.original };
     });
 }
-export function applyPlayerbotOverlay(runtime, enabled = true) {
-    const files = inspectPlayerbotOverlay(runtime); // Preflight every source before any writes.
-    const support = path.join(runtime, 'engine/src/hallumina'); assertAncestry(support);
-    for (const file of supportFiles) if (fs.existsSync(path.join(support, file))) {
-        assertAncestry(path.join(support, file));
-        const stat = fs.lstatSync(path.join(support, file)); assert(stat.isFile() && stat.nlink === 1);
-        assert(fs.readFileSync(path.join(support, file)).equals(supportSource(file)), `Unexpected staged support module: ${file}`);
-    }
-    if (enabled) {
-        fs.mkdirSync(support, { recursive: true, mode: 0o700 });
-        for (const file of supportFiles) if (!fs.existsSync(path.join(support, file))) atomicWrite(path.join(support, file), supportSource(file));
-    }
-    for (const file of files) if (file.enabled !== enabled) atomicWrite(file.file, enabled ? file.patched : file.original);
-    if (!enabled && fs.existsSync(support)) {
-        for (const file of supportFiles) if (fs.existsSync(path.join(support, file))) fs.unlinkSync(path.join(support, file));
-        if (!fs.readdirSync(support).length) fs.rmdirSync(support);
+function supportPreflight(runtime) {
+    const directory = path.join(runtime, 'engine/src/hallumina'); assertAncestry(directory);
+    const stat = statOrNull(directory); assert(!stat || stat.isDirectory(), 'Support path must be a directory.');
+    const files = supportFiles.map(name => {
+        const file = path.join(directory, name), present = regular(file);
+        const bytes = present ? fs.readFileSync(file) : null, expected = supportSource(name);
+        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name], `Unexpected staged support module: ${name}`);
+        return { file, bytes, expected };
+    });
+    return { directory, stat, files };
+}
+export function preflightPlayerbotOverlay(runtime) {
+    inspectPlayerbotOverlay(runtime, { recovering: true }); supportPreflight(runtime); regular(failedMarker(runtime));
+}
+
+// Synchronous ordinary-error transaction. No other writer is permitted under the
+// launcher's stopped-world operation lock. Power-loss durability is not claimed.
+export function applyPlayerbotOverlay(requested, enabled = true, { fault = () => {}, verify = () => {} } = {}) {
+    assertAncestry(requested);
+    const runtime = externalPath(requested);
+    const sources = inspectPlayerbotOverlay(runtime, { recovering: true });
+    const support = supportPreflight(runtime);
+    regular(failedMarker(runtime));
+    const changes = [...sources.map(file => ({ file: file.file, desired: Buffer.from(enabled ? file.patched : file.original), kind: 'engine' })),
+        ...support.files.map(file => ({ file: file.file, desired: enabled ? file.expected : null, kind: 'support' }))];
+    const snapshots = changes.map(change => {
+        const stat = regular(change.file);
+        return { ...change, before: stat ? fs.readFileSync(change.file) : null, stat };
+    });
+    const matching = (file, bytes) => bytes === null ? !statOrNull(file) : Boolean(regular(file) && fs.readFileSync(file).equals(bytes));
+    const verifyTarget = () => {
+        for (const file of snapshots) assert(matching(file.file, file.desired), `Overlay verification failed: ${file.file}`);
+        verify();
+    };
+    try {
+        if (enabled && !support.stat) fs.mkdirSync(support.directory, { mode: 0o700 });
+        let engineWrites = 0, supportWrites = 0;
+        for (const file of snapshots) {
+            if (matching(file.file, file.desired)) continue;
+            const index = file.kind === 'engine' ? engineWrites : supportWrites;
+            fault(`before_${file.kind}_write`, { index, file: file.file });
+            if (file.desired === null) fs.unlinkSync(file.file);
+            else { atomicWrite(file.file, file.desired); if (file.stat) fs.chmodSync(file.file, file.stat.mode & 0o777); }
+            if (file.kind === 'engine') engineWrites++; else supportWrites++;
+            fault(`after_${file.kind}_write`, { index, file: file.file });
+        }
+        if (!enabled && statOrNull(support.directory) && !fs.readdirSync(support.directory).length) fs.rmdirSync(support.directory);
+        fault('before_verify', {}); verifyTarget();
+        if (statOrNull(failedMarker(runtime))) fs.unlinkSync(failedMarker(runtime));
+    } catch (error) {
+        const failures = [];
+        for (const file of [...snapshots].reverse()) {
+            try {
+                if (matching(file.file, file.before)) continue;
+                fault('before_restore', { file: file.file });
+                if (file.before === null) { regular(file.file); fs.unlinkSync(file.file); }
+                else {
+                    if (!statOrNull(path.dirname(file.file))) fs.mkdirSync(path.dirname(file.file), { mode: support.stat ? support.stat.mode & 0o777 : 0o700 });
+                    atomicWrite(file.file, file.before); fs.chmodSync(file.file, file.stat.mode & 0o777);
+                    fs.utimesSync(file.file, file.stat.atime, file.stat.mtime);
+                }
+            } catch (failure) { failures.push(failure); }
+        }
+        try {
+            if (!support.stat && statOrNull(support.directory) && !fs.readdirSync(support.directory).length) fs.rmdirSync(support.directory);
+            if (support.stat && !statOrNull(support.directory)) fs.mkdirSync(support.directory, { mode: support.stat.mode & 0o777 });
+            for (const file of snapshots) assert(matching(file.file, file.before), `Rollback verification failed: ${file.file}`);
+        } catch (failure) { failures.push(failure); }
+        if (failures.length) {
+            try { atomicWrite(failedMarker(runtime), JSON.stringify({ operation: enabled ? 'install' : 'rollback', recovery: 'Keep stopped; restore staged files from the retained private backup or rerun the validated installer.' }) + '\n'); }
+            catch (failure) { failures.push(failure); }
+            throw new AggregateError([error, ...failures], 'Playerbot overlay failed and automatic rollback was incomplete. Keep the world stopped; retain the complete backup.');
+        }
+        throw new Error('Playerbot overlay failed; all affected staged files were automatically restored. The private backup is retained.', { cause: error });
     }
 }
 export function verifyPlayerbotOverlay(runtime) {
-    assert(inspectPlayerbotOverlay(runtime).every(file => file.enabled), 'Install the playerbot overlay while stopped before starting.');
-    for (const file of supportFiles) {
-        const target = path.join(runtime, 'engine/src/hallumina', file); assertAncestry(target);
-        assert(fs.readFileSync(target).equals(supportSource(file)), `Staged support module differs: ${file}`);
-    }
+    assert(inspectPlayerbotOverlay(runtime).every(file => file.enabled), 'Install the current playerbot overlay while stopped before starting.');
+    const support = supportPreflight(runtime);
+    for (const file of support.files) assert(file.bytes?.equals(file.expected), `Staged support module differs: ${path.basename(file.file)}`);
 }

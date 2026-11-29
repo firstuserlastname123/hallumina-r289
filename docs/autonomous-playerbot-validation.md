@@ -14,6 +14,113 @@ npm 11.19.1, Bun 1.4.5, locked Engine TypeScript 5.8.3 and rs2b0t TypeScript
 implementation; [operations/rollback](autonomous-playerbots.md) describe the
 supported deployment boundary.
 
+## PR5 review corrections — executed evidence
+
+The review preserves the single-player architecture, native Player mechanics,
+registry, encrypted credentials, all three pins and default-off/private control.
+It adds username-independent token cancellation with capped wall-clock backoff,
+strict verified SQLite release, and automatic restoration of ordinary overlay
+write failures. The prior evidence below is historical; these are the correction
+results from new disposable runtimes. No existing Ubuntu world was accessed.
+
+```sh
+HALLUMINA_RUNTIME_DIR=/tmp/hallumina-pr5-review-final \
+  node scripts/playerbot-review-acceptance.mjs
+HALLUMINA_RUNTIME_DIR=/tmp/hallumina-pr5-review-autonomous \
+  node scripts/autonomous-playerbot-acceptance.mjs
+```
+
+| Correction check | Actual result |
+| --- | --- |
+| Final fresh focused review harness, including staged typecheck | PASS, 47.363s, all five phases |
+| Token/SQLite/save boundary assertions | PASS, 20 named checks, 3.331s including fixture setup |
+| Real native World/login service with controlled WS transport | PASS, three end-to-end scenarios, 16.781s |
+| Authenticated stopped-world install/rollback faults | PASS, 12 checks, 2.332s; full private backup retained |
+| Parent unit suites, including overlay faults/v1 upgrade | PASS, 18 tests, zero failures/skips, 2.233s on final rerun |
+| Complete unmodified rs2b0t unit suite | PASS, 12,450 pass, 355 upstream skips, 0 fail, 853 files, 64.07s |
+| Expanded original autonomous pilot acceptance | PASS, all seven phases, 365.353s |
+| Existing full tutorial-skip acceptance | PASS, all seven phases, 246.174s, new separate world |
+| Existing native provisioning/crash-recovery integration | PASS, 16 tests, zero failures/skips, 79.497s |
+| Engine/staged typechecks; Engine/staged/rs2b0t lint | PASS; native lint 13 warnings, staged lint 15 warnings, zero errors |
+| New isolated native startup/TCP/shutdown smoke | PASS, graceful exit 0 |
+
+The 20 checks include a worker that never answers, timeout/cancel retry spacing,
+late login replies, obsolete acknowledgements, shutdown while unresolved,
+cancellation before a request arrives, a gate during authentication, acquisition
+just before cancellation and duplicate cancellation. They also cover missing
+account/ownership rows, wrong world/profile/stamp, a replacement native token in
+the same world, and idempotent completion that cannot rewrite a later session.
+The authentication gate is a unit fault fixture; it is not labelled a network
+partition. Native authentication and transport are exercised separately below.
+
+SQLite tests use real native-schema SQLite, including a RAISE(IGNORE) trigger
+returning **zero changed rows**, a RAISE(ABORT) write failure, a held writer lock
+that refuses BEGIN IMMEDIATE, and a held reader transaction that makes the actual
+**COMMIT fail**. Protection remained held and retry succeeded after each fault
+was removed. Injected boundaries before/after save publication, before/after
+ownership UPDATE, before COMMIT and before acknowledgement also passed. A save
+already published before a failed DB step remained valid and was safely reused.
+No successful release was inferred from a zero-row SQL result.
+
+The transport harness runs the real pinned World, native LoginThread/LoginClient
+and native LoginServer; its test-only WS proxy withholds a real login request or
+success reply. Cancellation confirmed before the held request is delivered
+prevents late acquisition. A genuinely acquired but unanswered operation is
+canceled, then its delayed reply and repeated cancellation leave a newer real
+walking character unchanged. Finally the proxy terminates/refuses actual WS
+connections while retaining the same authoritative login-service thread. The
+world reports unresolved ownership, refuses another activation and stays alive
+after SIGTERM. Reconnection to that same service permits a verified abort and
+graceful exit 0, with no save overwrite or stale ownership. This establishes the
+tested WS disconnect/reconnect boundary, not physical network-partition or
+independent-service-restart recovery.
+
+Overlay faults occur before the first engine write, after one/several engine
+writes, during support-module writes and before final verification, for both
+install and rollback. Exact staged bytes/permissions, unrelated files, account
+DB, every native save, registry, credential key and RSA pair were preserved.
+An injected restoration failure raises an explicit aggregate error and blocks
+startup with a failure marker; a subsequent stopped repair verifies all files
+before clearing it. Repeating a correct installation leaves file mtimes intact.
+A separate unit test reconstructs the recognized original PR5 v1 bytes, verifies
+their recorded hashes, upgrades them and rolls back to the pinned pristine source.
+These tests cover caught ordinary errors; they do not establish power-loss atomicity.
+
+The corrected autonomous run again used Ratslayer88 and two ordinary non-registry
+human browser clients. Native name menu/appearance/walking, human-to-human
+visibility, walking around the bot, timeout survival, removal, client exclusivity,
+failed-save retention and pending-save shutdown all passed. The progressed save
+started at **3223,3222,0**, saved at **3225,3221,0**, and resumed at
+**3225,3221,0** after full restart. XP, levels, inventory, equipment, bank and 214
+permanent variables matched, except the expected native last_logout clock.
+Original native browser, rs2b0t/incorrect password and actual MultiBox checks passed.
+Full stopped-world rollback/reinstall also preserved persistence exactly.
+
+![Corrected pilot observed by an authenticated human with native name menu](evidence/playerbot-review-visible.png)
+
+![Human client after the corrected pilot logs out](evidence/playerbot-review-logged-out.png)
+
+The final focused rerun also verifies that completed token records discard the
+raw authentication request. This last memory-retention correction preserves the
+gameplay/transport protocol and keeps plaintext passwords out of token history.
+Final staged typecheck/lint and all 18 parent tests passed again after it.
+
+Focused logs/results are under `/tmp/hallumina-pr5-review-final-evidence`,
+with transport evidence in its disposable runtime. Original acceptance evidence
+is under `/tmp/hallumina-pr5-review-autonomous-evidence`; tutorial evidence is at
+`/tmp/hallumina-pr5-review-tutorial-evidence`. Provisioning and smoke logs are
+`/tmp/hallumina-review-provisioning.log` and `/tmp/hallumina-review-smoke.log`.
+The earlier 58.642s focused run also passed before the final retention assertion.
+Native DBs, saves, keys,
+credentials, token-bearing private IPC and full logs are not committed.
+
+An early test-proxy attempt forwarded JSON as binary frames while its Node test
+client expected text; its Blob decoding error is retained in
+`/tmp/hallumina-review-network1.log`. The fixture now preserves JSON text frames
+and rejects decoder errors through its normal cleanup. The owned world was
+stopped gracefully with zero unresolved ownership. The final fresh focused run
+above passed; this was a test-transport defect, not a native session failure.
+
 ## Toolchain and regression checks
 
 | Check | Observed result |

@@ -23,6 +23,14 @@ lease through an acknowledged abort, without replacing its save. A full world,
 shutdown, corrupt save or unsupported saved location therefore cannot leak a
 slot or initialize a new character. Capacity stays reserved until acknowledgement.
 
+Cancellation identifies the activation token without requiring a username. The
+service records a cancellation fence even if authentication has not arrived yet;
+for in-flight authentication it waits for the original operation before replying.
+A success that arrives after cancellation is ignored by the world. Token records
+are retained for the service's lifetime, so a previously canceled request cannot
+later acquire ownership. Duplicate/obsolete acknowledgements cannot finish a
+newer session or clear another token's native save buffer.
+
 The native loader decodes the existing save with a null client. The resulting
 base Player enters World.newPlayers, receives an ordinary slot/UID, enters its
 zone and runs the existing LOGIN trigger. Its queues, timers, interactions,
@@ -46,6 +54,14 @@ rsbuf record, zone, slot, hash-loop entry and collision, then queues the native
 serialized save. A tokened login-service handler verifies checksum, complete
 lossless decoding and non-regressing playtime; writes/fsyncs a temporary file;
 renames it and fsyncs its directory; then clears native ownership and acknowledges.
+The login service takes a strict SQLite write transaction before publication. It
+checks the account ID/name, profile, world, acquisition timestamp and latest
+native session UUID, requires one affected ownership row and confirms the commit.
+This bypasses only the pinned SQLite adapter's error suppression, within the
+authoritative login-service handler; ordinary human SQL paths are unchanged.
+An already published save remains valid if the DB step fails: ownership stays
+protected, and retry uses that same save. Completed-token proof makes a lost ack
+idempotent without replaying an old save over a later session.
 The world retains the exact save buffer and retries at the original 15-second
 interval on failure. Old token retries cannot rewrite later sessions. Shutdown
 waits for player removal, save acknowledgement and in-flight admission/abort.
@@ -122,6 +138,10 @@ restart and establish no larger-population capacity.
 The registry's legacy automation_state remains dormant; runtime status is the
 authority for active/pending sessions. Activation never rewrites provisioning
 metadata or the original save digest.
+For unanswered activation, status also includes ownershipUnresolved, recovery,
+cancellationAttempts and nextCancellationRetryAt. A local 30-second timeout starts
+cancellation, followed by 1/2/4/8/16/30-second capped wall-clock retry delays; it
+never frees the reservation. Missing replies leave an explicit recovery message.
 
 - `login_service_not_ready`: wait for the native world-startup ownership reset
   and login-service barrier. Investigate native SQLite/login logs if it persists.
@@ -140,6 +160,12 @@ metadata or the original save digest.
   is unsupported. Unexpected process death uses the native crash-recovery policy;
   it cannot reconstruct an unflushed in-memory save buffer. This pilot does not
   introduce a crash journal or claim recovery of progress never durably saved.
+  Preserve both processes and restore worker/transport responsiveness to that
+  same authoritative service. Do not delete the operation lock, mark the bot
+  offline manually, start another world with the same ID, or edit ownership rows
+  to force progress. Shutdown remains pending until authoritative cancellation or
+  save release is confirmed. A DB identity/stamp/token mismatch requires diagnosis
+  against the retained state; the handler will not clear the unexpected owner.
 - Stale socket/operation lock after a crash: verify all processes/listeners for
   that runtime have stopped before removing just the stale control socket/lock.
   Keep a full stopped backup and investigate save/session state first. Native
@@ -160,7 +186,7 @@ other profiles and hostile concurrent filesystem writers are unvalidated.
    initialize submodules without --remote and verify the exact pins. Install the
    frozen dependencies only with dependent worlds stopped.
 3. Select the existing runtime. The install command verifies all four original
-   staged sources (or the exact current overlay), checks aliases and makes a full
+   staged sources (or the recognized original PR5/current overlay), checks aliases and makes a full
    stopped-world backup before applying the parent-owned modules/hooks:
 
    ```sh
@@ -175,10 +201,25 @@ other profiles and hostile concurrent filesystem writers are unvalidated.
    Schedule the single disposable pilot separately and use the local commands
    above. Installing/updating this repository never activates stored identities.
 
-The overlay is hash/anchor validated and idempotent. Startup verifies staged
-support-module bytes too. Interrupted installation produces a refusal at startup;
-rerun installation while stopped after reviewing the error. Unknown staged edits
-require review, rather than blind replacement. No content/cache rebuild, native
+The overlay is hash/anchor validated and idempotent. It snapshots every affected
+staged file before writes and verifies all installed bytes plus unchanged native
+persistence. An ordinary write/validation failure automatically restores the
+previous staged files, removes only files created by that attempt, and reports
+failure; the full private backup is retained. The same protection applies to the
+rollback command. Startup verifies staged support-module bytes too.
+
+If automatic restoration fails, the error reports incomplete rollback and
+`.hallumina-playerbot-install-failed.json` blocks startup. Keep the world stopped,
+retain the backup/error, correct the filesystem problem, then rerun the stopped
+installer with a new backup destination. Recognized mixed versions can be repaired
+and the marker is removed only after successful verification. Unknown/truncated
+files require restoring **only the affected staged source/support files** from the
+matching private backup and reviewing their hashes before retrying. Never restore
+older account/save/key state merely to repair code. Unrelated files are preserved.
+
+Abrupt termination or power loss can bypass automatic restoration; no multi-file
+crash-durable transaction is claimed. Inspect all staged versions while stopped
+and use the same code-only repair procedure. No content/cache rebuild, native
 database migration or character initialization is needed for this engine overlay.
 
 ## Rollback while retaining progression

@@ -67,6 +67,21 @@ export function readNativeSave(username: string): Buffer {
     finally { paths.close(); }
 }
 
+// The pinned Kysely adapter suppresses SQL exceptions. This connection is used
+// only inside the authoritative login-service handler, so transaction failures
+// throw instead of becoming apparent successful zero-row transaction commands.
+export function ownershipDatabase(readOnly = false) {
+    requirePilot();
+    const paths = new RuntimePaths(path.dirname(process.cwd()));
+    let database: DatabaseSync | undefined;
+    try {
+        const file = path.join(process.cwd(), 'db.sqlite'); paths.pinDatabase(file);
+        database = new DatabaseSync(paths.entry(file), { readOnly });
+        database.exec('PRAGMA busy_timeout=500');
+        return { database, validate: () => paths.validate(), close: () => { try { database!.close(); } finally { paths.close(); } } };
+    } catch (error) { database?.close(); paths.close(); throw error; }
+}
+
 // Only called inside the native login service after native-format validation.
 export function durableSave(username: string, raw: Buffer, token: string) {
     assert(/^[a-z0-9_]{1,12}$/.test(username) && uuid(token));

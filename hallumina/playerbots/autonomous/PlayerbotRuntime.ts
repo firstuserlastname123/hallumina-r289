@@ -11,10 +11,10 @@ import { Wander, inPilotArea, type BehaviorController } from './Behavior.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Phase = 'ACTIVATING' | 'IDLE' | 'WANDERING' | 'DEACTIVATING';
-type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; };
+type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; };
 type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; };
 
-class PlayerbotRuntime {
+export class PlayerbotRuntime {
     private session: Session | null = null;
     private ready = false;
     private world?: NativeWorld;
@@ -22,6 +22,7 @@ class PlayerbotRuntime {
     private lastSummary = 0;
     private lastSummaryTime = Date.now();
     private metrics = { successfulActivations: 0, failedActivations: 0, movementAttempts: 0, movementFailures: 0, completedMoves: 0, completedLogouts: 0, failedSaves: 0, controllerErrors: 0, controllerMs: 0, maxControllerMs: 0, maxWorldTickMs: 0, stateTicks: {} as Record<string, number> };
+    constructor(private now: () => number = Date.now) {}
 
     start(world: NativeWorld) {
         if (!pilotEnabled()) return;
@@ -55,7 +56,7 @@ class PlayerbotRuntime {
         assert.equal(request.command, 'activate', 'unknown_control_command');
         assert(uuid(request.id), 'invalid_identity'); assert(this.ready, 'login_service_not_ready');
         assert(!world.shutdownSoon, 'world_shutting_down'); assert(!this.session, 'pilot_capacity_reserved');
-        this.session = { id: request.id, token: randomUUID(), username: '', phase: 'ACTIVATING', desired: true, leaseTick: world.currentTick + 10, requestedAt: Date.now(), abortAt: 0, aborting: false, progressTick: world.currentTick, lastPosition: '' };
+        this.session = { id: request.id, token: randomUUID(), username: '', phase: 'ACTIVATING', desired: true, leaseTick: world.currentTick + 10, requestedAt: this.now(), abortAt: 0, aborting: false, progressTick: world.currentTick, lastPosition: '', loginReceived: false, abortAttempts: 0, retryAt: 0, recovery: null };
         this.event('activation_requested');
         world.headlessRequest({ type: 'headless_login', id: this.session.id, token: this.session.token });
         return { ok: true, ...this.status() };
@@ -67,7 +68,9 @@ class PlayerbotRuntime {
             active: s?.player?.isActive ? 1 : 0, pendingActivation: s?.phase === 'ACTIVATING' ? 1 : 0,
             pendingDeactivation: s?.phase === 'DEACTIVATING' ? 1 : 0, state: s?.phase ?? 'OFFLINE',
             id: s?.id ?? null, username: s?.username ?? null, slot: s?.player?.slot ?? null,
-            location: s?.player ? { x: s.player.x, z: s.player.z, level: s.player.level } : null, metrics: this.metrics };
+            location: s?.player ? { x: s.player.x, z: s.player.z, level: s.player.level } : null,
+            ownershipUnresolved: Boolean(s?.aborting), recovery: s?.recovery ?? null,
+            cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics };
     }
 
     private event(event: string, extra: Record<string, unknown> = {}) {
@@ -83,8 +86,8 @@ class PlayerbotRuntime {
         this.metrics.stateTicks[s?.phase ?? 'OFFLINE'] = (this.metrics.stateTicks[s?.phase ?? 'OFFLINE'] ?? 0) + 1;
         if (world.shutdownSoon) this.stop('world_shutdown');
         if (s) {
-            if (s.phase === 'ACTIVATING' && Date.now() - s.requestedAt > 30_000) this.stop('activation_timeout');
-            if (s.aborting && Date.now() - s.abortAt > 15_000) this.abort();
+            if (s.phase === 'ACTIVATING' && this.now() - s.requestedAt > 30_000) { this.metrics.failedActivations++; this.stop('activation_timeout'); }
+            if (s.aborting && this.now() >= s.retryAt) this.abort();
             const player = s.player;
             if (player?.isActive && s.desired && !player.loggingOut) {
                 const position = `${player.x},${player.z},${player.level}`;
@@ -115,8 +118,10 @@ class PlayerbotRuntime {
         this.event('deactivation_requested', { reason }); s.desired = false; s.phase = 'DEACTIVATING';
         s.player?.clearWaypoints();
         if (s.player?.isActive) s.player.requestLogout = true;
-        // Await in-flight authentication before aborting; never free unknown ownership early.
-        else if (s.player) { this.world!.newPlayers.delete(s.player); this.abort(); }
+        else {
+            if (s.player) this.world!.newPlayers.delete(s.player);
+            this.abort(); // token cancellation is authoritative even without a username/Player
+        }
     }
 
     fail(player: Player) { if (this.manages(player)) { this.metrics.controllerErrors++; this.event('unexpected_error'); this.stop('controller_or_simulation_error'); } }
@@ -159,10 +164,13 @@ class PlayerbotRuntime {
         if (message.type === 'headless_ready') { this.ready = Boolean(message.success); return true; }
         const s = this.session;
         if (message.type === 'player_logout') {
+            const buffered = message.username ? world.logoutRequests.get(message.username) : undefined;
+            if (buffered?.headlessSession && buffered.headlessSession !== message.headlessSession) return true;
             // A delayed acknowledgement from an earlier token must not clear a
             // later headless or human logout buffer in World's native handler.
             if (message.headlessSession && (!s || message.headlessSession !== s.token || message.username !== s.username)) return true;
             if (s && message.username === s.username && message.headlessSession === s.token) {
+                if (s.player?.isActive || buffered?.headlessSession !== s.token) return true;
                 if (message.success) { this.metrics.completedLogouts++; this.event('logout_acknowledged'); this.finish(); }
                 else { this.metrics.failedSaves++; this.event('save_failed_retaining_ownership'); }
             }
@@ -171,14 +179,17 @@ class PlayerbotRuntime {
         if (!['headless_login', 'headless_abort'].includes(message.type ?? '')) return false;
         if (!s || message.token !== s.token) return true;
         if (message.type === 'headless_abort') {
+            if (!s.aborting || s.player?.isActive || (s.username && world.logoutRequests.get(s.username)?.headlessSession === s.token)) return true;
             if (message.success) { this.event('unentered_session_released'); this.finish(); }
-            else this.event('abort_failed_retaining_reservation');
+            else { s.recovery = 'Restore connectivity to the same authoritative login service; ownership remains unresolved.'; this.event('abort_failed_retaining_reservation'); }
             return true;
         }
+        if (s.aborting || !s.desired || s.loginReceived) return true;
+        s.loginReceived = true;
         s.username = message.username ?? '';
         if (message.reply !== 0 || !message.save?.length) {
             this.metrics.failedActivations++; this.event('activation_failed', { reply: message.reply, reason: message.reason });
-            if (s.username) this.abort(); else this.finish(); return true;
+            this.abort(); return true;
         }
         this.event('account_session_acquired');
         try {
@@ -202,8 +213,13 @@ class PlayerbotRuntime {
     }
 
     private abort() {
-        const s = this.session!; s.phase = 'DEACTIVATING'; s.desired = false; s.aborting = true; s.abortAt = Date.now();
-        this.world!.headlessRequest({ type: 'headless_abort', username: s.username, token: s.token });
+        const s = this.session!;
+        if (s.player?.isActive || (s.username && this.world!.logoutRequests.get(s.username)?.headlessSession === s.token)) return;
+        if (s.aborting && this.now() < s.retryAt) return;
+        s.phase = 'DEACTIVATING'; s.desired = false; s.aborting = true; s.abortAt = this.now(); s.abortAttempts++;
+        s.retryAt = this.now() + Math.min(30_000, 1000 * 2 ** Math.min(s.abortAttempts - 1, 5));
+        s.recovery = 'Awaiting authoritative token cancellation; restore connectivity to the same login service if replies remain unavailable.';
+        this.world!.headlessRequest({ type: 'headless_abort', id: s.id, token: s.token });
     }
     private finish() {
         const player = this.session?.player;

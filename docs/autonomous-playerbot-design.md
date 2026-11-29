@@ -82,3 +82,73 @@ protocol. The one-pilot admission gate is temporary. Population targets, batches
 of 50–100 after validation, spacing, concurrent admission bounds, human slot
 reservations, density/health gates and rotation belong to later work. Neither 100
 nor 1,000 is an established concurrent capacity.
+
+## Review correction: cancellation before a username exists
+
+The world now cancels an activation by its UUID token and registry ID, including
+when its worker has not answered and no Player/username exists. A 30-second
+timeout requests cancellation; it is never evidence of failed acquisition.
+The reservation remains DEACTIVATING and `settled()` remains false until an
+authoritative acknowledgement. Retries use wall-clock delays of 1, 2, 4, 8, 16
+then at most 30 seconds, including during the native accelerated shutdown loop.
+
+`HeadlessSessions.serial` records a login token synchronously before awaiting its
+account queue/authentication. Cancellation also records its intent synchronously.
+For an unknown token, it creates a cancellation tombstone; a later request using
+that token cannot pass login admission. For a known pending request, cancellation
+waits behind that account's original operation before acknowledging. A final
+pre-acquisition check refuses canceled work. If acquisition already happened,
+abort verifies/releases that exact lease without publishing an unentered save.
+Thus an acknowledgement proves no pending request can acquire afterward.
+
+Completed/canceled token records remain for this service process's lifetime.
+They are not a crash journal and are not evicted after an arbitrary token count.
+The raw native authentication message is discarded when its operation finishes;
+token history retains no plaintext password or save payload.
+The world ignores obsolete-token and duplicate login replies, never admits a
+late success while cancellation is pending, and only accepts logout ack for the
+exact inactive player's buffered token. Tokenless old human acknowledgements
+cannot delete a newer headless save buffer. An unentered cancellation may finish
+while an unrelated older human logout buffer for that username remains pending.
+
+## Review correction: strict SQLite release
+
+The pin's `src/db/dialect/NodeSqliteDriver.ts:102` catches SQLite errors and returns
+an empty, zero-affected-row result (`:117`), including for transaction commands.
+`executeTakeFirstOrThrow()` is therefore insufficient proof of UPDATE or COMMIT.
+The supported headless handler uses a short-lived strict `node:sqlite` connection
+**inside the same authoritative login service**, against the same protected
+native db.sqlite. No sidecar or account-schema migration is introduced.
+
+The native authentication path records the account ID, username, profile, node
+and exact login_time before its ownership write, protects uncertain SQL outcomes,
+and verifies the resulting row before sending success. Release takes SQLite's
+`BEGIN IMMEDIATE` write lock, then verifies all of those fields and the latest
+native session UUID for that account/profile. The UUID check detects another
+session on the same world and within the same second, which login_time alone
+cannot distinguish. Native `session` rows are history; account_login is ownership.
+
+Under the lock, the handler publishes/fsyncs the validated native save, updates
+the exact account/profile/world/stamp row, requires **one changed row**, reads
+back logged_in=0/login_time=NULL, and successfully commits. Only then does it
+record token completion, remove the in-memory lease and acknowledge. A failed
+BEGIN, write, zero-row UPDATE, verification or COMMIT retains protection. If the
+file already published, rollback leaves a newer valid file and the original DB
+ownership; the identical save can be retried safely. A lost acknowledgement is
+idempotent only with the same token's recorded completion and matching context.
+
+## Review correction: overlay transaction
+
+The stopped installer preflights pins, full source/module hashes, boundaries,
+types and backup destination; retains a complete private backup; and snapshots
+every affected file before writing. Ordinary failures automatically restore the
+previous bytes/permissions (and removed files), remove only newly created managed
+files, preserve unrelated files, and verify restoration. Failure of restoration
+raises an aggregate error and leaves `.hallumina-playerbot-install-failed.json`,
+which blocks startup until a stopped repair succeeds. CLI verification also
+compares protected account/save/registry/credential/RSA state before and after.
+
+Recognized hashes for the original PR5 v1 installation permit a validated update;
+unknown edits still fail closed. Crash/power-loss atomicity is not claimed.
+Startup rejects mixed or incomplete executable versions; operators retain the
+backup and repair only staged code, preserving newer character progression.

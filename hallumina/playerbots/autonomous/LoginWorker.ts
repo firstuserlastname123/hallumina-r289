@@ -7,7 +7,7 @@ export async function notifyHeadlessReady(client: LoginClient, port: Port) {
 }
 export async function handleHeadlessRequest(client: LoginClient, port: Port, message: any): Promise<boolean> {
     if (message.type === 'headless_abort') {
-        const success = uuid(message.token) && await client.headlessAbort(message.username, message.token);
+        const success = uuid(message.token) && await client.headlessAbort(message.id, message.token);
         port.postMessage({ type: 'headless_abort', token: message.token, success }); return true;
     }
     if (message.type !== 'headless_login') return false;

@@ -91,7 +91,7 @@ if (command === 'prepare') {
         await smoke(engine, config);
     } else {
         const overlay = inspectPlayerbotOverlay(runtime);
-        assert(overlay.every(file => file.enabled) || overlay.every(file => !file.enabled), 'Interrupted playerbot overlay; repair while stopped.');
+        assert(overlay.every(file => file.enabled) || overlay.every(file => file.pristine), 'Older or interrupted playerbot overlay; install the current version while stopped.');
         if (overlay[0].enabled) verifyPlayerbotOverlay(runtime);
         if (process.env.HALLUMINA_PLAYERBOT_PILOT === '1') assert(overlay[0].enabled && config.login.enabled, 'Pilot requires the installed overlay and authenticated gameplay configuration.');
         // Direct app entrypoint: upstream npm start performs an unfrozen install.

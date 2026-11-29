@@ -21,8 +21,8 @@ try {
     runtime.world = World; runtime.ready = true;
     const begin = () => {
         World.currentTick = 0; World.shutdownTick = -1;
-        const token = randomUUID();
-        runtime.session = { id: randomUUID(), token, username: '', phase: 'ACTIVATING', desired: true, leaseTick: 10, requestedAt: Date.now(), abortAt: 0, aborting: false, progressTick: 0, lastPosition: '' };
+        runtime.control({ command: 'activate', id: randomUUID() });
+        const token = runtime.session.token;
         runtime.onMessage(World, { type: 'headless_login', token, username, reply: 0, save: raw, staffmodlevel: 0, members: true });
         return runtime.session.player;
     };

@@ -1,0 +1,16 @@
+{
+  "engine": {
+    "src/engine/World.ts": "1f8f98cc24f1a7c394f3bf4affeb1ab9ae9d3fdc9d81ea3fda4e1a8234a31d5b",
+    "src/server/login/LoginThread.ts": "7f581d83ff17014d930013cfea7d21dc517449087659ea5c411c0db89f631285",
+    "src/server/login/LoginClient.ts": "9ea7a1bdda709bcc71715d295abaae18f932296ba0a53f0d1b05070e8884c435",
+    "src/server/login/LoginServer.ts": "c39377b2cce7e4c61429a65f22df81672400b8f15321b7fb7d144d5201d24481"
+  },
+  "support": {
+    "Accounts.ts": "50aa442eae82f44d7bddef8163ebdcc0c03590abcf6bbb3a9fa40ce0dfd74951",
+    "Behavior.ts": "f493490a7434cf2145363f2c8edbe7a3cc7b9124b87376c8555a506f9483d5c4",
+    "LoginSessions.ts": "0c74fdfc3bd3974b5dc29ce870e0a6c5aa322517ce1bd27f6e689744e52f1768",
+    "LoginWorker.ts": "312b47c738d4c762f74fe7afb9939acdbf889f9a194e1ff7e18defaf1c047f9f",
+    "PlayerbotRuntime.ts": "f93f5716780fc1f8f66bc612b15dd675dc2c690d28a35ec430825d3fcf2ba303",
+    "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c"
+  }
+}
