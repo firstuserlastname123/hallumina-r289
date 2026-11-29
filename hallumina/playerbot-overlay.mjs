@@ -1,0 +1,155 @@
+// Validated integration into an external staged runtime; upstreams remain pristine.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { root, manifest } from '../scripts/verify-upstreams.mjs';
+import { externalPath } from '../scripts/runtime-lib.mjs';
+import { assertAncestry } from './playerbots/paths.mjs';
+import { atomicWrite } from './tutorial-skip.mjs';
+
+const hashes = {
+    'src/engine/World.ts': '68eee7393120531b64684f57d70e70f56c7fb0f42f26bf9c37be3705b76cefea',
+    'src/server/login/LoginThread.ts': '1a7afd3f4935219f1da653e37791132f70e40a084c6ecc6fea2257d730b7b49d',
+    'src/server/login/LoginClient.ts': '02dcf1647f631a52c03b647676e685c41461c90e8c5926ba315faccda764a0e9',
+    'src/server/login/LoginServer.ts': 'ed149fd7c7aa32b6ea94fe619914bf94d34a802d9b86367911b24a89a75ab717'
+};
+function once(source, before, after) {
+    assert.equal(source.split(before).length, 2, `Overlay anchor must occur once: ${before.slice(0, 100)}`);
+    return source.replace(before, after);
+}
+export function patchedSource(file, source) {
+    if (file.endsWith('/World.ts')) {
+        source = "import PlayerbotRuntime from '#/hallumina/PlayerbotRuntime.js';\n" + source;
+        source = once(source, '    lastAttempt: number;\n', '    lastAttempt: number;\n    headlessSession?: string;\n');
+        source = once(source, '        if (startCycle) {\n', '        PlayerbotRuntime.start(this);\n\n        if (startCycle) {\n');
+        source = once(source, '            this.processPlayers();', '            PlayerbotRuntime.tick(this);\n            this.processPlayers();');
+        // Both native input and simulation error handlers must stop a managed entity.
+        const catchBlock = '                console.error(err);\n                if (isClientConnected(player)) {';
+        assert.equal(source.split(catchBlock).length, 4);
+        source = source.split(catchBlock).join('                console.error(err);\n                PlayerbotRuntime.fail(player);\n                if (isClientConnected(player)) {');
+        source = once(source, 'if (this.shutdown || this.currentTick - player.lastResponse >= World.TIMEOUT_NO_RESPONSE)', 'if (this.shutdown || (PlayerbotRuntime.manages(player) ? PlayerbotRuntime.expired(player, this.currentTick) : this.currentTick - player.lastResponse >= World.TIMEOUT_NO_RESPONSE))');
+        source = once(source, '} else if (this.currentTick - player.lastConnected >= World.TIMEOUT_NO_CONNECTION)', '} else if (!PlayerbotRuntime.manages(player) && this.currentTick - player.lastConnected >= World.TIMEOUT_NO_CONNECTION)');
+        source = once(source, '                    save: request.save\n', '                    save: request.save,\n                    headlessSession: request.headlessSession\n');
+        source = once(source, '        player: for (const player of this.newPlayers) {', '        player: for (const player of this.newPlayers) {\n            if (!PlayerbotRuntime.admit(this, player, this.getNextPlayerSlot() !== -1)) continue;');
+        source = once(source, '            player.onLogin();', '            try {\n                player.onLogin();\n                PlayerbotRuntime.entered(player);\n            } catch (error) {\n                if (!PlayerbotRuntime.manages(player)) throw error;\n                PlayerbotRuntime.admissionError(this, player);\n                continue;\n            }');
+        source = once(source, 'if (online === 0 && this.logoutRequests.size === 0)', 'if (online === 0 && this.logoutRequests.size === 0 && PlayerbotRuntime.settled())');
+        source = once(source, '                save: player.save()\n', '                save: player.save(),\n                headlessSession: PlayerbotRuntime.token(player)\n');
+        source = once(source, '    onLoginMessage(msg: GenericLoginThreadResponse) {', "    headlessRequest(message: unknown) { this.loginThread.postMessage(message); }\n\n    onLoginMessage(msg: GenericLoginThreadResponse) {\n        if (PlayerbotRuntime.onMessage(this, msg)) return;");
+        source = once(source, '            save,\n            lastAttempt: -1', '            save,\n            headlessSession: PlayerbotRuntime.token(player),\n            lastAttempt: -1');
+        source = once(source, '    flushPlayer(player: Player) {\n', '    flushPlayer(player: Player) {\n        PlayerbotRuntime.saveSubmitted(player);\n');
+    } else if (file.endsWith('/LoginThread.ts')) {
+        source = "import { handleHeadlessRequest, notifyHeadlessReady } from '#/hallumina/LoginWorker.js';\n" + source;
+        source = once(source, '    const { type } = msg;', '    if (await handleHeadlessRequest(client, parentPort, msg)) return;\n    const { type } = msg;');
+        source = once(source, '                await client.worldStartup();', '                await client.worldStartup();\n                await notifyHeadlessReady(client, parentPort);');
+        source = once(source, "        case 'player_logout': {\n            const { username, save } = msg;", "        case 'player_logout': {\n            const { username, save, headlessSession } = msg;");
+        source = once(source, 'await client.playerLogout(username, save)', 'await client.playerLogout(username, save, headlessSession)');
+        source = once(source, "                    type: 'player_logout',\n                    username,\n                    success\n", "                    type: 'player_logout',\n                    username,\n                    headlessSession,\n                    success\n");
+        source = once(source, 'await client.playerAutosave(username, save)', 'await client.playerAutosave(username, save, msg.headlessSession)');
+        // Existing response union deliberately stays upstream-owned.
+        source = once(source, 'postMessage: (msg: GenericLoginThreadResponse) => void;', 'postMessage: (msg: GenericLoginThreadResponse | Record<string, unknown>) => void;');
+    } else if (file.endsWith('/LoginClient.ts')) {
+        source = once(source, 'reconnecting: boolean, hasSave: boolean)', 'reconnecting: boolean, hasSave: boolean, headlessId?: string)');
+        source = once(source, '            reconnecting,\n            hasSave', '            reconnecting,\n            headlessId,\n            hasSave');
+        source = once(source, 'public async playerLogout(username: string, save: Uint8Array)', 'public async playerLogout(username: string, save: Uint8Array, headlessSession?: string)');
+        source = once(source, 'public async playerAutosave(username: string, save: Uint8Array)', 'public async playerAutosave(username: string, save: Uint8Array, headlessSession?: string)');
+        const saveField = "            save: Buffer.from(save).toString('base64')";
+        assert.equal(source.split(saveField).length, 3);
+        source = source.split('\n').map(line => line.trim() === saveField.trim()
+            ? line.slice(0, line.indexOf('save:')) + 'headlessSession,\n' + line : line).join('\n');
+        source = once(source, '    // in case the player is stuck logged-in', `    public async headlessReady() {
+        await this.connect();
+        if (!this.wsr) return false;
+        const reply = await this.wsr.fetchSync({ type: 'headless_ready', nodeId: this.nodeId, profile: Environment.node.profile });
+        return !reply.error && reply.result.response === 0;
+    }
+
+    public async headlessAbort(username: string, headlessSession: string) {
+        await this.connect();
+        if (!this.wsr) return false;
+        const reply = await this.wsr.fetchSync({ type: 'headless_abort', username, headlessSession, nodeId: this.nodeId, profile: Environment.node.profile });
+        return !reply.error && reply.result.response === 0;
+    }
+
+    // in case the player is stuck logged-in`);
+    } else if (file.endsWith('/LoginServer.ts')) {
+        source = "import { HeadlessSessions } from '#/hallumina/LoginSessions.js';\n" + source;
+        source = once(source, '    private loginRequests: Set<string> = new Set();', '    private loginRequests: Set<string> = new Set();\n    private headless = new HeadlessSessions();');
+        source = once(source, '                    if (type === \'world_startup\') {', `                    await this.headless.serial(msg, async () => {
+                    if (this.headless.blocksUntokenedSave(msg)) { this.rejectLoginForSafety(s, msg.replyTo); return; }
+                    if (await this.headless.handle(msg, s)) return;
+                    if (type === 'world_startup') {`);
+        source = once(source, '                } catch (err) {\n                    console.error(err);', '                    });\n                } catch (err) {\n                    console.error(err);');
+        source = once(source, '                            if (!Environment.website.registration && !account) {', `                            if (!this.headless.loginAllowed(msg, account)) {
+                                s.send(JSON.stringify({ replyTo, response: 3 })); return;
+                            }
+                            if (!msg.headlessId && !Environment.website.registration && !account) {`);
+        const start = source.indexOf('                            if (!fs.existsSync(`data/players/${profile}/${username}.sav`)) {');
+        const end = source.indexOf('                            // Login is valid - update account table', start);
+        assert(start > 0 && end > start);
+        const block = source.slice(start, end);
+        let replacements = 0;
+        const deferred = block.replace(/s\.send\(\s+JSON\.stringify\((\{[\s\S]*?\})\)\s+\);/g, (_, response) => {
+            replacements++;
+            const object = response.split('\n').map((line, index) => index === 0 ? line : line.slice(4)).join('\n');
+            return `loginReply = ${object};`;
+        });
+        assert.equal(replacements, 2);
+        source = source.slice(0, start) + '                            let loginReply: Record<string, unknown>;\n' + deferred + source.slice(end);
+        source = once(source, '                        } finally {\n                            this.loginRequests.delete(safeName);', '                            this.headless.acquired(msg);\n                            s.send(JSON.stringify(loginReply));\n                        } finally {\n                            this.loginRequests.delete(safeName);');
+        // Keep the native handler's original indentation relative to its new
+        // serialized callback. These are whitespace-only integration changes.
+        const wrapper = '                    await this.headless.serial(msg, async () => {\n';
+        const bodyStart = source.indexOf(wrapper) + wrapper.length;
+        const bodyEnd = source.indexOf('                    });\n                } catch (err)', bodyStart);
+        assert(bodyStart >= wrapper.length && bodyEnd > bodyStart);
+        source = source.slice(0, bodyStart) + source.slice(bodyStart, bodyEnd).split('\n').map(line => line ? '    ' + line : line).join('\n') + source.slice(bodyEnd);
+    }
+    return source;
+}
+
+const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) => {
+    const source = execFileSync('git', ['show', `${manifest.upstreams.engine.commit}:${file}`], { cwd: path.join(root, 'engine'), encoding: 'utf8' });
+    assert.equal(createHash('sha256').update(source).digest('hex'), hash, `Review playerbot overlay for changed pin: ${file}`);
+    return [file, source];
+}));
+export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
+export const supportFiles = ['Accounts.ts', 'Behavior.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
+
+export function inspectPlayerbotOverlay(requested) {
+    const runtime = externalPath(requested); assertAncestry(runtime);
+    return Object.entries(overlaySources).map(([relative, sources]) => {
+        const file = path.join(runtime, 'engine', relative); assertAncestry(file);
+        const stat = fs.lstatSync(file); assert(stat.isFile() && stat.nlink === 1, `Unsafe overlay file: ${file}`);
+        const text = fs.readFileSync(file, 'utf8');
+        assert(text === sources.original || text === sources.patched, `Unexpected staged source: ${relative}`);
+        return { file, ...sources, enabled: text === sources.patched };
+    });
+}
+export function applyPlayerbotOverlay(runtime, enabled = true) {
+    const files = inspectPlayerbotOverlay(runtime); // Preflight every source before any writes.
+    const support = path.join(runtime, 'engine/src/hallumina'); assertAncestry(support);
+    for (const file of supportFiles) if (fs.existsSync(path.join(support, file))) {
+        assertAncestry(path.join(support, file));
+        const stat = fs.lstatSync(path.join(support, file)); assert(stat.isFile() && stat.nlink === 1);
+        assert(fs.readFileSync(path.join(support, file)).equals(supportSource(file)), `Unexpected staged support module: ${file}`);
+    }
+    if (enabled) {
+        fs.mkdirSync(support, { recursive: true, mode: 0o700 });
+        for (const file of supportFiles) if (!fs.existsSync(path.join(support, file))) atomicWrite(path.join(support, file), supportSource(file));
+    }
+    for (const file of files) if (file.enabled !== enabled) atomicWrite(file.file, enabled ? file.patched : file.original);
+    if (!enabled && fs.existsSync(support)) {
+        for (const file of supportFiles) if (fs.existsSync(path.join(support, file))) fs.unlinkSync(path.join(support, file));
+        if (!fs.readdirSync(support).length) fs.rmdirSync(support);
+    }
+}
+export function verifyPlayerbotOverlay(runtime) {
+    assert(inspectPlayerbotOverlay(runtime).every(file => file.enabled), 'Install the playerbot overlay while stopped before starting.');
+    for (const file of supportFiles) {
+        const target = path.join(runtime, 'engine/src/hallumina', file); assertAncestry(target);
+        assert(fs.readFileSync(target).equals(supportSource(file)), `Staged support module differs: ${file}`);
+    }
+}

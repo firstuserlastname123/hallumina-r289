@@ -1,5 +1,11 @@
 # Persistent playerbot foundation
 
+This page describes the stopped-world provisioning foundation. The separate
+[single autonomous pilot](autonomous-playerbots.md) now supplies the explicit,
+default-off runtime lifecycle; provisioning commands and registry eligibility
+alone still activate zero characters. The roadmap below records the foundation's
+original proposal, not settings consumed by the pilot.
+
 Hallumina provisions ordinary upstream accounts and native r289 characters,
 without logging the population in. There is no gameplay controller, chat agent,
 trading loop or scheduler in this change. All three upstream pins stay unchanged.

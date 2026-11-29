@@ -1,5 +1,9 @@
 # Hallumina r289
 
+The [autonomous playerbot pilot](docs/autonomous-playerbots.md) adds a default-off,
+single-character headless runtime through validated staged Engine hooks. Existing
+account provisioning remains a stopped-world operation.
+
 A self-hosted revision **289** server built from pinned LostCityRS Engine-TS
 and Content, with authenticated local gameplay and the original rs2b0t/MultiBox.
 
@@ -8,7 +12,7 @@ and Content, with authenticated local gameplay and the original rs2b0t/MultiBox.
 | `engine/` | LostCityRS/Engine-TS, branch `289` (submodule) |
 | `content/` | LostCityRS/Content, branch `289` (submodule) |
 | `rs2b0t/` | rs2b2t/rs2b0t, branch `main` (submodule) |
-| `hallumina/` | Hallumina configuration and future extensions |
+| `hallumina/` | Hallumina configuration and staged runtime integrations |
 | `scripts/` | Pin verification, frozen installs, isolated runtime and smoke checks |
 | `docs/` | Installation, validation evidence and compatibility policy |
 
