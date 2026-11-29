@@ -43,8 +43,12 @@ node scripts/playerbot-runtime.mjs shutdown 300
 through bounded acknowledged logout; `drain` also pauses admission. After `drain`,
 set a target and `resume` to start again. Bare `deactivate` remains supported:
 it drains population mode and immediately stops the one PR5 pilot in pilot mode.
-A named deactivation decreases the target by one and excludes that identity until
-a new target request. A named activation increases the desired population if
+A named deactivation decreases the target by one only while that identity is
+still desired, and excludes it until a new target request. Repeating the command
+while its native logout/save acknowledgement is pending returns the current state
+without decreasing the target again, including during a failed-save retry. Once
+the reservation is released, that UUID returns `identity_not_active` as before.
+A named activation increases the desired population if
 necessary; it still requires eligible inventory, capacity and authentication limits.
 Duplicate identity/username admission is refused while ownership is reserved.
 
@@ -78,7 +82,7 @@ process exit requires all native buffers and all managed reservations resolved.
 | `maxSaveQueueAgeSeconds` | 30 | Aging native logout buffers also pause admissions |
 | `maxOperationHistory` | 100000 | Conservative login-service operation admission ceiling |
 | `regionCapacity` | 200 | Configurable ceiling per operating region, not a global bot cap |
-| `localDensityLimit` / `localDensityRadius` | 10 / 4 | Admission density around the authoritative saved position, including humans |
+| `localDensityLimit` / `localDensityRadius` | 10 / 4 | Admission density around the authoritative saved position, including active and authenticated pending humans/bots |
 
 Thresholds are starting policy, not hardware capacity claims. The native world
 has 2047 usable player slots; the runtime derives available slots from the native

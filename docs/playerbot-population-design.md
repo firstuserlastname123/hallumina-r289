@@ -71,6 +71,16 @@ history; independent login-service restart remains unsupported.
 
 ## Validation plan
 
+Final review clarification: scheduler prechecks, authenticated native loads and
+the final native `admit()` decision share the same density/region-capacity gate.
+Density counts the union of `playerLoop` and authenticated `newPlayers`, by entity,
+on the same plane and within the configured radius; the incoming entity is
+excluded. A changed capacity at final admission uses the existing tokened abort
+and retains its reservation until cancellation acknowledgement. Named deactivation
+decrements the target only for a still-desired reservation; retries while native
+save/release is pending leave the target unchanged. Neither change alters the
+scheduler or native ownership protocol.
+
 Use new external disposable authenticated worlds only. Preserve existing PR5
 pilot and fault tests, add multi-session isolation/scheduler/pressure/budget tests,
 then measure native populations progressively (1, 5, 10, 25, 50, 100 if supported).

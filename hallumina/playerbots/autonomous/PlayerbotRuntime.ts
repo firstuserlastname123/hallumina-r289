@@ -112,7 +112,7 @@ export class PlayerbotRuntime {
         if (request.command === 'deactivate') {
             if (request.id) {
                 const s = this.sessions.get(request.id); assert(s, 'identity_not_active');
-                this.excluded.add(s.id); this.target = Math.max(0, this.target - 1); this.stop('administrator', s);
+                if (s.desired) { this.excluded.add(s.id); this.target = Math.max(0, this.target - 1); this.stop('administrator', s); }
             } else if (populationEnabled()) { this.target = 0; this.paused = true; }
             else this.stop('administrator');
             return { ok: true, ...this.status() };
@@ -224,8 +224,9 @@ export class PlayerbotRuntime {
         if (!this.manages(player)) return true;
         const s = this.players.get(player)!;
         const duplicate = Array.from(world.playerLoop.all()).some(other => other.username === player.username);
-        if (!s.desired || this.shuttingDown || world.shutdownSoon || world.logoutRequests.has(player.username) || duplicate || !available || (populationEnabled() && world.getTotalPlayers() >= world.players.length - 1 - this.config.humanSlotReserve)) {
-            this.metrics.failedActivations++; this.recordFailure(s, 'admission_refused'); this.event('admission_refused', { reason: !available ? 'world_full' : 'world_or_session_unavailable' }, s);
+        const locationReason = populationEnabled() ? this.locationRefusal(world, player, player, s) : null;
+        if (!s.desired || this.shuttingDown || world.shutdownSoon || world.logoutRequests.has(player.username) || duplicate || !available || (populationEnabled() && world.getTotalPlayers() >= world.players.length - 1 - this.config.humanSlotReserve) || locationReason) {
+            this.metrics.failedActivations++; this.recordFailure(s, locationReason ?? 'admission_refused'); this.event('admission_refused', { reason: locationReason ?? (!available ? 'world_full' : 'world_or_session_unavailable') }, s);
             s.desired = false; s.phase = 'DEACTIVATING'; world.newPlayers.delete(player); this.abort(s); return false;
         }
         return true;
@@ -307,9 +308,8 @@ export class PlayerbotRuntime {
             s.region = populationEnabled() ? regionAt(player.x, player.z, player.level) : pilotRegion;
             assert(s.region && inside(s.region, player.x, player.z, player.level), 'saved_location_outside_operating_regions');
             if (populationEnabled()) {
-                const nearby = Array.from(world.playerLoop.all()).filter(other => other.level === player.level && Math.max(Math.abs(other.x - player.x), Math.abs(other.z - player.z)) <= this.config.localDensityRadius);
-                assert(nearby.length < this.config.localDensityLimit, 'saved_location_density');
-                assert(Array.from(this.sessions.values()).filter(other => other !== s && other.region?.id === s.region!.id).length < this.config.regionCapacity, 'region_capacity');
+                const reason = this.locationRefusal(world, player, player, s);
+                if (reason) throw new Error(reason);
             }
             s.player = player; this.players.set(player, s); player.session = s.token; player.staffModLevel = message.staffmodlevel!;
             player.members = Boolean(message.members); player.muted_until = message.muted_until ? new Date(message.muted_until) : null;
@@ -346,13 +346,19 @@ export class PlayerbotRuntime {
         if (transient) this.metrics.admissionDeferrals++;
         this.failures.set(s.id, { attempts, retryAt: this.now() + this.config.retryCooldownSeconds * 1000 * Math.min(attempts, 5), reason, blocked: !transient && attempts > this.config.maxRetries });
     }
+    private locationRefusal(world: NativeWorld, location: { x: number; z: number; level: number }, incoming?: Player, session?: Session) {
+        // Pending humans and bots consume density before their native slot is
+        // allocated. Deduplicate a player transitioning between the collections.
+        const nearby = Array.from(new Set([...world.playerLoop.all(), ...world.newPlayers])).filter(other => other !== incoming && other.level === location.level && Math.max(Math.abs(other.x - location.x), Math.abs(other.z - location.z)) <= this.config.localDensityRadius);
+        if (nearby.length >= this.config.localDensityLimit) return 'saved_location_density';
+        const region = session?.region ?? regionAt(location.x, location.z, location.level);
+        if (region && Array.from(this.sessions.values()).filter(other => other !== session && other.region?.id === region.id).length >= this.config.regionCapacity) return 'region_capacity';
+        return null;
+    }
     private locationAvailable(id: string) {
         const location = this.lastLocations.get(id);
-        if (!location) return true;
-        const region = regionAt(location.x, location.z, location.level);
-        if (!region) return true; // native load must report and bound invalid characters
-        const nearby = Array.from(new Set([...this.world!.playerLoop.all(), ...this.world!.newPlayers])).filter(other => other.level === location.level && Math.max(Math.abs(other.x - location.x), Math.abs(other.z - location.z)) <= this.config.localDensityRadius);
-        return nearby.length < this.config.localDensityLimit && Array.from(this.sessions.values()).filter(s => s.region?.id === region.id).length < this.config.regionCapacity;
+        if (!location || !regionAt(location.x, location.z, location.level)) return true; // native load reports invalid characters
+        return this.locationRefusal(this.world!, location) === null;
     }
     private reconcile(world: NativeWorld) {
         const now = this.now();
