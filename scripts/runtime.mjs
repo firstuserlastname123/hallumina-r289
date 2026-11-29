@@ -8,6 +8,7 @@ import { manifest, root, verify } from './verify-upstreams.mjs';
 import { assertStopped, lock, runtimeInfo } from './runtime-lib.mjs';
 import { nativeClientWithRsa } from './native-rsa.mjs';
 import { applyTutorialOverlay } from '../hallumina/tutorial-skip.mjs';
+import { applyPlayerbotOverlay, inspectPlayerbotOverlay, verifyPlayerbotOverlay } from '../hallumina/playerbot-overlay.mjs';
 
 const command = process.argv[2];
 assert(['prepare', 'build', 'start', 'smoke'].includes(command), 'Usage: node scripts/runtime.mjs prepare|build|start|smoke');
@@ -49,6 +50,7 @@ if (command === 'prepare') {
     archive('engine', ['data/config/private.pem', 'data/config/public.pem']);
     archive('content');
     applyTutorialOverlay(runtime);
+    applyPlayerbotOverlay(runtime);
     fs.symlinkSync(path.join(root, 'engine/node_modules'), path.join(engine, 'node_modules'), 'dir');
     const configDir = path.join(engine, 'data/config');
     fs.mkdirSync(configDir, { recursive: true, mode: 0o700 });
@@ -88,6 +90,10 @@ if (command === 'prepare') {
         const { smoke } = await import('./smoke.mjs');
         await smoke(engine, config);
     } else {
+        const overlay = inspectPlayerbotOverlay(runtime);
+        assert(overlay.every(file => file.enabled) || overlay.every(file => file.pristine), 'Older or interrupted playerbot overlay; install the current version while stopped.');
+        if (overlay[0].enabled) verifyPlayerbotOverlay(runtime);
+        if (process.env.HALLUMINA_PLAYERBOT_PILOT === '1') assert(overlay[0].enabled && config.login.enabled, 'Pilot requires the installed overlay and authenticated gameplay configuration.');
         // Direct app entrypoint: upstream npm start performs an unfrozen install.
         const entry = config.login.enabled ? path.join(root, 'hallumina/gameplay-entry.mjs') : 'src/app.ts';
         const child = spawn(process.execPath, ['--import', path.join(root, 'hallumina/loopback.mjs'), '--import', 'tsx', entry], { cwd: engine, stdio: 'inherit' });

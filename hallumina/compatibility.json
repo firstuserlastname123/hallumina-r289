@@ -30,7 +30,8 @@
     }
   },
   "acceptance": {
-    "nativeLoginGameplaySaves": "deferred; not established by startup smoke",
-    "rs2b0tGameplayAndMultiBox": "deferred to PR #2; upstream only supports rs2b2t"
+    "nativeLoginGameplaySaves": "verified in disposable authenticated worlds; see docs/pr2-validation.md and docs/autonomous-playerbot-validation.md",
+    "rs2b0tGameplayAndMultiBox": "verified original clients and independent authenticated MultiBox sessions in disposable local r289 worlds",
+    "autonomousPlayerbotPilot": "one default-off native Player verified for visibility, movement, ownership, acknowledged logout and restart; no population capacity claim"
   }
 }

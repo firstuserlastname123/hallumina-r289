@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { root } from './verify-upstreams.mjs';
+import { applyPlayerbotOverlay, inspectPlayerbotOverlay, verifyPlayerbotOverlay, overlaySources, supportFiles } from '../hallumina/playerbot-overlay.mjs';
+
+function fixture() {
+    const runtime = fs.mkdtempSync(path.join(os.tmpdir(), 'hallumina-playerbot-overlay-'));
+    for (const [file, { original }] of Object.entries(overlaySources)) {
+        fs.mkdirSync(path.dirname(path.join(runtime, 'engine', file)), { recursive: true });
+        fs.writeFileSync(path.join(runtime, 'engine', file), original);
+    }
+    return runtime;
+}
+test('pinned overlay installs reproducibly, verifies support modules and restores pristine staged source', () => {
+    const runtime = fixture();
+    try {
+        applyPlayerbotOverlay(runtime); verifyPlayerbotOverlay(runtime);
+        assert(inspectPlayerbotOverlay(runtime).every(file => file.enabled));
+        const before = Object.keys(overlaySources).map(file => fs.statSync(path.join(runtime, 'engine', file)).mtimeMs);
+        applyPlayerbotOverlay(runtime);
+        assert.deepEqual(Object.keys(overlaySources).map(file => fs.statSync(path.join(runtime, 'engine', file)).mtimeMs), before);
+        const support = path.join(runtime, 'engine/src/hallumina', supportFiles[0]);
+        const original = fs.readFileSync(support); fs.appendFileSync(support, '\n// drift\n');
+        assert.throws(() => verifyPlayerbotOverlay(runtime), /differs|Unexpected staged support/);
+        assert.throws(() => applyPlayerbotOverlay(runtime), /Unexpected staged support/);
+        fs.writeFileSync(support, original);
+        applyPlayerbotOverlay(runtime, false);
+        assert(inspectPlayerbotOverlay(runtime).every(file => !file.enabled));
+        assert(!fs.existsSync(path.join(runtime, 'engine/src/hallumina')));
+    } finally { fs.rmSync(runtime, { recursive: true }); }
+});
+test('overlay preflights all files before writes and refuses aliases, unknown edits and checkout destinations', () => {
+    const runtime = fixture();
+    try {
+        const alias = runtime + '-alias'; fs.symlinkSync(runtime, alias);
+        try { assert.throws(() => applyPlayerbotOverlay(alias), /symlink/); }
+        finally { fs.unlinkSync(alias); }
+        const entries = Object.entries(overlaySources), last = path.join(runtime, 'engine', entries.at(-1)[0]);
+        fs.appendFileSync(last, '\n// unknown\n');
+        assert.throws(() => applyPlayerbotOverlay(runtime), /Unexpected staged source/);
+        for (const [file, { original }] of entries.slice(0, -1)) assert.equal(fs.readFileSync(path.join(runtime, 'engine', file), 'utf8'), original);
+        assert(!fs.existsSync(path.join(runtime, 'engine/src/hallumina')));
+        fs.writeFileSync(last, entries.at(-1)[1].original);
+        fs.renameSync(last, last + '.real'); fs.symlinkSync(last + '.real', last);
+        assert.throws(() => applyPlayerbotOverlay(runtime), /symlink/);
+        assert.throws(() => applyPlayerbotOverlay(root), /outside/);
+    } finally { fs.rmSync(runtime, { recursive: true }); }
+});
+test('private runtime CLI rejects malformed requests before connecting', () => {
+    for (const args of [[], ['activate'], ['activate', 'human'], ['status', 'extra'], ['deactivate', 'extra'], ['all']]) {
+        const result = spawnSync(process.execPath, [path.join(root, 'scripts/playerbot-runtime.mjs'), ...args], { encoding: 'utf8' });
+        assert.equal(result.status, 1); assert.match(result.stderr, /Usage:/);
+    }
+});
+test('listener confinement permits only the opted-in private pilot Unix socket', () => {
+    const runtime = fs.mkdtempSync(path.join(os.tmpdir(), 'hallumina-pilot-socket-'));
+    const code = `import net from 'node:net'; import fs from 'node:fs'; import path from 'node:path'; import assert from 'node:assert/strict';
+        const file = path.join(process.env.HALLUMINA_RUNTIME_DIR, 'playerbot-control.sock');
+        assert.throws(() => net.createServer().listen({path:file+'.other'}), /private pilot/);
+        const server=net.createServer(); await new Promise(r=>server.listen({path:file},r));
+        fs.chmodSync(file,0o600); assert(fs.lstatSync(file).isSocket());
+        await new Promise(r=>server.close(r));
+        delete process.env.HALLUMINA_PLAYERBOT_PILOT;
+        assert.throws(() => net.createServer().listen({path:file}), /private pilot/);`;
+    try {
+        const result = spawnSync(process.execPath, ['--import', path.join(root, 'hallumina/loopback.mjs'), '--input-type=module', '-e', code], { env: { ...process.env, HALLUMINA_RUNTIME_DIR: runtime, HALLUMINA_PLAYERBOT_PILOT: '1' }, encoding: 'utf8' });
+        assert.equal(result.status, 0, result.stderr);
+    } finally { fs.rmSync(runtime, { recursive: true }); }
+});
+
+test('overlay write failures restore exact staged bytes and preserve unrelated/persistent files', () => {
+    for (const [point, index] of [['before_engine_write', 0], ['after_engine_write', 0], ['after_engine_write', 2], ['after_support_write', 2], ['before_verify', undefined]]) {
+        const runtime = fixture();
+        try {
+            fs.mkdirSync(path.join(runtime, 'engine/data/players/main'), { recursive: true });
+            fs.writeFileSync(path.join(runtime, 'engine/data/players/main/protected.sav'), 'protected fixture bytes');
+            const before = Object.fromEntries(Object.keys(overlaySources).map(file => [file, fs.readFileSync(path.join(runtime, 'engine', file))]));
+            assert.throws(() => applyPlayerbotOverlay(runtime, true, { fault(stage, info) { if (stage === point && (index === undefined || index === info.index)) throw new Error('injected installation fault'); } }), /automatically restored/);
+            for (const [file, bytes] of Object.entries(before)) assert(fs.readFileSync(path.join(runtime, 'engine', file)).equals(bytes));
+            assert(!fs.existsSync(path.join(runtime, 'engine/src/hallumina')));
+            assert.equal(fs.readFileSync(path.join(runtime, 'engine/data/players/main/protected.sav'), 'utf8'), 'protected fixture bytes');
+            applyPlayerbotOverlay(runtime); verifyPlayerbotOverlay(runtime);
+        } finally { fs.rmSync(runtime, { recursive: true }); }
+    }
+});
+test('failed automatic rollback is explicit, blocks startup verification and can be repaired', () => {
+    const runtime = fixture();
+    try {
+        assert.throws(() => applyPlayerbotOverlay(runtime, true, { fault(stage, info) {
+            if ((stage === 'after_engine_write' && info.index === 2) || stage === 'before_restore') throw new Error('injected rollback failure');
+        } }), /rollback was incomplete/);
+        assert(fs.existsSync(path.join(runtime, '.hallumina-playerbot-install-failed.json')));
+        assert.throws(() => inspectPlayerbotOverlay(runtime), /rollback failed/);
+        applyPlayerbotOverlay(runtime); verifyPlayerbotOverlay(runtime);
+        assert(!fs.existsSync(path.join(runtime, '.hallumina-playerbot-install-failed.json')));
+        applyPlayerbotOverlay(runtime, false);
+        assert(inspectPlayerbotOverlay(runtime).every(file => file.pristine));
+    } finally { fs.rmSync(runtime, { recursive: true }); }
+});
+test('recognized PR5 v1 installation upgrades safely; unknown edits remain refused', () => {
+    const runtime = fixture();
+    const legacy = JSON.parse(fs.readFileSync(path.join(root, 'hallumina/playerbot-overlay-v1.json')));
+    const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+    try {
+        for (const [file, { patched }] of Object.entries(overlaySources)) {
+            const old = patched.replace('headlessAbort(headlessId: string', 'headlessAbort(username: string')
+                .replace("type: 'headless_abort', headlessId, headlessSession", "type: 'headless_abort', username, headlessSession")
+                .replace(/^ +if \(!this\.headless\.canAcquire\(msg\)\).*\n/m, '')
+                .replaceAll('this.headless.ownershipTime(msg, account)', 'toDbDate(new Date())')
+                .replace('await this.headless.acquired(msg)', 'this.headless.acquired(msg)');
+            assert.equal(hash(old), legacy.engine[file]); fs.writeFileSync(path.join(runtime, 'engine', file), old);
+        }
+        fs.mkdirSync(path.join(runtime, 'engine/src/hallumina'));
+        for (const name of supportFiles) {
+            const relative = name === 'paths.mjs' ? 'hallumina/playerbots/paths.mjs' : 'hallumina/playerbots/autonomous/' + name;
+            const old = execFileSync('git', ['show', '04ab94d:' + relative], { cwd: root });
+            assert.equal(hash(old), legacy.support[name]); fs.writeFileSync(path.join(runtime, 'engine/src/hallumina', name), old);
+        }
+        assert.throws(() => verifyPlayerbotOverlay(runtime), /current|differs/);
+        applyPlayerbotOverlay(runtime); verifyPlayerbotOverlay(runtime);
+        applyPlayerbotOverlay(runtime, false); assert(inspectPlayerbotOverlay(runtime).every(file => file.pristine));
+    } finally { fs.rmSync(runtime, { recursive: true }); }
+});
