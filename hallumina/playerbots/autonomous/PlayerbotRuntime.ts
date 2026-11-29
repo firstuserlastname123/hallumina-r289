@@ -8,14 +8,18 @@ import { PlayerLoading } from '#/engine/entity/PlayerLoading.js';
 import Packet from '#/io/Packet.js';
 import VarPlayerType from '#/cache/config/VarPlayerType.js';
 import { pilotEnabled, requirePilot, uuid } from './Accounts.js';
-import { Wander, type BehaviorController } from './Behavior.js';
+import { Wander, type BehaviorController, type BehaviorState } from './Behavior.js';
+import { activityConfiguration } from './ActivityConfig.js';
+import { Woodcutting } from './Woodcutting.js';
+import { permittedTravel } from './Travel.js';
+import { observeWith } from './NativeObservation.js';
 import { configuration, populationEnabled, Pressure, Samples } from './Population.js';
 import { inside, pilotRegion, regionAt, seededRandom, type Region } from './Regions.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
-type Phase = 'ACTIVATING' | 'IDLE' | 'WANDERING' | 'DEACTIVATING';
-type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; enteredAt?: number; saveAt?: number; };
-type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: { id: string; username: string }[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
+type Phase = 'ACTIVATING' | BehaviorState | 'DEACTIVATING';
+type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'; enteredAt?: number; saveAt?: number; };
+type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: { id: string; username: string; archetype?: string }[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
 
 export class PlayerbotRuntime {
     private sessions = new Map<string, Session>();
@@ -25,10 +29,13 @@ export class PlayerbotRuntime {
     private get session(): Session | null { return this.sessions.values().next().value ?? null; }
     private config = configuration();
     private pressure = new Pressure(this.config);
+    private activities = activityConfiguration();
+    private discoveriesLeft = 0;
+    private activityHistory: unknown[] = [];
     private target = populationEnabled() ? this.config.initialTarget : 0;
     private paused = false;
     private shuttingDown = false;
-    private inventory: { id: string; username: string }[] = [];
+    private inventory: { id: string; username: string; archetype?: string }[] = [];
     private inventoryAt = 0;
     private inventoryPending = false;
     private inventoryRequestedAt = 0;
@@ -92,6 +99,13 @@ export class PlayerbotRuntime {
     private control(request: { command?: string; id?: string; target?: number; seconds?: number }) {
         const world = this.world!;
         assert(Object.keys(request).every(key => ['command', 'id', 'target', 'seconds'].includes(key)), 'invalid_control_fields');
+        if (request.command === 'activity-pause' || request.command === 'activity-resume') {
+            const controller = this.sessions.get(request.id ?? '')?.controller;
+            assert(controller instanceof Woodcutting, 'woodcutter_not_active');
+            if (request.command === 'activity-pause') controller.paused = true;
+            else controller.resume(world.currentTick);
+            return { ok: true, ...this.status() };
+        }
         if (request.command === 'status' || request.command === 'failures') return { ok: true, ...this.status() };
         if (request.command === 'shutdown') {
             assert(Number.isSafeInteger(request.seconds) && request.seconds! >= 1, 'invalid_shutdown_seconds');
@@ -154,14 +168,14 @@ export class PlayerbotRuntime {
             cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics,
             desiredPopulation: this.target, stored: this.stored, enabledIdentities: this.enabledIdentities,
             eligible: this.inventory.length, ineligible: this.ineligible, queuedActivations: Math.max(0, Math.min(this.target, this.inventory.length) - this.sessions.size),
-            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery })),
+            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, activity: current.controller?.snapshot?.(current.player!) ?? null })),
             failures: Array.from(this.failures, ([id, failure]) => ({ id, ...failure })),
             paused: this.paused, pressure: this.pressure.reason, shuttingDown: this.shuttingDown,
             humans: this.world ? Array.from(this.world.playerLoop.all()).filter(player => !this.manages(player)).length : 0,
             regions: Object.fromEntries(Array.from(this.sessions.values()).filter(current => current.region).reduce((counts, current) => counts.set(current.region!.id, (counts.get(current.region!.id) ?? 0) + 1), new Map<string, number>())),
             unresolvedSessions: Array.from(this.sessions.values()).filter(current => current.aborting || current.saveAt).length,
             performance: { tick: this.tickSamples.summary(), tickWindow: this.tickSamples.window(), authentication: this.authSamples.summary(), logout: this.logoutSamples.summary(), overruns: this.overruns, tickIntervalMs: this.world?.tickRate, cpuPercent: this.cpuPercent, memory: process.memoryUsage(), saveQueueAgeMs: this.saveAge(), nativeLoginQueue: this.world?.loginRequests?.size ?? 0, nativeSaveQueue: this.world?.logoutRequests?.size ?? 0 },
-            service: this.service, configuration: this.config };
+            service: this.service, configuration: this.config, activities: { configuration: this.activities, activeWoodcutters: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'woodcutting').length, history: this.activityHistory } };
     }
 
     private event(event: string, extra: Record<string, unknown> = {}, s = this.session) {
@@ -174,7 +188,7 @@ export class PlayerbotRuntime {
         this.metrics.maxWorldTickMs = Math.max(this.metrics.maxWorldTickMs, world.lastCycleStats[0]);
         if (populationEnabled()) this.reconcile(world);
         if (world.shutdownSoon && !populationEnabled()) this.stop('world_shutdown');
-        if (this.routeTick !== world.currentTick) { this.routeTick = world.currentTick; this.routesLeft = this.pressure.paused ? 1 : this.config.routeBudgetPerTick; }
+        if (this.routeTick !== world.currentTick) { this.routeTick = world.currentTick; this.routesLeft = this.pressure.paused ? 1 : this.config.routeBudgetPerTick; this.discoveriesLeft = this.activities.discoveryBudgetPerTick; }
         const ordered = Array.from(this.sessions.values());
         const offset = this.routeAfter ? (ordered.findIndex(s => s.id === this.routeAfter) + 1) % (ordered.length || 1) : 0;
         for (let index = 0; index < ordered.length; index++) {
@@ -185,7 +199,7 @@ export class PlayerbotRuntime {
             const player = s.player;
             if (player?.isActive && s.desired && !player.loggingOut) {
                 s.leaseTick = world.currentTick + 10;
-                if (this.shuttingDown) { player.clearWaypoints(); continue; }
+                if (this.shuttingDown) { s.controller?.stop?.(player); player.clearWaypoints(); continue; }
                 const position = `${player.x},${player.z},${player.level}`;
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
                 if ((!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
@@ -202,6 +216,8 @@ export class PlayerbotRuntime {
         }
     }
 
+    nativeScript(player: Player, name: string, aborted: boolean) { this.players.get(player)?.controller?.nativeScript?.(name, aborted); }
+
     manages(player: Player) { return this.players.has(player); }
     token(player: Player) { return this.players.get(player)?.token; }
     expired(player: Player, tick: number) { const s = this.players.get(player); return Boolean(s && (!s.desired || tick > s.leaseTick)); }
@@ -210,6 +226,7 @@ export class PlayerbotRuntime {
     private stop(reason: string, s = this.session) {
         if (!s || !s.desired) return;
         this.event('deactivation_requested', { reason }, s); s.desired = false; s.phase = 'DEACTIVATING';
+        if (s.player) s.controller?.stop?.(s.player);
         s.player?.clearWaypoints();
         if (s.player?.isActive) s.player.requestLogout = true;
         else {
@@ -235,12 +252,13 @@ export class PlayerbotRuntime {
     entered(player: Player) {
         if (!this.manages(player)) return;
         const s = this.players.get(player)!; s.enteredAt = this.now(); this.authSamples.add(this.now() - s.requestedAt); s.phase = 'IDLE'; s.leaseTick = this.world!.currentTick + 10;
-        s.controller = new Wander((name, extra) => {
+        const budget = () => { if (this.routesLeft <= 0) return false; this.routesLeft--; this.routeAfter = s.id; return true; };
+        s.controller = s.activity === 'woodcutting' ? new Woodcutting(player, this.activities.woodcutting, budget, () => { if (this.discoveriesLeft <= 0) return false; this.discoveriesLeft--; return true; }, (name, extra) => this.event(name, extra, s), seededRandom(s.id), this.world!.currentTick) : new Wander((name, extra) => {
             if (name === 'movement_attempt') { this.metrics.movementAttempts++; return; }
             if (name === 'destination_unreachable') { this.metrics.movementFailures++; if (this.metrics.movementFailures % 10 !== 1) return; }
             if (name === 'movement_completed') this.metrics.completedMoves++;
             if (!populationEnabled()) this.event(name, extra, s);
-        }, seededRandom(s.id), s.region ?? pilotRegion, () => { if (this.routesLeft <= 0) return false; this.routesLeft--; this.routeAfter = s.id; return true; }, this.world!.currentTick);
+        }, seededRandom(s.id), s.region ?? pilotRegion, budget, this.world!.currentTick);
         this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level }, s);
     }
 
@@ -306,7 +324,10 @@ export class PlayerbotRuntime {
             assert(player.vars[VarPlayerType.getId('tutorial')] === 1000, 'tutorial_incomplete');
             this.lastLocations.set(s.id, { x: player.x, z: player.z, level: player.level });
             s.region = populationEnabled() ? regionAt(player.x, player.z, player.level) : pilotRegion;
-            assert(s.region && inside(s.region, player.x, player.z, player.level), 'saved_location_outside_operating_regions');
+            const policy = this.activities.woodcutting;
+            const archetype = this.inventory.find(identity => identity.id === s.id)?.archetype;
+            if (populationEnabled() && this.activities.enabled && policy.enabled && permittedTravel(player) && (!policy.archetypes.length || policy.archetypes.includes(archetype ?? '')) && Array.from(this.sessions.values()).filter(other => other !== s && other.activity === 'woodcutting').length < policy.maxActive) s.activity = 'woodcutting';
+            assert(s.activity === 'woodcutting' || (s.region && inside(s.region, player.x, player.z, player.level)), 'saved_location_outside_operating_regions');
             if (populationEnabled()) {
                 const reason = this.locationRefusal(world, player, player, s);
                 if (reason) throw new Error(reason);
@@ -420,6 +441,7 @@ export class PlayerbotRuntime {
     }
     private finish(s: Session) {
         const player = s.player;
+        if (player && s.controller?.snapshot) { this.activityHistory.push({ id: s.id, ...s.controller.snapshot(player) as object }); if (this.activityHistory.length > 128) this.activityHistory.shift(); }
         if (player && !player.isActive) { this.world?.newPlayers.delete(player); player.cleanup(); }
         this.event('playerbot_stopped', {}, s); this.sessions.delete(s.id); this.tokens.delete(s.token); if (player) this.players.delete(player);
         if (player && !s.aborting) this.lastLocations.set(s.id, { x: player.x, z: player.z, level: player.level });
@@ -427,4 +449,6 @@ export class PlayerbotRuntime {
     }
 }
 
-export default new PlayerbotRuntime();
+const runtime = new PlayerbotRuntime();
+observeWith((player,name,aborted)=>runtime.nativeScript(player,name,aborted));
+export default runtime;

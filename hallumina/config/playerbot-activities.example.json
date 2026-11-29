@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "woodcutting": {
+    "enabled": false,
+    "maxActive": 1,
+    "bankWhenFull": true,
+    "preferHigherTrees": true,
+    "archetypes": []
+  },
+  "discoveryBudgetPerTick": 1
+}

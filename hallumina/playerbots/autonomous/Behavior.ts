@@ -4,8 +4,14 @@ import { findPath } from '#/engine/GameMap.js';
 
 import { inside, pilotRegion, type Region } from './Regions.js';
 
-export type BehaviorState = 'IDLE' | 'WANDERING';
-export interface BehaviorController { tick(player: Player, tick: number): void; state: BehaviorState; }
+export type BehaviorState = 'IDLE' | 'WANDERING' | 'FIND_RESOURCE' | 'TRAVEL_TO_RESOURCE' | 'WAIT_FOR_NATIVE_ACTION' | 'TRAVEL_TO_BANK' | 'DEPOSIT_ITEMS' | 'RETURN_TO_TRAINING' | 'ACTIVITY_WAITING';
+export interface BehaviorController {
+    tick(player: Player, tick: number): void; state: BehaviorState;
+    activity?: string;
+    snapshot?(player: Player): unknown;
+    stop?(player: Player): void;
+    nativeScript?(name: string,aborted: boolean): void;
+}
 export const inPilotArea = (x: number, z: number, level: number) => level === 0 && x >= 3218 && x <= 3226 && z >= 3218 && z <= 3226;
 
 export class Wander implements BehaviorController {
