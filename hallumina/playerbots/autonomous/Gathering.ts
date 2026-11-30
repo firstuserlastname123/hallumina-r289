@@ -10,7 +10,7 @@ import { acknowledgeWoodcuttingLevel, cancelAction } from './NativeActions.js';
 import { protectedItems } from './Resources.js';
 import { nativeAttacker, safeTile } from './Safety.js';
 import { distance, routePermitted, Travel, type Tile } from './Travel.js';
-import { joinPath, within, type Circuit } from './GatheringTravel.js';
+import { bankPath, joinPath, within, type Circuit } from './GatheringTravel.js';
 
 export type ResourceTarget={entity:Loc|Npc;key:string;type:number;x:number;z:number;level:number;uid?:number;requiredLevel:number};
 export type GatheringMethod={
@@ -117,7 +117,7 @@ export class Gathering implements BehaviorController {
         if(free===0||tool===undefined){
             if(!this.config.bankWhenFull||(free===0&&this.bankable(player)===0)){this.wait(player,tick,'INVENTORY_BLOCKED',true);return;}
             this.stop(player);this.target=undefined;this.metrics.bankTrips++;
-            this.route=joinPath(player,distance(player,this.method.circuit.path[0])>48 && !within(this.method.circuit.area,player)?this.method.circuit.entry:[...this.method.circuit.path].reverse());this.routePurpose='bank';this.state='TRAVEL_TO_BANK';return;
+            this.route=bankPath(player,this.method.circuit);this.routePurpose='bank';this.state='TRAVEL_TO_BANK';return;
         }
         if(!within(this.method.circuit.area,player)){
             const path=[...this.method.circuit.entry,...this.method.circuit.path.slice(1)];

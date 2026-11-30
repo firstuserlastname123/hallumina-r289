@@ -149,6 +149,7 @@ const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerb
 const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));
 const population = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr6.json', import.meta.url)));
 const skilling = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr7.json', import.meta.url)));
+const gathering = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr8-v1.json', import.meta.url)));
 const legacy = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-v1.json', import.meta.url)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const failedMarker = runtime => path.join(runtime, '.hallumina-playerbot-install-failed.json');
@@ -168,7 +169,7 @@ export function inspectPlayerbotOverlay(requested, { recovering = false } = {}) 
     return Object.entries(overlaySources).map(([relative, sources]) => {
         const file = path.join(runtime, 'engine', relative); assert(regular(file), `Missing staged source: ${relative}`);
         const text = fs.readFileSync(file, 'utf8');
-        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative] || digest(text) === population.engine[relative] || digest(text) === skilling.engine[relative], `Unexpected staged source: ${relative}`);
+        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative] || digest(text) === population.engine[relative] || digest(text) === skilling.engine[relative] || digest(text) === gathering.engine[relative], `Unexpected staged source: ${relative}`);
         return { file, ...sources, enabled: text === sources.patched, pristine: text === sources.original };
     });
 }
@@ -178,7 +179,7 @@ function supportPreflight(runtime) {
     const files = supportFiles.map(name => {
         const file = path.join(directory, name), present = regular(file);
         const bytes = present ? fs.readFileSync(file) : null, expected = supportSource(name);
-        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name] || digest(bytes) === population.support[name] || digest(bytes) === skilling.support[name], `Unexpected staged support module: ${name}`);
+        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name] || digest(bytes) === population.support[name] || digest(bytes) === skilling.support[name] || digest(bytes) === gathering.support[name], `Unexpected staged support module: ${name}`);
         return { file, bytes, expected };
     });
     return { directory, stat, files };

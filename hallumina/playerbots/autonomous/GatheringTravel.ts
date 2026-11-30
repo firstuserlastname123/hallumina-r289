@@ -23,3 +23,8 @@ export function joinPath(player:Tile,path:Tile[]) {
     const nearest=path.reduce((best,p,i)=>distance(player,p)<distance(player,path[best])?i:best,0);
     return path.slice(nearest);
 }
+export function bankPath(player:Tile,circuit:Circuit) {
+    const returning=joinPath(player,[...circuit.path].reverse());
+    const entering=joinPath(player,circuit.entry);
+    return distance(player,entering[0])<distance(player,returning[0])?entering:returning;
+}
