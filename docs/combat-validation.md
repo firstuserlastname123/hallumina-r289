@@ -155,3 +155,43 @@ independent baseline test processes were running concurrently.
 
 Private runtime files, credentials, raw saves and account-bearing logs remain
 external. Failed attempts are retained alongside successful results.
+
+## Native death and lost equipment
+
+PASS in a fresh authenticated disposable world on the phase 5 source. A test-only
+entry wielded the character's existing bronze dagger through the ordinary held
+operation, walked to a real jail guard and requested native Attack. The guard's
+ordinary damage killed the character. The production Combat damage observer and
+waiting logic handled lethal HP; native content performed the death, item loss
+and Lumbridge respawn. The equipped dagger disappeared from inventory/equipment/
+bank and exactly one corresponding native public ground dagger remained. No
+item was replaced. After respawn the controller stayed at NATIVE_DEATH with
+10 current HP, one death, acknowledged logout and zero unresolved SQL owners.
+[Anonymous evidence](evidence/combat/native-death.json). Restart persistence is
+checked separately; the test-only guard is not a production target.
+
+## Retained failures during final validation
+
+Two unchanged Woodcutting browser campaigns on phase 5 encountered an actual
+native giant spider on the inherited Lumbridge approach (type 59, observed at
+3204,3237). Both safely waited with NATIVE_THREAT and failed their required
+chopping animation assertion. They are not counted as successful regressions.
+The measured route correction moves the shared approach north, within the
+existing permitted bounds. An offline native collision survey verifies exact
+endpoints in both directions, the production per-tile route policy, and
+separation from all seven local spider spawn wander/hunt envelopes.
+[Collision evidence](evidence/combat/travel-collision.json) is not authenticated
+travel proof; the original gathering campaign is being rerun unchanged.
+
+A fresh cow endurance attempt legitimately consumed its carried shrimp, withdrew
+its own previously banked bread and consumed that bread, but retreated before
+finishing either cow and later encountered the old route's native threat. It
+remained online beyond 15 minutes and was explicitly interrupted and drained;
+its result remains FAIL because the required kills and loop did not occur.
+No food, progression, HP or saves were created or reset to satisfy the test.
+
+Two fresh browser-observer attempts failed before gameplay: one started before
+HTTP readiness; the other used a generated 24-character password rejected by the
+pinned world's 20-character limit. The fixture now waits for HTTP readiness and
+creates eligible 18-character passwords. The unused invalid account, save and
+credential descriptor were preserved; a new native observer account was created.

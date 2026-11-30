@@ -6,8 +6,8 @@ import {spawn} from 'node:child_process';
 import {root,verify} from './verify-upstreams.mjs';
 import {runtimeInfo,lock,assertStopped,requireBuild} from './runtime-lib.mjs';
 import {verifyPlayerbotOverlay} from '../hallumina/playerbot-overlay.mjs';
-const entries={native:'playerbot-native-combat-entry.mjs',supplies:'playerbot-combat-supplies-entry.mjs'};
-const entry=entries[process.argv[2]];assert(entry,'Usage: combat-fixture-start.mjs native|supplies');
+const entries={native:'playerbot-native-combat-entry.mjs',supplies:'playerbot-combat-supplies-entry.mjs',death:'playerbot-combat-death-entry.mjs'};
+const entry=entries[process.argv[2]];assert(entry,'Usage: combat-fixture-start.mjs native|supplies|death');
 verify();const info=runtimeInfo(),release=lock(info.runtime);
 try{
  assert.equal(JSON.parse(fs.readFileSync(path.join(info.runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
