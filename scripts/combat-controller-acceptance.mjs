@@ -35,7 +35,7 @@ try{
   const success=combat.length===(goal==='mixed'?3:1)&&combat.every(v=>{
    const m=v.activity.metrics;
    if(goal==='kill')return m.kills>=2&&m.nativeHitsObserved>0&&m.xpTenthsEarned.hitpoints>0;
-   if(goal==='loot')return m.kills>=1&&m.successfulPickups>=1&&m.bonesBuried>=1&&m.xpTenthsEarned.prayer>0;
+   if(goal==='loot')return m.kills>=1&&m.itemsCollected.bones>0&&m.itemsCollected.raw_chicken>0&&m.bonesBuried>=m.itemsCollected.bones&&v.activity.loot.bones===0&&m.xpTenthsEarned.prayer>0;
    if(goal==='food')return m.damageReceived>0&&m.foodConsumed>=1&&m.hitpointsHealed>0;
    if(goal==='loop')return m.completedCombatLoops>=1&&m.itemsDeposited>0&&m.foodWithdrawn>0;
    if(goal==='autosave')return s.tick>=1520&&m.kills>0&&m.completedCombatLoops>0;

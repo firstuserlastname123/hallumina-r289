@@ -1,6 +1,7 @@
 import type Player from '#/engine/entity/Player.js';
 import type Loc from '#/engine/entity/Loc.js';
 import type Npc from '#/engine/entity/Npc.js';
+import type Obj from '#/engine/entity/Obj.js';
 import World from '#/engine/World.js';
 import * as rsbuf from '#/network/rsbuf/index.js';
 import { findPathToEntity } from '#/engine/GameMap.js';
@@ -16,6 +17,13 @@ import InvButton from '#/network/game/client/model/InvButton.js';
 import ResumePauseButtonHandler from '#/network/game/client/handler/ResumePauseButtonHandler.js';
 import ResumePauseButton from '#/network/game/client/model/ResumePauseButton.js';
 import ScriptState from '#/engine/script/ScriptState.js';
+import {findPath} from '#/engine/GameMap.js';
+import OpObjHandler from '#/network/game/client/handler/OpObjHandler.js';
+import OpObj from '#/network/game/client/model/OpObj.js';
+import OpHeldHandler from '#/network/game/client/handler/OpHeldHandler.js';
+import OpHeld from '#/network/game/client/model/OpHeld.js';
+import {CoordGrid} from '#/engine/CoordGrid.js';
+import {routePermitted,type TravelPolicy} from './Travel.js';
 
 // Invoke decoded gameplay requests, never encode/inject packets or call labels.
 // Callers hold the shared route budget. With clientRoutefinder enabled, normal
@@ -56,6 +64,23 @@ export function bankVisible(player: Player): boolean {
     const main = Component.getByName('bank_main:inv');
     const side = Component.getByName('bank_side:inv');
     return Boolean(main && side && player.isComponentVisible(main) && player.isComponentVisible(side));
+}
+const objects=new OpObjHandler(),held=new OpHeldHandler();
+export function groundAction(player:Player,obj:Obj,permitted:TravelPolicy):boolean {
+    if(!player.isActive||World.getPlayer(player.slot)!==player||player.loggingOut||!player.canAccess()||player.activeScript||player.protect||obj.level!==player.level||!obj.isValid(player.hash64)||World.getObj(obj.x,obj.z,obj.level,obj.type,player.hash64)!==obj||Math.max(Math.abs(player.x-obj.x),Math.abs(player.z-obj.z))>15)return false;
+    const route=findPath(player.level,player.x,player.z,obj.x,obj.z);
+    const end=route.length?CoordGrid.unpackCoord(route[route.length-1]):player;
+    // This initial policy takes floor drops only. Refuse nearest-tile fallback,
+    // even if a different native table-pickup action could reach an adjacent tile.
+    if(end.x!==obj.x||end.z!==obj.z||!routePermitted(player,route,false,permitted))return false;
+    player.originX=player.x;player.originZ=player.z;
+    if(!objects.handle(new OpObj(3,obj.x,obj.z,obj.type),player))return false;
+    player.run=0;player.queueWaypoints(route);return true;
+}
+export function heldAction(player:Player,slot:number,obj:number,op=1):boolean {
+    if(!player.isActive||World.getPlayer(player.slot)!==player||player.loggingOut||player.delayed||player.protect||player.activeScript||!Number.isInteger(op)||op<1||op>5||!Number.isInteger(slot))return false;
+    const component=Component.getId('inventory:inv');
+    return component>=0&&held.handle(new OpHeld(op,obj,slot,component),player);
 }
 export function cancelAction(player: Player) {
     // Normal movement cancellation closes interfaces and clears interaction.

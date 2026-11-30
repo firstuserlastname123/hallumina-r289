@@ -10,6 +10,9 @@ import {foodCount,health} from './CombatSupplies.js';
 import {joinPath,within} from './GatheringTravel.js';
 import {Travel,type Tile} from './Travel.js';
 import {nativeAttacker,safeTile} from './Safety.js';
+import {Looting,lootIds} from './Looting.js';
+import InvType from '#/cache/config/InvType.js';
+import ObjType from '#/cache/config/ObjType.js';
 
 export type CombatPolicy=ActivityConfig['combat'];
 const skills={attack:0,defence:1,strength:2,hitpoints:3,prayer:5};
@@ -30,15 +33,16 @@ export class Combat implements BehaviorController {
     private levels:number[];
     private scripts=new Set<string>();
     private dead=false;
-    metrics={attacksInitiated:0,nativeHitsObserved:0,damageDealt:0,damageReceived:0,kills:0,xpTenthsEarned:{} as Record<string,number>,levelsGained:{} as Record<string,number>,interruptions:0,failedInteractions:0,retreats:0,deaths:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0};
+    private loot?:Looting;
+    metrics={attacksInitiated:0,nativeHitsObserved:0,damageDealt:0,damageReceived:0,kills:0,xpTenthsEarned:{} as Record<string,number>,levelsGained:{} as Record<string,number>,interruptions:0,failedInteractions:0,retreats:0,deaths:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,dropsObserved:0,pickupAttempts:0,successfulPickups:0,itemsCollected:{} as Record<string,number>,lootDisappeared:0,bonesBuried:0};
     constructor(p:Player,private policy:CombatPolicy,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void,random:()=>number,tick:number){
         this.circuit=combatCircuit(policy.targets);this.xp=[...p.stats];this.levels=[...p.baseLevels];this.next=tick+1+Math.floor(random()*12);this.travel=new Travel(budget,this.circuit.permitted);
     }
-    snapshot(p:Player){return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,trainingRegion:this.circuit.id,target:this.target?{uid:this.target.uid,type:NpcType.get(this.target.type).debugname,hp:this.target.entity.levels[3]}:null,hitpoints:health(p),food:foodCount(p),combatLevel:p.getCombatLevel(),xpTenths:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.stats[i]])),levels:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.baseLevels[i]])),metrics:this.metrics};}
-    nativeScript(name:string,aborted:boolean){if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}if((name.includes('npc2')||name.includes('combat')||name.includes('retaliate')||aborted)&&this.scripts.size<64&&!this.scripts.has(name)){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}}
+    snapshot(p:Player){return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,trainingRegion:this.circuit.id,target:this.target?{uid:this.target.uid,type:NpcType.get(this.target.type).debugname,hp:this.target.entity.levels[3]}:null,hitpoints:health(p),food:foodCount(p),freeSlots:p.invFreeSpace(InvType.INV),loot:Object.fromEntries(lootIds().map(id=>[ObjType.get(id).debugname,p.invTotal(InvType.INV,id)])),combatLevel:p.getCombatLevel(),xpTenths:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.stats[i]])),levels:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.baseLevels[i]])),metrics:this.metrics};}
+    nativeScript(name:string,aborted:boolean){if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}if((name.includes('npc2')||name.includes('combat')||name.includes('retaliate')||name.includes('opobj')||name.includes('opheld')||name.includes('bury')||aborted)&&this.scripts.size<64&&!this.scripts.has(name)){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}}
     nativeDamage(p:Player,damage:number){this.metrics.damageReceived+=damage;if(p.levels[3]===0&&!this.dead){this.dead=true;this.metrics.deaths++;}}
     stop(p:Player){cancelAction(p);this.travel.cancel();}
-    resume(tick:number,p?:Player){this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;if(p)this.stop(p);}
+    resume(tick:number,p?:Player){this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;this.loot=undefined;if(p)this.stop(p);}
     tick(p:Player,tick:number){const at=performance.now();try{this.update(p,tick);}finally{const cost=performance.now()-at;this.metrics.controllerMs+=cost;this.metrics.maxControllerMs=Math.max(this.metrics.maxControllerMs,cost);}}
     private wait(p:Player,reason:string){if(this.reason!==reason||this.state!=='ACTIVITY_WAITING'){this.stop(p);this.event('combat_waiting',{reason});}this.reason=reason;this.state='ACTIVITY_WAITING';}
     private retry(p:Player,tick:number,reason:string){if(this.target)this.cooldown.set(this.target.uid,tick+30);this.stop(p);this.target=undefined;this.attempts=0;this.metrics.failedInteractions++;this.failures++;this.next=tick+Math.min(60,5*this.failures);this.state='SELECT_MONSTER';this.reason=reason;if(this.failures>=8)this.wait(p,reason);}
@@ -61,7 +65,13 @@ export class Combat implements BehaviorController {
             if(delta>0){this.metrics.nativeHitsObserved++;this.metrics.damageDealt+=delta;this.target.lastProgress=tick;this.failures=0;this.event('native_combat_damage',{uid:this.target.uid,damage:delta,hp:n.levels[3]});}
             this.target.heroPoints=damage;
             if(n.levels[3]===0){
-                if(!n.isActive){if(World.getNpc(n.nid)===n&&n.uid===this.target.uid&&damage>0&&n.heroPoints.findHero()===p.hash64){this.metrics.kills++;this.event('native_kill',{uid:this.target.uid,type:NpcType.get(n.type).debugname,x:n.x,z:n.z});}this.stop(p);this.target=undefined;this.state='SELECT_MONSTER';this.next=tick+3;return;}
+                if(!n.isActive){
+                    if(World.getNpc(n.nid)===n&&n.uid===this.target.uid&&damage>0&&n.heroPoints.findHero()===p.hash64){
+                        this.metrics.kills++;this.event('native_kill',{uid:this.target.uid,type:NpcType.get(n.type).debugname,x:n.x,z:n.z});
+                        if(this.policy.lootEnabled)this.loot=new Looting({x:n.x,z:n.z,level:n.level},tick,this.policy.publicLoot,this.policy.buryBones,this.circuit.permitted,this.budget,this.discover,this.metrics,this.event);
+                    }
+                    this.stop(p);this.target=undefined;this.state=this.loot?'FIND_LOOT':'SELECT_MONSTER';this.next=tick+2;return;
+                }
                 this.state='FIGHTING';return;
             }
             if(!liveMonster(p,this.target,this.circuit)||npcVar(n,'npc_lastcombat')+8>tick&&!ownedBy(p,n)){this.retry(p,tick,'TARGET_INTERRUPTED');return;}
@@ -71,6 +81,7 @@ export class Combat implements BehaviorController {
         if(acknowledgeWoodcuttingLevel(p)){this.next=tick+2;return;}
         if(p.protect||p.activeScript)return;
         if(this.state==='ACTIVITY_WAITING')return;
+        if(this.loot){const result=this.loot.tick(p,tick);this.state=this.loot.state;if(result==='complete'){this.loot=undefined;this.state='SELECT_MONSTER';this.next=tick+2;}else if(result!=='working')this.wait(p,result);return;}
         if(this.route){
             if(nearCombatGate(p,this.circuit)&&this.discover()&&this.budget()&&openPenGate(p,this.circuit)){this.travel.cancel();this.next=tick+3;return;}
             const result=this.travel.tick(p,tick,this.route[0]);

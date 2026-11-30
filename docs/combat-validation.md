@@ -76,9 +76,27 @@ read the old module. Sequential rerun against the completed installation passed.
 One startup also collided with the previous disposable login listener; a clean
 restart passed. These are retained failures, not gameplay passes.
 
-## Remaining acceptance (after phase 2)
+## Phase 3 native loot and Prayer
 
-Loot, Prayer, health/food, retreat/death, banking/restocking,
+PASS: a subsequent genuine kill produced real private bones/raw chicken. The
+normal `[opobj3,_]` handler picked up both; `[opheld1,_bones]` consumed the bone
+after its native delay and awarded 4.5 Prayer XP. No bones remained in inventory.
+The account retained its earlier progression and completed acknowledged logout,
+with zero failed saves/unresolved sessions. [Anonymous evidence](evidence/combat/native-loot-prayer.json).
+The staged typecheck, focused config/overlay suite and native synthetic privacy/
+expiry/public-opt-in fixtures pass. Only privately owned drops near an attributed
+kill are eligible by default; public visibility alone does not authorize pickup.
+
+The first Bury attempt used the wrong sidebar component name and stopped after
+three rejected attempts, retaining the picked-up bone. The adapter now uses the
+pinned operable `inventory:inv` component. The successful acceptance checks actual
+bone pickup, bone removal, Prayer XP and raw chicken acquisition. Native creation
+time is read from lastLifecycleTick; lastChange alone describes stack changes,
+not initial drop creation. No direct inventory transfer or XP award was added.
+
+## Remaining acceptance (after phase 3)
+
+Health/food, retreat/death, banking/restocking,
 mixed population, restart and ordinary autosave endurance remain pending.
 Engine typecheck and lint pass (13 pre-existing lint warnings); rs2b0t typecheck
 passes. Gameplay performance was not measured in the native gate because
