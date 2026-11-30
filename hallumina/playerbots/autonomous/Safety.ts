@@ -21,7 +21,7 @@ function staticHazards() {
         // Conservative spawn envelopes protect the open Draynor activity area.
         // Lumbridge's walls/river make these envelopes overestimate reachable
         // threats; its fixed approach is validated with actual native NPC AI.
-        if(npc.startX+radius<3076 || npc.startX>3155 || npc.startZ+radius<3210 || npc.startZ-radius>3296)continue;
+        if(npc.startX+radius<2960 || npc.startX>3155 || npc.startZ+radius<3210 || npc.startZ-radius>3296)continue;
         hazards.push({x:npc.startX,z:npc.startZ,level:npc.startLevel,radius,ignoreAbove:hunt.checkNotTooStrong===HuntCheckNotTooStrong.OUTSIDE_WILDERNESS ? type.vislevel*2 : Infinity});
     }
     return hazards;

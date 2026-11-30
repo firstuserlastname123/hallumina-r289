@@ -39,9 +39,16 @@ export function usableAxe(player: Player): number | undefined {
     return axes().find(id => hand === id || player.invTotal(InvType.INV,id)>0);
 }
 export const resourceCount = (player: Player) => resourceIds().reduce((sum,id)=>sum+player.invTotal(InvType.INV,id),0);
-export function protectedItems(player: Player) {
-    const resources=new Set(resourceIds());
-    return JSON.stringify([InvType.INV,InvType.WORN].map(inv=>[inv,[...(player.getInventory(inv)?.items??[])].filter(item=>item && !resources.has(item.id)).map(item=>[item!.id,item!.count]).sort((a,b)=>a[0]-b[0])]));
+export function protectedItems(player: Player,ids: number[]=resourceIds(),retain: ReadonlyMap<number,number>=new Map()) {
+    const resources=new Set(ids);
+    return JSON.stringify([InvType.INV,InvType.WORN].map(inv=>{
+        const totals=new Map<number,number>();
+        for (const item of player.getInventory(inv)?.items??[]) if(item) totals.set(item.id,(totals.get(item.id)??0)+item.count);
+        return [inv,[...totals].flatMap(([id,total])=>{
+        // Worn equipment is always protected, even if its ID is depositable.
+            const count=inv===InvType.INV && resources.has(id) ? Math.min(total,retain.get(id)??0) : total;
+            return count ? [[id,count]] : [];
+        }).sort((a,b)=>a[0]-b[0])]; }));
 }
 export const treeKey = (loc: Loc) => `${loc.level}:${loc.x}:${loc.z}:${loc.type}`;
 export function nearbyLocations(minX: number, maxX: number, minZ: number, maxZ: number): Loc[] {

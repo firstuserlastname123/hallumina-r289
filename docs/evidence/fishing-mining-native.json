@@ -1,0 +1,331 @@
+{
+  "type": "native-milestones-and-regressions",
+  "nativeMilestones": [
+    {
+      "skill": "fishing",
+      "activePopulation": 1,
+      "scriptEntries": [
+        "[opnpc1,_saltfish]",
+        "[opnpc4,_saltfish]"
+      ],
+      "animation": 621,
+      "animationObserved": true,
+      "nativeItems": 1,
+      "xpTenthsEarned": 100,
+      "acknowledgedLogout": true,
+      "worldStartToShutdownMs": 61000,
+      "requestCounts": "not separately instrumented in the one-action milestone"
+    },
+    {
+      "skill": "mining",
+      "activePopulation": 1,
+      "scriptEntries": [
+        "[oploc1,_mining_rock_normal]",
+        "[oploc3,_mining_rock_normal]",
+        "[label,get_ore_normal]"
+      ],
+      "animation": 625,
+      "animationObserved": true,
+      "nativeItems": 1,
+      "xpTenthsEarned": 175,
+      "acknowledgedLogout": true,
+      "worldStartToShutdownMs": 139000,
+      "requestCounts": "not separately instrumented in the one-action milestone"
+    }
+  ],
+  "capturedTransport": {
+    "fishing": {
+      "type": "captured-transport-native-gathering-loop",
+      "simulatedTicks": 720,
+      "result": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "draynor-small-net",
+        "target": {
+          "key": "npc:21434566:3086:3228",
+          "type": 327,
+          "x": 3086,
+          "z": 3228
+        },
+        "xpTenths": 1100,
+        "level": 2,
+        "hitpoints": 10,
+        "freeSlots": 9,
+        "tool": 303,
+        "resources": {
+          "raw_shrimp": 1,
+          "raw_anchovies": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 10,
+          "raw_anchovies": 0
+        },
+        "metrics": {
+          "targetsSelected": 2,
+          "successfulInteractions": 2,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_shrimp": 11
+          },
+          "itemsDeposited": 10,
+          "xpTenthsEarned": 1100,
+          "levelsGained": 1,
+          "bankTrips": 1,
+          "completedBankTrips": 1,
+          "successfulDeposits": 1,
+          "interruptions": 2,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 328.92282799989516,
+          "maxControllerMs": 114.23186600000008,
+          "stateTicks": {
+            "FIND_RESOURCE": 11,
+            "TRAVEL_TO_RESOURCE": 275,
+            "ACTIVITY_WAITING": 21,
+            "WAIT_FOR_NATIVE_ACTION": 286,
+            "TRAVEL_TO_BANK": 68,
+            "DEPOSIT_ITEMS": 2,
+            "RETURN_TO_TRAINING": 58
+          }
+        }
+      }
+    },
+    "mining": {
+      "type": "captured-transport-native-gathering-loop",
+      "simulatedTicks": 881,
+      "result": {
+        "activity": "mining",
+        "state": "FIND_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "rimmington-draynor",
+        "target": null,
+        "xpTenths": 1925,
+        "level": 3,
+        "hitpoints": 10,
+        "freeSlots": 9,
+        "tool": 1265,
+        "resources": {
+          "clay": 0,
+          "copper_ore": 1,
+          "tin_ore": 0,
+          "iron_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "bankResources": {
+          "clay": 0,
+          "copper_ore": 10,
+          "tin_ore": 0,
+          "iron_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "metrics": {
+          "targetsSelected": 11,
+          "successfulInteractions": 11,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "copper_ore": 11
+          },
+          "itemsDeposited": 10,
+          "xpTenthsEarned": 1925,
+          "levelsGained": 2,
+          "bankTrips": 1,
+          "completedBankTrips": 1,
+          "successfulDeposits": 1,
+          "interruptions": 12,
+          "relocations": 0,
+          "depletions": 11,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 183.2116469999728,
+          "maxControllerMs": 29.824603000000934,
+          "stateTicks": {
+            "FIND_RESOURCE": 32,
+            "TRAVEL_TO_RESOURCE": 372,
+            "WAIT_FOR_NATIVE_ACTION": 160,
+            "TRAVEL_TO_BANK": 160,
+            "DEPOSIT_ITEMS": 2,
+            "RETURN_TO_TRAINING": 155,
+            "ACTIVITY_WAITING": 1
+          }
+        }
+      }
+    }
+  },
+  "legacy": {
+    "tutorial": {
+      "result": "PASS",
+      "durationMs": 311278,
+      "phases": [
+        {
+          "name": "fresh pinned runtime, native schema and original clients",
+          "result": "PASS",
+          "durationMs": 37768
+        },
+        {
+          "name": "A: production Yes, starter supplies, ordinary rights and movement",
+          "result": "PASS",
+          "durationMs": 24804
+        },
+        {
+          "name": "B: production No, unchanged welcome dialogue and native door progression",
+          "result": "PASS",
+          "durationMs": 29520
+        },
+        {
+          "name": "C: completed account progression fixture and stale-choice interpreter guards",
+          "result": "PASS",
+          "durationMs": 52828
+        },
+        {
+          "name": "stopped existing-world disable/enable/repeat, full backups and exact write scope",
+          "result": "PASS",
+          "durationMs": 66757
+        },
+        {
+          "name": "full restart: accepted, declined and progressed accounts retain state",
+          "result": "PASS",
+          "durationMs": 96208
+        },
+        {
+          "name": "full backup restore into a new stopped directory",
+          "result": "PASS",
+          "durationMs": 3262
+        }
+      ]
+    },
+    "woodcutting": {
+      "result": "PASS",
+      "durationMs": 738660,
+      "phases": [
+        {
+          "name": "fresh native characters, authenticated configuration and compiled staged engine",
+          "result": "PASS",
+          "durationMs": 127545
+        },
+        {
+          "name": "skilling disabled by default",
+          "result": "PASS",
+          "durationMs": 19607
+        },
+        {
+          "name": "authenticated single woodcutter, native animation, full inventory, deposit and return",
+          "result": "PASS",
+          "durationMs": 380143
+        },
+        {
+          "name": "restart restores native progression and resumes training",
+          "result": "PASS",
+          "durationMs": 33373
+        },
+        {
+          "name": "25 authenticated players with five woodcutters, shared resources and acknowledged shutdown",
+          "result": "PASS",
+          "durationMs": 177925
+        }
+      ]
+    },
+    "population": {
+      "result": "PASS",
+      "durationMs": 943330,
+      "phases": [
+        {
+          "name": "fresh authenticated runtime, 100 existing generated identities, native build and browser assets",
+          "result": "PASS",
+          "durationMs": 187815
+        },
+        {
+          "name": "normal startup default-off and opt-in startup has zero admissions",
+          "result": "PASS",
+          "durationMs": 25069
+        },
+        {
+          "name": "actual native population 1 for 35s, then acknowledged drain",
+          "result": "PASS",
+          "durationMs": 37149
+        },
+        {
+          "name": "actual native population 5 for 40s, then acknowledged drain",
+          "result": "PASS",
+          "durationMs": 45051
+        },
+        {
+          "name": "actual native population 10 for 45s, then acknowledged drain",
+          "result": "PASS",
+          "durationMs": 53916
+        },
+        {
+          "name": "actual native population 25 for 60s, then acknowledged drain",
+          "result": "PASS",
+          "durationMs": 80622
+        },
+        {
+          "name": "actual native population 50 for 60s, then acknowledged drain",
+          "result": "PASS",
+          "durationMs": 110574
+        },
+        {
+          "name": "actual native population 100 for 90s, then acknowledged drain",
+          "result": "PASS",
+          "durationMs": 165645
+        },
+        {
+          "name": "five autonomous sessions with two ordinary human browser observers and native movement",
+          "result": "PASS",
+          "durationMs": 28783
+        },
+        {
+          "name": "50 to 20 reduction and native scheduled shutdown with acknowledged mass saves",
+          "result": "PASS",
+          "durationMs": 91276
+        },
+        {
+          "name": "native original client, rs2b0t and MultiBox regression with multiple autonomous sessions",
+          "result": "PASS",
+          "durationMs": 117424
+        }
+      ]
+    },
+    "ownershipReview": {
+      "result": "PASS",
+      "durationMs": 52619,
+      "phases": [
+        {
+          "name": "fresh authenticated world and existing saved identities",
+          "result": "PASS",
+          "durationMs": 23217
+        },
+        {
+          "name": "staged strict typecheck",
+          "result": "PASS",
+          "durationMs": 4714
+        },
+        {
+          "name": "token cancellation and real SQLite ownership/save fault boundaries",
+          "result": "PASS",
+          "durationMs": 3203
+        },
+        {
+          "name": "real world/login-service WebSocket withholding, disconnection and recovery",
+          "result": "PASS",
+          "durationMs": 19035
+        },
+        {
+          "name": "authenticated stopped-world overlay install/rollback fault recovery",
+          "result": "PASS",
+          "durationMs": 2195
+        }
+      ]
+    }
+  }
+}

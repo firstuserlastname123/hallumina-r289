@@ -102,7 +102,7 @@ test('failed automatic rollback is explicit, blocks startup verification and can
         assert(inspectPlayerbotOverlay(runtime).every(file => file.pristine));
     } finally { fs.rmSync(runtime, { recursive: true }); }
 });
-for (const [revision, manifestFile] of [['04ab94d', 'playerbot-overlay-v1.json'], ['4826e1d', 'playerbot-overlay-pr5.json'], ['c5a587d','playerbot-overlay-pr6.json']]) {
+for (const [revision, manifestFile] of [['04ab94d', 'playerbot-overlay-v1.json'], ['4826e1d', 'playerbot-overlay-pr5.json'], ['c5a587d','playerbot-overlay-pr6.json'], ['b9858b3','playerbot-overlay-pr7.json']]) {
 test(`recognized released ${revision} installation upgrades safely; unknown edits remain refused`, () => {
     const runtime = fixture();
     const legacy = JSON.parse(fs.readFileSync(path.join(root, 'hallumina', manifestFile)));

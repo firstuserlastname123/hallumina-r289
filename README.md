@@ -1,5 +1,10 @@
 # Hallumina r289
 
+The [mixed gathering activities](docs/fishing-mining.md) add default-off native
+Fishing and Mining alongside Woodcutting, with shared budgets, protected native
+banking and independent progression. See the [design](docs/fishing-mining-design.md)
+and [measured validation](docs/fishing-mining-validation.md).
+
 The [native Woodcutting activity](docs/woodcutting.md) adds explicitly opted-in
 tree discovery, native chopping/XP, log banking and persistent progression on a
 limited Lumbridge–Draynor circuit. See its [source analysis](docs/woodcutting-design.md)

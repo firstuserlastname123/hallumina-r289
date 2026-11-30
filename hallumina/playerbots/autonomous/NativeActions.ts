@@ -1,5 +1,11 @@
 import type Player from '#/engine/entity/Player.js';
 import type Loc from '#/engine/entity/Loc.js';
+import type Npc from '#/engine/entity/Npc.js';
+import World from '#/engine/World.js';
+import * as rsbuf from '#/network/rsbuf/index.js';
+import { findPathToEntity } from '#/engine/GameMap.js';
+import OpNpcHandler from '#/network/game/client/handler/OpNpcHandler.js';
+import OpNpc from '#/network/game/client/model/OpNpc.js';
 import Component from '#/cache/config/Component.js';
 import LocType from '#/cache/config/LocType.js';
 import { findPathToLoc } from '#/engine/GameMap.js';
@@ -17,6 +23,18 @@ import ScriptState from '#/engine/script/ScriptState.js';
 // for that route, then let Player.processInteraction validate range and dispatch.
 const locations = new OpLocHandler();
 const inventory = new InvButtonHandler();
+const npcs = new OpNpcHandler();
+export function npcAction(player: Player, npc: Npc, op: number): boolean {
+    if (!player.isActive || World.getPlayer(player.slot)!==player || player.loggingOut || !player.canAccess() || player.activeScript || !Number.isInteger(op) || op < 1 || op > 5 || World.getNpc(npc.nid) !== npc || !npc.isActive || npc.level !== player.level || Math.max(Math.abs(player.x-npc.x),Math.abs(player.z-npc.z))>15) return false;
+    // Populate the ordinary observer list with the same native scene calculation
+    // used by NetworkPlayer.updateNpcs. No packet is sent or injected. World has
+    // computed current rsbuf positions at the end of the preceding world turn.
+    rsbuf.npcInfo(0, player.slot, 0, 0, false);
+    if (!npcs.handle(new OpNpc(op, npc.nid), player)) return false;
+    player.run = 0;
+    player.queueWaypoints(findPathToEntity(player.level, player.x, player.z, npc.x, npc.z, player.width, npc.width, npc.length));
+    return true;
+}
 export function locationAction(player: Player, loc: Loc, op: number): boolean {
     if (!player.isActive || player.loggingOut || !player.canAccess() || player.activeScript || op < 1 || op > 5) return false;
     // NetworkPlayer updates this scene origin in updateMap(); a headless Player

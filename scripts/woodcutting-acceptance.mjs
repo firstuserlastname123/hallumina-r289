@@ -140,7 +140,13 @@ async function drain() {
 }
 try {
     await phase('fresh native characters, authenticated configuration and compiled staged engine',async()=>{
-        command('scripts/runtime.mjs',['prepare']);command('scripts/runtime.mjs',['build']);command('scripts/accounts.mjs',['init','--offline-sql']);info=runtimeInfo();
+        command('scripts/runtime.mjs',['prepare']);
+        // Isolate concurrent disposable regression campaigns; gameplay assertions
+        // and the generated runtime's native authentication remain unchanged.
+        const offset=Number(process.env.HALLUMINA_ACCEPTANCE_PORT_OFFSET??0);
+        assert(Number.isSafeInteger(offset) && offset>=0 && offset<=18000,'invalid_acceptance_port_offset');
+        if(offset){const file=path.join(runtime,'engine/data/config/world.json'),config=JSON.parse(fs.readFileSync(file));config.web.port+=offset;config.web.managementPort+=offset;config.node.port+=offset;config.login.port+=offset;fs.writeFileSync(file,JSON.stringify(config),{mode:0o600});}
+        command('scripts/runtime.mjs',['build']);command('scripts/accounts.mjs',['init','--offline-sql']);info=runtimeInfo();
         fs.writeFileSync(path.join(runtime,'playerbot-acceptance-marker.json'),JSON.stringify({purpose:'fresh-playerbot-acceptance'}),{flag:'wx',mode:0o600});
         command('scripts/playerbots.mjs',['create','--batch','woodcutting-acceptance','--count','25','--seed','pr7-woodcutting']);
         const settings={activationBatchSize:10,activationIntervalSeconds:3,maxConcurrentActivations:2,localDensityLimit:15,drainBatchSize:5,drainIntervalSeconds:.5,maxPendingDeactivations:10,retryCooldownSeconds:1};
