@@ -7,5 +7,18 @@
     "preferHigherTrees": true,
     "archetypes": []
   },
-  "discoveryBudgetPerTick": 1
+  "discoveryBudgetPerTick": 1,
+  "fishing": {
+    "enabled": false,
+    "maxActive": 1,
+    "bankWhenFull": true,
+    "archetypes": []
+  },
+  "mining": {
+    "enabled": false,
+    "maxActive": 1,
+    "bankWhenFull": true,
+    "preferHigherRocks": true,
+    "archetypes": []
+  }
 }

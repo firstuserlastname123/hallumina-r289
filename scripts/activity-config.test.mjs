@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import test from 'node:test';
+import {root} from './verify-upstreams.mjs';
+
+test('multi-skill opt-in rejects invalid policy and preserves independent defaults',()=>{
+ const source=`
+ import assert from 'node:assert/strict';
+ import {validateActivities} from ${JSON.stringify(root+'/hallumina/playerbots/autonomous/ActivityConfig.ts')};
+ const off=validateActivities({});
+ assert.equal(off.enabled,false);
+ for(const skill of ['woodcutting','fishing','mining'])assert.equal(off[skill].enabled,false);
+ const mixed=validateActivities({enabled:true,fishing:{enabled:true,maxActive:3},mining:{enabled:true,maxActive:2}});
+ assert.equal(mixed.woodcutting.enabled,false);assert.equal(mixed.fishing.maxActive,3);assert.equal(mixed.mining.maxActive,2);
+ for(const value of [{fishing:{maxActive:-1}},{mining:{maxActive:101}},{fishing:{maxActive:1.5}},{mining:{preferHigherRocks:1}},{fishing:{buyTools:true}},{mining:{archetypes:['bad name']}},{discoveryBudgetPerTick:0},{enabled:'yes'},{fishing:[]}])assert.throws(()=>validateActivities(value));
+ assert.equal(validateActivities({woodcutting:{enabled:true}}).fishing.enabled,false);
+ `;
+ const result=spawnSync(process.execPath,['--import',root+'/engine/node_modules/tsx/dist/loader.mjs','--input-type=module','-e',source],{encoding:'utf8'});
+ assert.equal(result.status,0,result.stderr);
+});

@@ -1,0 +1,33 @@
+{
+  "result": "FAIL",
+  "started": "2026-11-30T17:33:19.462Z",
+  "sourceRevision": "c4f1337",
+  "durationMs": 82229,
+  "phases": [
+    {
+      "name": "stopped progressed characters and exact native source",
+      "result": "PASS",
+      "durationMs": 9294
+    },
+    {
+      "name": "corrected-source mixed 25 with new XP for all nine skillers",
+      "result": "FAIL",
+      "error": "same-identity woodcutting admission timed out"
+    }
+  ],
+  "error": "same-identity woodcutting admission timed out",
+  "type": "additional-current-source-mixed-confirmation",
+  "activePopulationReached": 4,
+  "requestedPopulation": 25,
+  "reason": "A previously observed woodcutter was saved outside operating regions at the native members random-event failure destination near Sanfew, Taverley.",
+  "preservedLocation": {
+    "x": 2898,
+    "z": 3423,
+    "level": 1
+  },
+  "nativeContentDestination": "macro_event_fail_teleports_members:14",
+  "acknowledgedLogouts": 4,
+  "unsupportedAdmissionsRefused": 1,
+  "itemsOrCoordinatesRewritten": false,
+  "earlierAcceptedMixed25Superseded": false
+}

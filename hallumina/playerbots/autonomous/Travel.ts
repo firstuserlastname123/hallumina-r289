@@ -18,7 +18,8 @@ export const approach: Tile[] = [
 export const inTraining = (p: Tile) => p.level===0 && p.x>=training.minX && p.x<=training.maxX && p.z>=training.minZ && p.z<=training.maxZ;
 export const permittedTravel = (p: Tile) => inTraining(p) || (p.level===0 && p.x>=3110 && p.x<=3250 && p.z>=3210 && p.z<=3276);
 export const distance = (a: {x:number;z:number},b: {x:number;z:number}) => Math.max(Math.abs(a.x-b.x),Math.abs(a.z-b.z));
-export function routePermitted(player: Player, route: ArrayLike<number>,escaping=false) {
+export type TravelPolicy = (tile: Tile) => boolean;
+export function routePermitted(player: Player, route: ArrayLike<number>,escaping=false,permitted: TravelPolicy=permittedTravel) {
     let previous: Tile = player;
     for (const packed of Array.from(route)) {
         const next=CoordGrid.unpackCoord(packed);
@@ -28,7 +29,7 @@ export function routePermitted(player: Player, route: ArrayLike<number>,escaping
             const prior={x,z,level:next.level};
             x+=Math.sign(next.x-x); z+=Math.sign(next.z-z);
             const tile={x,z,level:next.level};
-            if (!permittedTravel(tile) || !(escaping ? safeEscapeTile(prior,tile,player) : safeTile(tile,player))) return false;
+            if (!permitted(tile) || !(escaping ? safeEscapeTile(prior,tile,player) : safeTile(tile,player))) return false;
         }
         previous=next;
     }
@@ -37,9 +38,9 @@ export function routePermitted(player: Player, route: ArrayLike<number>,escaping
 export class Travel {
     private target?: Tile;
     private deadline=0;
-    constructor(private budget: ()=>boolean) {}
+    constructor(private budget: ()=>boolean,private permitted: TravelPolicy=permittedTravel) {}
     tick(player: Player,tick: number,target: Tile,escaping=false): 'arrived'|'waiting'|'failed' {
-        if (!permittedTravel(player) || !permittedTravel(target)) return 'failed';
+        if (!this.permitted(player) || !this.permitted(target)) return 'failed';
         if (distance(player,target)===0) { this.target=undefined; return 'arrived'; }
         if (this.target) {
             if (tick>=this.deadline || !player.hasWaypoints()) { this.target=undefined; player.clearWaypoints(); return 'failed'; }
@@ -48,7 +49,7 @@ export class Travel {
         if (!player.canAccess() || player.activeScript || !this.budget()) return 'waiting';
         const route=findPath(player.level,player.x,player.z,target.x,target.z);
         const end=route.length ? CoordGrid.unpackCoord(route[route.length-1]) : null;
-        if (!end || end.x!==target.x || end.z!==target.z || !safeTile(target,player) || !routePermitted(player,route,escaping)) return 'failed';
+        if (!end || end.x!==target.x || end.z!==target.z || !safeTile(target,player) || !routePermitted(player,route,escaping,this.permitted)) return 'failed';
         player.clearPendingAction(); player.run=0; player.queueWaypoints(route);
         this.target=target; this.deadline=tick+100;
         return 'waiting';

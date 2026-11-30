@@ -1,0 +1,216 @@
+{
+  "type": "early-authenticated-mixed-milestone-with-retained-later-failure",
+  "overallCampaignResult": "FAIL",
+  "populationAtMilestone": 25,
+  "activities": {
+    "woodcutting": 3,
+    "fishing": 3,
+    "mining": 3,
+    "wander": 16
+  },
+  "worldTickAtMilestone": 938,
+  "actors": [
+    {
+      "identity": "woodcutting-1",
+      "activity": "woodcutting",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "xpTenthsEarned": 4000,
+      "resourcesCollected": {
+        "logs": 16
+      },
+      "resourcesBanked": {
+        "logs": 10,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 19,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "fishing-1",
+      "activity": "fishing",
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "xpTenthsEarned": 1000,
+      "resourcesCollected": {
+        "raw_shrimp": 10
+      },
+      "resourcesBanked": {
+        "raw_shrimp": 0,
+        "raw_anchovies": 0
+      },
+      "completedBankTrips": 0,
+      "successfulInteractions": 3,
+      "failedInteractions": 2,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "mining-1",
+      "activity": "mining",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "xpTenthsEarned": 1750,
+      "resourcesCollected": {
+        "copper_ore": 10
+      },
+      "resourcesBanked": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 12,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "woodcutting-2",
+      "activity": "woodcutting",
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "xpTenthsEarned": 5250,
+      "resourcesCollected": {
+        "logs": 21
+      },
+      "resourcesBanked": {
+        "logs": 20,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "completedBankTrips": 2,
+      "successfulInteractions": 22,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "fishing-2",
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "xpTenthsEarned": 1300,
+      "resourcesCollected": {
+        "raw_shrimp": 13
+      },
+      "resourcesBanked": {
+        "raw_shrimp": 10,
+        "raw_anchovies": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 3,
+      "failedInteractions": 1,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "mining-2",
+      "activity": "mining",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "xpTenthsEarned": 1750,
+      "resourcesCollected": {
+        "copper_ore": 10
+      },
+      "resourcesBanked": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 11,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "woodcutting-3",
+      "activity": "woodcutting",
+      "state": "ACTIVITY_WAITING",
+      "reason": "BANK_UNREACHABLE",
+      "xpTenthsEarned": 5000,
+      "resourcesCollected": {
+        "logs": 20
+      },
+      "resourcesBanked": {
+        "logs": 10,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 20,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "fishing-3",
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "xpTenthsEarned": 1400,
+      "resourcesCollected": {
+        "raw_shrimp": 14
+      },
+      "resourcesBanked": {
+        "raw_shrimp": 10,
+        "raw_anchovies": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 3,
+      "failedInteractions": 1,
+      "nativeScriptErrors": 0
+    },
+    {
+      "identity": "mining-3",
+      "activity": "mining",
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "xpTenthsEarned": 1750,
+      "resourcesCollected": {
+        "copper_ore": 10,
+        "uncut_sapphire": 1
+      },
+      "resourcesBanked": {
+        "clay": 0,
+        "copper_ore": 9,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 1,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "completedBankTrips": 1,
+      "successfulInteractions": 11,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0
+    }
+  ],
+  "worldTickMsAtMilestone": {
+    "count": 938,
+    "mean": 46.29637526652452,
+    "p95": 138,
+    "p99": 291,
+    "max": 621,
+    "window": 512
+  },
+  "controllerErrorsAtMilestone": 0,
+  "failedSavesAtMilestone": 0,
+  "subsequentFailure": "A Wander session left its supported area after native random-event relocation; an assertion rejected the transient pending save acknowledgement. This attempt did not establish 15-minute autosave.",
+  "stagedSupportSha256": {
+    "Gathering.ts": "2c30d9f08c3a460c20254acfe7ba86179e62232eb5e5e865a0371aad096281b0",
+    "Fishing.ts": "16e95d15be0869ba54cd280942b88f2f78aa0f5df8c43291f09f74fe8e490486",
+    "Mining.ts": "7744d157c83d5aae8bb284f5074093a0e81c4ab67d63c4ba02ccf78a32da23a5",
+    "NativeActions.ts": "ca696ae8d46870da45e75a96d29882d17b3e9b9fabda0ac9c358c32bdd2125cb",
+    "Banking.ts": "4bc1b90fbd977ae2143ad218f09289ab30921eae713b4a6c709d06da376cadb8"
+  }
+}

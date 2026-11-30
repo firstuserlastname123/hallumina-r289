@@ -1,0 +1,480 @@
+{
+  "result": "PASS",
+  "sourceRevisions": {
+    "endurance": "ee7a7c3",
+    "bankRouteFix": "c4f1337"
+  },
+  "restartComparisons": [
+    {
+      "skill": "woodcutting",
+      "xpTenthsBefore": 21500,
+      "xpTenthsAfter": 21750,
+      "exactLoadedPosition": true,
+      "completeNativeSaveRoundTrip": true,
+      "protectedInventory": true,
+      "worn": true,
+      "permanentVariables": true,
+      "acknowledgedLogout": true
+    },
+    {
+      "skill": "fishing",
+      "xpTenthsBefore": 5600,
+      "xpTenthsAfter": 5700,
+      "exactLoadedPosition": true,
+      "completeNativeSaveRoundTrip": true,
+      "protectedInventory": true,
+      "worn": true,
+      "permanentVariables": true,
+      "acknowledgedLogout": true
+    },
+    {
+      "skill": "mining",
+      "xpTenthsBefore": 8750,
+      "xpTenthsAfter": 8925,
+      "exactLoadedPosition": true,
+      "completeNativeSaveRoundTrip": true,
+      "protectedInventory": true,
+      "worn": true,
+      "permanentVariables": true,
+      "acknowledgedLogout": true
+    }
+  ],
+  "started": "2026-11-30T12:56:13.872Z",
+  "durationMs": 1745528,
+  "pins": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "mixedPopulation": 25,
+  "preservedUnsupportedIdentities": 1,
+  "endurancePopulation": 9,
+  "mixedPhaseThroughTick": 1752,
+  "mixedMinimumHoldMs": 120000,
+  "mixedSampleObservationMs": 120137,
+  "activities": {
+    "woodcutting": 3,
+    "fishing": 3,
+    "mining": 3,
+    "wander": 16
+  },
+  "actors": [
+    {
+      "identity": "woodcutting-1",
+      "activity": "woodcutting",
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "level": 14,
+      "xpTenthsEarned": 21250,
+      "xpTenthsEarnedDuringEndurance": 14000,
+      "resourcesCollectedDuringEndurance": {
+        "logs": 56
+      },
+      "autosavedXpTenths": 19250,
+      "postAutosaveXpTenths": 2000,
+      "resourcesGained": {
+        "logs": 85,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "itemsBanked": 50,
+      "completedBankTrips": 5,
+      "successfulInteractions": 60,
+      "failedInteractions": 0,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 134,
+        "TRAVEL_TO_RESOURCE": 501,
+        "WAIT_FOR_NATIVE_ACTION": 597,
+        "TRAVEL_TO_BANK": 216,
+        "DEPOSIT_ITEMS": 10,
+        "RETURN_TO_TRAINING": 55
+      },
+      "controllerMs": 149.5329940019401,
+      "maxControllerMs": 8.3434239999915
+    },
+    {
+      "identity": "fishing-1",
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "level": 5,
+      "xpTenthsEarned": 5000,
+      "xpTenthsEarnedDuringEndurance": 3700,
+      "resourcesCollectedDuringEndurance": {
+        "raw_shrimp": 37
+      },
+      "autosavedXpTenths": 4600,
+      "postAutosaveXpTenths": 400,
+      "resourcesGained": {
+        "raw_shrimp": 50,
+        "raw_anchovies": 0
+      },
+      "itemsBanked": 30,
+      "completedBankTrips": 3,
+      "successfulInteractions": 8,
+      "failedInteractions": 3,
+      "relocations": 1,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 16,
+        "TRAVEL_TO_RESOURCE": 81,
+        "WAIT_FOR_NATIVE_ACTION": 909,
+        "TRAVEL_TO_BANK": 205,
+        "DEPOSIT_ITEMS": 6,
+        "RETURN_TO_TRAINING": 174,
+        "ACTIVITY_WAITING": 120
+      },
+      "controllerMs": 98.11279399978594,
+      "maxControllerMs": 5.281432999996468
+    },
+    {
+      "identity": "mining-1",
+      "activity": "mining",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "level": 8,
+      "xpTenthsEarned": 8750,
+      "xpTenthsEarnedDuringEndurance": 5250,
+      "resourcesCollectedDuringEndurance": {
+        "copper_ore": 30
+      },
+      "autosavedXpTenths": 7000,
+      "postAutosaveXpTenths": 1750,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 50,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "itemsBanked": 30,
+      "completedBankTrips": 3,
+      "successfulInteractions": 31,
+      "failedInteractions": 0,
+      "relocations": 0,
+      "depletions": 30,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 67,
+        "TRAVEL_TO_RESOURCE": 108,
+        "WAIT_FOR_NATIVE_ACTION": 384,
+        "TRAVEL_TO_BANK": 479,
+        "DEPOSIT_ITEMS": 6,
+        "RETURN_TO_TRAINING": 465
+      },
+      "controllerMs": 136.61240199985878,
+      "maxControllerMs": 17.351650000011432
+    },
+    {
+      "identity": "woodcutting-2",
+      "activity": "woodcutting",
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "level": 12,
+      "xpTenthsEarned": 17750,
+      "xpTenthsEarnedDuringEndurance": 13250,
+      "resourcesCollectedDuringEndurance": {
+        "logs": 53
+      },
+      "autosavedXpTenths": 17500,
+      "postAutosaveXpTenths": 250,
+      "resourcesGained": {
+        "logs": 71,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "itemsBanked": 50,
+      "completedBankTrips": 5,
+      "successfulInteractions": 53,
+      "failedInteractions": 0,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 118,
+        "TRAVEL_TO_RESOURCE": 440,
+        "WAIT_FOR_NATIVE_ACTION": 647,
+        "TRAVEL_TO_BANK": 238,
+        "DEPOSIT_ITEMS": 10,
+        "RETURN_TO_TRAINING": 55
+      },
+      "controllerMs": 164.5021480000869,
+      "maxControllerMs": 4.301090999972075
+    },
+    {
+      "identity": "fishing-2",
+      "activity": "fishing",
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "level": 6,
+      "xpTenthsEarned": 5500,
+      "xpTenthsEarnedDuringEndurance": 4100,
+      "resourcesCollectedDuringEndurance": {
+        "raw_shrimp": 41
+      },
+      "autosavedXpTenths": 5000,
+      "postAutosaveXpTenths": 500,
+      "resourcesGained": {
+        "raw_shrimp": 55,
+        "raw_anchovies": 0
+      },
+      "itemsBanked": 40,
+      "completedBankTrips": 4,
+      "successfulInteractions": 7,
+      "failedInteractions": 2,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 8,
+        "TRAVEL_TO_RESOURCE": 37,
+        "WAIT_FOR_NATIVE_ACTION": 801,
+        "TRAVEL_TO_BANK": 341,
+        "DEPOSIT_ITEMS": 8,
+        "RETURN_TO_TRAINING": 232,
+        "ACTIVITY_WAITING": 80
+      },
+      "controllerMs": 104.93385599998692,
+      "maxControllerMs": 2.212484999996377
+    },
+    {
+      "identity": "mining-2",
+      "activity": "mining",
+      "state": "ACTIVITY_WAITING",
+      "reason": "ROUTE_UNREACHABLE",
+      "level": 3,
+      "xpTenthsEarned": 1750,
+      "xpTenthsEarnedDuringEndurance": 0,
+      "resourcesCollectedDuringEndurance": {},
+      "autosavedXpTenths": 1750,
+      "postAutosaveXpTenths": 0,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "itemsBanked": 0,
+      "completedBankTrips": 0,
+      "successfulInteractions": 0,
+      "failedInteractions": 0,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 12,
+        "TRAVEL_TO_BANK": 4,
+        "ACTIVITY_WAITING": 1490
+      },
+      "controllerMs": 78.00883500108102,
+      "maxControllerMs": 5.3234860000011395
+    },
+    {
+      "identity": "woodcutting-3",
+      "activity": "woodcutting",
+      "state": "ACTIVITY_WAITING",
+      "reason": "BANK_UNREACHABLE",
+      "level": 3,
+      "xpTenthsEarned": 2500,
+      "xpTenthsEarnedDuringEndurance": 0,
+      "resourcesCollectedDuringEndurance": {
+        "logs": 0
+      },
+      "autosavedXpTenths": 2500,
+      "postAutosaveXpTenths": 0,
+      "resourcesGained": {
+        "logs": 10,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "itemsBanked": 0,
+      "completedBankTrips": 0,
+      "successfulInteractions": 0,
+      "failedInteractions": 0,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 3,
+        "TRAVEL_TO_BANK": 2,
+        "ACTIVITY_WAITING": 1500
+      },
+      "controllerMs": 53.56758800061834,
+      "maxControllerMs": 8.964855000012903
+    },
+    {
+      "identity": "fishing-3",
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "level": 5,
+      "xpTenthsEarned": 4800,
+      "xpTenthsEarnedDuringEndurance": 3100,
+      "resourcesCollectedDuringEndurance": {
+        "raw_shrimp": 31
+      },
+      "autosavedXpTenths": 4100,
+      "postAutosaveXpTenths": 700,
+      "resourcesGained": {
+        "raw_shrimp": 48,
+        "raw_anchovies": 0
+      },
+      "itemsBanked": 40,
+      "completedBankTrips": 4,
+      "successfulInteractions": 7,
+      "failedInteractions": 3,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 7,
+        "TRAVEL_TO_BANK": 243,
+        "DEPOSIT_ITEMS": 8,
+        "RETURN_TO_TRAINING": 232,
+        "TRAVEL_TO_RESOURCE": 38,
+        "WAIT_FOR_NATIVE_ACTION": 836,
+        "ACTIVITY_WAITING": 140
+      },
+      "controllerMs": 119.40708000174527,
+      "maxControllerMs": 32.80944399999862
+    },
+    {
+      "identity": "mining-3",
+      "activity": "mining",
+      "state": "ACTIVITY_WAITING",
+      "reason": "ROUTE_UNREACHABLE",
+      "level": 3,
+      "xpTenthsEarned": 1750,
+      "xpTenthsEarnedDuringEndurance": 0,
+      "resourcesCollectedDuringEndurance": {},
+      "autosavedXpTenths": 1750,
+      "postAutosaveXpTenths": 0,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "itemsBanked": 0,
+      "completedBankTrips": 0,
+      "successfulInteractions": 0,
+      "failedInteractions": 0,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 8,
+        "TRAVEL_TO_BANK": 4,
+        "ACTIVITY_WAITING": 1490
+      },
+      "controllerMs": 66.88768099992376,
+      "maxControllerMs": 12.853544999998121
+    }
+  ],
+  "worldTickMs": {
+    "count": 1752,
+    "mean": 33.659246575342465,
+    "p95": 91,
+    "p99": 192,
+    "max": 474
+  },
+  "mixedWorldTickMs": {
+    "count": 201,
+    "mean": 25.64179104477612,
+    "p95": 52,
+    "p99": 98,
+    "max": 141
+  },
+  "enduranceWorldTickMs": {
+    "count": 1534,
+    "mean": 34.64732724902216,
+    "p95": 94,
+    "p99": 210,
+    "max": 474
+  },
+  "cpuPercent": {
+    "count": 87,
+    "mean": 7.034786850107225,
+    "p95": 16.91377887788779,
+    "p99": 40.668968386023295,
+    "max": 40.668968386023295
+  },
+  "rssMiB": {
+    "count": 87,
+    "mean": 778.3086386494252,
+    "p95": 922.69140625,
+    "p99": 923.31640625,
+    "max": 923.31640625
+  },
+  "nativeAutosave": {
+    "worldTick": 1520,
+    "ownershipHeld": true,
+    "progressPersisted": true,
+    "accelerated": false
+  },
+  "acknowledgedLogouts": 25,
+  "unresolvedSessions": 0,
+  "failedSaves": 0,
+  "controllerErrors": 0,
+  "humanSlotReserve": 50,
+  "restartResumed": true,
+  "itemXpConservation": true,
+  "phases": [
+    {
+      "name": "preserved disposable accounts and acknowledged prior shutdown",
+      "result": "PASS",
+      "durationMs": 7
+    },
+    {
+      "name": "nine genuine skillers resume, bank, return and cross ordinary autosave",
+      "result": "PASS",
+      "durationMs": 925463
+    },
+    {
+      "name": "25 mixed native players with progressed skillers and sixteen wanderers",
+      "result": "PASS",
+      "durationMs": 145018
+    },
+    {
+      "name": "corrected route selection, exact native restart state and new progression",
+      "result": "PASS",
+      "durationMs": 548278
+    }
+  ]
+}
