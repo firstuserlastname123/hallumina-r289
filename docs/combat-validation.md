@@ -360,3 +360,17 @@ The earlier timeout case took 9.94 s with its original 30-second limit intact.
 The prior full/isolated failures under concurrent workload remain documented.
 All 23 parent tests pass. Staged strict typechecks pass; staged Engine lint has
 zero errors and 15 existing warnings (13 upstream and two in the prior LoginWorker).
+
+## Final route guard review
+
+A final review added the shared per-tile route check to native gate approach
+waypoints, including the existing escape policy during retreat. Native Open
+still changes collision. The offline survey now checks both sides of both gates
+under normal and escape policies and reads the compiled chicken death animation
+(57). Staged strict typecheck, native model checks and staged lint pass. The
+interruption metric now counts bounded target/combat interruption retries.
+These narrow final changes preserve the native action handlers, combat, food,
+loot, banking and save mechanics used by the endurance evidence. Final mixed
+pause/resume, native death-animation capture and steady-state performance checks
+are running against this final source; the original Fishing/Mining campaign is
+also being rerun independently.

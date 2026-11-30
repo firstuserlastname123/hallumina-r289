@@ -38,7 +38,7 @@ the controller's old encounter before respawn.
 Ground objects have native lifecycle, count, receiver64, reveal and lastChange.
 `World.getObj(..., player.hash64)` and `Obj.isValid(player.hash64)` enforce private
 visibility; never enumerate globally and assume ownership. Initial loot policy
-will accept only approved drops near an attributed kill, privately owned by that
+accepts only approved drops near an attributed kill, privately owned by that
 character. Public-ground collection is separately opt-in. Pickup uses decoded
 `OpObj(3,...)`, normal approach and `[opobj3,_]` / `pickup_obj`, with live identity
 revalidation and observed inventory deltas. Content controls capacity and removal.
@@ -51,15 +51,29 @@ with inspected native healing metadata will be used.
 
 ## Controller and preservation
 
-The dedicated activity will select legal low-level chickens/cows, follow one
-collision-validated surface circuit, observe combat, recover interruptions, loot,
-bury, eat, retreat, deposit approved loot and withdraw existing food through the
-bank interface. It will share population discovery/input/path budgets, keep
+The dedicated activity selects legal low-level chickens/cows, follows one
+collision-validated surface circuit, observes combat, recovers interruptions,
+loots, buries, eats, retreats, deposits approved loot and withdraws existing food
+through the bank interface. It shares population discovery/input/path budgets, keeps
 bounded retries/history, preserve assigned activity while waiting, and default off.
 Equipment and unrelated items are protected; native death and random events stay
 enabled. Unknown/unsafe positions wait. No save, XP, HP, drop or supply creation
 belongs in the controller.
 
-The full controller is gated on an authenticated disposable native chicken kill.
-Measured route, gameplay evidence and acceptance gaps belong in
-`combat-validation.md`; a passing typecheck is not gameplay evidence.
+`CombatTargets`, `CombatTravel`, `CombatRecovery`, `CombatSupplies` and `Looting`
+keep native identity/reachability, movement, retreat, food and drops separate from
+the main state machine. `Banking` adds optional protected stock withdrawal to the
+existing gathering bank path. Gate approach routes receive the same per-tile
+permission/safety validation as travel; retreat uses the existing escape policy.
+The northern Lumbridge approach avoids the measured spider spawn envelopes.
+
+Native script vars store signed int32 UIDs, while Player.uid is uint32; ownership
+comparisons normalize both. Kills require observed zero HP then inactivity,
+unchanged registration/UID/type and the character's native hero attribution.
+Drop age uses lastLifecycleTick as well as lastChange because newly spawned native
+objects can have lastChange=-1. Actual inventory and Prayer deltas acknowledge
+pickup and burial; nominal drop quantities do not become metrics.
+
+The full controller was introduced only after the authenticated native chicken
+kill gate passed. Measured routes, gameplay evidence and remaining acceptance
+belong in `combat-validation.md`; a passing typecheck is not gameplay evidence.

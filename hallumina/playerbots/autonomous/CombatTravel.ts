@@ -2,8 +2,8 @@ import type Player from '#/engine/entity/Player.js';
 import LocType from '#/cache/config/LocType.js';
 import {within,joinPath,type Circuit} from './GatheringTravel.js';
 import {nearbyLocations} from './Resources.js';
-import {locationAction} from './NativeActions.js';
-import {approach,distance,permittedTravel,type Tile} from './Travel.js';
+import {locationAction,cancelAction} from './NativeActions.js';
+import {approach,distance,permittedTravel,routePermitted,type Tile} from './Travel.js';
 
 const tile=(x:number,z:number):Tile=>({x,z,level:0});
 const penGate=tile(3188,3279);
@@ -29,9 +29,12 @@ export function combatTrainingPath(p:Tile,circuit:Circuit){
 }
 // Called only under the shared discovery/input budget, on this measured gate.
 // The gate's own content changes collision; the controller never changes it.
-export function openPenGate(player:Player,circuit:Circuit=chickenCircuit):boolean {
+export function openPenGate(player:Player,circuit:Circuit=chickenCircuit,escaping=false):boolean {
     const point=gateFor(circuit);
     if(!nearCombatGate(player,circuit))return false;
     const gate=nearbyLocations(point.x,point.x,point.z,point.z).find(l=>l.isValid()&&LocType.get(l.type).op?.[0]?.toLowerCase()==='open');
-    return Boolean(gate&&locationAction(player,gate,1));
+    if(!gate||!locationAction(player,gate,1))return false;
+    const route=player.waypoints.filter((_,i)=>i<=player.waypointIndex).reverse();
+    if(!routePermitted(player,route,escaping,circuit.permitted)){cancelAction(player);return false;}
+    return true;
 }

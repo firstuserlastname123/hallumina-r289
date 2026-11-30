@@ -25,7 +25,7 @@ export class Retreat {
         // Ordinary movement cancellation leaves the native death/retaliation
         // queues untouched. Keep a combat op from replacing the escape route.
         if(this.p.target&&'nid' in this.p.target)this.p.clearPendingAction();
-        if(nearCombatGate(this.p,this.circuit)&&this.discover()&&this.budget()&&openPenGate(this.p,this.circuit)){this.travel.cancel();this.next=tick+3;return 'working';}
+        if(nearCombatGate(this.p,this.circuit)&&this.discover()&&this.budget()&&openPenGate(this.p,this.circuit,true)){this.travel.cancel();this.next=tick+3;return 'working';}
         if(!this.destination){
             const options=[...this.circuit.entry,...this.circuit.path].filter(t=>!within(this.circuit.area,t)&&!this.failed.has(t)&&distance(this.p,t)<=48&&safeTile(t,this.p)&&(!this.attacker||distance(this.attacker,t)>NpcType.get(this.attacker.type).maxrange+2)).sort((a,b)=>distance(this.p,a)-distance(this.p,b));
             this.destination=options[0];if(!this.destination||this.failed.size>=3)return 'REFUGE_UNREACHABLE';

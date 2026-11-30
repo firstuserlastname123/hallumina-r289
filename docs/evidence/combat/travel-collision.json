@@ -1,5 +1,6 @@
 {
   "offlineCollisionOnly": true,
+  "chickenDeathAnimation": 57,
   "spiders": [
     {
       "x": 3165,
@@ -820,6 +821,60 @@
           "z": 3264
         }
       ]
+    }
+  ],
+  "gates": [
+    {
+      "circuit": "fred-chickens-draynor",
+      "from": {
+        "x": 3188,
+        "z": 3280
+      },
+      "route": [],
+      "normalPolicy": true,
+      "escapePolicy": true
+    },
+    {
+      "circuit": "fred-chickens-draynor",
+      "from": {
+        "x": 3188,
+        "z": 3277
+      },
+      "route": [
+        {
+          "level": 0,
+          "x": 3188,
+          "z": 3279
+        }
+      ],
+      "normalPolicy": true,
+      "escapePolicy": true
+    },
+    {
+      "circuit": "lumbridge-cows-draynor",
+      "from": {
+        "x": 3252,
+        "z": 3266
+      },
+      "route": [],
+      "normalPolicy": true,
+      "escapePolicy": true
+    },
+    {
+      "circuit": "lumbridge-cows-draynor",
+      "from": {
+        "x": 3255,
+        "z": 3266
+      },
+      "route": [
+        {
+          "level": 0,
+          "x": 3253,
+          "z": 3266
+        }
+      ],
+      "normalPolicy": true,
+      "escapePolicy": true
     }
   ]
 }
