@@ -8,7 +8,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
 import {externalPath} from './runtime-lib.mjs';
-const goal=process.argv[2]??'kill';assert(['prepare','death','kill','loot','food','retreat','loop','autosave','mixed'].includes(goal));
+const goal=process.argv[2]??'kill';assert(['prepare','injury','death','kill','loot','food','retreat','loop','autosave','mixed'].includes(goal));
 const runtime=externalPath(process.env.HALLUMINA_RUNTIME_DIR);
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 const dir=runtime+'-combat-'+goal+'-'+Date.now();fs.mkdirSync(dir,{mode:0o700});
@@ -55,6 +55,7 @@ try{
   const success=combat.length===(goal==='mixed'?3:1)&&combat.every(v=>{
    const m=v.activity.metrics;
    if(goal==='prepare')return v.activity.preparation?.done&&v.activity.preparation.breadBanked>0&&v.activity.preparation.carriedShrimp>0;
+   if(goal==='injury')return v.activity.injuryPreparation?.done&&v.activity.injuryPreparation.breadBanked>0&&v.activity.injuryPreparation.carriedShrimp>0&&v.activity.hitpoints.current<9&&m.damageReceived>0;
    if(goal==='death')return v.activity.deathTest?.done&&m.deaths===1&&v.activity.reason==='NATIVE_DEATH';
    if(goal==='kill')return m.kills>=2&&m.nativeHitsObserved>0&&m.xpTenthsEarned.hitpoints>0;
    if(goal==='loot')return m.kills>=1&&m.itemsCollected.bones>0&&m.itemsCollected.raw_chicken>0&&m.bonesBuried>=m.itemsCollected.bones&&v.activity.loot.bones===0&&m.xpTenthsEarned.prayer>0;
@@ -70,4 +71,4 @@ try{
   await delay(200);
  }
  throw new Error('Combat '+goal+' acceptance timeout');
-}catch(error){evidence.result='FAIL';evidence.error=error.message;try{evidence.drain=await drain();}catch(e){evidence.drainError=e.message;}save();throw error;}
+}catch(error){evidence.result='FAIL';evidence.error=error.message;evidence.autosaves=[...autosaved.values()];evidence.ownedDurations=[...activeSince].map(([id,at])=>({character:identity.get(id).character,ms:Date.now()-at}));try{evidence.drain=await drain();}catch(e){evidence.drainError=e.message;}save();throw error;}

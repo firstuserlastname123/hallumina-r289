@@ -1,0 +1,119 @@
+{
+  "result": "PASS",
+  "testOnly": true,
+  "goal": "injury",
+  "completed": {
+    "character": 1,
+    "phase": "ACTIVITY_WAITING",
+    "location": {
+      "x": 3223,
+      "z": 3237,
+      "level": 0
+    },
+    "activity": {
+      "activity": "combat",
+      "state": "ACTIVITY_WAITING",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "fred-chickens-draynor",
+      "target": null,
+      "hitpoints": {
+        "current": 7,
+        "maximum": 10,
+        "percent": 70
+      },
+      "food": 1,
+      "freeSlots": 11,
+      "loot": {
+        "bones": 0,
+        "feather": 0,
+        "raw_chicken": 0,
+        "cow_hide": 0,
+        "raw_beef": 0
+      },
+      "combatLevel": 3,
+      "xpTenths": {
+        "attack": 200,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 11605,
+        "prayer": 0
+      },
+      "levels": {
+        "attack": 1,
+        "defence": 1,
+        "strength": 1,
+        "hitpoints": 10,
+        "prayer": 1
+      },
+      "metrics": {
+        "attacksInitiated": 0,
+        "nativeHitsObserved": 0,
+        "damageDealt": 0,
+        "damageReceived": 5,
+        "kills": 0,
+        "xpTenthsEarned": {},
+        "levelsGained": {},
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 0,
+        "maxControllerMs": 0,
+        "dropsObserved": 0,
+        "pickupAttempts": 0,
+        "successfulPickups": 0,
+        "itemsCollected": {},
+        "lootDisappeared": 0,
+        "bonesBuried": 0,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "itemsDeposited": 0,
+        "itemsBanked": {},
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      },
+      "injuryPreparation": {
+        "testOnly": true,
+        "done": true,
+        "phase": "complete",
+        "history": [
+          {
+            "tick": 284,
+            "damage": 1,
+            "hp": 9
+          },
+          {
+            "tick": 316,
+            "damage": 1,
+            "hp": 9
+          },
+          {
+            "tick": 328,
+            "damage": 1,
+            "hp": 8
+          },
+          {
+            "tick": 344,
+            "damage": 1,
+            "hp": 7
+          },
+          {
+            "tick": 360,
+            "damage": 1,
+            "hp": 6
+          }
+        ],
+        "breadBanked": 1,
+        "carriedShrimp": 1
+      }
+    }
+  },
+  "acknowledgedLogouts": 1,
+  "unreleasedOwners": 0
+}

@@ -250,3 +250,57 @@ escape walk timed out. That whole trial remains FAIL. The harness now uses the
 measured cow exit waypoint and bounded repeated ordinary movement input to handle
 native retaliation interruption. New eligible native humans are used for the
 corrected full trial; both original humans' saves/progression are preserved.
+
+## Phase 6 mixed population, native autosave and restart
+
+PASS: 25 authenticated characters with stable assignments of three Woodcutting,
+three Fishing, three Mining, three Combat and thirteen Wander. All twelve activity
+characters gained new native XP after the complete population was present. Each
+combatant killed four chickens, buried four genuinely collected bones, deposited
+loot and completed three post-bank combat loops; one withdrew its previously
+banked bread. All three retained authenticated ownership for at least 900 seconds.
+Actual changed native save files were observed while the correct SQL owner
+remained held, with no clock acceleration. The full population was held for
+896.19 seconds. All 25 completed acknowledged logout, with zero failed saves,
+controller/script errors or unresolved owners. [Anonymous mixed/autosave evidence](evidence/combat/mixed25-autosave.json).
+
+That run overlapped independent validation processes. It is gameplay/autosave
+proof; quiet steady-state performance remains separate. Chickens caused no injury
+and no food was wasted at full HP. A separate complete endurance trial includes
+real prior cow injury so native eating can also be observed.
+
+PASS after a complete world restart of those same three combatants: saved XP and
+positions loaded exactly and native admission required a byte-identical full-save
+round trip before entry. All three gained further genuine Hitpoints/combat XP and
+killed another chicken, retained equipment, completed acknowledged saves and
+released all SQL owners. Before/after XP, levels, HP, inventories, bank, location
+and permanent variables are recorded anonymously in the [restart evidence](evidence/combat/native-combat-restart.json).
+
+## Ordinary humans and competition
+
+PASS in the corrected full two-human trial: native chicken and cow Attack,
+positive combat/HP XP, real cow damage, actual shrimp removal and 9→10 capped
+healing, legitimate walking retreat, own private bone/raw-chicken pickup, native
+bank deposit, and both native logout buttons. A simultaneously authenticated bot
+used the production adapters to refuse the human's otherwise-live contested
+chicken, reject private loot with public visibility both off and on, and reject
+the picked object's stale identity. Native checksum-verified human saves retained
+combat progression, consumed food and banked loot; every SQL owner was zero after
+shutdown. [Human evidence](evidence/combat/human-native-combat.json) and the
+[retained failed escape trial](evidence/combat/human-native-combat-first-failure.json).
+Scene-only images show [food](evidence/combat/human-native-food.png),
+[own loot](evidence/combat/human-native-loot.png), and [banking](evidence/combat/human-native-bank.png).
+
+## Complete endurance preparation
+
+A fresh disposable character natively banked its existing tutorial bread while
+retaining its existing shrimp. A separate test-only native-input phase then
+walked to a cow, took five genuine damage points (with ordinary regeneration),
+retreated using the production movement helper and returned to the permitted
+Lumbridge approach at 7/10 HP. No HP, inventory, XP, position or clock was assigned.
+The authenticated preparation and acknowledged save are [recorded separately](evidence/combat/native-injury-preparation.json), not counted as autonomous kills.
+The normal controller then restarted with eatBelowPercent=90, minimumFoodToFight=1,
+restockFood=2 and bankAfterKills=0. It has already consumed the real shrimp for
+7→10 HP, preserving the native cooldown. Its full capacity-driven banking and
+15-minute owned autosave trial are in progress. Repository defaults remain off,
+with eatBelowPercent=55 and minimumFoodToFight=2.
