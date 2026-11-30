@@ -54,7 +54,10 @@ waits. Inspect health, location and equipment before resuming. Passing the route
 test does not establish that native gameplay is risk-free.
 
 The exact circuit and source entrypoints are in [the design](woodcutting-design.md).
-Evidence and limits are in [validation](woodcutting-validation.md). Five mixed
+Evidence and limits are in [validation](woodcutting-validation.md). The fresh
+authenticated circuit, human browser actions, restart/resume and 25-player/five-
+woodcutter acceptance all pass; see the exact tested revisions and native counters
+in that record. Five mixed
 woodcutters are a separate workload from PR6's historical 100 wanderers; this PR
 does not establish capacity for 100 simultaneous woodcutters.
 

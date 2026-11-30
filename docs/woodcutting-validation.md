@@ -18,27 +18,73 @@ axe and 17 unrelated occupied slots. No XP, logs or destination is injected into
 the authenticated scenario. All travel occurs through native movement. All
 measured worlds use the normal 600ms tick interval, ordinary rights and XP rate 1.
 
-Recovered safety validation on resumption: the captured-transport circuit runs
-all 8,141 native NPCs with normal AI and world cleanup. It collected eleven logs,
-banked ten, returned, reached level 3 and retained full health with no native
-errors or detected threat (518 simulated ticks). Thirteen equipment/resource
-failure scenarios pass, including level-15 oak and a level-30 willow profile with
-native combat-level hunting exemption. Five focused combat/relocation/save cases
-pass with zero unresolved sessions. Combat variables and fault positions in that
-focused fixture are explicitly synthetic setup; the retreat itself uses native
-collision movement. Original raw save files remain unchanged.
+The **complete fresh authenticated harness passed** in **724.496s**, using
+production source `b6052598087f7df6bd32b06cc2d80139f29a486f` and harness revision
+`97b51e5`. Later delivery changes contain documentation/evidence only. All sixteen
+staged support files and six engine overlay files match the reviewed production
+source; the three upstream pins remain unchanged. See
+[the anonymous authenticated record](evidence/woodcutting-authenticated.json).
 
-A fresh real authenticated run also reached Draynor at level 3, collected eleven
-logs/275 XP, banked ten, and returned (tick 572, HP10, zero threats/script errors).
-The combined harness subsequently failed because the stationary human observer
-hit the pinned client's five-minute idle logout. Its full-loop result is retained,
-its overall result remains FAIL. The driver now supplies ordinary mouse movement
-during observation and records map/scene diagnostics on failure. It does not
-modify the client's idle clock or relax the human Woodcutting/banking assertions.
+- The ordinary level-3 character followed the complete revised surface corridor
+  with native NPC AI enabled, retained HP10, collected **11 logs / 275 XP**, reached
+  level 3 Woodcutting, deposited ten logs and returned to collect another. Actual
+  animation 879 and native tree/bank script entrypoints were observed.
+- The ordinary human observer earned **25 XP / one log** through the native tree
+  interaction. A native browser login to the drained saved character displayed
+  its real carried log and ten banked logs, then deposited that log to make eleven.
+  Native logout acknowledgement released ownership before the browser login.
+- Restart restored the exact saved location/XP at entry. Autonomous training
+  resumed from **275 to 300 XP**, reached level 4, and left eleven banked logs plus
+  one newly collected inventory log. Equipment, bank, unrelated inventory, other
+  skill XP/levels and permanent variables were preserved. Only the native logout
+  clock changed as specified by the pinned logout trigger.
+- The same fresh campaign then held **25 authenticated playerbots: five
+  woodcutters and twenty Wander**, with no human observer in that measurement.
+  All five progressed: **9 / 2 / 1 / 1 / 1 logs**, totaling **14 new logs / 350 XP**.
+  One native bank trip deposited ten logs; the twenty wanderers completed 240
+  movements. Every character acknowledged logout, all ownership was released,
+  native audit passed, and script errors, failed interactions, native threats,
+  failed saves and unresolved sessions were zero.
+- A separate read-only native inspection round-tripped all 25 final saves. Every
+  character's inventory-plus-bank resource total equaled its native Woodcutting XP
+  divided by 25. Unrelated inventory/equipment/bank items and other skill XP were
+  unchanged; no resources were duplicated or injected.
 
-The full driver, browser capture and endurance results are recorded after the
-campaign completes. Do not infer a completed acceptance from the passing build
-and fixture results below.
+The full-population observation covered **150.6s** after all 25 had authenticated.
+Its 251 steady ticks had mean/p95/p99/max **29.02 / 55 / 112 / 195ms**, with zero
+600ms overruns. Sampled world-process CPU mean/peak were **7.62 / 75.14%**, RSS
+peak **942.27MiB**. CPU 100% means one core; worker threads are included. Another
+disposable observer world overlapped part of this shared-host measurement.
+
+An additional authenticated mixed continuation held the same **25/5/20** workload
+for **189.6s**, earning **23 new logs / 575 XP**. It completed two bank trips and
+deposited twenty logs, including ten carried into that run. Six tree locations
+were used by multiple characters, across 21 requested real tree locations.
+All 25 native saves independently conserved resources and unrelated items, and
+all 25 logout acknowledgements completed with zero ownership left. Mean/p95/p99/
+max steady ticks were **35.65 / 81 / 160 / 413ms**, CPU mean/peak **8.52 / 72.29%**,
+RSS peak **962.48MiB**. See [the additional conservation record](evidence/woodcutting-mixed.json).
+These results establish the measured five-woodcutter workload, not capacity for
+100 simultaneous woodcutters.
+
+Required browser screenshots are retained privately with the campaign evidence:
+`observer-chopping.png`, `human-native-woodcutting.png`, `observer-returned.png`,
+`native-inventory-logs.png` and `native-bank-logs.png`. A separate ordinary observer
+capture confirmed animation 879 at actor `(3095,3274)` beside observer `(3094,3272)`
+and was visually inspected in an open area. Its original rs2b0t script runner was
+idle. No rendering replacement or character-state edit was used. The observer's
+`randomevents=0` query disables only optional client helpers; native world random
+events remained enabled throughout.
+
+Recovered safety validation also passes independently. The captured-transport
+circuit runs all 8,141 native NPCs with normal AI and world cleanup: eleven logs,
+ten banked, return, level 3, HP10, no native error/threat (518 simulated ticks).
+Thirteen equipment/resource fixture scenarios cover level-15 oak and a level-30 willow
+profile with the native combat-level hunting exemption. Five focused combat,
+retreat/refusal, missing-tool, inventory-change and relocation/save cases pass,
+including reactivation, with no unresolved sessions. Combat variables and fault
+positions in that focused fixture are explicitly synthetic setup; retreat uses
+native collision movement. Original raw fixture saves remain unchanged.
 
 The historical `6fc1ed1102169137365e649e69782e47869606bd`
 **authenticated native autosave endurance** run lasted 918.763s,
@@ -84,9 +130,9 @@ save was added; an unexpected crash can still lose unsaved native progress.
 | Frozen Engine npm / rs2b0t Bun installs; exact pins and clean upstreams | PASS |
 | Upstream Engine TypeScript and lint | PASS; 13 existing warnings, zero errors |
 | Staged Engine TypeScript and lint | PASS; 15 existing warnings, zero errors |
-| rs2b0t TypeScript/lint/full unchanged unit suite | PASS; 12,450 pass, 355 upstream skips, 0 failures; 135.46s |
+| rs2b0t TypeScript/lint/full unchanged unit suite | PASS; 12,450 pass, 355 upstream skips, 0 failures; latest quiet run 92.23s |
 | Parent guards/provisioning/tutorial/overlay unit suites | PASS; 20 tests, zero failures/skips |
-| Original native provisioning/crash-recovery integration, fresh rerun | PASS; all 16 tests, zero failures/skips; 198.807s; earlier timeout retained below |
+| Original native provisioning/crash-recovery integration, fresh rerun | PASS; all 16 tests, zero failures/skips; latest 224.777s; earlier timeout retained below |
 | Exact released PR5 v1, reviewed PR5 and merged PR6 overlay upgrade/rollback | PASS; historical bytes/hashes, unknown edits refused |
 | First genuine native tree action | PASS; captured transport, real Player/map/scripts, one log, 250 XP tenths, native animation, changed position, rights 0 |
 | Native full resource/bank/return simulation | PASS; captured transport, 10 native-collected logs banked, returned and earned another log; two level gains; no file edits |
@@ -204,14 +250,33 @@ that healthy character at the shop wall `(3104,3253)`, before the selected tree.
 That combined attempt remains FAIL. A focused continuation used ordinary walking
 to the outdoor vantage `(3094,3272)`, then the same native location/inventory
 handlers: one real human log / 25 XP and a native bank deposit both passed.
-The comprehensive driver now uses that measured outdoor approach and is being
-rerun fresh, retaining its human assertions and bounded scene diagnostics.
+The comprehensive driver then passed fresh in 724.496s with that measured
+outdoor approach, retaining every human assertion and bounded scene diagnostic.
 
 The complete Tutorial Island browser/deployment/restore acceptance passed all
 seven phases in 447.149s. Its private invocation changed only generated runtime
 ports (14888/14898/49594/49500); all original gameplay, permissions, starter
 supplies, native door, stale-choice, complete persistence, backup write scope and
 restore assertions were retained.
+
+An optional clear-image probe first accessed a pending session's null location.
+That test-only instrumentation failure was retained. Guarding pending activation
+allowed the native actor to enter normally; the subsequent capture and graceful
+save/drain passed. Production source did not change.
+
+## Delivery scope since the last pushed pre-safety revision
+
+Relative to `6fc1ed1`, 21 files contain the recovered safety work, test corrections
+and final evidence. No submodule source or gitlink changed.
+
+| Area | Changed files |
+| --- | --- |
+| Overlay | `hallumina/playerbot-overlay.mjs` |
+| `hallumina/playerbots/autonomous/` | `Safety.ts`, `Travel.ts`, `Woodcutting.ts`, `Banking.ts`, `Resources.ts`, `Behavior.ts`, `PlayerbotRuntime.ts` |
+| `scripts/` | `browser-acceptance.mjs`, `woodcutting-acceptance.mjs` |
+| `scripts/fixtures/` | `playerbot-safety.mjs`, `playerbot-woodcutting.mjs`, `playerbot-woodcutting-failures.mjs` |
+| `docs/` | `woodcutting-design.md`, `woodcutting-validation.md`, `woodcutting.md` |
+| `docs/evidence/` | `woodcutting-autosave.json`, `woodcutting-mime-recovery.json`, `woodcutting-safety-autosave.json`, `woodcutting-authenticated.json`, `woodcutting-mixed.json` |
 
 ## Reproduction
 
@@ -223,8 +288,10 @@ node --test scripts/guards.test.mjs scripts/playerbots.test.mjs scripts/tutorial
 (cd engine && node node_modules/typescript/bin/tsc --noEmit && npm run lint)
 (cd rs2b0t && bun run typecheck && bun run lint && bun test)
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-pr7-woodcutting node scripts/woodcutting-acceptance.mjs
-# On that stopped, marker-gated disposable campaign world:
+# Optional camera utility on the stopped marker-gated campaign world:
+# The comprehensive harness above already captures required browser evidence.
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-pr7-woodcutting node scripts/woodcutting-observer-acceptance.mjs
+# Native unaccelerated endurance, reusing the existing disposable identities:
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-pr7-woodcutting node scripts/woodcutting-autosave-acceptance.mjs
 ```
 
@@ -233,7 +300,9 @@ and the proper existing pilot/population opt-in. The marker and generated existi
 identities are required. `playerbot-native-woodcut.mjs` proves a single input;
 `playerbot-woodcutting.mjs` proves the native simulated circuit;
 `playerbot-woodcutting-failures.mjs` explicitly prepares in-memory faults and
-near-threshold progression. None of those fixtures authenticates against the
+near-threshold progression. `playerbot-safety.mjs` adds captured-transport native
+retreat/refusal and complete save/reactivation checks with explicit fault setup.
+None of those fixtures authenticates against the
 live login service. The separate authenticated harness does.
 
 Private raw logs and snapshots live under `/tmp/hallumina-pr7-*`; these are

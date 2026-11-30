@@ -63,7 +63,10 @@
         "DEPOSIT_ITEMS": 8,
         "RETURN_TO_TRAINING": 44
       }
-    }
+    },
+    "initialCombatLevel": 3,
+    "nonWoodcuttingXpUnchanged": true,
+    "unrelatedInventoryEquipmentAndBankItemsPreserved": true
   },
   "failedSaves": 0,
   "unresolvedSessions": 0,
