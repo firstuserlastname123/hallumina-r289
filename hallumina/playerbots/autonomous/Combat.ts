@@ -1,0 +1,97 @@
+import NpcType from '#/cache/config/NpcType.js';
+import type Player from '#/engine/entity/Player.js';
+import World from '#/engine/World.js';
+import type {BehaviorController,BehaviorState} from './Behavior.js';
+import type {ActivityConfig} from './ActivityConfig.js';
+import {acknowledgeWoodcuttingLevel,cancelAction} from './NativeActions.js';
+import {chickenCircuit,combatCircuit,nearCombatGate,openPenGate} from './CombatTravel.js';
+import {attackMonster,liveMonster,meleeEligible,monsters,npcVar,ownDamage,ownedBy,playerVar,type Monster} from './CombatTargets.js';
+import {foodCount,health} from './CombatSupplies.js';
+import {joinPath,within} from './GatheringTravel.js';
+import {Travel,type Tile} from './Travel.js';
+import {nativeAttacker,safeTile} from './Safety.js';
+
+export type CombatPolicy=ActivityConfig['combat'];
+const skills={attack:0,defence:1,strength:2,hitpoints:3,prayer:5};
+export class Combat implements BehaviorController {
+    readonly activity='combat';
+    state:BehaviorState='SELECT_MONSTER';
+    reason:string|null=null;
+    paused=false;
+    private target?:Monster;
+    private next:number;
+    private failures=0;
+    private attempts=0;
+    private cooldown=new Map<number,number>();
+    private route?:Tile[];
+    private travel:Travel;
+    private circuit=chickenCircuit;
+    private xp:number[];
+    private levels:number[];
+    private scripts=new Set<string>();
+    private dead=false;
+    metrics={attacksInitiated:0,nativeHitsObserved:0,damageDealt:0,damageReceived:0,kills:0,xpTenthsEarned:{} as Record<string,number>,levelsGained:{} as Record<string,number>,interruptions:0,failedInteractions:0,retreats:0,deaths:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0};
+    constructor(p:Player,private policy:CombatPolicy,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void,random:()=>number,tick:number){
+        this.circuit=combatCircuit(policy.targets);this.xp=[...p.stats];this.levels=[...p.baseLevels];this.next=tick+1+Math.floor(random()*12);this.travel=new Travel(budget,this.circuit.permitted);
+    }
+    snapshot(p:Player){return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,trainingRegion:this.circuit.id,target:this.target?{uid:this.target.uid,type:NpcType.get(this.target.type).debugname,hp:this.target.entity.levels[3]}:null,hitpoints:health(p),food:foodCount(p),combatLevel:p.getCombatLevel(),xpTenths:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.stats[i]])),levels:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.baseLevels[i]])),metrics:this.metrics};}
+    nativeScript(name:string,aborted:boolean){if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}if((name.includes('npc2')||name.includes('combat')||name.includes('retaliate')||aborted)&&this.scripts.size<64&&!this.scripts.has(name)){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}}
+    nativeDamage(p:Player,damage:number){this.metrics.damageReceived+=damage;if(p.levels[3]===0&&!this.dead){this.dead=true;this.metrics.deaths++;}}
+    stop(p:Player){cancelAction(p);this.travel.cancel();}
+    resume(tick:number,p?:Player){this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;if(p)this.stop(p);}
+    tick(p:Player,tick:number){const at=performance.now();try{this.update(p,tick);}finally{const cost=performance.now()-at;this.metrics.controllerMs+=cost;this.metrics.maxControllerMs=Math.max(this.metrics.maxControllerMs,cost);}}
+    private wait(p:Player,reason:string){if(this.reason!==reason||this.state!=='ACTIVITY_WAITING'){this.stop(p);this.event('combat_waiting',{reason});}this.reason=reason;this.state='ACTIVITY_WAITING';}
+    private retry(p:Player,tick:number,reason:string){if(this.target)this.cooldown.set(this.target.uid,tick+30);this.stop(p);this.target=undefined;this.attempts=0;this.metrics.failedInteractions++;this.failures++;this.next=tick+Math.min(60,5*this.failures);this.state='SELECT_MONSTER';this.reason=reason;if(this.failures>=8)this.wait(p,reason);}
+    private update(p:Player,tick:number){
+        for(const [name,index] of Object.entries(skills)){
+            this.metrics.xpTenthsEarned[name]=(this.metrics.xpTenthsEarned[name]??0)+Math.max(0,p.stats[index]-this.xp[index]);
+            this.metrics.levelsGained[name]=(this.metrics.levelsGained[name]??0)+Math.max(0,p.baseLevels[index]-this.levels[index]);
+        }
+        this.xp=[...p.stats];this.levels=[...p.baseLevels];
+        if(this.dead||p.levels[3]===0||playerVar(p,'death')===1){this.wait(p,'NATIVE_DEATH');return;}
+        if(this.paused){this.wait(p,'PAUSED');return;}
+        if(this.reason==='NATIVE_SCRIPT_ERROR'){this.wait(p,this.reason);return;}
+        if(!this.circuit.permitted(p)){this.wait(p,'UNSUPPORTED_LOCATION');return;}
+        if(!meleeEligible(p)){this.wait(p,'UNSUPPORTED_COMBAT_STYLE');return;}
+        const attacker=nativeAttacker(p);
+        if((attacker&&attacker!==this.target?.entity)||!safeTile(p,p)||playerVar(p,'poison')>0){this.wait(p,'NATIVE_THREAT');return;}
+        if(health(p).percent<this.policy.eatBelowPercent){this.wait(p,'LOW_HEALTH');return;}
+        if(this.target){
+            const n=this.target.entity,damage=ownDamage(p,n),delta=damage-this.target.heroPoints;
+            if(delta>0){this.metrics.nativeHitsObserved++;this.metrics.damageDealt+=delta;this.target.lastProgress=tick;this.failures=0;this.event('native_combat_damage',{uid:this.target.uid,damage:delta,hp:n.levels[3]});}
+            this.target.heroPoints=damage;
+            if(n.levels[3]===0){
+                if(!n.isActive){if(World.getNpc(n.nid)===n&&n.uid===this.target.uid&&damage>0&&n.heroPoints.findHero()===p.hash64){this.metrics.kills++;this.event('native_kill',{uid:this.target.uid,type:NpcType.get(n.type).debugname,x:n.x,z:n.z});}this.stop(p);this.target=undefined;this.state='SELECT_MONSTER';this.next=tick+3;return;}
+                this.state='FIGHTING';return;
+            }
+            if(!liveMonster(p,this.target,this.circuit)||npcVar(n,'npc_lastcombat')+8>tick&&!ownedBy(p,n)){this.retry(p,tick,'TARGET_INTERRUPTED');return;}
+            if(tick-this.target.lastProgress>180){this.retry(p,tick,'COMBAT_STALLED');return;}
+        }
+        if(tick<this.next||p.delayed)return;
+        if(acknowledgeWoodcuttingLevel(p)){this.next=tick+2;return;}
+        if(p.protect||p.activeScript)return;
+        if(this.state==='ACTIVITY_WAITING')return;
+        if(this.route){
+            if(nearCombatGate(p,this.circuit)&&this.discover()&&this.budget()&&openPenGate(p,this.circuit)){this.travel.cancel();this.next=tick+3;return;}
+            const result=this.travel.tick(p,tick,this.route[0]);
+            if(result==='failed'){this.wait(p,'ROUTE_UNREACHABLE');return;}
+            if(result==='arrived'){this.route.shift();if(!this.route.length){this.route=undefined;this.state='SELECT_MONSTER';}}
+            return;
+        }
+        if(!within(this.circuit.area,p)){this.route=joinPath(p,this.circuit.entry);this.state='TRAVEL_TO_MONSTER';return;}
+        if(foodCount(p)<this.policy.minimumFoodToFight&&!this.target){this.wait(p,'NO_FOOD');return;}
+        if(this.target){
+            if(p.target===this.target.entity||p.hasWaypoints()){this.state='FIGHTING';return;}
+            if(this.attempts>=3){this.retry(p,tick,'ATTACK_INTERRUPTED');return;}
+            if(!this.budget())return;
+            this.attempts++;this.next=tick+8;this.state='INITIATE_COMBAT';
+            if(attackMonster(p,this.target,this.circuit)){this.metrics.attacksInitiated++;this.state='FIGHTING';}else this.retry(p,tick,'ATTACK_UNREACHABLE_OR_REJECTED');
+            return;
+        }
+        if(!this.discover())return;
+        for(const [uid,until] of this.cooldown)if(until<=tick)this.cooldown.delete(uid);
+        const npc=monsters(p,this.circuit,this.policy.targets).find(n=>(this.cooldown.get(n.uid)??0)<=tick);
+        if(!npc){this.next=tick+5;this.reason='NO_LEGAL_TARGET';return;}
+        this.target={entity:npc,uid:npc.uid,type:npc.type,selectedAt:tick,heroPoints:ownDamage(p,npc),lastProgress:tick};this.attempts=0;this.state='INITIATE_COMBAT';this.reason=null;
+    }
+}

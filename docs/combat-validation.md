@@ -54,9 +54,31 @@ closed fence as unreachable; straight-line proximity is not reachability.
   1 fail; the isolated file also times out. No upstream assertion or limit was
   changed. This remains a baseline limitation to report.
 
-## Remaining acceptance
+## Phase 2 controller
 
-The full controller, loot, Prayer, health/food, retreat/death, banking/restocking,
+PASS: the actual default-off Combat controller completed two more native chicken
+kills after loading the existing earned character, gained another 24 Attack XP
+and 7.8 Hitpoints XP, observed six positive native hero-point damage events and
+completed acknowledged logout with zero unresolved sessions or script/controller
+errors. [Anonymous controller result](evidence/combat/controller-kills.json).
+The staged strict typecheck, 12 focused configuration/overlay tests and synthetic
+native-model checks pass. All 16 native provisioning integration tests pass in a
+separate fresh marked database. Unknown-source refusal remains enforced.
+
+The initial controller run falsely classified its own combat as contested:
+Player.uid is uint32, while native var/script storage is int32. The comparison now
+normalizes both sides without changing the native variable. A high-bit UID
+regression verifies this alongside other-player ownership, wrong UID/dead target,
+unsupported melee style and 2/10 current HP with 11,540 XP tenths. The failed run
+was stopped after diagnosis and saved normally; its samples remain external.
+An initial corrected-fixture attempt overlapped the staged installer and still
+read the old module. Sequential rerun against the completed installation passed.
+One startup also collided with the previous disposable login listener; a clean
+restart passed. These are retained failures, not gameplay passes.
+
+## Remaining acceptance (after phase 2)
+
+Loot, Prayer, health/food, retreat/death, banking/restocking,
 mixed population, restart and ordinary autosave endurance remain pending.
 Engine typecheck and lint pass (13 pre-existing lint warnings); rs2b0t typecheck
 passes. Gameplay performance was not measured in the native gate because
