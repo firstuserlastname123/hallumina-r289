@@ -6,7 +6,10 @@ import {root} from './verify-upstreams.mjs';
 test('multi-skill opt-in rejects invalid policy and preserves independent defaults',()=>{
  const source=`
  import assert from 'node:assert/strict';
+ import fs from 'node:fs';
  import {validateActivities} from ${JSON.stringify(root+'/hallumina/playerbots/autonomous/ActivityConfig.ts')};
+ const example=validateActivities(JSON.parse(fs.readFileSync(${JSON.stringify(root+'/hallumina/config/playerbot-activities.example.json')})));
+ assert.equal(example.enabled,false);assert.equal(example.combat.enabled,false);assert.equal(example.combat.minimumFoodToFight,2);
  const off=validateActivities({});
  assert.equal(off.enabled,false);
  for(const skill of ['woodcutting','fishing','mining','combat'])assert.equal(off[skill].enabled,false);

@@ -304,3 +304,14 @@ restockFood=2 and bankAfterKills=0. It has already consumed the real shrimp for
 7→10 HP, preserving the native cooldown. Its full capacity-driven banking and
 15-minute owned autosave trial are in progress. Repository defaults remain off,
 with eatBelowPercent=55 and minimumFoodToFight=2.
+
+## PR #5 regression completion
+
+PASS in a complete fresh rerun, with the original admission, persistence,
+corrupt-save, SQL ownership, native-client, rs2b0t, negative authentication,
+MultiBox and rollback assertions intact. Native-client readiness now also reads
+the pinned bundle's game-loop counter after cache initialization; it does not
+modify the native bundle or replace UI input. [Anonymous regression results](evidence/combat/autonomous-regression.json).
+The opt-in example configuration now explicitly includes disabled Combat with
+the same conservative defaults as the schema; its strict validation and all
+12 focused configuration/overlay tests pass.
