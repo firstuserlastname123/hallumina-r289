@@ -60,7 +60,9 @@ These instructions do not authorize or perform deployment.
    existing runtime configuration with the example.
 4. While stopped, run `node scripts/playerbot-overlay.mjs install
    /absolute/NEW/private-backup` with the existing external runtime variable.
-   The exact merged PR7 overlay is recognized. Unknown staged modifications fail
+   The exact merged PR7 overlay and initial PR8 overlay (`ee7a7c3`) are recognized
+   through their recorded file hashes. The route correction resumes full inventories
+   from saved intermediate circuit positions. Unknown staged modifications fail
    preflight; review them rather than overwriting them. Ordinary install errors
    restore previous code automatically; a failed rollback keeps startup blocked.
 5. Typecheck the staged engine. Start with skills disabled, verify human login

@@ -326,6 +326,72 @@
           "durationMs": 2195
         }
       ]
+    },
+    "autonomous": {
+      "result": "PASS",
+      "durationMs": 419502,
+      "phases": [
+        {
+          "name": "fresh authenticated world, staged typecheck and progressed native characters",
+          "result": "PASS",
+          "durationMs": 51086
+        },
+        {
+          "name": "default-off startup and existing private provisioning lock",
+          "result": "PASS",
+          "durationMs": 5698
+        },
+        {
+          "name": "real headless admission, human observers, collision movement and exclusivity",
+          "result": "PASS",
+          "durationMs": 91880
+        },
+        {
+          "name": "full restart restores saved location and progression; active shutdown saves",
+          "result": "PASS",
+          "durationMs": 61388
+        },
+        {
+          "name": "eligibility and corrupt saves fail closed without account or save rewrites",
+          "result": "PASS",
+          "durationMs": 84244
+        },
+        {
+          "name": "original native client, rs2b0t, negative authentication and MultiBox regressions",
+          "result": "PASS",
+          "durationMs": 104762
+        },
+        {
+          "name": "stopped-world overlay rollback/reinstall preserves all native persistence",
+          "result": "PASS",
+          "durationMs": 20433
+        }
+      ]
     }
+  },
+  "interruptedBankRouteRegression": {
+    "result": "PASS",
+    "type": "synthetic-native",
+    "sourceRevision": "c4f1337",
+    "results": [
+      {
+        "from": {
+          "x": 3022,
+          "z": 3256
+        },
+        "firstWaypointX": 3032,
+        "banked": 10,
+        "xpTenthsAfterReturn": 175
+      },
+      {
+        "from": {
+          "x": 2992,
+          "z": 3250
+        },
+        "firstWaypointX": 2988,
+        "banked": 10,
+        "xpTenthsAfterReturn": 175
+      }
+    ]
   }
 }

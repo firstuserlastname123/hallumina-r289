@@ -2,117 +2,239 @@
 
 Base: merged PR7 `b9858b3`. Engine `ddd01b3f32f0a04a18f05a468da962f57d0a1708`,
 Content `a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe`, rs2b0t
-`27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb`. All upstream source and gitlinks remain
-unchanged. Tests use newly created external disposable runtimes, generated RSA
-keys, ordinary native starter supplies and encrypted test credentials. No existing
-human account, production database or Ubuntu deployment is used.
+`27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb`. Upstream checkouts and gitlinks
+remain unchanged. Tests use external disposable runtimes, generated RSA keys,
+ordinary native starter supplies and encrypted test credentials. No production
+human account, database or Ubuntu deployment was used.
 
-## Evidence classes
+## Evidence classes and source versions
 
-The authenticated milestones and mixed campaign use the real native login
-service, encrypted registry credentials, genuine socketless Players, real world
-turns and tokened native persistence. They inject no resources, XP, coordinates or
-clock changes. Offline account initialization uses native tutorial completion,
-as in PRs 3–7; its existing net, bronze pickaxe and other supplies are retained.
+Authenticated milestones/population campaigns use native login, genuine Players,
+ordinary 600 ms world ticks and tokened persistence. No resources, XP, coordinates
+or clock changes are injected. Offline initialization uses the existing native
+tutorial-completion workflow and retains its starter net, bronze pickaxe and supplies.
 
-The captured-transport fixtures load actual native maps, scripts, Players and
-resource objects but intercept login/save messages. They explicitly advance
-simulation ticks. They establish native controller behavior, not authentication,
-wall-clock performance or ordinary-duration autosave.
+Captured-transport fixtures load native maps, scripts, Players and resources but
+intercept login/save messages and advance simulated ticks. Synthetic progression
+and failure fixtures explicitly set in-memory levels, positions and supplies.
+Their level-15 anchovy/iron checks prove native requirements/actions; authenticated
+campaigns did not naturally reach level 15. Browser checks use authenticated
+native clients with real menu/input actions.
 
-The failure/progression fixture explicitly changes in-memory positions, XP,
-levels and supplies. Its level-15 anchovy/iron evidence is synthetic setup followed
-by native public interactions. It does not establish naturally earned level 15 in
-the authenticated campaign. Ordinary browser observations use native authenticated
-client menu/input actions and separate save acknowledgements.
+Endurance ran gameplay source `ee7a7c3`. It exposed a resumed-bank route bug,
+fixed in `c4f1337`. Restart, authenticated miner recovery and final browser checks
+ran the correction. The 15-minute soak was not repeated after that route-only fix.
+Published commit identities reflect a metadata-only author privacy correction;
+tested gameplay bytes were unchanged by that rewrite.
 
-## Completed checks
+Reviewed anonymous records:
+
+- [Native milestones, captured fixtures and legacy regressions](evidence/fishing-mining-native.json).
+- [Authenticated endurance and corrected restart](evidence/fishing-mining-authenticated.json).
+- [Early mixed observations, explicitly partial](evidence/fishing-mining-early-mixed.json).
+- [Ordinary browser observations](evidence/fishing-mining-browser.json).
+- [Additional corrected-source mixed attempt, blocked](evidence/fishing-mining-extra-confirmation.json).
+
+Records separate cumulative campaign progression from gains during endurance.
+
+## Native integration and circuits
 
 | Check | Actual result |
 | --- | --- |
-| First authenticated Fishing action | PASS: legal walking, public `[opnpc1,_saltfish]`, native op4 continuation, animation **621**, one shrimp, exactly **100 tenths / 10 XP**, acknowledged logout |
-| First authenticated Mining action | PASS: legal walking, public `[oploc1,_mining_rock_normal]`, native op3/`get_ore_normal`, bronze animation **625**, one copper ore, exactly **175 tenths / 17.5 XP**, acknowledged logout |
-| Captured native Fishing circuit | PASS at 930 simulated ticks: 11 shrimp, 1,100 tenths XP, ten banked, native level-up, return and another catch, net/unrelated inventory retained, native autosave dispatch and pause/resume |
-| Captured native Mining circuit | PASS at 962 simulated ticks: 11 copper ore, 1,925 tenths XP, ten banked, eleven depletion observations, native level-ups, return and another ore, protected inventory, native autosave dispatch and pause/resume |
-| Synthetic progression/failures | PASS: compiled pickaxe level gates; native iron at level 15 / 350 tenths XP; anchovies at level 15; hidden NPC ops 4/5 rejected; live relocation cancels target; missing net waits; unsupported position retained; native deposit protects one pre-existing sapphire while banking earned excess |
-| Parent tests | PASS: 22, including exact released PR7 overlay upgrade, rollback/refusal protections and independent skill configuration |
-| Fresh provisioning/crash recovery | PASS: 16 native integration tests, 84.986s |
-| Unmodified rs2b0t tests | PASS: 12,450 tests, 355 upstream skips, zero failures, 64.83s |
-| Upstream toolchain | PASS: Engine and rs2b0t typecheck/lint; 13 existing Engine lint warnings |
-| Staged typecheck | PASS with new controllers and unchanged strict settings |
-| Ownership and installation review harness | PASS: token cancellation, real SQLite ownership/save fault boundaries, three real WebSocket recovery scenarios and stopped-world overlay rollback/recovery |
+| First authenticated Fishing action | PASS: one Player, legal walking, public `[opnpc1,_saltfish]`, native op4 continuation, animation **621**, one shrimp, exactly **100 tenths / 10 XP**, acknowledged logout; world start to shutdown **61 s** |
+| First authenticated Mining action | PASS: one Player, legal walking, public `[oploc1,_mining_rock_normal]`, native op3/`get_ore_normal`, bronze animation **625**, one copper, exactly **175 tenths / 17.5 XP**, acknowledged logout; **139 s** |
+| Captured native Fishing circuit | PASS: **720 simulated ticks**, 11 shrimp, 1,100 tenths XP, ten banked, native level-up, return/new catch, net/unrelated inventory retained, native autosave dispatch and pause/resume |
+| Captured native Mining circuit | PASS: **881 simulated ticks**, 11 copper, 1,925 tenths XP, ten banked, eleven depletion observations, native level-ups, return/new ore, protected inventory, native autosave dispatch and pause/resume |
+| Synthetic progression/failures | PASS: native pickaxe level gates; iron at level 15 / 350 tenths XP; anchovies at level 15; hidden/malformed NPC ops rejected; live relocation cancels target; missing net waits; unsupported location retained; pre-existing sapphire protected while earned excess is banked |
+| Interrupted-bank regression | PASS: full miners at `(3022,3256)` and `(2992,3250)` choose the nearest measured return waypoint, bank ten copper, return and earn another 175 tenths XP each; synthetic setup, native actions |
 
-The complete seven-phase Tutorial Island browser/deployment/restore campaign also
-passes in 311.278s. The authenticated mixed-population, ordinary autosave, restart,
-browser and remaining legacy gameplay campaigns are recorded below when completed. A fixture
-pass is not substituted for any unfinished authenticated acceptance.
+Authenticated independent Fishing and Mining circuits also completed real
+gather/bank/return/new-reward cycles, including relocation and depletion.
+The early 25-player phase had the exact 3/3/3/16 split, fresh XP for all nine,
+all professions banking/returning, and a naturally rewarded sapphire retained and
+banked. Its later endurance attempt failed; that record is not an overall pass.
+
+## Ordinary-duration autosave and mixed population
+
+Nine genuine skillers stayed authenticated across the ordinary native autosave
+interval. The phase lasted **925.463 s**, observing autosave by world tick **1520**.
+Read-only inspection confirmed saved progression; SQLite ownership stayed held by
+the same world. The clock was not accelerated.
+
+| During endurance | Collected | XP earned | Banked | Completed bank trips |
+| --- | ---: | ---: | ---: | ---: |
+| Three Woodcutting assignments | 109 logs | 2,725 | 100 logs | 10 |
+| Three Fishing assignments | 109 shrimp | 1,090 | 110 shrimp | 11 |
+| Three Mining assignments | 30 copper | 525 | 30 copper | 3 |
+
+Banking can include resources carried at window start. These totals do not imply
+all nine trained continuously. One woodcutter waited with the existing conservative
+`BANK_UNREACHABLE` behavior; two miners waited at saved intermediate bank-route
+positions with `ROUTE_UNREACHABLE`. One explicit operator `activity-resume` was
+attempted for each at tick 764, without changing items/positions; it did not resolve
+the routes. The progressing miner and all three fishermen crossed autosave with
+new XP, banking and subsequent progression. Per-identity state ticks, input
+successes/failures, collections, costs and saved XP are retained in JSON.
+
+The following exact **3 WC / 3 Fishing / 3 Mining / 16 Wander** phase held 25 actual
+Players for at least **120 s** (sample span **120.137 s**, phase including admission
+and drain **145.018 s**). All nine had genuine fresh-account progression in the
+preserved campaign; waiting assignments were not replaced with Wander. All **25
+logout saves were acknowledged**, with **zero failed saves, unresolved sessions or
+controller errors**. Human slot reserve remained configured. This separate phase
+is not a 25-player 15-minute soak and makes no claim about 100 simultaneous skillers.
+
+| Observed processing time | Samples | Mean / p95 / p99 / maximum |
+| --- | ---: | --- |
+| Nine-skiller and mixed-25 body | 1,752 distinct ticks | 33.66 / 91 / 192 / 474 ms |
+| Mixed-25 steady window | 201 distinct ticks | 25.64 / 52 / 98 / 141 ms |
+| Nine-skiller endurance | 1,534 distinct ticks | 34.65 / 94 / 210 / 474 ms |
+| Process CPU | 87 observations | mean 7.03%, peak 40.67% |
+| Process RSS | 87 observations | mean 778.31 MiB, peak 923.32 MiB |
+
+Tick values exclude the ordinary wait to the 600 ms cadence and exclude startup.
+Phase windows overlap at their boundary and are not additive. No measured steady
+body exceeded 600 ms.
+
+## Corrected routing and persistence
+
+The resumed-bank heuristic chose a Lumbridge entry leg for miners already halfway
+between the mine and Draynor bank. The fix selects the nearest measured waypoint
+on either the resource-return path or entry path, preserving actual saved location,
+native collision and safety checks.
+
+A stopped-world overlay upgrade made a full private backup and verified protected
+persistence bytes unchanged. Three corrected-source native restarts passed in
+**548.278 s**: exact loaded position/XP, complete native save roundtrip,
+inventory/bank preservation, unchanged worn equipment and permanent variables
+except native `last_logout`, further rewards/XP, and acknowledged logout.
+XP tenths: Woodcutting **21,500 → 21,750**, Fishing **5,600 → 5,700**, Mining
+**8,750 → 8,925**. The full miner saved at `(3030,3255)` banked ten ore, returned
+and earned another copper. Both formerly waiting miners also authenticated on the
+fix, each banked ten copper, returned and earned 175 more tenths XP during the
+first browser campaign. That server evidence is retained independently of its
+later human-client walk failure.
+
+The published endurance/restart duration **1,745.528 s** sums harness work across
+continuations, including the failed restart interval before the corrected phase.
+It is not one uninterrupted run.
+
+## Ordinary human browser compatibility
+
+| Human action | Displayed XP before → after | New bank deposit | Animation | Autonomous peers |
+| --- | --- | ---: | ---: | ---: |
+| Fishing | 570 → 580 | 8 shrimp | 621 | 2 |
+| Mining | 910 → 927 | 3 copper | 625 | 2 |
+| Woodcutting | 250 → 275 | 1 log | 879 | 1 observed |
+
+The client's whole-XP display rounds Mining; native server evidence establishes
+17.5 XP exactly. Human movement, actions, peer visibility/animations, banking and
+acknowledged saves passed. The previously waiting woodcutter was recovered by
+ordinary human walking/chopping/banking; no position was rewritten. Fishing
+passed in **332.818 s** in the retained first attempt. The corrected continuation
+passed Mining in **212.915 s** and WC in **130.759 s**, not one uninterrupted run.
+
+Direct native-canvas screenshots are clipped above chat/identity text:
+
+![Native Fishing with an autonomous peer](evidence/fishing-human-native-action.png)
+![Native fish banking](evidence/fishing-human-bank.png)
+![Native Mining with autonomous peers](evidence/mining-human-native-action.png)
+![Native ore banking](evidence/mining-human-bank.png)
+![Native human Woodcutting](evidence/woodcutting-human-native-action.png)
+
+## Regression and toolchain results
+
+| Check | Actual result |
+| --- | --- |
+| Parent tests | PASS: 23, including exact released PR7 and initial PR8 upgrades, rollback/refusal protections and independent skill configuration |
+| Provisioning/crash recovery | PASS: 16 native integration tests, 84.986 s |
+| Unmodified rs2b0t tests | PASS: 12,450, 355 upstream skips, zero failures, 64.83 s |
+| Original PR5 autonomous harness | PASS: seven phases, 419.502 s; ownership, human observers, restart, corrupt saves, client/rs2b0t/negative authentication/MultiBox and rollback |
+| Original population harness | PASS: 943.330 s; 1/5/10/25/50/100 **Wander**, human observers, 50→20 scheduled shutdown, client/rs2b0t/MultiBox |
+| Original Woodcutting harness | PASS: 738.660 s; native circuit, human gameplay, restart, 25 Players with five WC and twenty Wander |
+| Original safety/failure fixtures | PASS: five safety scenarios and thirteen WC failure scenarios |
+| Tutorial Island | PASS: seven browser/deployment/backup/restore phases, 311.278 s |
+| Ownership/installation review | PASS: 52.619 s; token cancellation, SQLite ownership/save faults, three WebSocket recovery scenarios, twelve overlay rollback/recovery fault points |
+| Upstream toolchain | PASS: Engine and rs2b0t typecheck/lint; 13 existing Engine warnings |
+| Corrected staged source | PASS: strict typecheck/lint, zero errors and 15 existing staged warnings |
+| Corrected isolated startup smoke | PASS: compiled cache/assets/config, TCP/native handshake, graceful SIGTERM |
 
 ## Failed attempts retained
 
-- The initial world survey imported native SQLite before account initialization;
-  the fresh-account guard correctly refused an existing database. A different new
-  runtime was created. No database was reset to make initialization pass.
-- Initial milestone bootstrap attempts loaded the World test hook into inherited
-  worker preloads or overlapped bootstrap listeners. They failed before gameplay.
-  The final fixture isolates its hook to the main thread and starts the established
-  native login worker before loading World. Failed private logs remain retained.
-- The first proposed Fishing route used blocked/water tiles west of Draynor.
-  Native collision rejected it. Its native saved position was preserved, and
-  default Wander admission correctly refused that out-of-region position until
-  skilling was explicitly enabled. The final route uses the measured eastern gap
-  between wizard and jail-guard hunting ranges.
-- An initial Fishing animation assertion sampled after native masks had cleared.
-  A real shrimp and 10 XP were saved, but that attempt was not reported as a passed
-  animation milestone. Observing the actual native script execution captured
-  animation 621; the subsequent authenticated milestone passed every assertion.
-- An unconfigured direct provisioning integration invocation failed its required
-  external-runtime guard. The properly prepared fresh marker-gated campaign then
-  passed all 16 tests.
-- The first staged typecheck rejected a union constructor's configuration type.
-  Explicit skill constructor branches corrected it without changing gameplay.
-- Staged lint initially reported nine indentation errors in the runtime and
-  resource snapshot helper. Indentation was corrected; final staged typecheck/lint pass with zero errors
-  and the same 15 existing staged warnings.
-- An early Woodcutting regression completed its live circuit and human action,
-  then refused restart because development had changed the parent support-module
-  bytes during that campaign. The exact-source guard remained intact. A separate
-  fresh campaign runs against stable support sources; the failed attempt remains
-  documented rather than counted as a complete pass.
+- Initial survey SQLite import preceded account initialization; the fresh-world
+  guard refused it. A different new runtime was used without resetting a database.
+  Early milestone worker-preload recursion/listener overlap failed before gameplay;
+  the final hook is main-thread-only with native login readiness.
+- A western Fishing route hit blocked/water tiles. Collision refused it and saved
+  location was preserved. The final eastern passage avoids wizard/jail-guard
+  envelopes. An early animation assertion sampled after masks cleared: real fish/XP
+  saved, assertion failed. Later execution observation proved animation 621.
+- Direct provisioning lacked required external-runtime setup; the prepared 16-test
+  campaign passed. A constructor union type error and nine indentation errors
+  were corrected before final staged checks.
+- Early WC restart attempts correctly refused support-module bytes changed during
+  development. The later complete stable-source harness passed.
+- Missing-tool assignment initially fell back to Wander. It now retains a reported
+  waiting profession when no tool-ready alternative fits; all original safety
+  scenarios pass. Malformed NPC operations are refused before dispatch.
+- Two early mixed campaigns encountered a Wander native random-event failure
+  teleport to `(2434,3346,0)` near Ardougne, outside supported regions. Content's
+  macro-event failure destination explains it; it was not identified as a Mime
+  event. The first campaign rejected a transient pending-save assertion after a
+  Wander controller error. The relocated native save remains preserved. Only that
+  disposable registry identity was explicitly disabled while stopped; one spare
+  was provisioned through the existing CLI. No automatic account creation,
+  teleport or event solver was added. Final registry: 26 stored identities, 25
+  enabled, unsupported identity offline for legitimate manual recovery.
+- An endurance driver invoked a stopped-only inspection CLI while active. It was
+  stopped safely and changed to native read-only inspection. Earlier records remain.
+- Endurance/mixed phases passed, then the first Mining restart failed at the full
+  intermediate bank-route position. The protected upgrade/fix above retains all
+  progression and that failed record. Original conservative WC waiting remains a
+  limitation requiring manual recovery.
+- First browser Mining/peer recovery passed, then the human bank walk targeted a
+  tile outside its loaded client scene. Shorter native walk legs/scene readiness
+  fixed the driver; the continuation passed. Redundant client redeployment was
+  correctly refused on one rerun; the driver now verifies existing assets.
+- The extra corrected-source mixed confirmation initially tried a nonexistent
+  overlay `verify` CLI verb. It failed before startup or persistence mutation;
+  the corrected driver uses startup's existing exact-source verifier. Its next
+  attempt refused a woodcutter saved at `(2898,3423,1)`, matching native members
+  random-event failure destination 14 near Sanfew, Taverley. Four Players had
+  entered and all four received logout acknowledgements on graceful shutdown.
+  The location remains intact. This extra attempt did not reach 25 and does not
+  replace the earlier measured 25-player pass. Human WC recovery addressed the
+  original bank-waiting character; this newly relocated character is a different
+  identity and still needs legitimate manual recovery.
 
-- The first mixed run reached all 25 with the exact 3/3/3/16 split. All nine
-  skillers earned XP, all three professions banked and returned, and a native
-  sapphire was preserved and deposited. At tick 1030 a Wander controller reported
-  an error (its internal cause was not logged), beginning an ordinary tokened save.
-  The endurance assertion rejected the transient pending acknowledgement at tick
-  1032. No failed save or skiller script error was reported. This is retained as
-  a failed combined campaign, not an ordinary-duration autosave pass. The corrected
-  campaign measures 25-player gathering/banking, then explicitly retires/saves all
-  sixteen wanderers before the nine-skiller autosave soak.
-- The original safety fixture exposed missing-tool admission falling back to
-  Wander. Assignment now prefers tool-ready professions but retains an opted-in
-  waiting profession when no supplied alternative fits. The unchanged original
-  safety fixture passes all five scenarios after that correction. Fractional/NaN
-  NPC operations are also refused before native dispatch.
-
-Earlier PR5–7 failed attempts remain in their original validation documents.
+Earlier PR5–7 failures remain in their original validation documents.
 
 ## Reproduction
 
 ```sh
-source /workspace/.hallumina-env/env.sh # prepared Cloud only
+source /workspace/.hallumina-env/env.sh # prepared Cloud toolchain only
 bash scripts/install.sh
 node scripts/verify-upstreams.mjs
 node --test scripts/guards.test.mjs scripts/playerbots.test.mjs scripts/tutorial-skip.test.mjs scripts/playerbot-runtime.test.mjs scripts/activity-config.test.mjs
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-gathering node scripts/fishing-mining-acceptance.mjs
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-gathering node scripts/gathering-browser-acceptance.mjs
 node scripts/summarize-gathering-evidence.mjs /tmp/NEW-gathering-evidence
-# Run marker-gated captured/synthetic fixtures from a fresh staged Engine:
-# HALLUMINA_PLAYERBOT_POPULATION=1 HALLUMINA_FIXTURE_SKILL=fishing node --import tsx /absolute/repo/scripts/fixtures/playerbot-gathering.mjs
-# HALLUMINA_FIXTURE_SKILL=mining selects Mining; gathering-failures is explicit synthetic setup.
-# Legacy comprehensive regression can use isolated disposable ports:
+# Continuations require the existing stopped, disposable marker-gated campaign:
+HALLUMINA_RUNTIME_DIR=/tmp/EXISTING-gathering node scripts/gathering-endurance-acceptance.mjs
+HALLUMINA_RUNTIME_DIR=/tmp/EXISTING-gathering HALLUMINA_VALIDATED_GAMEPLAY_COMMIT=c4f1337 node scripts/gathering-restart-acceptance.mjs
+HALLUMINA_RUNTIME_DIR=/tmp/EXISTING-gathering HALLUMINA_GATHERING_EVIDENCE_DIR=/tmp/EXISTING-gathering-validated-evidence node scripts/gathering-browser-acceptance.mjs
+HALLUMINA_RUNTIME_DIR=/tmp/EXISTING-gathering node scripts/gathering-mixed-acceptance.mjs
+# Original WC harness can isolate its disposable listeners:
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-wc HALLUMINA_ACCEPTANCE_PORT_OFFSET=12000 node scripts/woodcutting-acceptance.mjs
 ```
 
-Private raw logs, credentials and native snapshots live under disposable
-`/tmp/hallumina-pr8-*` directories. They are not runtime dependencies or artifacts
-to publish. Only reviewed anonymous measurements belong in `docs/evidence/`.
+Continuations refuse existing evidence directories and do not reprovision or reset
+accounts. Preserve unsupported random-event identities and explicitly supply the
+required eligible population, without rewriting their saves. The restart
+continuation carries forward only passed endurance/mixed phases and retains the
+failed earlier restart. Captured/synthetic commands and explicit gates are in
+`scripts/fixtures/playerbot-gathering*.mjs`.
+
+Private logs, credentials and native snapshots remain in disposable
+`/tmp/hallumina-pr8-*` directories. They are not runtime dependencies or publishable
+artifacts. Only reviewed anonymous measurements and clipped images are tracked.

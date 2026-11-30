@@ -54,7 +54,7 @@ between identities and is reduced under existing admission pressure controls.
 
 Draynor saltfish move among `(3086,3227)`, `(3086,3228)`, `(3085,3230)` and
 `(3085,3231)`. Wizards at `(3084,3236)` and `(3085,3238)` have six-tile conservative
-hunt envelopes. A low-level route must approach from the west/south and reject
+hunt envelopes. A low-level route must approach through the measured eastern passage and reject
 unsafe spots rather than walking through those envelopes.
 
 Rimmington has real copper at x2976–2979/z3245–3248, tin at `(2984,3237)` and
@@ -63,7 +63,7 @@ Rimmington has real copper at x2976–2979/z3245–3248, tin at `(2984,3237)` an
 must pass south of them. Native collision and every traversed tile require
 validation; the initial survey alone does not establish a working circuit.
 
-Measured results and unresolved acceptance work belong in the validation record.
+Measured results and observed limitations are in the validation record.
 
 ## Implemented state and recovery details
 
@@ -87,7 +87,9 @@ passage. The Mining path uses `(3076,3260)`, `(3054,3260)`, `(3032,3255)`,
 `(3010,3250)`, `(2988,3250)` and `(2980,3245)`. Native path detours through
 z3276 west of Draynor are included in its bounded permission corridor. Return
 uses the reverse measured waypoints; the shared bank adapter then opens the
-actual Draynor booth. Both paths validate every traversed tile against native
+actual Draynor booth. A resumed character joins the nearest measured waypoint
+on the return or entry path, so an inventory already full halfway to the bank
+does not restart the Lumbridge entry circuit. Both paths validate every traversed tile against native
 hunting envelopes. No door, ladder, map obstacle or saved coordinate is changed.
 
 Assignment occurs once after native loading. Enabled skills compete by the

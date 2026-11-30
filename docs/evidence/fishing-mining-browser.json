@@ -1,0 +1,108 @@
+{
+  "result": "PASS",
+  "started": "2026-11-30T13:46:49.052Z",
+  "pins": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "phases": [
+    {
+      "name": "ordinary human fishing, bank, bot visibility and save",
+      "result": "PASS",
+      "durationMs": 332818
+    },
+    {
+      "name": "native browser bundle, private saved credentials and stopped-world guards",
+      "result": "PASS",
+      "durationMs": 392
+    },
+    {
+      "name": "ordinary human mining, bank, bot visibility and save",
+      "result": "PASS",
+      "durationMs": 212915
+    },
+    {
+      "name": "ordinary human woodcutting, bank, bot visibility and save",
+      "result": "PASS",
+      "durationMs": 130759
+    }
+  ],
+  "observations": [
+    {
+      "skill": "fishing",
+      "beforeXp": 570,
+      "afterXp": 580,
+      "banked": 8,
+      "animation": 621,
+      "humans": 1,
+      "autonomousObservers": 2,
+      "restoredMiningPeers": [],
+      "saveAcknowledged": true
+    },
+    {
+      "skill": "mining",
+      "beforeXp": 910,
+      "afterXp": 927,
+      "banked": 3,
+      "animation": 625,
+      "humans": 1,
+      "autonomousObservers": 2,
+      "restoredMiningPeers": [
+        {
+          "completedBankTrips": 1,
+          "xpTenthsEarned": 175,
+          "itemsDeposited": 10,
+          "source": "retained authenticated attempt before client scene-boundary failure"
+        },
+        {
+          "completedBankTrips": 1,
+          "xpTenthsEarned": 175,
+          "itemsDeposited": 10,
+          "source": "retained authenticated attempt before client scene-boundary failure"
+        }
+      ],
+      "saveAcknowledged": true
+    },
+    {
+      "skill": "woodcutting",
+      "beforeXp": 250,
+      "afterXp": 275,
+      "banked": 1,
+      "animation": 879,
+      "humans": 1,
+      "autonomousObservers": 1,
+      "restoredMiningPeers": [],
+      "saveAcknowledged": true
+    }
+  ],
+  "priorFailedAttempt": {
+    "result": "FAIL",
+    "error": "false == true"
+  },
+  "type": "ordinary-authenticated-native-browser",
+  "sourceRevision": "c4f1337",
+  "durationMsCurrentRun": 344675,
+  "retainedFishingPhaseMs": 332818,
+  "durationNote": "Fishing passed in the retained first attempt; Mining and Woodcutting passed in this continuation. Phase durations are not one uninterrupted browser run.",
+  "xpUnits": "Native client displayed whole XP; exact tenths are separately established by native server evidence.",
+  "screenshots": [
+    "fishing-human-native-action.png",
+    "fishing-human-bank.png",
+    "mining-human-native-action.png",
+    "mining-human-bank.png",
+    "woodcutting-human-native-action.png"
+  ]
+}

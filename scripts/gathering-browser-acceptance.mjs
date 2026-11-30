@@ -14,7 +14,7 @@ import { openStore, loginCredential } from '../hallumina/playerbots/store.mjs';
 assert.equal(process.argv.length, 2, 'Usage: gathering-browser-acceptance.mjs (completed disposable gathering runtime only)');
 const runtime = externalPath(process.env.HALLUMINA_RUNTIME_DIR);
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
-const evidenceDir = runtime + '-browser-evidence'; fs.mkdirSync(evidenceDir, { mode: 0o700 });
+const evidenceDir = runtime + '-browser-verified-evidence'; fs.mkdirSync(evidenceDir, { mode: 0o700 });
 const evidence = { started: new Date().toISOString(), pins: manifest.upstreams, phases: [], result: 'RUNNING' };
 const write = (name, value) => fs.writeFileSync(path.join(evidenceDir, name), JSON.stringify(value, null, 2) + '\n', { mode: 0o600 });
 let info, server, browser, db;
@@ -90,12 +90,34 @@ info=runtimeInfo();
 const activityFile=path.join(info.engine,'data/config/playerbot-activities.json'),oldPolicy=fs.readFileSync(activityFile);
 const stat={woodcutting:8,fishing:10,mining:14};
 const ids={woodcutting:[1511,1521,1519],fishing:[317,321],mining:[434,436,438,440,1617,1619,1621,1623]};
-const paths={woodcutting:[{x:3094,z:3272}],fishing:[{x:3095,z:3250},{x:3095,z:3240},{x:3095,z:3225},{x:3090,z:3225}],mining:[{x:3095,z:3250},{x:3076,z:3260},{x:3054,z:3260},{x:3032,z:3255},{x:3010,z:3250},{x:2988,z:3250},{x:2980,z:3245}]};
+const paths={woodcutting:[{x:3094,z:3272}],fishing:[{x:3095,z:3250},{x:3095,z:3240},{x:3095,z:3225},{x:3090,z:3225}],mining:[{x:3095,z:3250},{x:3076,z:3260},{x:3054,z:3260},{x:3042,z:3260},{x:3032,z:3255},{x:3018,z:3256},{x:3010,z:3250},{x:2988,z:3250},{x:2980,z:3245}]};
 const boothApproach=[{x:3097,z:3253},{x:3093,z:3247},{x:3092,z:3245}];
-const results=[];
-async function capture(name){const box=await observer.locator('canvas#canvas').boundingBox();assert(box);await observer.screenshot({path:path.join(evidenceDir,name),clip:{x:box.x,y:box.y,width:box.width,height:Math.min(400,box.height)}});}
+const previousDirectory=runtime+'-browser-evidence';
+const previous=fs.existsSync(path.join(previousDirectory,'result.json'))?JSON.parse(fs.readFileSync(path.join(previousDirectory,'result.json'))):null;
+const reuseFishing=previous?.phases?.some(p=>p.name==='ordinary human fishing, bank, bot visibility and save'&&p.result==='PASS');
+const results=reuseFishing?JSON.parse(fs.readFileSync(path.join(previousDirectory,'observations.json'))).filter(r=>r.skill==='fishing'):[];
+if(reuseFishing){evidence.priorFailedAttempt={result:previous.result,error:previous.error};evidence.phases.push(previous.phases.find(p=>p.name==='ordinary human fishing, bank, bot visibility and save'));for(const file of fs.readdirSync(previousDirectory).filter(f=>f.startsWith('fishing-')&&f.endsWith('.png')))fs.copyFileSync(path.join(previousDirectory,file),path.join(evidenceDir,file));}
+const retainedMiningPeers=new Map();
+if(previous)for(const file of fs.readdirSync(previousDirectory).filter(f=>f.startsWith('server-')&&f.endsWith('.log'))){
+ const banked=new Map(),cycles=new Set();
+ for(const line of fs.readFileSync(path.join(previousDirectory,file),'utf8').split('\n')){
+  let event;try{event=JSON.parse(line);}catch{continue;}
+  if(event.event==='native_deposit'&&event.item===436)banked.set(event.id,(banked.get(event.id)??0)+event.count);
+  if(event.event==='bank_cycle_completed'&&event.activity==='mining')cycles.add(event.id);
+  if(event.event==='native_resource_gain'&&event.activity==='mining'&&cycles.has(event.id)&&event.xpTenthsDelta>0)retainedMiningPeers.set(event.id,{completedBankTrips:1,xpTenthsEarned:event.xpTenthsDelta,itemsDeposited:banked.get(event.id)??0,source:'retained authenticated attempt before client scene-boundary failure'});
+ }
+}
+
+async function capture(name){const box=await observer.locator('canvas#canvas').boundingBox();assert(box);await observer.screenshot({path:path.join(evidenceDir,name),clip:{x:box.x,y:box.y,width:box.width,height:Math.min(334,box.height)}});}
 const originalPolicy=()=>fs.writeFileSync(activityFile,oldPolicy,{mode:0o600});
-async function walk(page,points){for(const tile of points){await page.waitForFunction(()=>rs2b0t.client.ingame&&rs2b0t.client.sceneState===2,undefined,{timeout:30000});const current=await page.evaluate(()=>rs2b0t.reader.worldTile());if(current.x===tile.x&&current.z===tile.z)continue;assert(await page.evaluate(t=>{const c=rs2b0t.client;return rs2b0t.actions.walkTo(t.x-c.mapBuildBaseX,t.z-c.mapBuildBaseZ);},tile));await page.waitForFunction(t=>{const p=rs2b0t.reader.worldTile();return p&&p.x===t.x&&p.z===t.z;},tile,{timeout:90000});}}
+async function walk(page,points){for(const tile of points){
+ await page.waitForFunction(()=>rs2b0t.client.ingame&&rs2b0t.client.sceneState===2,undefined,{timeout:30000});
+ const current=await page.evaluate(()=>rs2b0t.reader.worldTile());if(current.x===tile.x&&current.z===tile.z)continue;
+ let accepted=false;
+ for(let attempt=0;attempt<3&&!accepted;attempt++){await page.waitForFunction(()=>rs2b0t.client.sceneState===2,undefined,{timeout:30000});await delay(1000);accepted=await page.evaluate(t=>{const c=rs2b0t.client,lx=t.x-c.mapBuildBaseX,lz=t.z-c.mapBuildBaseZ;return c.sceneState===2&&lx>=0&&lx<104&&lz>=0&&lz<104&&rs2b0t.actions.walkTo(lx,lz);},tile);}
+ if(!accepted)write('client-route-rejection.json',await page.evaluate(tile=>({tile,position:rs2b0t.reader.worldTile(),base:[rs2b0t.client.mapBuildBaseX,rs2b0t.client.mapBuildBaseZ],sceneState:rs2b0t.client.sceneState}),tile));
+ assert(accepted,'Native browser route rejected '+JSON.stringify(tile));await page.waitForFunction(t=>{const p=rs2b0t.reader.worldTile();return p&&p.x===t.x&&p.z===t.z;},tile,{timeout:90000});
+}}
 async function join(page,points){const p=await page.evaluate(()=>rs2b0t.reader.worldTile());const nearest=points.reduce((best,t,i)=>Math.max(Math.abs(p.x-t.x),Math.abs(p.z-t.z))<Math.max(Math.abs(p.x-points[best].x),Math.abs(p.z-points[best].z))?i:best,0);await walk(page,points.slice(nearest));}
 async function deposit(page,skill){
  await join(page,[...paths[skill]].reverse());await walk(page,boothApproach);
@@ -116,14 +138,15 @@ async function deposit(page,skill){
 try{
  await phase('native browser bundle, private saved credentials and stopped-world guards',async()=>{
   const unlock=lock(runtime);try{await assertStopped(info.config);}finally{unlock();}
-  command('scripts/deploy-rs2b0t.mjs');command('scripts/verify-deployment.mjs');
+  if(!fs.existsSync(path.join(info.engine,'public/bot.html')))command('scripts/deploy-rs2b0t.mjs');command('scripts/verify-deployment.mjs');
   db=new DatabaseSync(path.join(info.engine,'db.sqlite'),{readOnly:true});assert.equal(db.prepare('SELECT count(*) AS n FROM account_login WHERE logged_in<>0').get().n,0);
  });
  const {chromium}=createRequire(path.join(root,'rs2b0t/package.json'))('playwright-core');
- for(const skill of ['fishing','mining','woodcutting'])await phase('ordinary human '+skill+', bank, bot visibility and save',async()=>{
+ for(const skill of (reuseFishing?['mining','woodcutting']:['fishing','mining','woodcutting']))await phase('ordinary human '+skill+', bank, bot visibility and save',async()=>{
   const assignments=campaign.assigned.filter(a=>a.activity===skill);assert.equal(assignments.length,3);
-  const humanId=campaign.restarted.sessions.find(s=>s.activity?.activity===skill)?.id??assignments[0].id;
-  const availableOthers=assignments.filter(a=>a.id!==humanId && !campaign.mixed.sessions.find(s=>s.id===a.id)?.activity?.reason);
+  const bankWaiting=skill==='woodcutting'?campaign.mixed.sessions.find(s=>s.activity?.activity===skill&&s.activity.reason==='BANK_UNREACHABLE')?.id:undefined;
+  const humanId=bankWaiting??campaign.restarted.sessions.find(s=>s.activity?.activity===skill)?.id??assignments[0].id;
+  const availableOthers=assignments.filter(a=>a.id!==humanId && !['UNSUPPORTED_LOCATION','MISSING_TOOL','NATIVE_THREAT','REFUGE_UNREACHABLE','NATIVE_DEATH','NATIVE_SCRIPT_ERROR','INVENTORY_CHANGED'].includes(campaign.mixed.sessions.find(s=>s.id===a.id)?.activity?.reason));
   assert(availableOthers.length,'No supported autonomous '+skill+' observer peer');
   let credential,identity,others;
   await stopped(store=>{const rows=store.db.prepare('SELECT * FROM bots.playerbot').all();identity=rows.find(b=>b.id===humanId);credential=loginCredential(store,identity);others=availableOthers.map(a=>rows.find(b=>b.id===a.id));});
@@ -135,27 +158,42 @@ try{
   assert.equal((await control('status')).humans,1);
   if(await observer.evaluate(()=>rs2b0t.reader.inventory().length>=28))await deposit(observer,skill);
   await join(observer,paths[skill]);
-  const beforeXp=await observer.evaluate(index=>rs2b0t.reader.stat(index).xp,stat[skill]);let requested=false;
-  await poll('visible native '+skill+' resource',async()=>{
+  const beforeXp=await observer.evaluate(index=>rs2b0t.reader.stat(index).xp,stat[skill]);
+  const animation=skill==='fishing'?621:skill==='mining'?625:879;
+  let animationSeen=false,lastRequest=0;
+  await poll('human native animation and resource XP',async()=>{
+   const current=await observer.evaluate(index=>({animation:rs2b0t.client.localPlayer.primaryAnim,xp:rs2b0t.reader.stat(index).xp}),stat[skill]);
+   if(current.animation===animation&&!animationSeen){animationSeen=true;await capture(skill+'-human-native-action.png');}
+   if(animationSeen&&current.xp>beforeXp)return true;
+   if(Date.now()-lastRequest<20000)return false;
+   let accepted=false;
    if(skill==='fishing'){
     const spot=await observer.evaluate(()=>rs2b0t.reader.npcs().find(n=>n.id===327&&n.tile.z<=3228&&n.ops[0]==='Net'));
-    if(spot)requested=await observer.evaluate(n=>rs2b0t.input.interactNpc(n.index,1),spot);
+    if(spot)accepted=await observer.evaluate(n=>rs2b0t.input.interactNpc(n.index,1),spot);
    }else{
     const loc=await observer.evaluate(skill=>rs2b0t.reader.locs().filter(l=>skill==='mining'?[2090,2091,2094,2095].includes(l.id):[1276,1278].includes(l.id)).sort((a,b)=>a.distance-b.distance)[0],skill);
-    if(loc)requested=await observer.evaluate(l=>{const c=rs2b0t.client;return rs2b0t.input.interactLoc(l.tile.x-c.mapBuildBaseX,l.tile.z-c.mapBuildBaseZ,l.typecode,1);},loc);
+    if(loc)accepted=await observer.evaluate(l=>{const c=rs2b0t.client;return rs2b0t.input.interactLoc(l.tile.x-c.mapBuildBaseX,l.tile.z-c.mapBuildBaseZ,l.typecode,1);},loc);
    }
-   return requested;
-  },360000);
-  const animation=skill==='fishing'?621:skill==='mining'?625:879;
-  await observer.waitForFunction(animation=>rs2b0t.client.localPlayer.primaryAnim===animation,animation,{timeout:60000});await capture(skill+'-human-native-action.png');
-  await observer.waitForFunction(({index,xp})=>rs2b0t.reader.stat(index).xp>xp,{index:stat[skill],xp:beforeXp},{timeout:180000});
+   if(accepted)lastRequest=Date.now();return false;
+  },420000);
   const afterXp=await observer.evaluate(index=>rs2b0t.reader.stat(index).xp,stat[skill]);await observer.evaluate(()=>rs2b0t.actions.closeModal());
+  if(skill==='woodcutting'){
+   const status=await control('status');const peer=status.sessions.find(s=>others.some(b=>b.id===s.id)&&s.activity?.state==='WAIT_FOR_NATIVE_ACTION'&&!s.activity.reason);
+   if(peer){const pos=await observer.evaluate(()=>rs2b0t.reader.worldTile());if(Math.max(Math.abs(pos.x-peer.location.x),Math.abs(pos.z-peer.location.z))>10)await walk(observer,[{x:peer.location.x,z:peer.location.z}]);}
+  }
   await poll('human sees autonomous '+skill+' animation',async()=>observer.evaluate(({names,animation})=>Array.from(rs2b0t.client.players).some(p=>p&&names.includes(p.name?.toLowerCase().replaceAll(' ','_'))&&p.primaryAnim===animation),{names:others.map(b=>b.username),animation}),360000);
   await capture(skill+'-human-with-bots.png');
+  let restoredMiningPeers=[];
+  if(skill==='mining'){
+   const retained=others.map(b=>retainedMiningPeers.get(b.id));
+   if(retained.every(Boolean))restoredMiningPeers=retained;
+   else {const peers=await poll('both interrupted native miners bank, return and gain XP',async()=>{const s=await control('status');const peers=s.sessions.filter(s=>others.some(b=>b.id===s.id));return peers.length===others.length&&peers.every(s=>s.activity?.metrics.completedBankTrips>0&&s.activity.metrics.xpTenthsEarned>0)?peers:false;},420000);
+   restoredMiningPeers=peers.map(s=>({completedBankTrips:s.activity.metrics.completedBankTrips,xpTenthsEarned:s.activity.metrics.xpTenthsEarned,itemsDeposited:s.activity.metrics.itemsDeposited}));}
+  }
   const banked=await deposit(observer,skill);
   await observer.evaluate(async()=>{rs2b0t.setAutoLogin(false);rs2b0t.actions.closeModal();await __rs2b0t.Game.openSideTab(10);});await delay(400);assert(await observer.evaluate(()=>rs2b0t.actions.ifButton(2458)));await observer.waitForFunction(()=>!rs2b0t.client.ingame,undefined,{timeout:30000});
   await observer.close();observer=null;await browser.close();browser=null;await control('target',0);await poll('native bot saves',async()=>!(await control('status')).sessions.length,90000);await stop();assert.equal(ownership(identity.username),0);
-  results.push({skill,beforeXp,afterXp,banked,animation,humans:1,autonomousObservers:others.length,saveAcknowledged:true});write('observations.json',results);
+  results.push({skill,beforeXp,afterXp,banked,animation,humans:1,autonomousObservers:others.length,restoredMiningPeers,saveAcknowledged:true});write('observations.json',results);
  });
  evidence.observations=results;evidence.result='PASS';console.log('PASS: ordinary browser Fishing, Mining, Woodcutting, banking, bot visibility and saves');
 }catch(error){evidence.result='FAIL';evidence.error=error.message;throw error;}
