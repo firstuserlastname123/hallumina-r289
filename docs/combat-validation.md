@@ -7,7 +7,60 @@ PR8's merge was confirmed through GitHub and the local HEAD matched its merge
 commit. The three submodules were initialized at their recorded pins and their
 manifests/lifecycle scripts inspected before the frozen installation.
 
-No combat gameplay acceptance is claimed yet. All runs use fresh external
-disposable runtimes. Failed attempts will be retained here alongside successful
-results. Private runtime files, credentials, raw saves and account-bearing logs
-must not be committed.
+## Phase 1 native kill gate
+
+PASS in a fresh authenticated disposable world, using the PR8 native NPC adapter
+and a milestone-only test controller. A normal browser human independently
+walked to Fred's chicken pen and observed the autonomous peer's native animation
+through the ordinary client scene. The screenshot camera is obstructed by the
+nearby building; the client peer-animation observation is recorded separately
+and a clearer visual capture remains required for final acceptance.
+
+The bot walked 30 observed position changes from its saved approach position,
+opened the real pen gate through `[oploc1,_gate_main_closed]`, then dispatched
+`[apnpc2,_]` and `[opnpc2,_]`. Native animations 422/424 were observed. Chicken HP
+changed 3 → 2 → 1 → 0, followed by native removal five ticks after the lethal hit.
+Attack increased by 120 XP tenths (12 XP); Hitpoints by 39 tenths (3.9 XP).
+The player remained at 10/10 HP. Native damage/retaliation queues ran. Managed
+logout was acknowledged and unresolved sessions returned to zero. The human
+also used the native logout button. No HP, XP, item, NPC, clock or position was
+injected. [Anonymous evidence](evidence/combat/native-kill.json).
+
+The [native survey](evidence/combat/survey.json) confirms real 3-HP chickens,
+8-HP cows, public Attack, shrimp healing 3 and bread healing 4 from compiled
+consume_table metadata. It asserts exact approach routes and rejection of the
+closed fence as unreachable; straight-line proximity is not reachability.
+
+## Retained failures and corrections
+
+- Initial launch omitted `HALLUMINA_RUNTIME_DIR`; the private-socket guard
+  rejected startup before admission. The explicit external path fixed it.
+- The first farm approach tried to enter the closed pen with pathfinding alone.
+  The fixture stopped and completed acknowledged save/logout. The corrected
+  route approaches the measured north gate and invokes its public Open action.
+- The first browser campaign exposed an unguarded milestone hook on human
+  login. It caused a disposable world error before combat. The hook now returns
+  immediately for unmanaged Players. The failed browser result remains retained.
+- Resuming the saved approach under default Wander regions correctly refused
+  admission. A test-only explicit surface region was configured at restart;
+  saved coordinates were preserved. The successful run then admitted normally.
+- `node --test scripts/*.test.mjs` initially included the provisioning integration
+  test without its required external runtime. It failed that precondition.
+  The separate 23 parent unit tests pass; fresh provisioning is run through its
+  dedicated marked-world workflow.
+- The unmodified rs2b0t suite currently has one timeout in `random selection
+  retires starter camps while skipping recent or cooling stronger camps`
+  (31.53 seconds, 30-second limit). The full run reports 12,449 pass / 355 skip /
+  1 fail; the isolated file also times out. No upstream assertion or limit was
+  changed. This remains a baseline limitation to report.
+
+## Remaining acceptance
+
+The full controller, loot, Prayer, health/food, retreat/death, banking/restocking,
+mixed population, restart and ordinary autosave endurance remain pending.
+Engine typecheck and lint pass (13 pre-existing lint warnings); rs2b0t typecheck
+passes. Gameplay performance was not measured in the native gate because
+independent baseline test processes were running concurrently.
+
+Private runtime files, credentials, raw saves and account-bearing logs remain
+external. Failed attempts are retained alongside successful results.

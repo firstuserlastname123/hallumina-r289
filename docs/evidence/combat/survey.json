@@ -1,0 +1,321 @@
+{
+  "foods": [
+    {
+      "name": "shrimp",
+      "id": 315,
+      "heals": [
+        3,
+        3,
+        0
+      ],
+      "op": "Eat"
+    },
+    {
+      "name": "bread",
+      "id": 2309,
+      "heals": [
+        3,
+        4,
+        0
+      ],
+      "op": "Eat"
+    }
+  ],
+  "monsters": [
+    {
+      "type": "chicken",
+      "x": 3185,
+      "z": 3277,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3186,
+      "z": 3279,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3187,
+      "z": 3278,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3189,
+      "z": 3278,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3191,
+      "z": 3277,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3254,
+      "z": 3258,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3258,
+      "z": 3260,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3261,
+      "z": 3259,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3225,
+      "z": 3300,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3228,
+      "z": 3297,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3228,
+      "z": 3299,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3230,
+      "z": 3298,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3230,
+      "z": 3299,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3231,
+      "z": 3297,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3231,
+      "z": 3300,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3232,
+      "z": 3299,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "chicken",
+      "x": 3235,
+      "z": 3298,
+      "hp": 3,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3243,
+      "z": 3295,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3244,
+      "z": 3289,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3247,
+      "z": 3284,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3255,
+      "z": 3278,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3256,
+      "z": 3292,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3261,
+      "z": 3270,
+      "hp": 8,
+      "op": "Attack"
+    },
+    {
+      "type": "cow",
+      "x": 3261,
+      "z": 3292,
+      "hp": 8,
+      "op": "Attack"
+    }
+  ],
+  "legs": [
+    {
+      "from": [
+        3184,
+        3236
+      ],
+      "to": [
+        3184,
+        3258
+      ],
+      "path": [
+        {
+          "level": 0,
+          "x": 3187,
+          "z": 3236
+        },
+        {
+          "level": 0,
+          "x": 3189,
+          "z": 3238
+        },
+        {
+          "level": 0,
+          "x": 3189,
+          "z": 3244
+        },
+        {
+          "level": 0,
+          "x": 3183,
+          "z": 3250
+        },
+        {
+          "level": 0,
+          "x": 3183,
+          "z": 3255
+        },
+        {
+          "level": 0,
+          "x": 3184,
+          "z": 3256
+        },
+        {
+          "level": 0,
+          "x": 3184,
+          "z": 3258
+        }
+      ],
+      "exact": true
+    },
+    {
+      "from": [
+        3184,
+        3258
+      ],
+      "to": [
+        3188,
+        3280
+      ],
+      "path": [
+        {
+          "level": 0,
+          "x": 3184,
+          "z": 3267
+        },
+        {
+          "level": 0,
+          "x": 3182,
+          "z": 3269
+        },
+        {
+          "level": 0,
+          "x": 3182,
+          "z": 3279
+        },
+        {
+          "level": 0,
+          "x": 3183,
+          "z": 3280
+        },
+        {
+          "level": 0,
+          "x": 3188,
+          "z": 3280
+        }
+      ],
+      "exact": true
+    },
+    {
+      "from": [
+        3188,
+        3280
+      ],
+      "to": [
+        3188,
+        3277
+      ],
+      "path": [],
+      "exact": false
+    }
+  ],
+  "blocked": [],
+  "gates": [
+    {
+      "x": 3188,
+      "z": 3279,
+      "type": 1551,
+      "op": "Open"
+    },
+    {
+      "x": 3189,
+      "z": 3279,
+      "type": 1553,
+      "op": "Open"
+    },
+    {
+      "x": 3198,
+      "z": 3282,
+      "type": 1551,
+      "op": "Open"
+    },
+    {
+      "x": 3197,
+      "z": 3282,
+      "type": 1553,
+      "op": "Open"
+    }
+  ]
+}

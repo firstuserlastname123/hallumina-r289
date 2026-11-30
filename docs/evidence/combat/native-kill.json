@@ -1,0 +1,202 @@
+{
+  "result": "PASS",
+  "phases": [
+    {
+      "name": "authenticated human walks native farm route",
+      "result": "PASS"
+    },
+    {
+      "name": "human observes native autonomous melee and genuine kill",
+      "result": "PASS"
+    }
+  ],
+  "peer": {
+    "animation": 422,
+    "x": 6720,
+    "z": 6180
+  },
+  "milestone": {
+    "done": true,
+    "requested": true,
+    "moves": 30,
+    "target": {
+      "uid": 2688776,
+      "type": "chicken",
+      "active": false,
+      "hp": 0
+    },
+    "xpTenthsDelta": [
+      120,
+      0,
+      0,
+      39,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hp": 10,
+    "maxHp": 10,
+    "scripts": [
+      "[queue,macro_event_login]",
+      "[queue,follower_login]",
+      "[timer,fermenting_wine]",
+      "[timer,poison]",
+      "[oploc1,_gate_main_closed]",
+      "[apnpc2,_]",
+      "[opnpc2,_]",
+      "[queue,combat_damage_player]",
+      "[queue,playerhit_n_retaliate]"
+    ],
+    "animations": [
+      422,
+      424
+    ],
+    "samples": [
+      {
+        "tick": 81,
+        "hp": 2,
+        "active": true,
+        "x": 3187,
+        "z": 3279,
+        "animation": -1,
+        "playerAnimation": -1,
+        "xpTenthsDelta": [
+          40,
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tick": 89,
+        "hp": 1,
+        "active": true,
+        "x": 3187,
+        "z": 3279,
+        "animation": -1,
+        "playerAnimation": -1,
+        "xpTenthsDelta": [
+          80,
+          0,
+          0,
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tick": 93,
+        "hp": 0,
+        "active": true,
+        "x": 3186,
+        "z": 3278,
+        "animation": -1,
+        "playerAnimation": -1,
+        "xpTenthsDelta": [
+          120,
+          0,
+          0,
+          39,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "tick": 98,
+        "hp": 0,
+        "active": false,
+        "x": 3186,
+        "z": 3278,
+        "animation": -1,
+        "playerAnimation": -1,
+        "xpTenthsDelta": [
+          120,
+          0,
+          0,
+          39,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "humans": 1,
+  "logouts": 1,
+  "unresolvedSessions": 0
+}
