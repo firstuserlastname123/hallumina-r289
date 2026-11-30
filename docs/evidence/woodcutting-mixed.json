@@ -1,0 +1,130 @@
+{
+  "category": "actual authenticated mixed population with native save conservation",
+  "result": "PASS",
+  "productionCommit": "b6052598087f7df6bd32b06cc2d80139f29a486f",
+  "harnessRevision": "97b51e5",
+  "scenario": "A dedicated continuation on a marker-gated disposable campaign world; the comprehensive fresh driver runs the same population phase separately.",
+  "activePlayerbots": 25,
+  "humans": 0,
+  "woodcutters": 5,
+  "wanderers": 20,
+  "fullPopulationFromTick": 35,
+  "lastObservedTick": 351,
+  "fullPopulationObservedSeconds": 189.6,
+  "steadyWorldTickMs": {
+    "count": 316,
+    "mean": 35.64556962025316,
+    "p95": 81,
+    "p99": 160,
+    "max": 413
+  },
+  "cpuPercent": {
+    "count": 317,
+    "mean": 8.523846619836172,
+    "p95": 18.37275,
+    "p99": 66.32085459183673,
+    "max": 72.28986710963456
+  },
+  "rssMiB": {
+    "peak": 962.484375
+  },
+  "wanderCompletedMoves": 302,
+  "woodcuttersProgress": [
+    {
+      "player": 1,
+      "initialXpTenths": 5000,
+      "savedXpTenths": 7500,
+      "logsEarned": 10,
+      "xpEarned": 250.0,
+      "level": 7,
+      "logsDeposited": 20,
+      "bankTrips": 2,
+      "completedBankTrips": 2,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0,
+      "nativeThreats": 0,
+      "waitingReason": null
+    },
+    {
+      "player": 2,
+      "initialXpTenths": 0,
+      "savedXpTenths": 1000,
+      "logsEarned": 4,
+      "xpEarned": 100.0,
+      "level": 2,
+      "logsDeposited": 0,
+      "bankTrips": 0,
+      "completedBankTrips": 0,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0,
+      "nativeThreats": 0,
+      "waitingReason": null
+    },
+    {
+      "player": 3,
+      "initialXpTenths": 0,
+      "savedXpTenths": 1000,
+      "logsEarned": 4,
+      "xpEarned": 100.0,
+      "level": 2,
+      "logsDeposited": 0,
+      "bankTrips": 0,
+      "completedBankTrips": 0,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0,
+      "nativeThreats": 0,
+      "waitingReason": null
+    },
+    {
+      "player": 4,
+      "initialXpTenths": 0,
+      "savedXpTenths": 1000,
+      "logsEarned": 4,
+      "xpEarned": 100.0,
+      "level": 2,
+      "logsDeposited": 0,
+      "bankTrips": 0,
+      "completedBankTrips": 0,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0,
+      "nativeThreats": 0,
+      "waitingReason": null
+    },
+    {
+      "player": 5,
+      "initialXpTenths": 0,
+      "savedXpTenths": 250,
+      "logsEarned": 1,
+      "xpEarned": 25.0,
+      "level": 1,
+      "logsDeposited": 0,
+      "bankTrips": 0,
+      "completedBankTrips": 0,
+      "failedInteractions": 0,
+      "nativeScriptErrors": 0,
+      "nativeThreats": 0,
+      "waitingReason": null
+    }
+  ],
+  "uniqueTreeLocationsRequested": 21,
+  "treeLocationsUsedByMultipleCharacters": 6,
+  "globalBudgets": {
+    "routesPerTick": 4,
+    "discoveriesPerTick": 1,
+    "enforcement": "Shared counters in the reviewed runtime; existing native population/fairness fixtures pass."
+  },
+  "all25NativeSavesVerified": true,
+  "resourceConservation": "For each of 25 accounts, change in inventory plus bank log totals equals native Woodcutting XP gained divided by 25. Other skill XP and unrelated inventory/equipment/bank items are unchanged.",
+  "logoutAcknowledgements": 25,
+  "failedSaves": 0,
+  "controllerErrors": 0,
+  "unresolvedSessions": 0,
+  "remainingNativeOwnershipRows": 0,
+  "auditPassed": true,
+  "limitations": [
+    "Shared validation host; another disposable single-woodcutter browser world overlapped.",
+    "Observed 5 woodcutters among 25 playerbots, not capacity for 100 woodcutters."
+  ],
+  "depositsIncludeStartingInventoryLogs": 10,
+  "steadyTickOverruns": 0
+}

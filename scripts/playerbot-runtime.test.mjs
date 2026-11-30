@@ -102,8 +102,8 @@ test('failed automatic rollback is explicit, blocks startup verification and can
         assert(inspectPlayerbotOverlay(runtime).every(file => file.pristine));
     } finally { fs.rmSync(runtime, { recursive: true }); }
 });
-for (const [revision, manifestFile] of [['04ab94d', 'playerbot-overlay-v1.json'], ['4826e1d', 'playerbot-overlay-pr5.json']]) {
-test(`recognized PR5 ${revision} installation upgrades safely; unknown edits remain refused`, () => {
+for (const [revision, manifestFile] of [['04ab94d', 'playerbot-overlay-v1.json'], ['4826e1d', 'playerbot-overlay-pr5.json'], ['c5a587d','playerbot-overlay-pr6.json']]) {
+test(`recognized released ${revision} installation upgrades safely; unknown edits remain refused`, () => {
     const runtime = fixture();
     const legacy = JSON.parse(fs.readFileSync(path.join(root, 'hallumina', manifestFile)));
     const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -113,7 +113,9 @@ test(`recognized PR5 ${revision} installation upgrades safely; unknown edits rem
         const patchHistorical = new Function('assert', functions + '; return patchedSource;')(assert);
         for (const [file, { original }] of Object.entries(overlaySources)) {
             const old = patchHistorical(file, original);
-            assert.equal(hash(old), legacy.engine[file]); fs.writeFileSync(path.join(runtime, 'engine', file), old);
+            if (legacy.engine[file]) assert.equal(hash(old), legacy.engine[file]);
+            else assert.equal(old,original); // this release did not overlay the new integration file
+            fs.writeFileSync(path.join(runtime, 'engine', file), old);
         }
         fs.mkdirSync(path.join(runtime, 'engine/src/hallumina'));
         for (const name of Object.keys(legacy.support)) {

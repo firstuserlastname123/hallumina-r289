@@ -1,0 +1,76 @@
+{
+  "category": "real authenticated native endurance and autosave",
+  "result": "PASS",
+  "players": 1,
+  "woodcutters": 1,
+  "durationSeconds": 918.763,
+  "nativeTickIntervalMs": 600,
+  "autosaveObservedTick": 1502,
+  "tickMs": {
+    "count": 1502,
+    "mean": 57.37749667110519,
+    "p95": 197,
+    "p99": 342,
+    "max": 601,
+    "overruns": 1
+  },
+  "cpuPercent": {
+    "mean": 6.24796758612513,
+    "max": 137.07383333333334
+  },
+  "rssMiB": {
+    "peak": 914.83203125
+  },
+  "nativeProgress": {
+    "initialXpTenths": 0,
+    "autosavedXpTenths": 7500,
+    "afterLogoutXpTenths": 7500,
+    "level": 7,
+    "bankResources": {
+      "logs": 30,
+      "oak_logs": 0,
+      "willow_logs": 0
+    },
+    "inventoryLogs": 0,
+    "axe": 1351,
+    "position": {
+      "x": 3100,
+      "z": 3252,
+      "level": 0
+    },
+    "tutorial": 1000
+  },
+  "metrics": {
+    "treesSelected": 39,
+    "successfulInteractions": 31,
+    "failedInteractions": 8,
+    "logsCollected": 30,
+    "xpTenthsEarned": 7500,
+    "levelsGained": 6,
+    "bankTrips": 3,
+    "successfulDeposits": 3,
+    "logsDeposited": 30,
+    "interruptions": 35,
+    "nativeScriptErrors": 0,
+    "controllerMs": 265.72557399858124,
+    "maxControllerMs": 14.151867000036873,
+    "stateTicks": {
+      "FIND_RESOURCE": 71,
+      "TRAVEL_TO_RESOURCE": 380,
+      "WAIT_FOR_NATIVE_ACTION": 435,
+      "ACTIVITY_WAITING": 440,
+      "TRAVEL_TO_BANK": 120,
+      "DEPOSIT_ITEMS": 6,
+      "RETURN_TO_TRAINING": 39
+    }
+  },
+  "failedSaves": 0,
+  "unresolvedSessions": 0,
+  "notes": [
+    "Shared host with other disposable acceptance worlds/builds; not an isolated capacity benchmark.",
+    "Tick distributions reconstruct chronological native samples, retaining slow ticks.",
+    "Native ownership was still held at autosave and released on acknowledged logout."
+  ],
+  "testedCommit": "6fc1ed1102169137365e649e69782e47869606bd",
+  "provenance": "Historical endurance before the recovered safety changes; all 15 staged support modules were verified byte-for-byte against this commit on resumption."
+}

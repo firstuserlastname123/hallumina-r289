@@ -6,10 +6,10 @@ import { externalPath } from './runtime-lib.mjs';
 import { assertAncestry } from '../hallumina/playerbots/paths.mjs';
 
 const [command, argument, ...extra] = process.argv.slice(2);
-const usage = 'Usage: playerbot-runtime.mjs status|failures|target N|pause|resume|activate UUID|deactivate [UUID]|drain|shutdown SECONDS';
+const usage = 'Usage: playerbot-runtime.mjs status|failures|target N|pause|resume|activate UUID|deactivate [UUID]|activity-pause UUID|activity-resume UUID|drain|shutdown SECONDS';
 const identity = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-assert(!extra.length && (['status', 'failures', 'pause', 'resume', 'drain'].includes(command) ? argument === undefined : command === 'activate' ? identity.test(argument ?? '') : command === 'deactivate' ? argument === undefined || identity.test(argument) : ['target', 'shutdown'].includes(command) && /^\d+$/.test(argument ?? '') && Number.isSafeInteger(Number(argument))), usage);
-const request = { command, ...(['activate', 'deactivate'].includes(command) && argument ? { id: argument } : {}), ...(command === 'target' ? { target: Number(argument) } : {}), ...(command === 'shutdown' ? { seconds: Number(argument) } : {}) };
+assert(!extra.length && (['status', 'failures', 'pause', 'resume', 'drain'].includes(command) ? argument === undefined : ['activate','activity-pause','activity-resume'].includes(command) ? identity.test(argument ?? '') : command === 'deactivate' ? argument === undefined || identity.test(argument) : ['target', 'shutdown'].includes(command) && /^\d+$/.test(argument ?? '') && Number.isSafeInteger(Number(argument))), usage);
+const request = { command, ...(['activate', 'deactivate','activity-pause','activity-resume'].includes(command) && argument ? { id: argument } : {}), ...(command === 'target' ? { target: Number(argument) } : {}), ...(command === 'shutdown' ? { seconds: Number(argument) } : {}) };
 const runtime = externalPath(process.env.HALLUMINA_RUNTIME_DIR); assertAncestry(runtime);
 assert.equal(fs.statSync(runtime).mode & 0o077, 0, 'Runtime directory must be private.');
 const socketPath = path.join(runtime, 'playerbot-control.sock'); assertAncestry(socketPath);

@@ -116,7 +116,7 @@ export function populationInventory() {
         assert.equal(registry.prepare('PRAGMA user_version').get()!.user_version, 1, 'registry_version');
         const stored = Number(registry.prepare('SELECT count(*) AS n FROM playerbot').get()!.n);
         const enabled = Number(registry.prepare('SELECT count(*) AS n FROM playerbot WHERE enabled=1').get()!.n);
-        const identities: { id: string; username: string }[] = [], ineligible: { id: string; reason: string }[] = [];
+        const identities: { id: string; username: string; archetype?: string }[] = [], ineligible: { id: string; reason: string }[] = [];
         const accountQuery = accounts.prepare('SELECT id,username,password,staffmodlevel,banned_until FROM account WHERE id=?');
         for (const row of registry.prepare("SELECT * FROM playerbot WHERE enabled=1 AND provisioning_state='ready' ORDER BY id").all()) {
             let reason = '';
@@ -131,7 +131,7 @@ export function populationInventory() {
                 if (!stat?.isFile() || stat.nlink !== 1) reason = 'existing_native_save_required';
             }
             if (reason) ineligible.push({ id: String(row.id), reason });
-            else identities.push({ id: String(row.id), username: String(row.username) });
+            else identities.push({ id: String(row.id), username: String(row.username), archetype: String(row.archetype) });
         }
         paths.validate(); return { stored, enabled, identities, ineligible };
     } finally { registry?.close(); accounts?.close(); paths.close(); }

@@ -1,5 +1,10 @@
 # Hallumina r289
 
+The [native Woodcutting activity](docs/woodcutting.md) adds explicitly opted-in
+tree discovery, native chopping/XP, log banking and persistent progression on a
+limited Lumbridge–Draynor circuit. See its [source analysis](docs/woodcutting-design.md)
+and [acceptance evidence](docs/woodcutting-validation.md).
+
 The [autonomous population runtime](docs/playerbot-population.md) adds default-off
 multi-character sessions, gradual admission, independent native walking and
 acknowledged group logout through validated staged Engine hooks. The existing

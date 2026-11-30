@@ -1,0 +1,170 @@
+{
+  "category": "fresh comprehensive authenticated Woodcutting browser, persistence and mixed-population acceptance",
+  "result": "PASS",
+  "productionCommit": "b6052598087f7df6bd32b06cc2d80139f29a486f",
+  "harnessCommit": "97b51e5",
+  "durationSeconds": 724.496,
+  "phases": [
+    {
+      "name": "fresh native characters, authenticated configuration and compiled staged engine",
+      "result": "PASS",
+      "durationMs": 77639
+    },
+    {
+      "name": "skilling disabled by default",
+      "result": "PASS",
+      "durationMs": 20813
+    },
+    {
+      "name": "authenticated single woodcutter, native animation, full inventory, deposit and return",
+      "result": "PASS",
+      "durationMs": 401052
+    },
+    {
+      "name": "restart restores native progression and resumes training",
+      "result": "PASS",
+      "durationMs": 32984
+    },
+    {
+      "name": "25 authenticated players with five woodcutters, shared resources and acknowledged shutdown",
+      "result": "PASS",
+      "durationMs": 191706
+    }
+  ],
+  "defaultOffVerified": true,
+  "level3Route": {
+    "ordinaryStarterCharacter": true,
+    "nativeCollisionAndNpcAi": true,
+    "hitpointsAfterFullLoop": 10,
+    "nativeThreats": 0,
+    "noTeleportOrProtection": true
+  },
+  "singleWoodcutter": {
+    "nativeAnimation": 879,
+    "logsEarned": 11,
+    "xpEarned": 275.0,
+    "level": 3,
+    "logsDeposited": 10,
+    "completedBankTrips": 1,
+    "returnedAndEarnedAnotherLog": true,
+    "nativeScriptErrors": 0
+  },
+  "humanBrowser": {
+    "sceneCoordinatesVerified": true,
+    "boundedSceneDiscovery": true,
+    "humanWoodcuttingXpEarned": 25,
+    "nativeInventoryLogCount": 1,
+    "bankLogsBeforeHumanDeposit": 10,
+    "bankLogsAfterHumanDeposit": 11,
+    "ordinaryNativeDepositVerified": true
+  },
+  "restart": {
+    "xpBefore": 275.0,
+    "xpAfterResume": 300.0,
+    "levelAfterResume": 4,
+    "bankLogsPreserved": 11,
+    "inventoryLogsAfterResume": 1,
+    "exactSavedLocationRestoredAtEntry": true,
+    "equipmentBankUnrelatedInventoryOtherSkillXpAndLevelsPreserved": true,
+    "permanentVarsPreservedExceptNativeLogoutClock": true,
+    "nativeOwnershipReleasedBeforeHumanLogin": true
+  },
+  "mixedPopulation": {
+    "activePlayerbots": 25,
+    "humans": 0,
+    "woodcutters": 5,
+    "wanderers": 20,
+    "nativeLogsEarned": [
+      9,
+      2,
+      1,
+      1,
+      1
+    ],
+    "xpEarned": [
+      225.0,
+      50.0,
+      25.0,
+      25.0,
+      25.0
+    ],
+    "logsDeposited": [
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    "completedBankTrips": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "failedInteractions": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nativeScriptErrors": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "nativeThreats": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wanderCompletedMoves": 240,
+    "fullPopulationObservedSeconds": 150.6,
+    "steadyWorldTickMs": {
+      "count": 251,
+      "mean": 29.02390438247012,
+      "p95": 55,
+      "p99": 112,
+      "max": 195
+    },
+    "steadyTickOverruns": 0,
+    "cpuPercent": {
+      "count": 252,
+      "mean": 7.616470768894809,
+      "p95": 14.965351894818252,
+      "p99": 37.852610114192494,
+      "max": 75.14441645675903
+    },
+    "rssMiB": {
+      "peak": 942.26953125
+    },
+    "routeBudgetPerTick": 4,
+    "discoveryBudgetPerTick": 1,
+    "logoutAcknowledgements": 25,
+    "failedSaves": 0,
+    "unresolvedSessions": 0,
+    "allOwnershipReleased": true,
+    "auditPassed": true,
+    "all25FinalNativeSavesRoundTrip": true,
+    "perAccountResourcesMatchNativeXp": true,
+    "unrelatedItemsAndOtherSkillXpPreserved": true
+  },
+  "nativeScriptEntrypoints": [
+    "[if_close,bank_main]",
+    "[inv_button4,bank_side:inv]",
+    "[oploc1,_tree]",
+    "[oploc2,bankbooth]",
+    "[oploc3,_tree]",
+    "[queue,reorganize_bank]"
+  ],
+  "privacy": "Credentials, raw saves, databases, complete traces and screenshots remain in private external evidence directories.",
+  "limitations": [
+    "Native NPC hazards and random events remain enabled; unsupported relocation, missing equipment or unsafe retreat can require ordinary manual recovery.",
+    "Tick/CPU/RSS observations came from a shared validation host; no 100-woodcutter capacity claim."
+  ]
+}
