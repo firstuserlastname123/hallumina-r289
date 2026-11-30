@@ -10,6 +10,63 @@ HP, replace dropped items, solve random events or recover death by teleporting.
 Raw fish is not cooked food. A character without supported supplies waits with
 an actionable reason. Its activity assignment remains Combat while waiting.
 
+## Configuration and operation
+
+The global activities switch and Combat are independently disabled by default.
+An opt-in activity file can include:
+
+```json
+{
+  "enabled": true,
+  "combat": {
+    "enabled": true,
+    "maxActive": 3,
+    "archetypes": ["combat"],
+    "targets": ["chicken"],
+    "lootEnabled": true,
+    "publicLoot": false,
+    "buryBones": true,
+    "bankWhenFull": true,
+    "eatBelowPercent": 55,
+    "retreatBelowPercent": 30,
+    "minimumFoodToFight": 2,
+    "restockFood": 4,
+    "bankAfterKills": 0
+  },
+  "discoveryBudgetPerTick": 2
+}
+```
+
+The first target chooses one fixed, measured circuit for that session: Fred's
+chickens–Draynor or, with `targets: ["cow"]`, the southern Lumbridge cow field–
+Draynor. Native gate Open, collision and exact route endpoints are required.
+Saved positions are retained; unknown locations wait. This is not unrestricted
+world navigation. Archetype filters can keep combat identities independent from
+gatherers. Caps and assignment stay stable while a character waits.
+
+`bankAfterKills: 0` leaves trips driven by capacity/supply policy. A positive value
+permits an earlier trip after that many kills. Deposits include approved feathers,
+raw chicken, cowhides and raw beef, plus bones when burial is disabled. Food,
+equipment, coins, tools and unrelated items remain protected. Native withdrawals
+take existing shrimp/bread up to restockFood, subject to real bank stock and slots;
+having at least minimumFoodToFight permits return even when the desired stock is
+unavailable. No food at the bank produces NO_FOOD.
+
+Food healing comes from the pinned consume_table. Current/max HP and XP are
+separate native values. Existing native melee style/equipment are used; selecting
+a training style is deferred. Ranged/autocast characters wait. Native NPC
+retaliation, damage, death, experience, item ownership and random events remain
+enabled. Pause stops new combat decisions and uses legitimate retreat if needed;
+resume rechecks the character. Death waits for operator review and native
+prerequisites; no equipment is restored.
+
+Default loot is limited to allowlisted private drops near an attributed kill.
+`publicLoot` only permits ordinary public visibility inside that same bounded
+kill window; it cannot reveal another player's private items. Metrics distinguish
+inputs, positive native damage observations, actual kills, pickups, burial,
+consumption, deposits, withdrawals and post-bank kills. Read-only status and
+per-character pause/resume use the existing private playerbot control socket.
+
 ## Stopped-world Ubuntu upgrade
 
 1. Stop admissions, drain managed characters and gracefully shut down the world.

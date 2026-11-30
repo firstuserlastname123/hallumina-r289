@@ -120,9 +120,34 @@ model regression passes. One restart encountered a transient native TCP bind
 collision and is retained as failed; a clean restart passed. The 12 focused
 configuration/overlay tests and staged strict typecheck pass.
 
-## Remaining acceptance (after phase 4)
+## Phase 5 native banking and return loop
 
-Death, banking/restocking,
+PASS on the normal Combat controller: genuine chicken kill, private bone/raw
+chicken pickup, native burial, measured walking to Draynor, native deposit of two
+raw chickens, native withdrawal of one existing bread, native return to Fred's
+pen and another genuine kill. The character gained another 24 Attack XP and
+7.8 Hitpoints XP and advanced Attack from level 1 to 2. One completed combat loop
+was recorded only after the post-bank kill. Inventory/bank deltas matched for
+every transfer, protected equipment/unrelated items remained unchanged, logout
+was acknowledged and all native owners returned to zero.
+[Anonymous bank-loop evidence](evidence/combat/native-bank-loop.json).
+
+For this test, a separate explicitly marked preparation phase walked the same
+character to the bank and deposited its existing tutorial bread through native
+actions, retaining its existing shrimp. No supplies were created. The normal
+controller then used minimumFoodToFight=1, restockFood=2, bankAfterKills=1 to make
+the deposit/restock/return circuit observable. Preparation is not counted as an
+autonomous combat loop. Default minimum remains two; all activity defaults remain
+off. Banking's native deposit/withdraw inputs now share the population budget.
+
+The staged strict typecheck and 12 focused config/overlay tests pass. The existing
+Woodcutting browser/banking campaign is running separately to verify the shared
+banking changes. Native autosave, final mixed population and broader regression
+results are still pending.
+
+## Remaining acceptance (after phase 5)
+
+Death,
 mixed population, restart and ordinary autosave endurance remain pending.
 Engine typecheck and lint pass (13 pre-existing lint warnings); rs2b0t typecheck
 passes. Gameplay performance was not measured in the native gate because

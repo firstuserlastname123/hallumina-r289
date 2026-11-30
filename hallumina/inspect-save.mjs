@@ -19,7 +19,7 @@ assert(PlayerLoading.verify(new Packet(raw)), 'Save checksum invalid.');
 const player = PlayerLoading.load(username, new Packet(raw), null);
 const output = JSON.stringify({
     location: { x: player.x, z: player.z, level: player.level },
-    xpTenths: [...player.stats], levels: [...player.baseLevels],
+    xpTenths: [...player.stats], levels: [...player.baseLevels], currentLevels:[...player.levels],
     tutorial: player.vars[VarPlayerType.getId('tutorial')],
     permanentVars: Object.fromEntries([...player.vars.entries()].filter(([id]) => VarPlayerType.get(id)?.scope === VarPlayerType.SCOPE_PERM).map(([id, value]) => [VarPlayerType.get(id).debugname ?? id, value])),
     inventories: Object.fromEntries([...player.invs].map(([id, inv]) => [InvType.get(id).debugname ?? id, inv.items.map(item => item && { ...item, name: ObjType.get(item.id).debugname })])),

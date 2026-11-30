@@ -7,8 +7,8 @@ import { axes, nearbyLocations, protectedItems, resourceIds } from './Resources.
 import { distance, routePermitted, training, permittedTravel, type TravelPolicy } from './Travel.js';
 import { safeTile } from './Safety.js';
 
-export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED';
-export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy };
+export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED'|'NO_FOOD';
+export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy; stock?:{items:number[];minimum:number;target:number} };
 export class Banking {
     private booth?: Loc;
     private deadline=0;
@@ -17,7 +17,10 @@ export class Banking {
     private protectedItems?: string;
     deposits=0;
     deposited=0;
-    constructor(private budget: ()=>boolean,private discover: ()=>boolean,private event: (name:string,extra?:Record<string,unknown>)=>void,private policy: BankPolicy={resources:resourceIds(),tools:axes,area:training,permitted:permittedTravel}) {}
+    withdrawn=0;
+    depositedByItem:Record<number,number>={};
+    withdrawnByItem:Record<number,number>={};
+    constructor(private budget: ()=>boolean,private discover: ()=>boolean,private event: (name:string,extra?:Record<string,unknown>)=>void,private policy: BankPolicy={resources:resourceIds(),tools:axes,area:training,permitted:permittedTravel}) {if(policy.stock?.items.some(id=>policy.resources.includes(id)))throw new Error('bank_stock_must_be_protected');}
     private protectedSnapshot(player: Player) {
         return protectedItems(player,this.policy.resources,this.policy.retain);
     }
@@ -49,6 +52,7 @@ export class Banking {
             const before=player.invTotal(InvType.INV,id), bank=player.invTotal(InvType.getId('bank'),id);
             const retained=this.policy.retain?.get(id)??0;
             if (before<=retained) continue;
+            if(!this.budget())return 'working';
             // A baseline gem in the same item stack remains protected. Native
             // Deposit-1 handles the earned excess without an unrestricted move.
             if (!inventoryAction(player,'bank_side:inv',slot,id,retained>0?1:4)) return 'BANK_REJECTED';
@@ -56,6 +60,7 @@ export class Banking {
             if (moved<=0) return 'BANK_FULL_OR_REJECTED';
             if (player.invTotal(InvType.getId('bank'),id)-bank!==moved || before-moved<retained) return 'INVENTORY_CHANGED';
             this.deposits++; this.deposited+=moved;
+            this.depositedByItem[id]=(this.depositedByItem[id]??0)+moved;
             this.event('native_deposit',{item:id,count:moved,inventory:player.invTotal(InvType.INV,id),bank:player.invTotal(InvType.getId('bank'),id)});
             this.next=tick+2; return 'working';
         }
@@ -64,9 +69,29 @@ export class Banking {
             const slot=bank.items.findIndex(item=>item && this.policy.tools(player).includes(item.id));
             if (slot<0 || player.invFreeSpace(InvType.INV)<1) return 'INVENTORY_BLOCKED';
             const id=bank.items[slot]!.id, before=player.invTotal(InvType.getId('bank'),id);
+            if(!this.budget())return 'working';
             if (!inventoryAction(player,'bank_main:inv',slot,id,1) || player.invTotal(InvType.INV,id)<1 || before-player.invTotal(InvType.getId('bank'),id)!==1) return 'BANK_REJECTED';
             this.protectedItems=this.protectedSnapshot(player);
             this.event('native_tool_withdrawn',{item:id});
+        }
+        if(this.policy.stock){
+            const stock=this.policy.stock,bankId=InvType.getId('bank'),carried=stock.items.reduce((sum,id)=>sum+player.invTotal(InvType.INV,id),0);
+            if(carried<stock.target){
+                const bank=player.getInventory(bankId)!,slot=bank.items.findIndex(item=>item&&stock.items.includes(item.id));
+                if(slot>=0){
+                    if(player.invFreeSpace(InvType.INV)<1)return 'INVENTORY_BLOCKED';
+                    if(!this.budget())return 'working';
+                    const id=bank.items[slot]!.id,before=player.invTotal(InvType.INV,id),stored=player.invTotal(bankId,id);
+                    // openbank selects item withdrawal natively. Withdraw-1 is
+                    // the public interface action, with both containers checked.
+                    if(!inventoryAction(player,'bank_main:inv',slot,id,1))return 'BANK_REJECTED';
+                    if(player.invTotal(InvType.INV,id)-before!==1||stored-player.invTotal(bankId,id)!==1)return 'INVENTORY_CHANGED';
+                    this.withdrawn++;this.withdrawnByItem[id]=(this.withdrawnByItem[id]??0)+1;
+                    this.protectedItems=this.protectedSnapshot(player);
+                    this.event('native_food_withdrawn',{item:id,count:1});this.next=tick+2;return 'working';
+                }
+                if(carried<stock.minimum)return 'NO_FOOD';
+            }
         }
         cancelAction(player);
         return player.invFreeSpace(InvType.INV)>0 ? 'complete' : 'INVENTORY_BLOCKED';

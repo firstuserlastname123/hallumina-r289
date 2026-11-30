@@ -33,6 +33,9 @@ try{
   await page.waitForFunction(t=>{const p=rs2b0t.reader.worldTile();return p?.x===t.x&&p.z===t.z;},tile,{timeout:90000});
  }
  evidence.phases.push({name:'authenticated human walks native farm route',result:'PASS'});persist();
+ await page.locator('canvas#canvas').click({position:{x:400,y:100}});
+ assert(await page.evaluate(()=>rs2b0t.actions.setCameraYaw(1024)));
+ await page.keyboard.down('ArrowUp');await delay(1500);await page.keyboard.up('ArrowUp');
  assert((await control('target',1)).ok);
  await poll(async()=>{const s=await control('status');assert.equal(s.metrics.controllerErrors,0);assert.equal(s.metrics.failedActivations,0,'Native admission refused');return s.sessions[0]?.activity?.milestone?.requested;},90000);
  let animationSeen=false;
@@ -42,7 +45,7 @@ try{
   const peer=await page.evaluate(name=>{const p=Array.from(rs2b0t.client.players).find(p=>p&&p.name?.toLowerCase().replaceAll(' ','_')===name);return p?{animation:p.primaryAnim,x:p.x,z:p.z}:null;},name);
   if(peer&&peer.animation>=0&&!animationSeen){animationSeen=true;evidence.peer=peer;await page.screenshot({path:path.join(evidenceDir,'native-combat.png')});}
   const m=s.sessions[0]?.activity?.milestone;
-  if(m?.done){assert(animationSeen,'Human did not observe native attack animation');evidence.milestone=m;evidence.humans=s.humans;await page.screenshot({path:path.join(evidenceDir,'native-death.png')});return m;}
+  if(m?.done){assert(animationSeen,'Human did not observe native attack animation');assert(m.barrierChecked,'Authenticated fence rejection was not observed');evidence.milestone=m;evidence.humans=s.humans;await page.screenshot({path:path.join(evidenceDir,'native-death.png')});return m;}
   return false;
  },360000);
  assert(completed.done);evidence.phases.push({name:'human observes native autonomous melee and genuine kill',result:'PASS'});

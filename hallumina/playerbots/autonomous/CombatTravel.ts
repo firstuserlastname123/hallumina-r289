@@ -1,6 +1,6 @@
 import type Player from '#/engine/entity/Player.js';
 import LocType from '#/cache/config/LocType.js';
-import {within,type Circuit} from './GatheringTravel.js';
+import {within,joinPath,type Circuit} from './GatheringTravel.js';
 import {nearbyLocations} from './Resources.js';
 import {locationAction} from './NativeActions.js';
 import {approach,distance,permittedTravel,type Tile} from './Travel.js';
@@ -22,6 +22,11 @@ export const cowCircuit:Circuit={id:'lumbridge-cows-draynor',area:{minX:3253,max
 export const combatCircuit=(targets:string[])=>targets[0]==='cow'?cowCircuit:chickenCircuit;
 export const gateFor=(circuit:Circuit)=>circuit===cowCircuit?tile(3253,3266):penGate;
 export const nearCombatGate=(p:Tile,circuit:Circuit)=>distance(p,gateFor(circuit))<=12;
+export const combatBankPath=(p:Tile,circuit:Circuit)=>joinPath(p,[...circuit.path].reverse());
+export function combatTrainingPath(p:Tile,circuit:Circuit){
+    const entry=joinPath(p,circuit.entry),path=joinPath(p,circuit.path);
+    return distance(p,entry[0])<distance(p,path[0])?entry:path;
+}
 // Called only under the shared discovery/input budget, on this measured gate.
 // The gate's own content changes collision; the controller never changes it.
 export function openPenGate(player:Player,circuit:Circuit=chickenCircuit):boolean {

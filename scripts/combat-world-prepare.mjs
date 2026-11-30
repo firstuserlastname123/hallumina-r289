@@ -25,7 +25,10 @@ fs.writeFileSync(configFile,JSON.stringify(config),{mode:0o600});
 console.log('Building pinned content and initializing a new authenticated world');
 command('scripts/runtime.mjs',['build']);command('scripts/accounts.mjs',['init','--offline-sql']);
 fs.writeFileSync(path.join(runtime,'playerbot-acceptance-marker.json'),JSON.stringify({purpose:'fresh-playerbot-acceptance'}),{flag:'wx',mode:0o600});
-command('scripts/playerbots.mjs',['create','--batch','combat-acceptance','--count',String(count),'--seed','pr9-combat-'+count]);
+if(count===25){
+ command('scripts/playerbots.mjs',['create','--batch','combat-acceptance-fighters','--count','3','--archetype','combat','--seed','pr9-combat-fighters']);
+ command('scripts/playerbots.mjs',['create','--batch','combat-acceptance-skillers','--count','22','--archetype','skiller','--seed','pr9-combat-skillers']);
+}else command('scripts/playerbots.mjs',['create','--batch','combat-acceptance','--count',String(count),'--archetype','combat','--seed','pr9-combat-'+count]);
 const info=runtimeInfo(),release=lock(runtime);let store;
 try{
  await assertStopped(info.config);store=openStore(info,{write:true});
@@ -40,8 +43,8 @@ try{
 }finally{store?.close();release();}
 const settings={activationBatchSize:10,activationIntervalSeconds:3,maxConcurrentActivations:2,localDensityLimit:15,drainBatchSize:5,drainIntervalSeconds:.5,maxPendingDeactivations:10,retryCooldownSeconds:1};
 fs.writeFileSync(path.join(info.engine,'data/config/playerbot-population.json'),JSON.stringify(settings),{mode:0o600});
-const activities={enabled:true,combat:{enabled:true,maxActive:count===25?3:count,targets:[target],minimumFoodToFight:1,restockFood:2,bankAfterKills:1},discoveryBudgetPerTick:2};
-if(count===25)for(const skill of ['woodcutting','fishing','mining'])activities[skill]={enabled:true,maxActive:3};
+const activities={enabled:true,combat:{enabled:true,maxActive:count===25?3:count,archetypes:['combat'],targets:[target],minimumFoodToFight:1,restockFood:2,bankAfterKills:1},discoveryBudgetPerTick:2};
+if(count===25)for(const skill of ['woodcutting','fishing','mining'])activities[skill]={enabled:true,maxActive:3,archetypes:['skiller']};
 fs.writeFileSync(path.join(info.engine,'data/config/playerbot-activities.json'),JSON.stringify(activities),{mode:0o600});
 command('engine/node_modules/typescript/bin/tsc',['--noEmit','-p',info.engine]);
 command('scripts/deploy-rs2b0t.mjs');command('scripts/verify-deployment.mjs');
