@@ -107,6 +107,8 @@ Only the measured surface circuit and normal/oak/willow products are supported.
 Other cities, stairs, gates, shops, tool purchases and generic dialogue solving
 need separate native interaction and route validation. Random events may require
 manual resolution; earned items and native progression remain authoritative.
+An unexpected crash may lose progress since the last native autosave. There is
+no crash journal or per-action save.
 
 Future gathering skills can reuse the input adapter, behavior interface, route
 budget and native interface transactions, with their own compiled resource

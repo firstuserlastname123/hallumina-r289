@@ -1,0 +1,77 @@
+{
+  "category": "real authenticated native endurance after safety revision",
+  "result": "PASS",
+  "testedCommit": "b6052598087f7df6bd32b06cc2d80139f29a486f",
+  "sourceProvenance": "All 16 staged support files match the tested commit; all six native engine overlay files match the reviewed overlay.",
+  "players": 1,
+  "woodcutters": 1,
+  "durationSeconds": 937.833,
+  "nativeTickIntervalMs": 600,
+  "autosaveObservedTick": 1503,
+  "tickMs": {
+    "count": 1503,
+    "mean": 86.92415169660678,
+    "p95": 219,
+    "p99": 342,
+    "max": 1277
+  },
+  "overruns": 6,
+  "cpuPercent": {
+    "count": 146,
+    "mean": 7.704491060308314,
+    "p95": 14.487411971830985,
+    "p99": 64.1505069124424,
+    "max": 85.07877480586713
+  },
+  "rssMiB": {
+    "peak": 944.6171875
+  },
+  "nativeProgress": {
+    "initialXpTenths": 0,
+    "autosavedXpTenths": 11750,
+    "afterLogoutXpTenths": 11750,
+    "level": 10,
+    "bankResources": {
+      "logs": 40,
+      "oak_logs": 0,
+      "willow_logs": 0
+    },
+    "inventoryLogs": 7,
+    "axe": 1351,
+    "hitpoints": 10,
+    "metrics": {
+      "treesSelected": 48,
+      "successfulInteractions": 48,
+      "failedInteractions": 0,
+      "logsCollected": 47,
+      "xpTenthsEarned": 11750,
+      "levelsGained": 9,
+      "bankTrips": 4,
+      "completedBankTrips": 4,
+      "successfulDeposits": 4,
+      "logsDeposited": 40,
+      "interruptions": 43,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "controllerMs": 691.6333410002444,
+      "maxControllerMs": 45.66322999994736,
+      "stateTicks": {
+        "FIND_RESOURCE": 120,
+        "TRAVEL_TO_RESOURCE": 510,
+        "WAIT_FOR_NATIVE_ACTION": 619,
+        "TRAVEL_TO_BANK": 192,
+        "DEPOSIT_ITEMS": 8,
+        "RETURN_TO_TRAINING": 44
+      }
+    }
+  },
+  "failedSaves": 0,
+  "unresolvedSessions": 0,
+  "nativeOwnershipHeldAtAutosave": true,
+  "nativeOwnershipReleasedAfterAcknowledgedLogout": true,
+  "limitations": [
+    "Unaccelerated native world and random events; shared host also ran other disposable validation work.",
+    "CPU 100% means one core; sampled process CPU and RSS include native workers.",
+    "Does not establish capacity for 100 simultaneous woodcutters."
+  ]
+}

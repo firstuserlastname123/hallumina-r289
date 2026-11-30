@@ -43,7 +43,7 @@ async function poll(label, fn, timeout = 40_000) {
         if (server) assert(server.child.exitCode === null && server.child.signalCode === null, `Server exited during ${label}; see ${server.file}`);
         // An observing human still needs ordinary browser input: the native client
         // sends IDLE_TIMER after five minutes without mouse/keyboard activity.
-        if(observer && Date.now()-observerInputAt>20_000){await observer.mouse.move(400+(Math.floor(Date.now()/20_000)%2),100);observerInputAt=Date.now();}
+        if(observer && Date.now()-observerInputAt>20_000){await observer.locator('canvas#canvas').hover({position:{x:400+(Math.floor(Date.now()/20_000)%2),y:100}});observerInputAt=Date.now();}
         const result = await fn(); if (result) return result;
         await delay(200);
     }
@@ -123,6 +123,8 @@ function record(status) {
 const woodcutter = status => status.sessions.find(s=>s.id===bot.id)?.activity;
 async function walk(page,points) {
     for(const tile of points){
+        const current=await page.evaluate(()=>rs2b0t.reader.worldTile());
+        if(current?.x===tile.x && current.z===tile.z)continue;
         let accepted=false;
         for(let attempt=0;attempt<3 && !accepted;attempt++){
             await scene(page);
@@ -168,8 +170,9 @@ try {
         const {chromium}=createRequire(path.join(root,'rs2b0t/package.json'))('playwright-core');
         browser=await chromium.launch({executablePath:process.env.HALLUMINA_CHROMIUM_BIN??'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
         observer=await pageFor(credentials.first);await scene(observer);
-        await walk(observer,[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3174,z:3236},{x:3163,z:3238},{x:3153,z:3238},{x:3144,z:3237},{x:3142,z:3238},{x:3143,z:3244},{x:3144,z:3254},{x:3142,z:3264},{x:3130,z:3264},{x:3118,z:3264},{x:3107,z:3264},{x:3100,z:3264},{x:3102,z:3255},{x:3100,z:3253}]);
+        await walk(observer,[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3174,z:3236},{x:3163,z:3238},{x:3153,z:3238},{x:3144,z:3237},{x:3142,z:3238},{x:3143,z:3244},{x:3144,z:3254},{x:3142,z:3264},{x:3130,z:3264},{x:3118,z:3264},{x:3107,z:3264},{x:3100,z:3264}]);
         assert(await observer.evaluate(()=>rs2b0t.actions.setCameraYaw(1024)));
+        await observer.locator('canvas#canvas').focus();await observer.keyboard.down('ArrowUp');await delay(1000);await observer.keyboard.up('ArrowUp');
         await poll('browser observes native woodcutting animation',async()=>{
             const s=await control('status');record(s);
             const visible=await observer.evaluate(name=>{const c=rs2b0t.client;const p=Array.from(c.players).find(p=>p?.name?.toLowerCase().replaceAll(' ','_')===name);return p && {name:p.name,primaryAnim:p.primaryAnim,x:p.x,z:p.z};},bot.username);
@@ -182,21 +185,22 @@ try {
             return a.metrics.logsDeposited>=10 && a.metrics.logsCollected>a.metrics.logsDeposited?s:false;
         },600_000);
         evidence.fullLoop=await control('status');
-        await walk(observer,[{x:3097,z:3253}]);
+        await walk(observer,[{x:3094,z:3272}]);
         const humanXp=await observer.evaluate(()=>rs2b0t.reader.stat(8).xp);
         let humanTree;const discovery=[];
         for(let attempt=0;attempt<3 && !humanTree;attempt++){
             await scene(observer);
             const current=await observer.evaluate(()=>{const c=rs2b0t.client;const locs=rs2b0t.reader.locs();return {sceneState:c.sceneState,level:c.minusedlevel,base:[c.mapBuildBaseX,c.mapBuildBaseZ],player:rs2b0t.reader.worldTile(),count:locs.length,trees:locs.filter(l=>[1276,1278].includes(l.id))};});
-            discovery.push(current);humanTree=current.trees.filter(l=>l.tile.z>=3250 && l.tile.x<=3110).sort((a,b)=>a.distance-b.distance)[0];
+            discovery.push(current);humanTree=current.trees.filter(l=>l.tile.z>=3260 && l.tile.z<=3280 && l.tile.x<=3094).sort((a,b)=>a.distance-b.distance)[0];
             // Moving one tile invalidates the native reader's distance/scene memo.
-            if(!humanTree)await walk(observer,[{x:3097+attempt%2,z:3253}]);
+            if(!humanTree)await walk(observer,[{x:3094+attempt%2,z:3272}]);
         }
         write('human-tree-discovery.json',discovery);
         assert(humanTree,'No visible native tree after bounded fresh-scene discovery; see human-tree-discovery.json');
         assert(await observer.evaluate(l=>{const c=rs2b0t.client;return rs2b0t.input.interactLoc(l.tile.x-c.mapBuildBaseX,l.tile.z-c.mapBuildBaseZ,l.typecode,1);},humanTree));
         await observer.waitForFunction(xp=>rs2b0t.reader.stat(8).xp>xp,humanXp,{timeout:120_000});
         evidence.humanCompetition={beforeXp:humanXp,after:await observer.evaluate(()=>rs2b0t.reader.stat(8)),tree:humanTree};
+        await observer.screenshot({path:path.join(evidenceDir,'human-native-woodcutting.png')});
         await observer.evaluate(()=>{rs2b0t.actions.closeModal();});
         evidence.fullLoop=await control('status');assert.equal(woodcutter(evidence.fullLoop).metrics.xpTenthsEarned,woodcutter(evidence.fullLoop).metrics.logsCollected*250);
         await observer.screenshot({path:path.join(evidenceDir,'observer-returned.png')});

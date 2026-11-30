@@ -60,6 +60,23 @@ not an isolated capacity comparison. Chronological windows were merged without
 dropping slow ticks; displayed status p95/p99 otherwise use a rolling 512-tick
 window. No claim about 100 simultaneous woodcutters follows from this test.
 
+The **safety revision** also passed a new full native autosave run on
+`b6052598087f7df6bd32b06cc2d80139f29a486f`: 937.833s wall time, autosave observed
+at tick 1503, **47 genuine logs / 1,175 XP**, level 10, four completed bank trips,
+40 banked logs plus seven inventory logs, original axe and HP10. Native threats,
+failed interactions, script errors, failed saves and unresolved sessions were all
+zero. Ownership remained held at autosave and was released after acknowledged
+logout; both native saves contained 11750 XP tenths. All sixteen support files
+and the six engine overlay files were verified against the reviewed source.
+See [the safety-run counters](evidence/woodcutting-safety-autosave.json).
+
+Its 1503 chronological world ticks had mean/p95/p99/max
+**86.92 / 219 / 342 / 1277ms**, with six overruns. Sampled process CPU mean/peak
+were **7.70 / 85.08%**, peak RSS **944.62MiB**. This was another shared-host
+campaign with overlapping disposable worlds and build/test work, not a capacity
+benchmark or an isolated performance comparison. No crash journal or per-action
+save was added; an unexpected crash can still lose unsaved native progress.
+
 ## Executed source, simulation and fault checks
 
 | Check | Result and evidence category |
@@ -73,7 +90,7 @@ window. No claim about 100 simultaneous woodcutters follows from this test.
 | Exact released PR5 v1, reviewed PR5 and merged PR6 overlay upgrade/rollback | PASS; historical bytes/hashes, unknown edits refused |
 | First genuine native tree action | PASS; captured transport, real Player/map/scripts, one log, 250 XP tenths, native animation, changed position, rights 0 |
 | Native full resource/bank/return simulation | PASS; captured transport, 10 native-collected logs banked, returned and earned another log; two level gains; no file edits |
-| Native equipment/inventory/level/resource failure fixtures | PASS; 11 named scenarios, explicitly in-memory fixture setup, original save bytes unchanged |
+| Native equipment/inventory/level/resource failure fixtures | PASS; 13 named scenarios, explicitly in-memory fixture setup, original save bytes unchanged |
 | PR5 token/cancellation/real SQLite save-ownership faults | PASS; 20 checks |
 | Multi-account tokened autosave/save failure isolation | PASS; existing fixture |
 | PR6 scheduler, native maps, pressure, rotation, budget fairness | PASS; existing fixture, including 1000 synthetic waiting controllers, no capacity claim |
@@ -115,6 +132,21 @@ progression and run the native woodcutting scripts for every reward.
   not teleported back or reset. Its full-loop attempt failed; this is genuine
   authenticated relocation-recovery evidence. Completing arbitrary random events
   is outside this activity's scope and may require manual native gameplay.
+- A separate historical authenticated attempt died through native gameplay and
+  returned to Lumbridge `(3220,3218,0)`, losing its axe/logs while retaining
+  1000 XP tenths. The controller reported `MISSING_TOOL` and granted nothing.
+  The attacker was not captured, so an exact killer is not established. Review
+  found the old east-side corridor crossed jail-guard hunting space; the revised
+  northern corridor and conservative native hunting filters address that risk.
+- The first resumed NPC-AI circuit reached the full loop but emitted a native
+  zone-animation buffer error because the fixture omitted World cleanup. That
+  attempt is retained as an unclean run. The corrected fixture follows NPC,
+  player, zone and cleanup ordering and fails on logged native errors; it passed.
+- Early focused safety-test attempts correctly refused an unsafe retreat setup;
+  a separate save comparison incorrectly expected native logout-clock/antifire
+  fields not to change. The corrected test verifies all fields at the native
+  save boundary and unchanged progression during logout, and covers reactivation
+  from both successful and refused retreat states.
 - An original 16-test provisioning integration run had 14 passing checks and a
   native 20-save inspection subprocess timeout (180s), causing its nested test
   and parent group to fail. A direct ready-batch recheck subsequently validated
@@ -125,6 +157,61 @@ progression and run the native woodcutting scripts for every reward.
   and original resume handler. The final simulation and level-15/30 fixtures pass.
   A script-observer import cycle was also caught by the original login fixture;
   the independent observation module removed the cycle, and all 20 checks passed.
+
+
+## Resumption regression record
+
+Production safety source at `b6052598087f7df6bd32b06cc2d80139f29a486f`
+passed staged TypeScript/lint (15 warnings, no errors), upstream Engine
+TypeScript/lint (13 warnings, no errors), the 20 parent tests, and the 16-test
+fresh native provisioning suite (224.777s). All upstream pins remain exact.
+The original lifecycle/SQLite suite again passed 20 checks; independent-account
+save ownership, population scheduling, fair global route budgets, native regional
+movement, three actual WebSocket cancellation/reconnect scenarios and twelve
+overlay rollback/recovery checks also passed.
+
+Original native browser login/logout passed on a stopped disposable campaign
+world, as did rs2b0t scene/script-library reads and negative authentication.
+MultiBox initially timed out with both client loops at zero: its slot API becomes
+available before native cache loading finishes. Adding the same 60-second client
+boot check used in single-client mode preserved all existing two-session,
+independent logout/reconnect and asset assertions; the rerun passed. No upstream
+source or library test was changed. The native screenshot was visually inspected.
+
+The bootstrap smoke initially refused an authenticated configuration before world
+start, as its existing precondition requires support services off. With the
+bootstrap-only configuration, cache/assets, r289 TCP handshake and graceful
+SIGTERM all passed; the disposable world's authenticated configuration was then
+restored exactly.
+
+A concurrent unchanged rs2b0t suite run had 12,448 passes, 355 skips and two timing
+failures (PhaseTimer yielded-time assertion and deeply scrambled puzzle's original
+5-second timeout). Separate timing-file reruns under concurrent work also failed.
+Those failures are retained. A subsequent quiet full rerun passed **12,450 tests,
+355 upstream skips, zero failures in 92.23s**, with the same 1,143,874 assertions.
+No timeout or assertion was relaxed.
+
+A second fresh authenticated circuit again completed native collection, banking
+and return. The scene diagnostic then established that its human observer had
+logged out (`ingame: false`, scene 2, idle 325.265s). The first keepalive coordinates
+were above the vertically centered canvas. The driver now hovers **relative to
+the actual canvas**, retains fresh-scene discovery diagnostics and the human
+Woodcutting/banking assertions, and uses a northern open-area observer vantage.
+The next run kept its human observer online, completed the native circuit, and
+found valid visible tree metadata (scene 2, base `(3048,3216)`, 2240 scene locations).
+Its ordinary human op-click made no XP progress within 120s; native logout saved
+that healthy character at the shop wall `(3104,3253)`, before the selected tree.
+That combined attempt remains FAIL. A focused continuation used ordinary walking
+to the outdoor vantage `(3094,3272)`, then the same native location/inventory
+handlers: one real human log / 25 XP and a native bank deposit both passed.
+The comprehensive driver now uses that measured outdoor approach and is being
+rerun fresh, retaining its human assertions and bounded scene diagnostics.
+
+The complete Tutorial Island browser/deployment/restore acceptance passed all
+seven phases in 447.149s. Its private invocation changed only generated runtime
+ports (14888/14898/49594/49500); all original gameplay, permissions, starter
+supplies, native door, stale-choice, complete persistence, backup write scope and
+restore assertions were retained.
 
 ## Reproduction
 

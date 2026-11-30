@@ -144,6 +144,9 @@ try {
         await page.waitForFunction(() => globalThis.multibox.slots().length === 2 && multibox.slots().every(slot => slot.ready), undefined, { timeout: 60_000 });
         const frames = page.frames().filter(frame => frame !== page.mainFrame());
         assert.equal(frames.length, 2);
+        // Slot readiness exposes the API before the native cache finishes loading.
+        // Use the same client-loop readiness check as the single-client mode.
+        for (const frame of frames) await boot(frame);
         for (const frame of frames) await frame.evaluate(() => rs2b0t.setAutoLogin(true));
         for (const frame of frames) { await scene(frame); evidence.snapshots.push(await snapshot(frame)); }
         for (const account of Object.values(credentials)) await waitAccount(account.username, true);
