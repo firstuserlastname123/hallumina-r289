@@ -1,0 +1,220 @@
+{
+  "result": "PASS",
+  "goal": "autosave",
+  "started": "2026-11-30T21:52:37.534Z",
+  "sources": {
+    "Combat.ts": "513ba3f879fdc5758b963bbf358c38de195510863e9443bfe7c244f3cac7a568",
+    "CombatTravel.ts": "cb964fc48203e354a52bc4a96083551fb087995a60afe5b66bf6c1a81cafec0e",
+    "CombatRecovery.ts": "1f8a9bdb5ed3d77edf4f08cb51529d2e4e3190850f6fa4037e476f3512d05e01",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "NativeActions.ts": "3e287726167e248ae0a141a0cc2500542218dc926f1b6fb9a1775720ba3acb8a",
+    "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+    "ActivityConfig.ts": "c1b0688784c109f15d63013eba36ff13f0afe117e135c692c6aa3fc513693a45"
+  },
+  "ownedDurations": [
+    {
+      "character": 1,
+      "ms": 907854
+    }
+  ],
+  "autosaves": [
+    {
+      "character": 1,
+      "observedAtTick": 1501,
+      "ownerHeld": true,
+      "saveChanged": true,
+      "sha256": "9f8d1dc796e8979ab8b0cdb510a580ff52cececa7ad6e0d7e6b290a8fee16f21",
+      "ownedDurationMs": 896400
+    }
+  ],
+  "completed": {
+    "tick": 1520,
+    "active": 1,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 1,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 0,
+      "movementFailures": 0,
+      "completedMoves": 0,
+      "completedLogouts": 0,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 535.607131998293,
+      "maxControllerMs": 14.824550000001182,
+      "maxWorldTickMs": 1115,
+      "stateTicks": {
+        "ACTIVATING": 3,
+        "IDLE": 1,
+        "EAT_FOOD": 7,
+        "TRAVEL_TO_BANK": 295,
+        "DEPOSIT_ITEMS": 18,
+        "WITHDRAW_FOOD": 2,
+        "RETURN_TO_TRAINING": 281,
+        "SELECT_MONSTER": 48,
+        "INITIATE_COMBAT": 20,
+        "FIGHTING": 626,
+        "FIND_LOOT": 36,
+        "PICKUP_LOOT": 106,
+        "BURY_BONES": 72
+      }
+    },
+    "sessions": [
+      {
+        "character": 1,
+        "phase": "FIGHTING",
+        "location": {
+          "x": 3188,
+          "z": 3277,
+          "level": 0
+        },
+        "activity": {
+          "activity": "combat",
+          "state": "FIGHTING",
+          "reason": null,
+          "paused": false,
+          "trainingRegion": "fred-chickens-draynor",
+          "target": {
+            "uid": 2688780,
+            "type": "chicken",
+            "hp": 0
+          },
+          "hitpoints": {
+            "current": 10,
+            "maximum": 10,
+            "percent": 100
+          },
+          "food": 1,
+          "freeSlots": 2,
+          "loot": {
+            "bones": 0,
+            "feather": 45,
+            "raw_chicken": 8,
+            "cow_hide": 0,
+            "raw_beef": 0
+          },
+          "combatLevel": 4,
+          "xpTenths": {
+            "attack": 2640,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 12398,
+            "prayer": 810
+          },
+          "levels": {
+            "attack": 3,
+            "defence": 1,
+            "strength": 1,
+            "hitpoints": 10,
+            "prayer": 1
+          },
+          "metrics": {
+            "attacksInitiated": 20,
+            "nativeHitsObserved": 61,
+            "damageDealt": 61,
+            "damageReceived": 0,
+            "kills": 18,
+            "xpTenthsEarned": {
+              "attack": 2440,
+              "defence": 0,
+              "strength": 0,
+              "hitpoints": 793,
+              "prayer": 810
+            },
+            "levelsGained": {
+              "attack": 2,
+              "defence": 0,
+              "strength": 0,
+              "hitpoints": 0,
+              "prayer": 0
+            },
+            "interruptions": 0,
+            "failedInteractions": 1,
+            "retreats": 0,
+            "deaths": 0,
+            "nativeScriptErrors": 0,
+            "controllerMs": 526.6543019996498,
+            "maxControllerMs": 14.809175999998843,
+            "dropsObserved": 44,
+            "pickupAttempts": 44,
+            "successfulPickups": 44,
+            "itemsCollected": {
+              "bones": 18,
+              "raw_chicken": 18,
+              "feather": 110
+            },
+            "lootDisappeared": 0,
+            "bonesBuried": 18,
+            "foodConsumed": 1,
+            "hitpointsHealed": 3,
+            "bankTrips": 2,
+            "completedBankTrips": 2,
+            "itemsDeposited": 75,
+            "itemsBanked": {
+              "feather": 65,
+              "raw_chicken": 10
+            },
+            "foodWithdrawn": 1,
+            "foodWithdrawnByItem": {
+              "bread": 1
+            },
+            "completedCombatLoops": 1,
+            "foodEvents": [
+              {
+                "tick": 8,
+                "item": "shrimp",
+                "before": 7,
+                "after": 10,
+                "eatDelay": 10,
+                "actionDelay": 3
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "fullInventory": {
+    "observed": true,
+    "firstObservedAtTick": 799,
+    "lastObservedAtTick": 939
+  },
+  "drain": {
+    "active": 0,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 1,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 0,
+      "movementFailures": 0,
+      "completedMoves": 0,
+      "completedLogouts": 1,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 535.607131998293,
+      "maxControllerMs": 14.824550000001182,
+      "maxWorldTickMs": 1115,
+      "stateTicks": {
+        "ACTIVATING": 3,
+        "IDLE": 1,
+        "EAT_FOOD": 7,
+        "TRAVEL_TO_BANK": 295,
+        "DEPOSIT_ITEMS": 18,
+        "WITHDRAW_FOOD": 2,
+        "RETURN_TO_TRAINING": 281,
+        "SELECT_MONSTER": 48,
+        "INITIATE_COMBAT": 20,
+        "FIGHTING": 626,
+        "FIND_LOOT": 36,
+        "PICKUP_LOOT": 106,
+        "BURY_BONES": 72,
+        "DEACTIVATING": 1
+      }
+    }
+  },
+  "unreleasedOwners": 0
+}

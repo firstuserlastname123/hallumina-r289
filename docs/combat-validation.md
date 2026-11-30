@@ -315,3 +315,48 @@ modify the native bundle or replace UI input. [Anonymous regression results](evi
 The opt-in example configuration now explicitly includes disabled Combat with
 the same conservative defaults as the schema; its strict validation and all
 12 focused configuration/overlay tests pass.
+
+## Complete ordinary-duration endurance
+
+PASS: the same retained character ran for 1,520 normal 600-ms world ticks and
+907,854 ms of continuous authenticated ownership. The production controller ate
+its existing shrimp for exactly 7→10 HP, withdrew its own banked bread, completed
+18 attributed native chicken kills, collected 18 bones and 18 raw chickens plus
+110 feathers, and buried 18 bones for 81 Prayer XP. It gained 244 Attack XP and
+79.3 Hitpoints XP, including genuine damage to interrupted/live targets, and
+advanced Attack twice. No nominal XP-per-kill arithmetic was used as evidence.
+
+With bankAfterKills=0, capacity triggered the loot trip: zero free slots was
+observed from ticks 799–939. Native deposits moved ten raw chickens and 65
+feathers; native return and another kill established the completed loop. The
+bread remained carried. Actual changed native save bytes were observed while
+ownership stayed held, and logout/save was acknowledged with zero SQL owners,
+failed saves or native script errors. [Complete endurance](evidence/combat/complete-endurance.json)
+and the separate [native supply preparation](evidence/combat/native-supply-preparation.json).
+The original failed cow endurance was not reset or relabeled.
+
+PASS after another complete world restart: exact native saved state loaded and
+the same character gained more real combat/HP XP and killed another chicken,
+retaining equipment and acknowledged ownership release.
+[Endurance restart](evidence/combat/complete-endurance-restart.json).
+
+## Population, tutorial and upstream regression completion
+
+PASS: the original population campaign exercised 1/5/10/25/50/100 existing Wander
+characters, independent movement, native ownership, acknowledged drains, human
+observers, 50→20 reduction, scheduled shutdown and native/rs2b0t/MultiBox clients.
+Density deferrals were retained in the reported activation counts; no login/save
+failure or unresolved ownership was hidden. This is the existing Wander regression,
+not a larger Combat capacity claim. [Population results](evidence/combat/population-regression.json).
+
+PASS: the complete Tutorial Island suite, including production Yes and No paths,
+ordinary rights/starter supplies/movement, native door progression, stale-choice
+guards, exact stopped-world enable/disable scope, restart and backup restore into
+a new directory. [Tutorial results](evidence/combat/tutorial-regression.json).
+
+PASS: the unchanged complete rs2b0t suite with other runtime/browser campaigns
+stopped: 12,450 pass, 355 upstream skips, zero failures across 853 files in 75.39 s.
+The earlier timeout case took 9.94 s with its original 30-second limit intact.
+The prior full/isolated failures under concurrent workload remain documented.
+All 23 parent tests pass. Staged strict typechecks pass; staged Engine lint has
+zero errors and 15 existing warnings (13 upstream and two in the prior LoginWorker).

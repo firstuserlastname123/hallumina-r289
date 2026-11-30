@@ -1,0 +1,131 @@
+{
+  "result": "PASS",
+  "started": "2026-11-30T21:55:09.244Z",
+  "phases": [
+    {
+      "name": "fresh authenticated runtime, 100 existing generated identities, native build and browser assets",
+      "result": "PASS",
+      "durationMs": 92902
+    },
+    {
+      "name": "normal startup default-off and opt-in startup has zero admissions",
+      "result": "PASS",
+      "durationMs": 16185
+    },
+    {
+      "name": "actual native population 1 for 35s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 37577
+    },
+    {
+      "name": "actual native population 5 for 40s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 44456
+    },
+    {
+      "name": "actual native population 10 for 45s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 52794
+    },
+    {
+      "name": "actual native population 25 for 60s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 81199
+    },
+    {
+      "name": "actual native population 50 for 60s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 106455
+    },
+    {
+      "name": "actual native population 100 for 90s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 174189
+    },
+    {
+      "name": "five autonomous sessions with two ordinary human browser observers and native movement",
+      "result": "PASS",
+      "durationMs": 32434
+    },
+    {
+      "name": "50 to 20 reduction and native scheduled shutdown with acknowledged mass saves",
+      "result": "PASS",
+      "durationMs": 96995
+    },
+    {
+      "name": "native original client, rs2b0t and MultiBox regression with multiple autonomous sessions",
+      "result": "PASS",
+      "durationMs": 142299
+    }
+  ],
+  "durationMs": 877491,
+  "scope": "Existing Wander population regression; Combat measurement remains three actors.",
+  "measurements": [
+    {
+      "target": 1,
+      "peak": 1,
+      "durationSeconds": 35.558506951999995,
+      "successfulActivations": 1,
+      "failedActivations": 0,
+      "completedLogouts": 1,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "movingCharacters": 1
+    },
+    {
+      "target": 5,
+      "peak": 5,
+      "durationSeconds": 40.41650028800001,
+      "successfulActivations": 5,
+      "failedActivations": 0,
+      "completedLogouts": 5,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "movingCharacters": 5
+    },
+    {
+      "target": 10,
+      "peak": 10,
+      "durationSeconds": 45.254971259000015,
+      "successfulActivations": 10,
+      "failedActivations": 0,
+      "completedLogouts": 10,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "movingCharacters": 10
+    },
+    {
+      "target": 25,
+      "peak": 25,
+      "durationSeconds": 60.569808214999995,
+      "successfulActivations": 25,
+      "failedActivations": 1,
+      "completedLogouts": 25,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "movingCharacters": 25
+    },
+    {
+      "target": 50,
+      "peak": 50,
+      "durationSeconds": 60.331603975000036,
+      "successfulActivations": 50,
+      "failedActivations": 13,
+      "completedLogouts": 50,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "movingCharacters": 50
+    },
+    {
+      "target": 100,
+      "peak": 100,
+      "durationSeconds": 90.49583380800003,
+      "successfulActivations": 100,
+      "failedActivations": 1,
+      "completedLogouts": 100,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "movingCharacters": 100
+    }
+  ]
+}
