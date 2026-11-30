@@ -222,3 +222,31 @@ save round trip before entry. Saved XP and position matched; HP remained 10,
 the dagger remained lost, native banking found no food and the controller waited
 with NO_FOOD without attacking. The second logout was acknowledged and SQL owners
 returned to zero. [Restart evidence](evidence/combat/native-death-restart.json).
+
+## Full gathering regression after route correction
+
+PASS: the original Woodcutting acceptance campaign completed all five phases:
+default-off startup; authenticated animation, full inventory, native deposit and
+return; native restart with further progression; ordinary human competition and
+banking; and 25 authenticated players with five woodcutters and acknowledged
+shutdown. No assertions were removed or relaxed. Zero failed saves/unresolved
+sessions and a clean native-save audit. [Anonymous results](evidence/combat/woodcutting-regression.json).
+
+The first complete PR #5 regression rerun passed headless admission, exclusivity,
+native movement, restart, active shutdown and corrupt-save refusal, then failed
+its ordinary native-browser login precondition. The preserved failure screenshot
+shows the title screen still downloading extra files at 61%; its fixed ten-second
+sleep sent login inputs while loading. The browser harness now additionally waits
+for network idle before the same inputs and unchanged SQL online/logout
+assertions. A complete fresh rerun is in progress; the failed runtime and evidence
+remain intact.
+
+The first combined human-combat trial proved native chicken combat, genuine own
+bone/raw-chicken pickup, bot rejection of a human-owned contested NPC, rejection
+of private drops even with public loot enabled, rejection of a picked object's
+stale identity, and a real human bank deposit/logout. The second human proved
+cow damage (10→9 HP), native shrimp removal and capped healing (9→10 HP), but its
+escape walk timed out. That whole trial remains FAIL. The harness now uses the
+measured cow exit waypoint and bounded repeated ordinary movement input to handle
+native retaliation interruption. New eligible native humans are used for the
+corrected full trial; both original humans' saves/progression are preserved.

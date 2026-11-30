@@ -1,0 +1,341 @@
+{
+  "result": "PASS",
+  "started": "2026-11-30T21:28:05.490Z",
+  "phases": [
+    {
+      "name": "fresh native characters, authenticated configuration and compiled staged engine",
+      "result": "PASS",
+      "durationMs": 108723
+    },
+    {
+      "name": "skilling disabled by default",
+      "result": "PASS",
+      "durationMs": 13930
+    },
+    {
+      "name": "authenticated single woodcutter, native animation, full inventory, deposit and return",
+      "result": "PASS",
+      "durationMs": 500274
+    },
+    {
+      "name": "restart restores native progression and resumes training",
+      "result": "PASS",
+      "durationMs": 41257
+    },
+    {
+      "name": "25 authenticated players with five woodcutters, shared resources and acknowledged shutdown",
+      "result": "PASS",
+      "durationMs": 210320
+    }
+  ],
+  "durationMs": 874839,
+  "fullLoop": {
+    "active": 1,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 1,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 0,
+      "movementFailures": 0,
+      "completedMoves": 0,
+      "completedLogouts": 0,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 1058.4064179999186,
+      "maxControllerMs": 138.20079999999143,
+      "maxWorldTickMs": 2783,
+      "stateTicks": {
+        "ACTIVATING": 2,
+        "IDLE": 1,
+        "FIND_RESOURCE": 37,
+        "TRAVEL_TO_RESOURCE": 287,
+        "WAIT_FOR_NATIVE_ACTION": 243,
+        "TRAVEL_TO_BANK": 48,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 11
+      }
+    },
+    "activities": [
+      {
+        "activity": "woodcutting",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "xpTenths": 3000,
+        "level": 4,
+        "hitpoints": 10,
+        "freeSlots": 8,
+        "logs": 2,
+        "tool": 1351,
+        "bankResources": {
+          "logs": 10,
+          "oak_logs": 0,
+          "willow_logs": 0
+        },
+        "metrics": {
+          "treesSelected": 13,
+          "successfulInteractions": 13,
+          "failedInteractions": 0,
+          "logsCollected": 12,
+          "xpTenthsEarned": 3000,
+          "levelsGained": 3,
+          "bankTrips": 1,
+          "completedBankTrips": 1,
+          "successfulDeposits": 1,
+          "logsDeposited": 10,
+          "interruptions": 11,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 1037.3305309998723,
+          "maxControllerMs": 137.92249299999094,
+          "stateTicks": {
+            "FIND_RESOURCE": 37,
+            "TRAVEL_TO_RESOURCE": 287,
+            "WAIT_FOR_NATIVE_ACTION": 244,
+            "TRAVEL_TO_BANK": 48,
+            "DEPOSIT_ITEMS": 2,
+            "RETURN_TO_TRAINING": 11
+          }
+        }
+      }
+    ]
+  },
+  "mixed": {
+    "active": 25,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 25,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 364,
+      "movementFailures": 129,
+      "completedMoves": 229,
+      "completedLogouts": 0,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 937.8402880006252,
+      "maxControllerMs": 59.859101999987615,
+      "maxWorldTickMs": 781,
+      "stateTicks": {
+        "ACTIVATING": 54,
+        "IDLE": 2436,
+        "FIND_RESOURCE": 63,
+        "TRAVEL_TO_RESOURCE": 1051,
+        "WAIT_FOR_NATIVE_ACTION": 196,
+        "WANDERING": 2799,
+        "TRAVEL_TO_BANK": 45,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 11
+      }
+    },
+    "activities": [
+      {
+        "activity": "woodcutting",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "xpTenths": 5750,
+        "level": 6,
+        "hitpoints": 10,
+        "freeSlots": 10,
+        "logs": 0,
+        "tool": 1351,
+        "bankResources": {
+          "logs": 23,
+          "oak_logs": 0,
+          "willow_logs": 0
+        },
+        "metrics": {
+          "treesSelected": 10,
+          "successfulInteractions": 10,
+          "failedInteractions": 0,
+          "logsCollected": 9,
+          "xpTenthsEarned": 2250,
+          "levelsGained": 2,
+          "bankTrips": 1,
+          "completedBankTrips": 1,
+          "successfulDeposits": 1,
+          "logsDeposited": 10,
+          "interruptions": 8,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 105.38074299982691,
+          "maxControllerMs": 13.65796899999259,
+          "stateTicks": {
+            "FIND_RESOURCE": 28,
+            "TRAVEL_TO_RESOURCE": 74,
+            "WAIT_FOR_NATIVE_ACTION": 117,
+            "TRAVEL_TO_BANK": 45,
+            "DEPOSIT_ITEMS": 2,
+            "RETURN_TO_TRAINING": 11
+          }
+        }
+      },
+      {
+        "activity": "woodcutting",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "xpTenths": 500,
+        "level": 1,
+        "hitpoints": 10,
+        "freeSlots": 8,
+        "logs": 2,
+        "tool": 1351,
+        "bankResources": {
+          "logs": 0,
+          "oak_logs": 0,
+          "willow_logs": 0
+        },
+        "metrics": {
+          "treesSelected": 3,
+          "successfulInteractions": 3,
+          "failedInteractions": 0,
+          "logsCollected": 2,
+          "xpTenthsEarned": 500,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "logsDeposited": 0,
+          "interruptions": 2,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 60.164463999881264,
+          "maxControllerMs": 38.16146700000172,
+          "stateTicks": {
+            "FIND_RESOURCE": 6,
+            "TRAVEL_TO_RESOURCE": 246,
+            "WAIT_FOR_NATIVE_ACTION": 24
+          }
+        }
+      },
+      {
+        "activity": "woodcutting",
+        "state": "FIND_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "xpTenths": 250,
+        "level": 1,
+        "hitpoints": 10,
+        "freeSlots": 9,
+        "logs": 1,
+        "tool": 1351,
+        "bankResources": {
+          "logs": 0,
+          "oak_logs": 0,
+          "willow_logs": 0
+        },
+        "metrics": {
+          "treesSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "logsCollected": 1,
+          "xpTenthsEarned": 250,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "logsDeposited": 0,
+          "interruptions": 1,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 34.21151800012012,
+          "maxControllerMs": 6.847918999992544,
+          "stateTicks": {
+            "FIND_RESOURCE": 13,
+            "TRAVEL_TO_RESOURCE": 242,
+            "WAIT_FOR_NATIVE_ACTION": 20
+          }
+        }
+      },
+      {
+        "activity": "woodcutting",
+        "state": "FIND_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "xpTenths": 500,
+        "level": 1,
+        "hitpoints": 10,
+        "freeSlots": 8,
+        "logs": 2,
+        "tool": 1351,
+        "bankResources": {
+          "logs": 0,
+          "oak_logs": 0,
+          "willow_logs": 0
+        },
+        "metrics": {
+          "treesSelected": 3,
+          "successfulInteractions": 3,
+          "failedInteractions": 0,
+          "logsCollected": 2,
+          "xpTenthsEarned": 500,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "logsDeposited": 0,
+          "interruptions": 3,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 42.68605800014484,
+          "maxControllerMs": 10.974526000005426,
+          "stateTicks": {
+            "FIND_RESOURCE": 10,
+            "TRAVEL_TO_RESOURCE": 242,
+            "WAIT_FOR_NATIVE_ACTION": 21
+          }
+        }
+      },
+      {
+        "activity": "woodcutting",
+        "state": "TRAVEL_TO_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "xpTenths": 500,
+        "level": 1,
+        "hitpoints": 10,
+        "freeSlots": 8,
+        "logs": 2,
+        "tool": 1351,
+        "bankResources": {
+          "logs": 0,
+          "oak_logs": 0,
+          "willow_logs": 0
+        },
+        "metrics": {
+          "treesSelected": 3,
+          "successfulInteractions": 3,
+          "failedInteractions": 0,
+          "logsCollected": 2,
+          "xpTenthsEarned": 500,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "logsDeposited": 0,
+          "interruptions": 2,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 57.164750999956595,
+          "maxControllerMs": 32.24258099999861,
+          "stateTicks": {
+            "FIND_RESOURCE": 8,
+            "TRAVEL_TO_RESOURCE": 248,
+            "WAIT_FOR_NATIVE_ACTION": 16
+          }
+        }
+      }
+    ]
+  },
+  "unresolvedSessions": 0,
+  "failedSaves": 0,
+  "audit": {
+    "ok": true,
+    "nativeSavesChecked": 25
+  }
+}
