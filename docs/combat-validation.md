@@ -195,3 +195,30 @@ HTTP readiness; the other used a generated 24-character password rejected by the
 pinned world's 20-character limit. The fixture now waits for HTTP readiness and
 creates eligible 18-character passwords. The unused invalid account, save and
 credential descriptor were preserved; a new native observer account was created.
+
+## Corrected route and authenticated collision boundary
+
+PASS on the corrected northern corridor: an ordinary human and a native playerbot
+both walked to Fred's farm using native pathfinding. With a live chicken visible
+across the closed gate, the production Attack adapter refused the collision
+fallback, left no target and awarded no XP. The fixture then used native Open and
+Attack; observed real HP 3→2→1→0→inactive and +12 Attack/+3.9 Hitpoints XP. The
+independent human saw peer animation 422. [Anonymous boundary/browser evidence](evidence/combat/native-boundaries-browser.json).
+The [combat image](evidence/combat/native-combat.png) now clearly shows the native
+attack, and the [post-death image](evidence/combat/native-death.png) shows the
+resulting scene. Captures include only the game scene and no account UI.
+
+The corrected route has also reached genuine Woodcutting resource gains without
+a native threat; its original complete banking/restart/mixed campaign is still
+running. The mixed 25 campaign is running on the same frozen route source.
+The strict staged typecheck, native model fixture, pin verification and all 23
+parent tests pass. The original review suite passed native SQL ownership/save
+faults, cancellation, WebSocket withholding/disconnect/recovery and stopped-world
+overlay install/rollback recovery. [Results](evidence/combat/ownership-recovery-regressions.json).
+
+The death character additionally passed a full normal-world restart: admission
+verified the native checksum, complete loader consumption and byte-identical
+save round trip before entry. Saved XP and position matched; HP remained 10,
+the dagger remained lost, native banking found no food and the controller waited
+with NO_FOOD without attacking. The second logout was acknowledged and SQL owners
+returned to zero. [Restart evidence](evidence/combat/native-death-restart.json).

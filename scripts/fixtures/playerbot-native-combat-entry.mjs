@@ -23,7 +23,7 @@ runtime.entered=player=>{
  entered(player);
  const survey=[...World.npcs].filter(n=>['chicken','cow'].includes(NpcType.get(n.type).debugname)&&n.x>=3170&&n.x<=3280&&n.z>=3220&&n.z<=3310).map(n=>({type:NpcType.get(n.type).debugname,x:n.x,z:n.z,level:n.level,hp:n.levels[3]}));
  console.log(JSON.stringify({event:'native_combat_survey',spawns:survey}));
- const route=[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3184,z:3258},{x:3188,z:3280}];
+ const route=[{x:3223,z:3237},{x:3223,z:3264},{x:3184,z:3264},{x:3188,z:3280}];
  const nearest=route.reduce((best,p,i)=>Math.hypot(player.x-p.x,player.z-p.z)<Math.hypot(player.x-route[best].x,player.z-route[best].z)?i:best,0);route.splice(0,nearest);
  const initial=[...player.stats],scripts=new Set(),animations=new Set(),samples=[];
  let target,uid,requested=false,done=false,previousHp,moves=0,last='',selectedAt=0,gateAt=0,barrierChecked=false;

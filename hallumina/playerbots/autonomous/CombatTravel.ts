@@ -10,8 +10,8 @@ const penGate=tile(3188,3279);
 const bank=tile(3095,3250);
 export const chickenCircuit:Circuit={
     id:'fred-chickens-draynor',area:{minX:3184,maxX:3192,minZ:3273,maxZ:3279},bankArea:{minX:3090,maxX:3096,minZ:3240,maxZ:3246},
-    entry:[...approach.slice(0,3),tile(3184,3258),tile(3188,3280),tile(3188,3277)],
-    path:[bank,tile(3100,3264),tile(3118,3264),tile(3142,3264),tile(3142,3238),tile(3163,3238),tile(3184,3236),tile(3184,3258),tile(3188,3280),tile(3188,3277)],
+    entry:[...approach.slice(0,3),tile(3188,3280),tile(3188,3277)],
+    path:[bank,tile(3100,3264),tile(3118,3264),tile(3142,3264),tile(3163,3264),tile(3184,3264),tile(3188,3280),tile(3188,3277)],
     permitted:p=>permittedTravel(p)||within({minX:3176,maxX:3200,minZ:3250,maxZ:3284},p)
 };
 const cowEntry=[tile(3223,3237),tile(3240,3225),tile(3253,3225),tile(3253,3243),tile(3252,3266),tile(3255,3266)];

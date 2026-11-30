@@ -34,7 +34,7 @@ try{
  await assertStopped(info.config);store=openStore(info,{write:true});
  const require=createRequire(path.join(root,'engine/package.json'));
  for(const label of ['observer','competitor']){
-  const account={username:'h'+randomBytes(4).toString('hex'),password:randomBytes(12).toString('hex')};
+  const account={username:'h'+randomBytes(4).toString('hex'),password:randomBytes(9).toString('hex')};
   const [data]=native(store,'generate',[{username:account.username}]);
   store.db.prepare('INSERT INTO account(username,password) VALUES (?,?)').run(account.username,require('bcrypt-ts').hashSync(account.password,10));
   fs.writeFileSync(path.join(info.engine,'data/players/main',account.username+'.sav'),Buffer.from(data.save,'base64'),{flag:'wx',mode:0o600});
