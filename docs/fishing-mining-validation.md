@@ -34,8 +34,66 @@ Reviewed anonymous records:
 - [Early mixed observations, explicitly partial](evidence/fishing-mining-early-mixed.json).
 - [Ordinary browser observations](evidence/fishing-mining-browser.json).
 - [Additional corrected-source mixed attempt, blocked](evidence/fishing-mining-extra-confirmation.json).
+- [Final source `9062545`: fresh mixed-25 pass](evidence/fishing-mining-final-mixed-9062545.json).
 
 Records separate cumulative campaign progression from gains during endurance.
+
+## Final source `9062545`: fresh mixed-25 confirmation
+
+On November 30, a separate fresh disposable runtime ran the exact source commit
+`9062545fd6ca5dd87b93ddd8589323a2b702b835`, with the unchanged upstream pins.
+All 25 eligible identities were explicitly provisioned through the existing CLI
+and native tutorial-completion workflow. No previous account, save, database,
+location or earned progression was copied or reset. The original runtime was never
+started or admitted: SHA-256 comparisons before and after confirm all **26 native
+saves** and **31 protected files** (including databases/keys) remained byte-for-byte
+unchanged, including both random-event-affected characters.
+
+**PASS:** 25 actual authenticated Players retained the exact **3 Woodcutting /
+3 Fishing / 3 Mining / 16 Wander** assignment for **529.369 seconds** at full
+population (ticks 31–913). Every skiller earned new native XP after all 25 had
+entered, and every skiller completed at least one native bank deposit. At least
+one character in each profession returned and collected another native reward.
+All **25 save/logouts were acknowledged**, ownership was released, and there were
+**zero failed saves, unresolved sessions or controller errors**. Human slot reserve
+remained 50. There was no clock acceleration or operator activity-resume.
+
+| Actor | New XP while all 25 active | Persisted XP | Resources earned in saved state | Banked | Completed bank trips |
+| --- | ---: | ---: | --- | --- | ---: |
+| Woodcutting 1 | 550 | 550 | 22 logs | 20 logs | 2 |
+| Woodcutting 2 | 500 | 500 | 20 logs | 10 logs | 1 |
+| Woodcutting 3 | 400 | 425 | 17 logs | 10 logs | 1 |
+| Fishing 1 | 190 | 190 | 19 shrimp | 10 shrimp | 1 |
+| Fishing 2 | 160 | 160 | 16 shrimp | 10 shrimp | 1 |
+| Fishing 3 | 120 | 120 | 12 shrimp | 10 shrimp | 1 |
+| Mining 1 | 192.5 | 192.5 | 11 copper | 10 copper | 1 |
+| Mining 2 | 175 | 175 | 10 copper | 10 copper | 1 |
+| Mining 3 | 175 | 175 | 10 copper | 10 copper | 1 |
+
+All nine started with zero XP in their assigned skill. Woodcutting 3 completed one
+pending native log action during graceful drain, after the final full-population
+snapshot; the extra 25 XP is included only in persisted progression. Native
+inventory-plus-bank item/XP conservation passed per identity. Bank contents,
+protected unrelated inventory and worn equipment were checked against initial
+native saves. Total deposits were **40 logs, 30 shrimp and 30 copper**, across
+**10 completed bank trips**.
+
+The entire harness took **638.366 s**: preparation **52.765 s**, then gameplay,
+admission/drain and saved-state verification **585.589 s**. During full population,
+882 distinct measured tick bodies averaged **22.87 ms**, with p95 **33 ms**, p99
+**53 ms**, maximum **132 ms**. Across 45 process samples, CPU averaged **5.84%**
+(peak **23.12%**) and RSS averaged **811.82 MiB** (peak **986.68 MiB**). Startup
+and the ordinary wait to each 600 ms world tick are excluded from tick-body timing.
+
+The original conservative WC limitation remains: Woodcutting 2, after its first
+successful deposit/return and another ten logs, entered `BANK_UNREACHABLE` on a
+later trip. It kept those logs and its real location, stayed authenticated and
+saved normally. Fishing had two bounded native interruptions per actor and
+resumed. Mining observed native depletion/competition. These observations are
+retained per identity in the new evidence JSON; no implementation change was made
+to avoid or hide them. Earlier failed mixed attempts remain recorded below.
+This run is a final-source mixed-population confirmation, not another 15-minute
+autosave campaign.
 
 ## Native integration and circuits
 
@@ -215,6 +273,7 @@ Earlier PR5–7 failures remain in their original validation documents.
 source /workspace/.hallumina-env/env.sh # prepared Cloud toolchain only
 bash scripts/install.sh
 node scripts/verify-upstreams.mjs
+HALLUMINA_RUNTIME_DIR=/tmp/NEW-final-mixed node scripts/gathering-final-mixed-acceptance.mjs
 node --test scripts/guards.test.mjs scripts/playerbots.test.mjs scripts/tutorial-skip.test.mjs scripts/playerbot-runtime.test.mjs scripts/activity-config.test.mjs
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-gathering node scripts/fishing-mining-acceptance.mjs
 HALLUMINA_RUNTIME_DIR=/tmp/NEW-gathering node scripts/gathering-browser-acceptance.mjs

@@ -1,0 +1,475 @@
+{
+  "type": "fresh-authenticated-final-source-mixed-25",
+  "result": "PASS",
+  "sourceRevision": "9062545fd6ca5dd87b93ddd8589323a2b702b835",
+  "started": "2026-11-30T19:03:11.496Z",
+  "durationMs": 638366,
+  "phases": [
+    {
+      "name": "new disposable native population on exact source 9062545",
+      "result": "PASS",
+      "durationMs": 52765
+    },
+    {
+      "name": "exact mixed 25, fresh XP for nine skillers and native banking/return",
+      "result": "PASS",
+      "durationMs": 585589
+    }
+  ],
+  "pins": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "preparedEligibleIdentities": 25,
+  "population": 25,
+  "activities": {
+    "woodcutting": 3,
+    "fishing": 3,
+    "mining": 3,
+    "wander": 16
+  },
+  "fullPopulationHoldMs": 529369,
+  "fullPopulationStartTick": 31,
+  "fullPopulationEndTick": 913,
+  "actors": [
+    {
+      "identity": "woodcutting-1",
+      "activity": "woodcutting",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 5500,
+      "xpTenthsEarnedDuringFullPopulation": 5500,
+      "level": 6,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "resourcesGained": {
+        "logs": 22,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "resourcesBanked": {
+        "logs": 20,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 24,
+      "failedInteractions": 0,
+      "completedBankTrips": 2,
+      "itemsDeposited": 20,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 67,
+        "TRAVEL_TO_RESOURCE": 442,
+        "WAIT_FOR_NATIVE_ACTION": 290,
+        "TRAVEL_TO_BANK": 81,
+        "DEPOSIT_ITEMS": 4,
+        "RETURN_TO_TRAINING": 22
+      },
+      "controllerMs": 111.38726300042799,
+      "maxControllerMs": 6.14199600000029
+    },
+    {
+      "identity": "fishing-1",
+      "activity": "fishing",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 1900,
+      "xpTenthsEarnedDuringFullPopulation": 1900,
+      "level": 3,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "resourcesGained": {
+        "raw_shrimp": 19,
+        "raw_anchovies": 0
+      },
+      "resourcesBanked": {
+        "raw_shrimp": 10,
+        "raw_anchovies": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 4,
+      "failedInteractions": 2,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 6,
+        "TRAVEL_TO_RESOURCE": 279,
+        "WAIT_FOR_NATIVE_ACTION": 411,
+        "ACTIVITY_WAITING": 80,
+        "TRAVEL_TO_BANK": 69,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 58
+      },
+      "controllerMs": 52.13197599994419,
+      "maxControllerMs": 4.278548000031151
+    },
+    {
+      "identity": "mining-1",
+      "activity": "mining",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 1925,
+      "xpTenthsEarnedDuringFullPopulation": 1925,
+      "level": 3,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 11,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "resourcesBanked": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 11,
+      "failedInteractions": 0,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 11,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 27,
+        "TRAVEL_TO_RESOURCE": 375,
+        "WAIT_FOR_NATIVE_ACTION": 184,
+        "TRAVEL_TO_BANK": 161,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 155
+      },
+      "controllerMs": 43.58243099990068,
+      "maxControllerMs": 2.402514000001247
+    },
+    {
+      "identity": "woodcutting-2",
+      "activity": "woodcutting",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 5000,
+      "xpTenthsEarnedDuringFullPopulation": 5000,
+      "level": 5,
+      "state": "ACTIVITY_WAITING",
+      "reason": "BANK_UNREACHABLE",
+      "resourcesGained": {
+        "logs": 20,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "resourcesBanked": {
+        "logs": 10,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 21,
+      "failedInteractions": 0,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "TRAVEL_TO_RESOURCE": 485,
+        "FIND_RESOURCE": 48,
+        "WAIT_FOR_NATIVE_ACTION": 283,
+        "TRAVEL_TO_BANK": 44,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 11,
+        "ACTIVITY_WAITING": 30
+      },
+      "controllerMs": 54.72933899847885,
+      "maxControllerMs": 3.4753599999985454
+    },
+    {
+      "identity": "fishing-2",
+      "activity": "fishing",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 1600,
+      "xpTenthsEarnedDuringFullPopulation": 1600,
+      "level": 2,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "resourcesGained": {
+        "raw_shrimp": 16,
+        "raw_anchovies": 0
+      },
+      "resourcesBanked": {
+        "raw_shrimp": 10,
+        "raw_anchovies": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 4,
+      "failedInteractions": 2,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 6,
+        "TRAVEL_TO_RESOURCE": 278,
+        "WAIT_FOR_NATIVE_ACTION": 408,
+        "ACTIVITY_WAITING": 80,
+        "TRAVEL_TO_BANK": 69,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 59
+      },
+      "controllerMs": 29.58275300000787,
+      "maxControllerMs": 0.9483040000195615
+    },
+    {
+      "identity": "mining-2",
+      "activity": "mining",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 1750,
+      "xpTenthsEarnedDuringFullPopulation": 1750,
+      "level": 3,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "resourcesBanked": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 11,
+      "failedInteractions": 0,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 11,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 25,
+        "TRAVEL_TO_RESOURCE": 375,
+        "WAIT_FOR_NATIVE_ACTION": 217,
+        "TRAVEL_TO_BANK": 160,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 122
+      },
+      "controllerMs": 39.99339699980737,
+      "maxControllerMs": 4.110874999998487
+    },
+    {
+      "identity": "woodcutting-3",
+      "activity": "woodcutting",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 4250,
+      "xpTenthsEarnedDuringFullPopulation": 4000,
+      "level": 5,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "resourcesGained": {
+        "logs": 17,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "resourcesBanked": {
+        "logs": 10,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 20,
+      "failedInteractions": 0,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 54,
+        "TRAVEL_TO_RESOURCE": 429,
+        "WAIT_FOR_NATIVE_ACTION": 361,
+        "TRAVEL_TO_BANK": 43,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 11
+      },
+      "controllerMs": 50.9844700002559,
+      "maxControllerMs": 2.8371019999904092
+    },
+    {
+      "identity": "fishing-3",
+      "activity": "fishing",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 1200,
+      "xpTenthsEarnedDuringFullPopulation": 1200,
+      "level": 2,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "resourcesGained": {
+        "raw_shrimp": 12,
+        "raw_anchovies": 0
+      },
+      "resourcesBanked": {
+        "raw_shrimp": 10,
+        "raw_anchovies": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 4,
+      "failedInteractions": 2,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 0,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 12,
+        "TRAVEL_TO_RESOURCE": 279,
+        "WAIT_FOR_NATIVE_ACTION": 399,
+        "ACTIVITY_WAITING": 80,
+        "TRAVEL_TO_BANK": 69,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 58
+      },
+      "controllerMs": 31.063902999669153,
+      "maxControllerMs": 2.6416880000033416
+    },
+    {
+      "identity": "mining-3",
+      "activity": "mining",
+      "xpTenthsBefore": 0,
+      "xpTenthsAfter": 1750,
+      "xpTenthsEarnedDuringFullPopulation": 1750,
+      "level": 3,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "resourcesBanked": {
+        "clay": 0,
+        "copper_ore": 10,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "protectedInventoryAndBank": true,
+      "worn": true,
+      "successfulInteractions": 13,
+      "failedInteractions": 0,
+      "completedBankTrips": 1,
+      "itemsDeposited": 10,
+      "relocations": 0,
+      "depletions": 13,
+      "nativeThreats": 0,
+      "nativeScriptErrors": 0,
+      "stateTicks": {
+        "FIND_RESOURCE": 33,
+        "TRAVEL_TO_RESOURCE": 379,
+        "WAIT_FOR_NATIVE_ACTION": 170,
+        "TRAVEL_TO_BANK": 160,
+        "DEPOSIT_ITEMS": 2,
+        "RETURN_TO_TRAINING": 154
+      },
+      "controllerMs": 39.0692480001544,
+      "maxControllerMs": 2.415949999995064
+    }
+  ],
+  "worldTickMs": {
+    "count": 882,
+    "mean": 22.867346938775512,
+    "p95": 33,
+    "p99": 53,
+    "max": 132
+  },
+  "cpuPercent": {
+    "count": 45,
+    "mean": 5.836796012747425,
+    "p95": 13.852627257799671,
+    "p99": 23.11893687707641,
+    "max": 23.11893687707641
+  },
+  "rssMiB": {
+    "count": 45,
+    "mean": 811.8155381944445,
+    "p95": 985.93359375,
+    "p99": 986.68359375,
+    "max": 986.68359375
+  },
+  "acknowledgedLogouts": 25,
+  "failedSaves": 0,
+  "unresolvedSessions": 0,
+  "controllerErrors": 0,
+  "accountOwnershipReleased": true,
+  "nativeItemXpConservation": true,
+  "nativeBankTransfersVerified": true,
+  "humanSlotReserve": 50,
+  "originalRuntimePreservation": {
+    "method": "SHA-256 before/after comparison",
+    "protectedFilesCompared": 31,
+    "nativeSavesCompared": 26,
+    "changedFiles": 0,
+    "originalAffectedCharactersAdmitted": false
+  },
+  "acceleratedClock": false,
+  "operatorActivityResume": false
+}
