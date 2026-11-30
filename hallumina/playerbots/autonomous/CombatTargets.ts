@@ -15,6 +15,7 @@ export const playerVar=(p:Player,name:string)=>p.vars[VarPlayerType.getId(name)]
 export const npcVar=(n:Npc,name:string)=>n.getVar(VarNpcType.getId(name)) as number;
 // Native script stacks/var arrays store signed int32; Player.uid is uint32.
 export const ownedBy=(p:Player,n:Npc)=>(npcVar(n,'npc_aggressive_player')>>>0)===(p.uid>>>0);
+export const pvpThreat=(p:Player,tick:number)=>playerVar(p,'lastcombat_pvp')>0&&playerVar(p,'lastcombat_pvp')+8>tick;
 export function meleeEligible(p:Player){return [0,1,2].includes(playerVar(p,'damagetype'))&&playerVar(p,'autocast_spell')<=0;}
 export function unclaimed(p:Player,n:Npc){
     // Conservatively avoid competition even inside native multicombat zones.

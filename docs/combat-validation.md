@@ -80,7 +80,9 @@ restart passed. These are retained failures, not gameplay passes.
 
 PASS: a subsequent genuine kill produced real private bones/raw chicken. The
 normal `[opobj3,_]` handler picked up both; `[opheld1,_bones]` consumed the bone
-after its native delay and awarded 4.5 Prayer XP. No bones remained in inventory.
+after its native delay and awarded 4.5 Prayer XP per bone. This run buried both
+the retained bone from the failed attempt and the newly picked-up bone: 9 Prayer
+XP in total, with no bones remaining in inventory.
 The account retained its earlier progression and completed acknowledged logout,
 with zero failed saves/unresolved sessions. [Anonymous evidence](evidence/combat/native-loot-prayer.json).
 The staged typecheck, focused config/overlay suite and native synthetic privacy/
@@ -94,9 +96,33 @@ bone pickup, bone removal, Prayer XP and raw chicken acquisition. Native creatio
 time is read from lastLifecycleTick; lastChange alone describes stack changes,
 not initial drop creation. No direct inventory transfer or XP award was added.
 
-## Remaining acceptance (after phase 3)
+## Phase 4 native health, food and retreat
 
-Health/food, retreat/death, banking/restocking,
+PASS in a separate fresh authenticated cow world: native retaliation dealt six
+damage in total. At 5/10 current HP the controller consumed its existing native
+tutorial bread through `[opheld1,_category_59]`, removed that item and healed to
+9/10. It gained real combat/Hitpoints XP, killed a cow, picked up private cowhide
+and raw beef and buried genuine bones. [Food evidence](evidence/combat/native-food.json).
+It completed acknowledged logout with zero unresolved sessions and no failed save.
+
+After ordinary restart, the same saved character retained 9/10 HP, its XP,
+remaining shrimp and position. With one food below the configured minimum of two,
+it opened the native cow-field gate, walked out to a reachable refuge and waited
+with NO_FOOD. It initiated zero attacks in that run and completed acknowledged
+logout again. [Retreat evidence](evidence/combat/native-retreat.json). There was no
+HP/position rewrite, supply grant, cooking or equipment replacement.
+
+The initial health typecheck caught a redundant state branch; it was removed.
+The first admitted run falsely treated the unset zero PvP clock as recent during
+the first eight world ticks. The corrected threat check requires an observed
+nonzero timestamp; native combat checks remain unchanged. A sequential native
+model regression passes. One restart encountered a transient native TCP bind
+collision and is retained as failed; a clean restart passed. The 12 focused
+configuration/overlay tests and staged strict typecheck pass.
+
+## Remaining acceptance (after phase 4)
+
+Death, banking/restocking,
 mixed population, restart and ordinary autosave endurance remain pending.
 Engine typecheck and lint pass (13 pre-existing lint warnings); rs2b0t typecheck
 passes. Gameplay performance was not measured in the native gate because

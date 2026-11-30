@@ -6,7 +6,7 @@ import path from 'node:path';
 import net from 'node:net';
 import {setTimeout as delay} from 'node:timers/promises';
 import {externalPath} from './runtime-lib.mjs';
-const goal=process.argv[2]??'kill';assert(['kill','loot','food','loop','autosave','mixed'].includes(goal));
+const goal=process.argv[2]??'kill';assert(['kill','loot','food','retreat','loop','autosave','mixed'].includes(goal));
 const runtime=externalPath(process.env.HALLUMINA_RUNTIME_DIR);
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 const dir=runtime+'-combat-'+goal+'-'+Date.now();fs.mkdirSync(dir,{mode:0o700});
@@ -37,6 +37,7 @@ try{
    if(goal==='kill')return m.kills>=2&&m.nativeHitsObserved>0&&m.xpTenthsEarned.hitpoints>0;
    if(goal==='loot')return m.kills>=1&&m.itemsCollected.bones>0&&m.itemsCollected.raw_chicken>0&&m.bonesBuried>=m.itemsCollected.bones&&v.activity.loot.bones===0&&m.xpTenthsEarned.prayer>0;
    if(goal==='food')return m.damageReceived>0&&m.foodConsumed>=1&&m.hitpointsHealed>0;
+   if(goal==='retreat')return m.retreats>=1&&v.activity.state==='ACTIVITY_WAITING'&&v.activity.reason==='NO_FOOD';
    if(goal==='loop')return m.completedCombatLoops>=1&&m.itemsDeposited>0&&m.foodWithdrawn>0;
    if(goal==='autosave')return s.tick>=1520&&m.kills>0&&m.completedCombatLoops>0;
    return m.kills>=1&&m.xpTenthsEarned.hitpoints>0;
