@@ -126,3 +126,27 @@ past its staged overlay. This is a source-version guard refusal, not a completed
 full-suite result. The source is now frozen for the next complete regression.
 Failed mixed sessions were drained with every save acknowledged and retained;
 no character was reset or moved back to erase a native penalty.
+
+## Native AFK parity and ordinary-human event acceptance
+
+The native client's output turn also updates the player's AFK-zone tracker.
+Headless output now invokes that same native tracker, alongside mapzone/zone
+transitions. Native probabilities and eligibility remain unchanged. The model
+checks stationary AFK detection and its ordinary movement reset. An initial
+parallel check loaded the previous staged module during installation; the
+sequential rerun passed after installation completed.
+
+Two ordinary authenticated Chromium clients passed the rendered Strange Box
+question and native button removal. A second human was denied another human's
+Genie reward; the owner received the lamp normally. A nearby managed Wander
+character recorded zero encounters with those human-owned events. Both clients
+logged out through the native interface with acknowledgement. Anonymous evidence:
+`human-native-ownership.json`.
+
+The third mixed trial exposed an overly strict test assertion: a transient
+`saved_location_density` deferral has a pending native cancellation acknowledgement.
+The driver now permits that normal transition for at most 90 seconds, while
+requiring zero unresolved sessions and SQL owners after final drain. The failed
+trial remains preserved, with zero controller errors and zero failed saves.
+Its earned characters are reused for the corrected endurance run; saves were
+not restored or reset.

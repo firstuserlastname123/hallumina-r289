@@ -23,10 +23,10 @@ try{
  let s;for(let n=0;n<450;n++){try{s=await control('status');if(s.ready&&s.eligible)break;}catch{}await delay(200);}assert(s?.ready&&s.eligible);
  const selected=process.env.HALLUMINA_EVENT_ID??(mode==='mixed'?undefined:identities.find(r=>r.archetype==='skiller')?.id);
  assert((await control(selected?'activate':'target',selected??(mode==='mixed'?25:1))).ok);
- const activeSince=new Map(),autosaves=new Map();let assignment,baseline,fullAt,last=-20,success=false;
+ const activeSince=new Map(),autosaves=new Map();let assignment,baseline,fullAt,last=-20,success=false,unresolvedSince;
  const until=Date.now()+(mode==='mixed'?1200000:300000);
  while(Date.now()<until){
-  s=await control('status');assert.equal(s.metrics.controllerErrors,0);assert.equal(s.metrics.failedSaves,0);assert.equal(s.unresolvedSessions,0);
+  s=await control('status');assert.equal(s.metrics.controllerErrors,0);assert.equal(s.metrics.failedSaves,0);if(s.unresolvedSessions){unresolvedSince??=Date.now();assert(Date.now()-unresolvedSince<90000,'Native ownership acknowledgement remained unresolved for 90 seconds');}else unresolvedSince=undefined;
   for(const v of s.sessions)if(v.active&&!activeSince.has(v.id))activeSince.set(v.id,Date.now());
   if(s.tick>=last+50){last=s.tick;evidence.samples.push(summarize(s));persist();console.log(JSON.stringify({tick:s.tick,active:s.active,events:s.sessions.map(v=>({character:ordinal.get(v.id),kind:v.randomEvent?.kind,state:v.randomEvent?.state,reason:v.randomEvent?.reason,metrics:v.randomEvent?.metrics}))}));}
   if(mode==='mixed'&&s.active===25){

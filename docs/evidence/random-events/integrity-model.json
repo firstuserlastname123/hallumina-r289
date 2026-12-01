@@ -8,6 +8,7 @@
   "privateMetadata": true,
   "symlinkRefused": true,
   "nativeSceneTransitionQueue": true,
+  "nativeAfkTracking": true,
   "unknownMutationRefused": true,
   "lostRewardRefused": true
 }

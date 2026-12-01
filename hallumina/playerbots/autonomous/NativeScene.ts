@@ -18,4 +18,5 @@ export function updateNativeScene(p:Player){
         p.triggerZone(p.level,(p.x>>3)<<3,(p.z>>3)<<3);p.lastZone=zone;
     }
     p.cameraPackets.clear(); // camera output has no headless consumer
+    p.updateAfkZones(); // same native AFK tracking as ordinary client output
 }
