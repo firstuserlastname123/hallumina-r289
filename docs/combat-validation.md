@@ -3,6 +3,10 @@
 Work in progress; the pull request remains a draft until the requested gameplay,
 population, persistence, browser and regression acceptance is satisfied.
 
+The sections below preserve the milestone chronology, including failed trials.
+Later results resolve earlier pending checks without changing their original
+outcomes. Raw account-bearing evidence and all interrupted saves stay private.
+
 PR8's merge was confirmed through GitHub and the local HEAD matched its merge
 commit. The three submodules were initialized at their recorded pins and their
 manifests/lifecycle scripts inspected before the frozen installation.
@@ -48,11 +52,11 @@ closed fence as unreachable; straight-line proximity is not reachability.
   test without its required external runtime. It failed that precondition.
   The separate 23 parent unit tests pass; fresh provisioning is run through its
   dedicated marked-world workflow.
-- The unmodified rs2b0t suite currently has one timeout in `random selection
+- The initial unmodified rs2b0t suite had one timeout in `random selection
   retires starter camps while skipping recent or cooling stronger camps`
   (31.53 seconds, 30-second limit). The full run reports 12,449 pass / 355 skip /
   1 fail; the isolated file also times out. No upstream assertion or limit was
-  changed. This remains a baseline limitation to report.
+  changed. The later complete idle rerun below passed; this failed trial is retained.
 
 ## Phase 2 controller
 
@@ -414,3 +418,30 @@ absolute clock alone, which does not run native lifetime countdowns; the correct
 fixture executes `Obj.turn()` through expiry. That is explicitly synthetic time,
 separate from all ordinary-duration authenticated endurance evidence.
 [Model results](evidence/combat/native-model-regressions.json).
+
+The first fresh gathering confirmation also stopped at its unchanged 25-active
+assertion when another Wander character underwent the same native random-event
+relocation to 2787,3515. All 18 inventory slots remained occupied; all 25 managed
+characters received native save acknowledgements during graceful shutdown and
+SQL ownership returned to zero. This result remains a failure, with its original
+save retained. [Confirmation interruption](evidence/combat/interrupted-gathering-confirmation.json).
+
+## Native pause and shared-gate recovery
+
+The next mixed confirmation exposed an input/retaliation race: pausing immediately
+after accepted Attack could acknowledge PAUSED before the native aggressive-NPC
+variable became visible. Resume discarded the encounter; its late native
+retaliation then correctly triggered conservative NATIVE_THREAT waiting. Another
+combatant's approach stalled after a shared gate rotated its native collision wall.
+The failed trial was explicitly interrupted and all 25 native logout saves were
+acknowledged. [Retained states](evidence/combat/interrupted-pause-gate.json).
+
+Pause now retreats from a selected encounter even before the first retaliation
+observation, and uses that selected NPC when choosing a real refuge. Native
+queued attacks and retaliation remain enabled. Interrupted travel recomputes the
+same measured leg with at most three attempts; all endpoint, collision, per-tile
+permission and threat checks still apply. A stopped-world exact-source upgrade
+preserved this cohort's partial XP, inventory and locations. Strict staged
+typechecking and all 23 parent tests pass; authenticated confirmation is running
+against the updated source. The harness now also requires observed native retreat
+before acknowledging a pause during an accepted encounter.

@@ -5,6 +5,7 @@
   "meleeStyle": true,
   "competition": true,
   "uid": true,
+  "pauseBeforeRetaliation": true,
   "deadTarget": true,
   "despawnedTarget": true,
   "registrationIdentity": true,

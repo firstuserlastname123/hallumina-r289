@@ -1,0 +1,40 @@
+{
+  "result": "FAIL",
+  "started": "2026-12-01T13:34:32.021Z",
+  "phases": [
+    {
+      "name": "fresh disposable runtime, unchanged pins, native starter tools",
+      "result": "PASS",
+      "durationMs": 58128
+    },
+    {
+      "name": "all activities disabled by default",
+      "result": "PASS",
+      "durationMs": 17944
+    },
+    {
+      "name": "25 authenticated characters, three per skill, sixteen wanderers",
+      "result": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n24 !== 25\n"
+    }
+  ],
+  "error": "Expected values to be strictly equal:\n\n24 !== 25\n",
+  "lastSampleTick": 593,
+  "worldEpochAcknowledgements": [
+    1,
+    25
+  ],
+  "unreleasedOwners": 0,
+  "interruptedCharacter": {
+    "activity": "wander",
+    "savedLocation": {
+      "x": 2787,
+      "z": 3515,
+      "level": 0
+    },
+    "currentHitpoints": 10,
+    "retainedInventorySlots": 18
+  },
+  "nativeDestinationEvidence": "Pinned macro_event_fail_teleports_members[12] is 0_43_54_35_59 (2787,3515). Original save retained; no event solver, teleport-back, inventory restoration or region expansion.",
+  "followup": "Strict active-population assertion retained and failed when native relocation caused a bounded controller stop. All 25 native saves acknowledged during graceful shutdown."
+}

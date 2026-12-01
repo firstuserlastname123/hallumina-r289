@@ -44,6 +44,7 @@ export class Combat implements BehaviorController {
     private threatCheck=0;
     private bank?:Banking;
     private routePurpose:'training'|'bank'='training';
+    private routeFailures=0;
     private killsSinceBank=0;
     private returnPending=false;
     private protectedSignature:string;
@@ -55,13 +56,13 @@ export class Combat implements BehaviorController {
     nativeScript(name:string,aborted:boolean){if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}if((name.includes('npc2')||name.includes('combat')||name.includes('retaliate')||name.includes('opobj')||name.includes('opheld')||name.includes('bury')||aborted)&&this.scripts.size<64&&!this.scripts.has(name)){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}}
     nativeDamage(p:Player,damage:number){this.metrics.damageReceived+=damage;if(p.levels[3]===0&&!this.dead){this.dead=true;this.metrics.deaths++;}}
     stop(p:Player){cancelAction(p);this.travel.cancel();}
-    resume(tick:number,p?:Player){this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;this.loot=undefined;this.retreat=undefined;this.bank=undefined;this.foodFailures=0;this.failures=0;if(p){this.stop(p);this.protectedSignature=this.signature(p);this.dead=p.levels[3]===0||playerVar(p,'death')===1;}}
+    resume(tick:number,p?:Player){this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;this.loot=undefined;this.retreat=undefined;this.bank=undefined;this.foodFailures=0;this.failures=0;this.routeFailures=0;if(p){this.stop(p);this.protectedSignature=this.signature(p);this.dead=p.levels[3]===0||playerVar(p,'death')===1;}}
     tick(p:Player,tick:number){const at=performance.now();try{this.update(p,tick);}finally{const cost=performance.now()-at;this.metrics.controllerMs+=cost;this.metrics.maxControllerMs=Math.max(this.metrics.maxControllerMs,cost);}}
     private wait(p:Player,reason:string){if(this.reason!==reason||this.state!=='ACTIVITY_WAITING'){this.stop(p);this.event('combat_waiting',{reason});}this.reason=reason;this.state='ACTIVITY_WAITING';}
     private retry(p:Player,tick:number,reason:string){if(['TARGET_INTERRUPTED','ATTACK_INTERRUPTED','COMBAT_STALLED'].includes(reason))this.metrics.interruptions++;if(this.target)this.cooldown.set(this.target.uid,tick+30);this.stop(p);this.target=undefined;this.attempts=0;this.metrics.failedInteractions++;this.failures++;this.next=tick+Math.min(60,5*this.failures);this.state='SELECT_MONSTER';this.reason=reason;if(this.failures>=8)this.wait(p,reason);}
     private signature(p:Player){return protectedItems(p,[...lootIds(),...foodMetadata().keys()]);}
-    private flee(p:Player,tick:number,reason:string){if(this.retreat)return;this.stop(p);this.target=undefined;this.loot=undefined;this.route=undefined;this.bank=undefined;this.retreatReason=reason;this.reason=reason;this.metrics.retreats++;this.retreat=new Retreat(p,this.circuit,nativeAttacker(p),tick,this.budget,this.discover);this.event('native_retreat',{reason,hitpoints:health(p)});}
-    private beginBank(p:Player){this.stop(p);this.target=undefined;this.loot=undefined;this.bank=undefined;this.retreat=undefined;this.route=combatBankPath(p,this.circuit);this.routePurpose='bank';this.reason=null;this.state='TRAVEL_TO_BANK';this.metrics.bankTrips++;}
+    private flee(p:Player,tick:number,reason:string){if(this.retreat)return;const attacker=nativeAttacker(p)??this.target?.entity??null;this.stop(p);this.target=undefined;this.loot=undefined;this.route=undefined;this.bank=undefined;this.retreatReason=reason;this.reason=reason;this.metrics.retreats++;this.retreat=new Retreat(p,this.circuit,attacker,tick,this.budget,this.discover);this.event('native_retreat',{reason,hitpoints:health(p)});}
+    private beginBank(p:Player){this.stop(p);this.target=undefined;this.loot=undefined;this.bank=undefined;this.retreat=undefined;this.route=combatBankPath(p,this.circuit);this.routePurpose='bank';this.routeFailures=0;this.reason=null;this.state='TRAVEL_TO_BANK';this.metrics.bankTrips++;}
     private openBank(){this.bank=new Banking(this.budget,this.discover,this.event,{resources:lootIds().filter(id=>!this.policy.buryBones||id!==ObjType.getId('bones')),tools:()=>[],area:this.circuit.bankArea,permitted:this.circuit.permitted,stock:{items:[...foodMetadata().keys()],minimum:this.policy.minimumFoodToFight,target:this.policy.restockFood}});this.state='DEPOSIT_ITEMS';}
     private bankTick(p:Player,tick:number){
         const bank=this.bank!,deposits={...bank.depositedByItem},stock={...bank.withdrawnByItem},before=bank.deposited,withdrawn=bank.withdrawn;
@@ -84,7 +85,10 @@ export class Combat implements BehaviorController {
         this.xp=[...p.stats];this.levels=[...p.baseLevels];
         if(this.dead||p.levels[3]===0||playerVar(p,'death')===1){this.wait(p,'NATIVE_DEATH');return;}
         if(this.paused){
-            if(!this.retreat&&nativeAttacker(p))this.flee(p,tick,'PAUSED');
+            // An accepted Attack can still have native retaliation queued before
+            // aggressive_npc is visible. Leave the encounter before acknowledging
+            // pause, including that interval between input and the first hit.
+            if(!this.retreat&&(nativeAttacker(p)||this.target))this.flee(p,tick,'PAUSED');
             if(this.retreat){this.state='RETREAT';const result=this.retreat.tick(tick);if(result!=='working'){this.retreat=undefined;this.wait(p,result==='complete'?'PAUSED':result);}}
             else this.wait(p,'PAUSED');return;
         }
@@ -135,8 +139,16 @@ export class Combat implements BehaviorController {
         if(this.route){
             if(nearCombatGate(p,this.circuit)&&this.discover()&&this.budget()&&openPenGate(p,this.circuit)){this.travel.cancel();this.next=tick+3;return;}
             const result=this.travel.tick(p,tick,this.route[0]);
-            if(result==='failed'){this.wait(p,'ROUTE_UNREACHABLE');return;}
-            if(result==='arrived'){this.route.shift();if(!this.route.length){this.route=undefined;if(this.routePurpose==='bank')this.openBank();else this.state='SELECT_MONSTER';}}
+            if(result==='failed'){
+                // Another player can open the gate while this route is queued;
+                // its rotated native wall can invalidate the old approach.
+                // Recompute the same measured leg, with bounded retries.
+                this.stop(p);this.metrics.interruptions++;this.metrics.failedInteractions++;
+                if(++this.routeFailures>=3)this.wait(p,'ROUTE_UNREACHABLE');
+                else{this.next=tick+5;this.event('combat_route_retry',{attempt:this.routeFailures});}
+                return;
+            }
+            if(result==='arrived'){this.routeFailures=0;this.route.shift();if(!this.route.length){this.route=undefined;if(this.routePurpose==='bank')this.openBank();else this.state='SELECT_MONSTER';}}
             return;
         }
         if(!within(this.circuit.area,p)){this.route=combatTrainingPath(p,this.circuit);this.routePurpose='training';this.state='TRAVEL_TO_MONSTER';return;}

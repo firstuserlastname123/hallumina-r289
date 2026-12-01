@@ -13,6 +13,7 @@ const {default:Component}=await at('cache/config/Component');
 const {health,foodMetadata}=await at('hallumina/CombatSupplies');
 const {unclaimed,liveMonster,meleeEligible,pvpThreat}=await at('hallumina/CombatTargets');
 const {chickenCircuit}=await at('hallumina/CombatTravel');
+const {Combat}=await at('hallumina/Combat');
 World.reload();World.gameMap.init();
 assert(Component.getByName('inventory:inv')?.operable,'Pinned native held-item interface must be operable');
 const p=new Player('fixture',1n,1n);p.x=3188;p.z=3278;p.level=0;p.uid=123;
@@ -33,6 +34,13 @@ assert(unclaimed(p,n),'Signed native var must recognize the uint32 Player UID');
 const target={entity:n,uid:n.uid,type:n.type,selectedAt:100,heroPoints:0,lastProgress:100};
 assert(liveMonster(p,target,chickenCircuit));assert(!liveMonster(p,{...target,uid:n.uid+1},chickenCircuit));
 assert(!liveMonster(p,{...target,entity:Object.create(n)},chickenCircuit),'Equal coordinates/type/UID do not register a different native object');
+// Model the accepted-input interval before native retaliation is observable.
+// No combat script, damage or XP is executed in this synthetic check.
+p.vars[VarPlayerType.getId('lastcombat')]=0;p.vars[VarPlayerType.getId('aggressive_npc')]=-1;
+const pausedCombat=new Combat(p,{targets:['chicken']},()=>false,()=>false,()=>{},()=>0,100);
+pausedCombat.target=target;pausedCombat.state='FIGHTING';pausedCombat.paused=true;pausedCombat.tick(p,100);
+assert.equal(pausedCombat.state,'RETREAT','Accepted encounter must be left before pause acknowledgement');
+assert.equal(pausedCombat.metrics.retreats,1);assert.equal(pausedCombat.reason,'PAUSED');
 n.levels[3]=0;assert(!liveMonster(p,target,chickenCircuit),'Dead NPC cannot be selected');
 n.levels[3]=3;World.removeNpc(n,0);assert(!liveMonster(p,target,chickenCircuit),'A despawned native encounter cannot be reused');
 const privateLoot=new Obj(0,p.x,p.z,2,ObjType.getId('bones'),1);World.addObj(privateLoot,2n,200);
@@ -45,4 +53,4 @@ const publicLoot=new Obj(0,p.x+1,p.z,2,ObjType.getId('bones'),1);World.addObj(pu
 const lifetime=Math.max(ownLoot.lifecycleTick,publicLoot.lifecycleTick);assert(lifetime>0&&lifetime<=1000);
 for(let i=0;i<lifetime;i++){World.currentTick++;for(const o of [ownLoot,publicLoot])if(o.isActive&&o.lifecycleTick>0)o.turn();}
 assert(!visibleDrop(p,ownLoot,true)&&!visibleDrop(p,publicLoot,true),'Native expiry must reject both private and public loot');
-console.log('HALLUMINA_COMBAT_FIXTURE='+JSON.stringify({synthetic:true,hpXpSeparation:true,foodMetadata:true,meleeStyle:true,competition:true,uid:true,deadTarget:true,despawnedTarget:true,registrationIdentity:true,privateLoot:true,disappearedLoot:true,expiredLoot:true,publicOptIn:true}));process.exit(0);
+console.log('HALLUMINA_COMBAT_FIXTURE='+JSON.stringify({synthetic:true,hpXpSeparation:true,foodMetadata:true,meleeStyle:true,competition:true,uid:true,pauseBeforeRetaliation:true,deadTarget:true,despawnedTarget:true,registrationIdentity:true,privateLoot:true,disappearedLoot:true,expiredLoot:true,publicOptIn:true}));process.exit(0);
