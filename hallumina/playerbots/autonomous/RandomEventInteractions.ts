@@ -47,11 +47,11 @@ export function eventButton(p:Player,name:string){
     if(!p.isActive||p.loggingOut||p.delayed||p.protect||p.activeScript||!component||!p.isComponentVisible(component))return false;
     return buttons.handle(new IfButton(component.id),p);
 }
-export function eventContinue(p:Player){
+export function eventContinue(p:Player,toolRecovery=false){
     if(p.loggingOut||p.delayed||p.activeScript?.execution!==ScriptState.PAUSEBUTTON)return false;
     const scripts=[p.activeScript.script,...p.activeScript.frames.slice(0,p.activeScript.fp).map(f=>f.script)];
     // Only advance event-related dialogues. Never acknowledge arbitrary human,
     // quest or activity interfaces just because a random event was detected.
-    if(!scripts.some(s=>/macro_|xplamp/.test(s.fileName)))return false;
+    if(!scripts.some(s=>/macro_|xplamp/.test(s.fileName)||toolRecovery&&/(?:^|[/\\])(mining|fishing)\.rs2$/.test(s.fileName)))return false;
     return new ResumePauseButtonHandler().handle(new ResumePauseButton(),p);
 }

@@ -1,6 +1,10 @@
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import type Player from '#/engine/entity/Player.js';
+import type Npc from '#/engine/entity/Npc.js';
+import NpcType from '#/cache/config/NpcType.js';
+import {Travel,distance,type Tile} from './Travel.js';
+import {safeTile} from './Safety.js';
 export type ItemChange={inventory:number;id:number;count:number};
 export type Items=Map<string,number>;
 export function eventItems(p:Player):Items {
@@ -30,4 +34,31 @@ export function boxReceipt(changes:readonly ItemChange[],boxBefore:number):boole
     if(other.length!==1)return false;
     const reward=other[0],name=ObjType.get(reward.id).debugname??'';
     return boxRewards.has(name)&&(name==='coins'?[80,160,240,320,640].includes(reward.count):reward.count===1);
+}
+
+// Conservative policy: use ordinary movement rather than fight a scaling event
+// NPC. Only the activity's existing movement policy can authorize a destination.
+export class EventEscape {
+    private travel:Travel;
+    private candidates:Tile[]=[];
+    private destination?:Tile;
+    private failures=0;
+    constructor(p:Player,n:Tile&{type:number},private started:number,budget:()=>boolean,permitted:(tile:Tile)=>boolean,rangeOverride?:number){
+        this.travel=new Travel(budget,permitted);
+        const range=rangeOverride??NpcType.get(n.type).maxrange;
+        for(const radius of [8,16,24,32])for(const [dx,dz] of [[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]]){
+            const tile={x:p.x+dx*radius,z:p.z+dz*radius,level:p.level};
+            if(permitted(tile)&&safeTile(tile,p)&&distance(n,tile)>Math.min(32,range+3))this.candidates.push(tile);
+        }
+        this.candidates.sort((a,b)=>distance(p,a)-distance(p,b));
+    }
+    tick(p:Player,tick:number):'working'|'arrived'|'failed'{
+        if(tick-this.started>180||this.failures>=4)return 'failed';
+        if(p.activeScript||p.protect||p.delayed)return 'working';
+        p.clearPendingAction();
+        if(!this.destination){this.destination=this.candidates.shift();if(!this.destination)return 'failed';}
+        const result=this.travel.tick(p,tick,this.destination,true);
+        if(result==='failed'){this.destination=undefined;this.failures++;this.travel.cancel();return 'working';}
+        return result==='arrived'?'arrived':'working';
+    }
 }

@@ -1,0 +1,34 @@
+// Controlled native event triggers in a marked authenticated disposable world.
+// Production content/probabilities are unchanged. All outcomes remain native.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+assert.equal(JSON.parse(fs.readFileSync('../playerbot-acceptance-marker.json')).purpose,'fresh-playerbot-acceptance');
+const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
+const {default:runtime}=await at('hallumina/PlayerbotRuntime'),{default:Scripts}=await at('engine/script/ScriptProvider'),{default:Runner}=await at('engine/script/ScriptRunner');
+const {default:Inv}=await at('cache/config/InvType'),{default:Obj}=await at('cache/config/ObjType');
+const {playerVar}=await at('hallumina/CombatTargets');
+const mode=process.env.HALLUMINA_EVENT_CAMPAIGN??'mixed';assert(['mixed','hold','normal'].includes(mode));
+const triggered=new Set(),replicated=new Set();
+const tick=runtime.tick.bind(runtime);
+runtime.tick=world=>{
+ for(const s of runtime.sessions.values()){
+  const p=s.player;if(!p?.isActive||!s.desired||p.loggingOut||!p.canAccess()||p.activeScript||p.delayed||p.protect||world.currentTick<20)continue;
+  const run=(name,args=[])=>{const script=Scripts.getByName(name);assert(script,name);p.executeScript(Runner.init(script,p,null,args),true);};
+  if(!triggered.has(s.id)&&mode!=='normal'&&(s.activity||mode==='hold')){
+   const id=mode==='hold'?6:({woodcutting:6,fishing:2,mining:4,combat:3}[s.activity]);
+   if(playerVar(p,'macro_event')>0)continue;
+   triggered.add(s.id);run('[proc,macro_event_general_spawn]',[id]);
+  }
+  if(triggered.has(s.id)&&!replicated.has(s.id)&&(s.activity==='woodcutting'||mode==='hold')&&p.invTotal(Inv.INV,Obj.getId('macro_cube'))===1){
+   for(let i=0;i<6;i++)run('[timer,macro_cube_add]');replicated.add(s.id);
+   if(mode==='hold'){
+    // Withhold decisions solely to test a genuine unresolved save/restart.
+    // This does not alter native vars, items, timers or save handling.
+    s.events.tick=()=>true;
+   }
+  }
+ }
+ tick(world);
+};
+await import('../../hallumina/gameplay-entry.mjs');

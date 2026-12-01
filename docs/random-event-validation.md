@@ -50,3 +50,45 @@ case, Mime/Maze, unexpected relocation, 25 mixed population, 100 Wander, ordinar
 autosave endurance and all PR5–9 regressions remain separately required. The
 coverage matrix will report PASS, SAFE WAIT, FAIL or NOT IMPLEMENTED per event;
 a source-audited event is not automatically a tested event.
+
+## Hostile, skilling, puzzle and restart preparation checkpoint
+
+Native deterministic fixtures now exercise all 21 audited families. Swarm,
+Dryad, Troll, Golem, Zombie, Shade and Watchman escaped through checked ordinary
+movement and native despawn. Ent, Whirlpool and mining gas recovered after native
+reversion. Lost axes/pickaxes used owned floor pickup and native Use-on-handle;
+Big Fish used owned tool pickup where reachable. Mime copied actual animations,
+performed native button actions and returned through the real mapzone lifecycle.
+Maze remains SAFE WAIT. Unreachable private tool drops remain SAFE WAIT; an
+unsafe drop trial is retained alongside successful recovery trials. Poisonous
+chest gas used a controlled disposable native loc and the unmodified native
+chest procedure/timer, took actual damage and escaped. This last fixture does
+not claim authentic Thieving action eligibility or authenticated chest gameplay.
+
+The native mapzone/zone output step was missing for headless Players. It now
+queues the same native transition APIs at the client-output phase. A Mime trial
+caught repeated false re-detection before this fix; a Plant trial caught lingering
+completed NPCs. Completed private NPCs are now ignored until native despawn.
+A fixed-seed Dwarf trial exposed premature completion after a pending native
+login queue cleared its event ID; completion now requires a verified native
+reward receipt, and fixtures finish normal login setup before event injection.
+Native penalty/threat evidence from that failed run is retained privately.
+
+Mining gas detection initially used an incorrect debug-name pattern; the actual
+native category now identifies it. Loc reversion mutates the same object, so
+recovery checks live hazard metadata rather than object identity alone. Tool-loss
+trials initially stopped at native missing-tool dialogues; only the corresponding
+Mining/Fishing pause dialogues may now be continued during tool recovery.
+Ordinary movement during an active event initially overcounted teleports because
+the previous position was not advanced each tick; that telemetry bug was fixed.
+
+Durable private activity assignments preserve goals independently of native save
+coordinates. They grant no travel permission. A disabled/full activity remains
+paused, and an unsupported saved destination enters explicit waiting. The new
+`event-retry UUID` command retries current observation without resetting inventory
+signatures or editing native state.
+
+The full pinned rs2b0t suite passed: **12,450 pass, 355 skip, 0 fail**, 853 files.
+Both upstream typechecks passed. Current focused overlay/config tests: **12 pass**.
+The native source pins remain unchanged. Authenticated unresolved-box save and
+acknowledged drain passed; the following actual process restart is in progress.

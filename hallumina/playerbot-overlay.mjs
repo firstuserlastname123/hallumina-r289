@@ -28,7 +28,7 @@ export function patchedSource(file, source) {
         source = "import { observeNativeScript, observeNativeDamage, observeNativeMessage, observeBeforeNativeScript } from '#/hallumina/NativeObservation.js';\n" + source;
         source = once(source, '        if (this.hitmarkSlot % 2 === 1) {', '        observeNativeDamage(this, damage);\n\n        if (this.hitmarkSlot % 2 === 1) {');
         source = once(source, '    write(message: ServerGameMessage) {', '    write(message: ServerGameMessage) {\n        observeNativeMessage(this, message);');
-        source = once(source, '        const state = ScriptRunner.execute(script);', '        const entryName = script.script.name;\n        observeBeforeNativeScript(this);\n        const state = ScriptRunner.execute(script);\n        observeNativeScript(this, entryName, state === ScriptState.ABORTED);');
+        source = once(source, '        const state = ScriptRunner.execute(script);', '        const entryName = script.script.name;\n        observeBeforeNativeScript(this);\n        const state = ScriptRunner.execute(script);\n        observeNativeScript(this, entryName, state === ScriptState.ABORTED, script.script.fileName);');
     }
     if (file.endsWith('/OpLocHandler.ts') || file.endsWith('/OpNpcHandler.ts') || file.endsWith('/OpObjHandler.ts')) {
         // The handler uses only Player APIs. Share the exact client validation
@@ -42,6 +42,7 @@ export function patchedSource(file, source) {
         source = once(source, '    lastAttempt: number;\n', '    lastAttempt: number;\n    headlessSession?: string;\n');
         source = once(source, '        if (startCycle) {\n', '        PlayerbotRuntime.start(this);\n\n        if (startCycle) {\n');
         source = once(source, '            this.cycleStats[WorldStat.CYCLE] = Date.now() - start; // set the main logic stat here, before telemetry.', '            PlayerbotRuntime.recordWorldTick(Date.now() - start);\n            this.cycleStats[WorldStat.CYCLE] = Date.now() - start; // set the main logic stat here, before telemetry.');
+        source = once(source, '            this.processClientsOut();', '            PlayerbotRuntime.nativeScene(this);\n            this.processClientsOut();');
         source = once(source, '            this.processPlayers();', '            PlayerbotRuntime.tick(this);\n            this.processPlayers();');
         // Both native input and simulation error handlers must stop a managed entity.
         const catchBlock = '                console.error(err);\n                if (isClientConnected(player)) {';
@@ -146,7 +147,7 @@ const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) =
     return [file, source];
 }));
 export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
-export const supportFiles = ['RandomEvents.ts', 'RandomEventDetector.ts', 'RandomEventRegistry.ts', 'RandomEventInteractions.ts', 'RandomEventRecovery.ts', 'Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+export const supportFiles = ['RandomEvents.ts', 'RandomEventDetector.ts', 'RandomEventRegistry.ts', 'RandomEventInteractions.ts', 'RandomEventRecovery.ts', 'Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'ActivityAssignments.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'NativeScene.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
 const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));
