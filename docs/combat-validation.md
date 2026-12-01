@@ -3,6 +3,37 @@
 Work in progress; the pull request remains a draft until the requested gameplay,
 population, persistence, browser and regression acceptance is satisfied.
 
+## Acceptance overview
+
+| Check | Evidence and current result |
+|---|---|
+| A — Native chicken kill | PASS: real damage, removal, Attack/HP XP and ordinary human observation; [kill](evidence/combat/native-kill.json), [native death animation 57](evidence/combat/native-npc-death-animation.json). |
+| B — Health and food | PASS: native cow damage, real bread/shrimp removal and HP recovery, cooldowns, low-food retreat/wait; [food](evidence/combat/native-food.json), [retreat](evidence/combat/native-retreat.json). |
+| C — Legitimate loot | PASS: attributed private drops, native pickup and protected other-player ownership; [loot](evidence/combat/native-loot-prayer.json), [human competition](evidence/combat/human-native-combat.json). |
+| D — Prayer | PASS: real bones consumed for native Prayer XP; [loot/burial](evidence/combat/native-loot-prayer.json), [18-bone endurance](evidence/combat/complete-endurance.json). |
+| E — Bank, restock, return | PASS: owned bread withdrawal, capacity-driven loot deposits, protected equipment and another real kill; [bank loop](evidence/combat/native-bank-loop.json), [complete endurance](evidence/combat/complete-endurance.json). |
+| F — Boundaries and interruption | PASS: authenticated closed fence/competition checks, native pause/escape/resume, shared-gate route retry; dead/despawned/replaced identity and expiry are explicitly synthetic; [boundaries](evidence/combat/native-boundaries-browser.json), [model checks](evidence/combat/native-model-regressions.json), [final mixed](evidence/combat/final-mixed-performance.json). |
+| G — Native death and lost equipment | PASS: real lethal damage, native respawn, exactly one lost equipped dagger, no replacement, valid save/restart and no-food wait; [death](evidence/combat/native-death.json), [restart](evidence/combat/native-death-restart.json). |
+| H — Human compatibility | PASS: ordinary browser combat, observation, private pickup, food, banking and native logout; [human evidence](evidence/combat/human-native-combat.json) and linked scene captures. |
+| I — Mixed 25 | PASS on final recovery source: 3 each Woodcutting/Fishing/Mining/Combat + 13 Wander, all 12 new XP, all combatants killed, post-bank kill, 25 acknowledged saves and zero owners; [performance](evidence/combat/final-mixed-performance.json). |
+| J — Persistence | PASS: exact complete native load/save round trip, three further kills/XP gains and acknowledged saves on final source; [final restart](evidence/combat/final-native-restart.json). Ordinary owned autosave is separately proven by [complete endurance](evidence/combat/complete-endurance.json). |
+| K — Existing regressions | Core lifecycle, provisioning, population, Woodcutting, native browser/MultiBox, Tutorial, ownership/recovery, overlay and upstream suites passed below. The final complete Fishing/Mining confirmation is still running; its strict assertions remain intact. |
+
+The final mixed cohort retained all 25 for 301,956 ms after full admission. Its
+last 300 consecutive native processing samples cover 180 seconds: mean 24.703 ms,
+p95 41 ms, p99 76 ms, maximum 94 ms, zero overruns of the ordinary 600 ms interval.
+Sampled process CPU averaged 5.427% of one core; RSS peaked at 808.457 MiB.
+Another native gathering world ran on the same 2-CPU/8-GiB host during this window;
+no build, browser or upstream-test workload ran in the selected interval. These
+measurements support three Combat characters in this mixed population.
+
+The 907,854-ms owned single-character endurance at the preceding source proved
+18 native kills, 18 bones buried, real food use, existing-food withdrawal,
+capacity banking, post-bank progression and ordinary native autosave. Later
+changes address only native encounter interruption, pause and checked travel
+retries; final-source authenticated mixed and full restart results are reported
+separately rather than relabeling the earlier endurance source.
+
 The sections below preserve the milestone chronology, including failed trials.
 Later results resolve earlier pending checks without changing their original
 outcomes. Raw account-bearing evidence and all interrupted saves stay private.

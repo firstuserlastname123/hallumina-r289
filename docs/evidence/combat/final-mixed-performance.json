@@ -1,0 +1,957 @@
+{
+  "result": "PASS",
+  "sourceCommit": "0fbf25b",
+  "started": "2026-12-01T14:03:41.220Z",
+  "sources": {
+    "Combat.ts": "e2408b7158a852c14c427ec700a0bc1bac1ee00bbee9287a68a9e1ebd7a9e0b4",
+    "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "NativeActions.ts": "3e287726167e248ae0a141a0cc2500542218dc926f1b6fb9a1775720ba3acb8a",
+    "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+    "ActivityConfig.ts": "c1b0688784c109f15d63013eba36ff13f0afe117e135c692c6aa3fc513693a45"
+  },
+  "activities": {
+    "woodcutting": 3,
+    "fishing": 3,
+    "mining": 3,
+    "combat": 3,
+    "wander": 13
+  },
+  "fullPopulationAtTick": 33,
+  "fullPopulationDurationMs": 301956,
+  "fullPopulationBaseline": [
+    {
+      "character": 1,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 2,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 3,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 4,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 5,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 6,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 7,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 8,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 9,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 10,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 11,
+      "xp": 0,
+      "loops": 0
+    },
+    {
+      "character": 20,
+      "xp": 0,
+      "loops": 0
+    }
+  ],
+  "pauseValidation": {
+    "result": "PASS",
+    "character": 1,
+    "pausedAtTick": 156,
+    "waitingAtTick": 184,
+    "newXpAtTick": 218,
+    "newHitpointsXpTenths": 13,
+    "nativeRetreatConfirmed": true,
+    "otherCombatantsUnpaused": true
+  },
+  "completedAtTick": 536,
+  "actors": [
+    {
+      "character": 1,
+      "location": {
+        "x": 3188,
+        "z": 3281,
+        "level": 0
+      },
+      "activity": "combat",
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "fred-chickens-draynor",
+      "target": null,
+      "hitpoints": {
+        "current": 10,
+        "maximum": 10,
+        "percent": 100
+      },
+      "food": 2,
+      "freeSlots": 10,
+      "loot": {
+        "bones": 0,
+        "feather": 0,
+        "raw_chicken": 0,
+        "cow_hide": 0,
+        "raw_beef": 0
+      },
+      "combatLevel": 3,
+      "xpTenths": {
+        "attack": 160,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 11592,
+        "prayer": 45
+      },
+      "levels": {
+        "attack": 1,
+        "defence": 1,
+        "strength": 1,
+        "hitpoints": 10,
+        "prayer": 1
+      },
+      "metrics": {
+        "attacksInitiated": 2,
+        "nativeHitsObserved": 3,
+        "damageDealt": 3,
+        "damageReceived": 0,
+        "kills": 1,
+        "xpTenthsEarned": {
+          "attack": 160,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 52,
+          "prayer": 45
+        },
+        "levelsGained": {
+          "attack": 0,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 1,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 82.68053400034296,
+        "maxControllerMs": 11.574860999999146,
+        "dropsObserved": 3,
+        "pickupAttempts": 3,
+        "successfulPickups": 3,
+        "itemsCollected": {
+          "feather": 5,
+          "bones": 1,
+          "raw_chicken": 1
+        },
+        "lootDisappeared": 0,
+        "bonesBuried": 1,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "itemsDeposited": 6,
+        "itemsBanked": {
+          "feather": 5,
+          "raw_chicken": 1
+        },
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      }
+    },
+    {
+      "character": 2,
+      "location": {
+        "x": 3095,
+        "z": 3280,
+        "level": 0
+      },
+      "activity": "woodcutting",
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "paused": false,
+      "xpTenths": 2000,
+      "level": 3,
+      "hitpoints": 10,
+      "freeSlots": 2,
+      "logs": 8,
+      "tool": 1351,
+      "bankResources": {
+        "logs": 0,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "metrics": {
+        "treesSelected": 13,
+        "successfulInteractions": 13,
+        "failedInteractions": 0,
+        "logsCollected": 8,
+        "xpTenthsEarned": 2000,
+        "levelsGained": 2,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 12,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 46.104681999937384,
+        "maxControllerMs": 1.918600000004517,
+        "stateTicks": {
+          "FIND_RESOURCE": 35,
+          "TRAVEL_TO_RESOURCE": 357,
+          "WAIT_FOR_NATIVE_ACTION": 136
+        }
+      }
+    },
+    {
+      "character": 3,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "draynor-small-net",
+      "target": {
+        "key": "npc:21434566:3086:3227",
+        "type": 327,
+        "x": 3086,
+        "z": 3227
+      },
+      "xpTenths": 400,
+      "level": 1,
+      "hitpoints": 10,
+      "freeSlots": 6,
+      "tool": 303,
+      "resources": {
+        "raw_shrimp": 4,
+        "raw_anchovies": 0
+      },
+      "bankResources": {
+        "raw_shrimp": 0,
+        "raw_anchovies": 0
+      },
+      "metrics": {
+        "targetsSelected": 1,
+        "successfulInteractions": 1,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "raw_shrimp": 4
+        },
+        "itemsDeposited": 0,
+        "xpTenthsEarned": 400,
+        "levelsGained": 0,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "interruptions": 7,
+        "relocations": 0,
+        "depletions": 0,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 32.708112999836885,
+        "maxControllerMs": 5.263811000000715,
+        "stateTicks": {
+          "FIND_RESOURCE": 3,
+          "TRAVEL_TO_RESOURCE": 272,
+          "ACTIVITY_WAITING": 140,
+          "WAIT_FOR_NATIVE_ACTION": 111
+        }
+      }
+    },
+    {
+      "character": 4,
+      "location": {
+        "x": 2979,
+        "z": 3247,
+        "level": 0
+      },
+      "activity": "mining",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "rimmington-draynor",
+      "target": {
+        "key": "0:2979:3248:2090",
+        "type": 2090,
+        "x": 2979,
+        "z": 3248
+      },
+      "xpTenths": 875,
+      "level": 2,
+      "hitpoints": 10,
+      "freeSlots": 5,
+      "tool": 1265,
+      "resources": {
+        "clay": 0,
+        "copper_ore": 5,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "bankResources": {
+        "clay": 0,
+        "copper_ore": 0,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "metrics": {
+        "targetsSelected": 7,
+        "successfulInteractions": 7,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "copper_ore": 5
+        },
+        "itemsDeposited": 0,
+        "xpTenthsEarned": 875,
+        "levelsGained": 1,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "interruptions": 6,
+        "relocations": 0,
+        "depletions": 6,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 29.421629999495053,
+        "maxControllerMs": 3.33131599999615,
+        "stateTicks": {
+          "FIND_RESOURCE": 24,
+          "TRAVEL_TO_RESOURCE": 371,
+          "WAIT_FOR_NATIVE_ACTION": 130
+        }
+      }
+    },
+    {
+      "character": 5,
+      "location": {
+        "x": 3088,
+        "z": 3281,
+        "level": 0
+      },
+      "activity": "woodcutting",
+      "state": "EVADING_NATIVE_THREAT",
+      "reason": "NATIVE_THREAT",
+      "paused": false,
+      "xpTenths": 2250,
+      "level": 3,
+      "hitpoints": 8,
+      "freeSlots": 1,
+      "logs": 9,
+      "tool": 1351,
+      "bankResources": {
+        "logs": 0,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "metrics": {
+        "treesSelected": 11,
+        "successfulInteractions": 11,
+        "failedInteractions": 0,
+        "logsCollected": 9,
+        "xpTenthsEarned": 2250,
+        "levelsGained": 2,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 10,
+        "nativeThreats": 1,
+        "nativeScriptErrors": 0,
+        "controllerMs": 35.96240000034231,
+        "maxControllerMs": 4.033819000003859,
+        "stateTicks": {
+          "FIND_RESOURCE": 38,
+          "TRAVEL_TO_RESOURCE": 332,
+          "WAIT_FOR_NATIVE_ACTION": 130,
+          "EVADING_NATIVE_THREAT": 23
+        }
+      }
+    },
+    {
+      "character": 6,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "draynor-small-net",
+      "target": {
+        "key": "npc:21434566:3086:3227",
+        "type": 327,
+        "x": 3086,
+        "z": 3227
+      },
+      "xpTenths": 300,
+      "level": 1,
+      "hitpoints": 10,
+      "freeSlots": 7,
+      "tool": 303,
+      "resources": {
+        "raw_shrimp": 3,
+        "raw_anchovies": 0
+      },
+      "bankResources": {
+        "raw_shrimp": 0,
+        "raw_anchovies": 0
+      },
+      "metrics": {
+        "targetsSelected": 1,
+        "successfulInteractions": 1,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "raw_shrimp": 3
+        },
+        "itemsDeposited": 0,
+        "xpTenthsEarned": 300,
+        "levelsGained": 0,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "interruptions": 7,
+        "relocations": 0,
+        "depletions": 0,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 18.892445000132284,
+        "maxControllerMs": 2.529041000001598,
+        "stateTicks": {
+          "FIND_RESOURCE": 5,
+          "TRAVEL_TO_RESOURCE": 272,
+          "ACTIVITY_WAITING": 140,
+          "WAIT_FOR_NATIVE_ACTION": 106
+        }
+      }
+    },
+    {
+      "character": 7,
+      "location": {
+        "x": 2978,
+        "z": 3247,
+        "level": 0
+      },
+      "activity": "mining",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "rimmington-draynor",
+      "target": {
+        "key": "0:2978:3248:2090",
+        "type": 2090,
+        "x": 2978,
+        "z": 3248
+      },
+      "xpTenths": 1400,
+      "level": 2,
+      "hitpoints": 10,
+      "freeSlots": 2,
+      "tool": 1265,
+      "resources": {
+        "clay": 0,
+        "copper_ore": 8,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "bankResources": {
+        "clay": 0,
+        "copper_ore": 0,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "metrics": {
+        "targetsSelected": 10,
+        "successfulInteractions": 10,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "copper_ore": 8
+        },
+        "itemsDeposited": 0,
+        "xpTenthsEarned": 1400,
+        "levelsGained": 1,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "interruptions": 9,
+        "relocations": 0,
+        "depletions": 9,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 29.11213500010126,
+        "maxControllerMs": 3.3248080000048503,
+        "stateTicks": {
+          "FIND_RESOURCE": 23,
+          "TRAVEL_TO_RESOURCE": 376,
+          "WAIT_FOR_NATIVE_ACTION": 122
+        }
+      }
+    },
+    {
+      "character": 8,
+      "location": {
+        "x": 3084,
+        "z": 3265,
+        "level": 0
+      },
+      "activity": "woodcutting",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "xpTenths": 2000,
+      "level": 3,
+      "hitpoints": 10,
+      "freeSlots": 2,
+      "logs": 8,
+      "tool": 1351,
+      "bankResources": {
+        "logs": 0,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "metrics": {
+        "treesSelected": 9,
+        "successfulInteractions": 9,
+        "failedInteractions": 0,
+        "logsCollected": 8,
+        "xpTenthsEarned": 2000,
+        "levelsGained": 2,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 8,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 30.827012999630824,
+        "maxControllerMs": 2.2626989999989746,
+        "stateTicks": {
+          "FIND_RESOURCE": 26,
+          "TRAVEL_TO_RESOURCE": 369,
+          "WAIT_FOR_NATIVE_ACTION": 125
+        }
+      }
+    },
+    {
+      "character": 9,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "activity": "fishing",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "draynor-small-net",
+      "target": {
+        "key": "npc:21434566:3086:3227",
+        "type": 327,
+        "x": 3086,
+        "z": 3227
+      },
+      "xpTenths": 300,
+      "level": 1,
+      "hitpoints": 10,
+      "freeSlots": 7,
+      "tool": 303,
+      "resources": {
+        "raw_shrimp": 3,
+        "raw_anchovies": 0
+      },
+      "bankResources": {
+        "raw_shrimp": 0,
+        "raw_anchovies": 0
+      },
+      "metrics": {
+        "targetsSelected": 1,
+        "successfulInteractions": 1,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "raw_shrimp": 3
+        },
+        "itemsDeposited": 0,
+        "xpTenthsEarned": 300,
+        "levelsGained": 0,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "interruptions": 7,
+        "relocations": 0,
+        "depletions": 0,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 18.950127999694814,
+        "maxControllerMs": 3.264726999987033,
+        "stateTicks": {
+          "FIND_RESOURCE": 6,
+          "TRAVEL_TO_RESOURCE": 272,
+          "ACTIVITY_WAITING": 140,
+          "WAIT_FOR_NATIVE_ACTION": 101
+        }
+      }
+    },
+    {
+      "character": 10,
+      "location": {
+        "x": 3184,
+        "z": 3277,
+        "level": 0
+      },
+      "activity": "combat",
+      "state": "FIND_LOOT",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "fred-chickens-draynor",
+      "target": null,
+      "hitpoints": {
+        "current": 10,
+        "maximum": 10,
+        "percent": 100
+      },
+      "food": 2,
+      "freeSlots": 10,
+      "loot": {
+        "bones": 0,
+        "feather": 0,
+        "raw_chicken": 0,
+        "cow_hide": 0,
+        "raw_beef": 0
+      },
+      "combatLevel": 3,
+      "xpTenths": {
+        "attack": 240,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 11618,
+        "prayer": 45
+      },
+      "levels": {
+        "attack": 1,
+        "defence": 1,
+        "strength": 1,
+        "hitpoints": 10,
+        "prayer": 1
+      },
+      "metrics": {
+        "attacksInitiated": 2,
+        "nativeHitsObserved": 6,
+        "damageDealt": 6,
+        "damageReceived": 0,
+        "kills": 2,
+        "xpTenthsEarned": {
+          "attack": 240,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 78,
+          "prayer": 45
+        },
+        "levelsGained": {
+          "attack": 0,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 55.82615499965323,
+        "maxControllerMs": 4.885198000003584,
+        "dropsObserved": 2,
+        "pickupAttempts": 2,
+        "successfulPickups": 2,
+        "itemsCollected": {
+          "bones": 1,
+          "raw_chicken": 1
+        },
+        "lootDisappeared": 0,
+        "bonesBuried": 1,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "itemsDeposited": 1,
+        "itemsBanked": {
+          "raw_chicken": 1
+        },
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 1,
+        "foodEvents": []
+      }
+    },
+    {
+      "character": 11,
+      "location": {
+        "x": 2977,
+        "z": 3246,
+        "level": 0
+      },
+      "activity": "mining",
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "rimmington-draynor",
+      "target": {
+        "key": "0:2977:3247:2090",
+        "type": 2090,
+        "x": 2977,
+        "z": 3247
+      },
+      "xpTenths": 1400,
+      "level": 2,
+      "hitpoints": 10,
+      "freeSlots": 2,
+      "tool": 1265,
+      "resources": {
+        "clay": 0,
+        "copper_ore": 8,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "bankResources": {
+        "clay": 0,
+        "copper_ore": 0,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "metrics": {
+        "targetsSelected": 9,
+        "successfulInteractions": 9,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "copper_ore": 8
+        },
+        "itemsDeposited": 0,
+        "xpTenthsEarned": 1400,
+        "levelsGained": 1,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "interruptions": 8,
+        "relocations": 0,
+        "depletions": 8,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 32.158112000535766,
+        "maxControllerMs": 2.0377670000016224,
+        "stateTicks": {
+          "FIND_RESOURCE": 25,
+          "TRAVEL_TO_RESOURCE": 374,
+          "WAIT_FOR_NATIVE_ACTION": 118
+        }
+      }
+    },
+    {
+      "character": 20,
+      "location": {
+        "x": 3136,
+        "z": 3264,
+        "level": 0
+      },
+      "activity": "combat",
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "fred-chickens-draynor",
+      "target": null,
+      "hitpoints": {
+        "current": 10,
+        "maximum": 10,
+        "percent": 100
+      },
+      "food": 2,
+      "freeSlots": 10,
+      "loot": {
+        "bones": 0,
+        "feather": 0,
+        "raw_chicken": 0,
+        "cow_hide": 0,
+        "raw_beef": 0
+      },
+      "combatLevel": 3,
+      "xpTenths": {
+        "attack": 160,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 11592,
+        "prayer": 45
+      },
+      "levels": {
+        "attack": 1,
+        "defence": 1,
+        "strength": 1,
+        "hitpoints": 10,
+        "prayer": 1
+      },
+      "metrics": {
+        "attacksInitiated": 1,
+        "nativeHitsObserved": 4,
+        "damageDealt": 4,
+        "damageReceived": 0,
+        "kills": 1,
+        "xpTenthsEarned": {
+          "attack": 160,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 52,
+          "prayer": 45
+        },
+        "levelsGained": {
+          "attack": 0,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 1,
+        "failedInteractions": 1,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 50.78512699962084,
+        "maxControllerMs": 3.3840150000178255,
+        "dropsObserved": 3,
+        "pickupAttempts": 3,
+        "successfulPickups": 3,
+        "itemsCollected": {
+          "feather": 5,
+          "bones": 1,
+          "raw_chicken": 1
+        },
+        "lootDisappeared": 0,
+        "bonesBuried": 1,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "itemsDeposited": 6,
+        "itemsBanked": {
+          "feather": 5,
+          "raw_chicken": 1
+        },
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      }
+    }
+  ],
+  "quietMeasurement": {
+    "scope": "Measured world had all 25 active after native pause/retreat/resume. A separate native gathering regression world was also running on the same 2-CPU host; no browser/build/upstream-test workload during the selected window. Deduplicated consecutive native processing samples; startup, pause and drain excluded.",
+    "processingIndices": {
+      "first": 236,
+      "endExclusive": 536
+    },
+    "nominalDurationMs": 180000,
+    "worldTickMs": {
+      "count": 300,
+      "mean": 24.703,
+      "p95": 41,
+      "p99": 76,
+      "max": 94
+    },
+    "overrunsAbove600ms": 0,
+    "cpuPercentOfOneCore": {
+      "count": 16,
+      "mean": 5.427,
+      "p95": 8.664,
+      "p99": 8.664,
+      "max": 8.664
+    },
+    "rssMiB": {
+      "count": 16,
+      "mean": 788.539,
+      "p95": 808.457,
+      "p99": 808.457,
+      "max": 808.457
+    },
+    "hostCpuQuota": 2,
+    "hostMemoryLimitGiB": 8
+  },
+  "authenticationMs": {
+    "count": 25,
+    "mean": 676.04,
+    "p95": 1186,
+    "p99": 1221,
+    "max": 1221,
+    "window": 25
+  },
+  "logoutMs": {
+    "count": 25,
+    "mean": 505.44,
+    "p95": 509,
+    "p99": 509,
+    "max": 509,
+    "window": 25
+  },
+  "humanSlotReserve": 50,
+  "humansInQuietPhase": 0,
+  "controllerErrors": 0,
+  "failedActivations": 0,
+  "failedSaves": 0,
+  "acknowledgedLogouts": 25,
+  "unresolvedSessions": 0,
+  "unreleasedOwners": 0,
+  "capacityClaim": "Three Combat characters within this 25-player mixed population; no 100-Combat claim."
+}
