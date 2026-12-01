@@ -55,7 +55,7 @@ The dedicated activity selects legal low-level chickens/cows, follows one
 collision-validated surface circuit, observes combat, recovers interruptions,
 loots, buries, eats, retreats, deposits approved loot and withdraws existing food
 through the bank interface. It shares population discovery/input/path budgets, keeps
-bounded retries/history, preserve assigned activity while waiting, and default off.
+bounded retries/history, preserves assigned activity while waiting, and defaults off.
 Equipment and unrelated items are protected; native death and random events stay
 enabled. Unknown/unsafe positions wait. No save, XP, HP, drop or supply creation
 belongs in the controller.
@@ -73,6 +73,13 @@ unchanged registration/UID/type and the character's native hero attribution.
 Drop age uses lastLifecycleTick as well as lastChange because newly spawned native
 objects can have lastChange=-1. Actual inventory and Prayer deltas acknowledge
 pickup and burial; nominal drop quantities do not become metrics.
+
+Pause covers the accepted-input interval before native retaliation is observable:
+the controller retains the selected NPC as a retreat threat and reaches refuge
+before acknowledging PAUSED. Invalidated encounters with continuing own native
+retaliation also retreat before bounded reselection. A gate opened by another
+player can rotate collision across an already queued approach; interrupted travel
+recomputes the same measured leg at most three times without relaxing path checks.
 
 The full controller was introduced only after the authenticated native chicken
 kill gate passed. Measured routes, gameplay evidence and remaining acceptance

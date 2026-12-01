@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "sourceCommit": "0fbf25b",
+  "isolatedFreshRuntime": true,
+  "configuration": {
+    "revision": 289,
+    "authenticationServicesEnabled": false,
+    "activitiesDefaultOff": true
+  },
+  "checks": [
+    "built pinned cache and native scripts",
+    "World ready",
+    "native client assets and CRC served",
+    "revision 289 and sibling Content configuration",
+    "ordinary r289 TCP login handshake",
+    "graceful SIGTERM shutdown with exit 0"
+  ],
+  "scope": "Startup/protocol smoke; authenticated gameplay, saves and browser evidence are recorded separately."
+}

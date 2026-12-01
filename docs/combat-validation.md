@@ -456,3 +456,19 @@ preserved. [Interrupted encounter](evidence/combat/interrupted-moving-target.jso
 An interrupted selected encounter now finishes legitimate retreat before another
 selection, bounded by the existing eight-failure limit. Unexpected attackers still
 wait for review. The original target identity/area/ownership checks are unchanged.
+
+On that final recovery source, all three Combat characters subsequently completed
+two native kills and a complete loot/deposit/return/kill loop; pause/retreat/resume
+again produced additional native XP. The whole mixed goal still remained FAIL:
+one previously saved full-inventory woodcutter at 3077,3275 immediately waited at
+BANK_UNREACHABLE and earned no new Woodcutting XP. Its ten logs, equipment and
+position were retained. All 25 acknowledged logout saves, with zero failed saves
+or unresolved ownership. [Exact partial result](evidence/combat/combat-recovery-interrupted-gathering.json).
+The fresh confirmation cohort uses approved native provisioning; no earlier
+character was moved, emptied, restored or reset to make it eligible.
+An offline native collision/policy check reproduces rejection of the direct bank
+approach from 3077,3275 to 3091,3245. This is the existing conservative gathering
+route policy, with no new Combat action involved; it is not evidence of successful
+banking from that saved position. Fixed navigation can legitimately wait rather
+than traverse a rejected path. The final performance campaign also records the
+concurrent native gathering world explicitly instead of claiming an isolated host.

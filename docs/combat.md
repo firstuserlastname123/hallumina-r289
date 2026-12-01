@@ -57,8 +57,14 @@ separate native values. Existing native melee style/equipment are used; selectin
 a training style is deferred. Ranged/autocast characters wait. Native NPC
 retaliation, damage, death, experience, item ownership and random events remain
 enabled. Pause stops new combat decisions and uses legitimate retreat if needed;
-resume rechecks the character. Death waits for operator review and native
-prerequisites; no equipment is restored.
+even an accepted encounter awaiting its first retaliation must be left before
+PAUSED is acknowledged. Resume rechecks the character. Invalidated encounters
+with continuing own retaliation retreat before bounded reselection. Interrupted
+travel retries the same measured leg at most three times.
+
+An observed death leaves that controller waiting. Explicit resume or a later
+admission rechecks the current native state and supplies; there is no persistent
+operator-approval flag. Lost equipment remains lost.
 
 Default loot is limited to allowlisted private drops near an attributed kill.
 `publicLoot` only permits ordinary public visibility inside that same bounded

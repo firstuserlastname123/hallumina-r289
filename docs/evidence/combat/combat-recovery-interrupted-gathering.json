@@ -1,0 +1,368 @@
+{
+  "result": "FAIL",
+  "started": "2026-12-01T13:55:17.427Z",
+  "sources": {
+    "Combat.ts": "e2408b7158a852c14c427ec700a0bc1bac1ee00bbee9287a68a9e1ebd7a9e0b4",
+    "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "NativeActions.ts": "3e287726167e248ae0a141a0cc2500542218dc926f1b6fb9a1775720ba3acb8a",
+    "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+    "ActivityConfig.ts": "c1b0688784c109f15d63013eba36ff13f0afe117e135c692c6aa3fc513693a45"
+  },
+  "error": "Acceptance interrupted after observed failure",
+  "pauseValidation": {
+    "result": "PASS",
+    "character": 11,
+    "pausedAtTick": 31,
+    "waitingAtTick": 63,
+    "newXpAtTick": 141,
+    "newHitpointsXpTenths": 13,
+    "nativeRetreatConfirmed": true,
+    "otherCombatantsUnpaused": true
+  },
+  "completedAtTick": 619,
+  "combatants": [
+    {
+      "character": 11,
+      "phase": "TRAVEL_TO_BANK",
+      "location": {
+        "x": 3137,
+        "z": 3264,
+        "level": 0
+      },
+      "activity": {
+        "activity": "combat",
+        "state": "TRAVEL_TO_BANK",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "fred-chickens-draynor",
+        "target": null,
+        "hitpoints": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "food": 2,
+        "freeSlots": 8,
+        "loot": {
+          "bones": 0,
+          "feather": 15,
+          "raw_chicken": 1,
+          "cow_hide": 0,
+          "raw_beef": 0
+        },
+        "combatLevel": 3,
+        "xpTenths": {
+          "attack": 600,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 11735,
+          "prayer": 135
+        },
+        "levels": {
+          "attack": 1,
+          "defence": 1,
+          "strength": 1,
+          "hitpoints": 10,
+          "prayer": 1
+        },
+        "metrics": {
+          "attacksInitiated": 3,
+          "nativeHitsObserved": 7,
+          "damageDealt": 7,
+          "damageReceived": 0,
+          "kills": 2,
+          "xpTenthsEarned": {
+            "attack": 320,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 104,
+            "prayer": 90
+          },
+          "levelsGained": {
+            "attack": 0,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 0,
+            "prayer": 0
+          },
+          "interruptions": 0,
+          "failedInteractions": 0,
+          "retreats": 1,
+          "deaths": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 67.83686600005058,
+          "maxControllerMs": 4.380319999996573,
+          "dropsObserved": 5,
+          "pickupAttempts": 5,
+          "successfulPickups": 5,
+          "itemsCollected": {
+            "bones": 2,
+            "raw_chicken": 2,
+            "feather": 15
+          },
+          "lootDisappeared": 0,
+          "bonesBuried": 2,
+          "foodConsumed": 0,
+          "hitpointsHealed": 0,
+          "bankTrips": 2,
+          "completedBankTrips": 1,
+          "itemsDeposited": 1,
+          "itemsBanked": {
+            "raw_chicken": 1
+          },
+          "foodWithdrawn": 0,
+          "foodWithdrawnByItem": {},
+          "completedCombatLoops": 1,
+          "foodEvents": []
+        }
+      }
+    },
+    {
+      "character": 20,
+      "phase": "RETURN_TO_TRAINING",
+      "location": {
+        "x": 3102,
+        "z": 3261,
+        "level": 0
+      },
+      "activity": {
+        "activity": "combat",
+        "state": "RETURN_TO_TRAINING",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "fred-chickens-draynor",
+        "target": null,
+        "hitpoints": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "food": 2,
+        "freeSlots": 10,
+        "loot": {
+          "bones": 0,
+          "feather": 0,
+          "raw_chicken": 0,
+          "cow_hide": 0,
+          "raw_beef": 0
+        },
+        "combatLevel": 3,
+        "xpTenths": {
+          "attack": 480,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 11696,
+          "prayer": 135
+        },
+        "levels": {
+          "attack": 1,
+          "defence": 1,
+          "strength": 1,
+          "hitpoints": 10,
+          "prayer": 1
+        },
+        "metrics": {
+          "attacksInitiated": 2,
+          "nativeHitsObserved": 6,
+          "damageDealt": 6,
+          "damageReceived": 0,
+          "kills": 2,
+          "xpTenthsEarned": {
+            "attack": 240,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 78,
+            "prayer": 90
+          },
+          "levelsGained": {
+            "attack": 0,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 0,
+            "prayer": 0
+          },
+          "interruptions": 0,
+          "failedInteractions": 0,
+          "retreats": 0,
+          "deaths": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 87.868749999805,
+          "maxControllerMs": 14.071135999984108,
+          "dropsObserved": 4,
+          "pickupAttempts": 4,
+          "successfulPickups": 4,
+          "itemsCollected": {
+            "bones": 2,
+            "raw_chicken": 2
+          },
+          "lootDisappeared": 0,
+          "bonesBuried": 2,
+          "foodConsumed": 0,
+          "hitpointsHealed": 0,
+          "bankTrips": 2,
+          "completedBankTrips": 2,
+          "itemsDeposited": 2,
+          "itemsBanked": {
+            "raw_chicken": 2
+          },
+          "foodWithdrawn": 0,
+          "foodWithdrawnByItem": {},
+          "completedCombatLoops": 1,
+          "foodEvents": []
+        }
+      }
+    },
+    {
+      "character": 23,
+      "phase": "TRAVEL_TO_BANK",
+      "location": {
+        "x": 3098,
+        "z": 3253,
+        "level": 0
+      },
+      "activity": {
+        "activity": "combat",
+        "state": "TRAVEL_TO_BANK",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "fred-chickens-draynor",
+        "target": null,
+        "hitpoints": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "food": 2,
+        "freeSlots": 9,
+        "loot": {
+          "bones": 0,
+          "feather": 0,
+          "raw_chicken": 1,
+          "cow_hide": 0,
+          "raw_beef": 0
+        },
+        "combatLevel": 3,
+        "xpTenths": {
+          "attack": 360,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 11657,
+          "prayer": 135
+        },
+        "levels": {
+          "attack": 1,
+          "defence": 1,
+          "strength": 1,
+          "hitpoints": 10,
+          "prayer": 1
+        },
+        "metrics": {
+          "attacksInitiated": 2,
+          "nativeHitsObserved": 6,
+          "damageDealt": 6,
+          "damageReceived": 0,
+          "kills": 2,
+          "xpTenthsEarned": {
+            "attack": 240,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 78,
+            "prayer": 90
+          },
+          "levelsGained": {
+            "attack": 0,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 0,
+            "prayer": 0
+          },
+          "interruptions": 2,
+          "failedInteractions": 2,
+          "retreats": 0,
+          "deaths": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 60.288518999834196,
+          "maxControllerMs": 4.881940999999642,
+          "dropsObserved": 5,
+          "pickupAttempts": 5,
+          "successfulPickups": 5,
+          "itemsCollected": {
+            "feather": 15,
+            "bones": 2,
+            "raw_chicken": 2
+          },
+          "lootDisappeared": 0,
+          "bonesBuried": 2,
+          "foodConsumed": 0,
+          "hitpointsHealed": 0,
+          "bankTrips": 2,
+          "completedBankTrips": 1,
+          "itemsDeposited": 16,
+          "itemsBanked": {
+            "feather": 15,
+            "raw_chicken": 1
+          },
+          "foodWithdrawn": 0,
+          "foodWithdrawnByItem": {},
+          "completedCombatLoops": 1,
+          "foodEvents": []
+        }
+      }
+    }
+  ],
+  "blockedGatherer": {
+    "character": 4,
+    "phase": "ACTIVITY_WAITING",
+    "location": {
+      "x": 3077,
+      "z": 3275,
+      "level": 0
+    },
+    "activity": {
+      "activity": "woodcutting",
+      "state": "ACTIVITY_WAITING",
+      "reason": "BANK_UNREACHABLE",
+      "paused": false,
+      "xpTenths": 2500,
+      "level": 3,
+      "hitpoints": 10,
+      "freeSlots": 0,
+      "logs": 10,
+      "tool": 1351,
+      "bankResources": {
+        "logs": 0,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "metrics": {
+        "treesSelected": 0,
+        "successfulInteractions": 0,
+        "failedInteractions": 0,
+        "logsCollected": 0,
+        "xpTenthsEarned": 0,
+        "levelsGained": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 1,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 18.551483999557604,
+        "maxControllerMs": 5.378052000000025,
+        "stateTicks": {
+          "FIND_RESOURCE": 9,
+          "TRAVEL_TO_BANK": 1,
+          "ACTIVITY_WAITING": 599
+        }
+      }
+    }
+  },
+  "drain": {
+    "acknowledgedLogouts": 25,
+    "failedSaves": 0,
+    "unresolvedSessions": 0
+  },
+  "followup": "Combat recovery, three independent bank/return/kill loops and pause/resume passed in this cohort. The full mixed goal remains FAIL because one previously saved full-inventory woodcutter waited at BANK_UNREACHABLE with no new XP. All saves retained; a fresh eligible cohort is used for final mixed acceptance."
+}
