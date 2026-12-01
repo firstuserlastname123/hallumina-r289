@@ -10,7 +10,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {externalPath} from './runtime-lib.mjs';
 const runtime=externalPath(process.env.HALLUMINA_RUNTIME_DIR);
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
-const mode=process.argv[2]??'mixed';assert(['mixed','hold','restart','quick'].includes(mode));
+const mode=process.argv[2]??'mixed';assert(['mixed','hold','restart','quick','unsupported','penalty'].includes(mode));
 const output=runtime+'-event-'+mode+'-'+Date.now();fs.mkdirSync(output,{mode:0o700});
 const db=new DatabaseSync(path.join(runtime,'playerbots/registry.sqlite'),{readOnly:true}),identities=db.prepare('SELECT id,account_id,save_ref,archetype FROM playerbot ORDER BY id').all();db.close();
 const ordinal=new Map(identities.map((r,i)=>[r.id,i+1])),before=new Map(identities.map(r=>[r.id,{mtime:fs.statSync(path.join(runtime,'engine',r.save_ref)).mtimeMs,hash:createHash('sha256').update(fs.readFileSync(path.join(runtime,'engine',r.save_ref))).digest('hex')}]));
@@ -46,6 +46,8 @@ try{
   }
   const training=s.sessions.filter(v=>v.activity);
   if(mode==='hold')success=s.active===1&&s.sessions[0].randomEvent?.items.some(c=>c.item==='macro_cube'&&c.count>=7);
+  else if(mode==='unsupported')success=s.active===1&&s.sessions[0].randomEvent?.state==='MANUAL_INTERVENTION_REQUIRED'&&s.sessions[0].randomEvent?.reason==='UNSUPPORTED_EVENT_DESTINATION'&&Boolean(s.sessions[0].activity);
+  else if(mode==='penalty')success=s.active===1&&s.sessions[0].randomEvent?.metrics.failed>0&&s.sessions[0].randomEvent?.metrics.teleports>0&&s.sessions[0].randomEvent?.reason==='UNSUPPORTED_EVENT_DESTINATION';
   else if(mode==='restart'||mode==='quick')success=s.active===1&&s.sessions[0].randomEvent?.metrics.boxesSolved>=7&&s.sessions[0].randomEvent?.metrics.resumptions>=1&&s.sessions[0].activity?.metrics.xpTenthsEarned>0;
   else success=Boolean(assignment&&s.active===25&&training.length===12&&training.every(v=>v.randomEvent.metrics.resumptions>=1&&(v.activity.activity==='combat'?(v.activity.metrics.xpTenthsEarned.hitpoints??0):v.activity.metrics.xpTenthsEarned)>baseline.get(v.id))&&training.filter(v=>v.activity.activity==='woodcutting').every(v=>v.randomEvent.metrics.boxesSolved>=7)&&Date.now()-fullAt>=900000&&[...activeSince].some(([id,at])=>Date.now()-at>=900000&&autosaves.has(id)));
   if(success){evidence.completed=summarize(s);evidence.autosaves=[...autosaves.values()];evidence.fullPopulationDurationMs=fullAt?Date.now()-fullAt:undefined;evidence.drain=await drain();const sql=new DatabaseSync(path.join(runtime,'engine/db.sqlite'),{readOnly:true});try{evidence.unreleasedOwners=sql.prepare('SELECT count(*) n FROM account_login WHERE logged_in<>0').get().n;assert.equal(evidence.unreleasedOwners,0);}finally{sql.close();}evidence.result='PASS';persist();console.log('PASS: '+output);process.exit(0);}

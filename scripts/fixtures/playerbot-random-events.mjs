@@ -6,6 +6,7 @@ import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {pathToFileURL} from 'node:url';
 assert.equal(JSON.parse(fs.readFileSync('../playerbot-acceptance-marker.json')).purpose,'fresh-playerbot-acceptance');
+assert(process.env.HALLUMINA_PLAYERBOT_POPULATION==='1'||process.env.HALLUMINA_PLAYERBOT_PILOT==='1','Enable the controller explicitly for captured event fixtures');
 const at=p=>import(pathToFileURL(`${process.cwd()}/src/${p}.ts`));
 const {default:World}=await at('engine/World'),{default:Font}=await at('cache/config/FontType');
 const {default:runtime}=await at('hallumina/PlayerbotRuntime'),{validateActivities}=await at('hallumina/ActivityConfig');
@@ -17,10 +18,12 @@ const {eventItems,itemChanges,reconcileSignature}=await at('hallumina/RandomEven
 const {solveBox,eventContinue,eventButton}=await at('hallumina/RandomEventInteractions');
 const scenario=process.env.HALLUMINA_EVENT_SCENARIO??'box';
 const skill=process.env.HALLUMINA_EVENT_ACTIVITY??(scenario==='genie_in_transit'?'fishing':['mining_gas','lost_pickaxe'].includes(scenario)?'mining':['whirlpool','big_fish'].includes(scenario)?'fishing':'woodcutting'),stat={woodcutting:8,mining:14,fishing:10,combat:0}[skill];
-const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true});const bot=db.prepare("SELECT id,username,save_ref FROM playerbot WHERE archetype='skiller' ORDER BY id LIMIT 1").get();db.close();
+const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true});const bot=process.env.HALLUMINA_EVENT_ID?db.prepare('SELECT id,username,save_ref FROM playerbot WHERE id=?').get(process.env.HALLUMINA_EVENT_ID):db.prepare("SELECT id,username,save_ref FROM playerbot WHERE archetype='skiller' ORDER BY id LIMIT 1").get();db.close();assert(bot);
 const original=fs.readFileSync(bot.save_ref),traffic=[];
 Font.load('data/pack');World.reload();World.gameMap.init();World.loginThread.postMessage=m=>traffic.push(m);
-runtime.assignments={read:()=>undefined,remember:()=>{}};runtime.world=World;runtime.ready=true;runtime.inventory=[{...bot,archetype:'skiller'}];runtime.target=1;runtime.activities=validateActivities({enabled:true,[skill]:{enabled:true,maxActive:1}});
+// Captured fixture context selects the tested profession in memory. It never
+// writes/reassigns the character's durable goal or changes its saved position.
+runtime.assignments={read:()=>({activity:skill,region:'lumbridge'}),remember:()=>{}};runtime.world=World;runtime.ready=true;runtime.inventory=[{...bot,archetype:'skiller'}];runtime.target=1;runtime.activities=validateActivities({enabled:true,[skill]:{enabled:true,maxActive:1}});
 runtime.control({command:'activate',id:bot.id});const s=runtime.sessions.get(bot.id);
 runtime.onMessage(World,{type:'headless_login',token:s.token,username:bot.username,reply:0,save:original,staffmodlevel:0,members:true});World.processLogins();const p=s.player;assert(p?.isActive);
 function tick(controller=true){World.currentTick++;p.resetEntity(false);World.processWorld();World.processNpcEventQueue();World.processNpcs();if(controller)runtime.tick(World);World.processPlayers();World.processZones();World.processInfo();runtime.nativeScene(World);World.processCleanup();}
@@ -35,6 +38,19 @@ if(['multiple','restart','box_with_genie','box_with_swarm'].includes(scenario)){
 }else if(['box','wrong'].includes(scenario))native('[proc,macro_event_general_spawn]',[6]);
 else if(scenario==='genie_in_transit'){let moving=false;for(let i=0;i<60;i++){tick();if(p.hasWaypoints()){moving=true;break;}}assert(moving);native('[proc,macro_event_general_spawn]',[2]);}
 else if(scenario==='injured_swarm'){p.levels[3]=4;native('[proc,macro_event_general_spawn]',[1]);}
+else if(scenario==='penalty'){
+ // Deliberately withhold ordinary input, retaining all native NPC timers,
+ // warnings and the actual queued failure teleport. No destination is set.
+ native('[proc,macro_event_general_spawn]',[2]);
+ const start={x:p.x,z:p.z,level:p.level},budget=s.events.budget;s.events.budget=()=>false;
+ let displaced=false;
+ for(let i=0;i<200;i++){tick();if(p.level!==start.level||Math.max(Math.abs(p.x-start.x),Math.abs(p.z-start.z))>16){displaced=true;break;}}
+ assert(displaced,'Ignored native Genie must calculate its own penalty destination');
+ s.events.budget=budget;for(let i=0;i<8;i++)tick();
+ const event=s.events.snapshot(World.currentTick);assert(event.metrics.failed>0);assert(event.metrics.teleports>0);assert.equal(event.reason,'UNSUPPORTED_EVENT_DESTINATION');assert.equal(event.metrics.resumptions,0);
+ const save=Buffer.from(p.save()),loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert(Buffer.from(loaded.save()).equals(save));assert.deepEqual([loaded.x,loaded.z,loaded.level],[p.x,p.z,p.level]);assert.deepEqual(eventItems(p),savedBefore);assert.equal(s.controller.activity,skill);assert(fs.readFileSync(bot.save_ref).equals(original));
+ console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario,result:'SAFE WAIT',transport:'captured',nativeOutcomes:true,controller:event,penaltyFromNativeTimer:true,inventoryConserved:true,goalPreserved:true,saveRoundTrip:true,position:{x:p.x,z:p.z,level:p.level}}));process.exit(0);
+}
 else if(['genie','dwarf','old_man','plant','swarm','mime','maze'].includes(scenario))native('[proc,macro_event_general_spawn]',[{genie:2,dwarf:3,old_man:4,plant:5,swarm:1,mime:7,maze:8}[scenario]]);
 else if(['dryad','troll','golem','zombie','shade','watchman'].includes(scenario))native(`[proc,macro_event_${{dryad:'dryad',troll:'river_troll',golem:'rock_golem',zombie:'zombie',shade:'shade',watchman:'watchman'}[scenario]}_spawn]`);
 else if(['ent','lost_axe','mining_gas','lost_pickaxe','whirlpool','big_fish'].includes(scenario)){

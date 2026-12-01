@@ -42,3 +42,21 @@ history are bounded. Event transitions log once; there is no per-tick puzzle log
 Telemetry excludes credentials, raw saves and account names in the event payload;
 the pre-existing private runtime envelope still identifies its managed session.
 The native Player remains the only authority for position, inventory, XP and HP.
+
+The headless client-output turn mirrors native mapzone/zone transitions and
+calls `Player.updateAfkZones()`, the same tracker used by ordinary client output.
+This permits native Mime entry/return and preserves ordinary AFK eligibility;
+it changes no event selection probability or native Content script.
+
+Activity goals live in private UUID metadata separate from native character
+saves. A known training goal reserves its configured slot while login is in
+flight, and saved training goals are admitted before newly assigned identities.
+An unavailable slot or disabled activity pauses that goal. Unsupported native
+coordinates are retained, with no expansion of the activity's permitted routes.
+
+Urgent owned NPC/threat events may preempt pending boxes. Inventory receipts are
+retained across that interruption; the activity resumes only after all pending
+boxes have been resolved. Completed owned NPC object identities are ignored
+until native despawn, while reused NPC slots remain eligible for detection.
+Ordinary pending movement is cancelled once at safe event takeover, after native
+script protection and delay checks. Native event scripts are never cancelled.

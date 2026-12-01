@@ -1,8 +1,11 @@
 # Random-event validation
 
-This draft is incomplete. Source audit and deterministic native-engine fixtures
-are distinct from authenticated gameplay, ordinary autosave and browser tests.
-No full acceptance, endurance or complete event coverage is claimed yet.
+Current authenticated results include seven-box logout/process restart, ordinary
+human event ownership, native ignored-event penalty/restart, and the required
+25 mixed population across ordinary autosave. Every source-audited family has a
+native fixture with an explicit resolution, recovery or SAFE WAIT result. The
+full PR5–9 regression record is still being completed. Captured transport
+fixtures remain distinct from authenticated and wall-clock results.
 
 ## Milestone results
 
@@ -42,7 +45,9 @@ turn and attempted interaction before observer visibility; scene processing and
 bounded input retries corrected that test/first-tick behavior. None of these
 failures was converted into a successful event outcome.
 
-## Pending acceptance
+## Initial pending acceptance (historical checkpoint)
+
+The list below records the earlier incomplete milestone, not current status.
 
 Authenticated event-bearing characters, actual logout/restart, unresolved-event
 admission, human ownership/browser event interaction, every hostile/skilling
@@ -150,3 +155,51 @@ requiring zero unresolved sessions and SQL owners after final drain. The failed
 trial remains preserved, with zero controller errors and zero failed saves.
 Its earned characters are reused for the corrected endurance run; saves were
 not restored or reset.
+
+## Authenticated mixed endurance and native penalty persistence
+
+The final mixed campaign passed with 3 Woodcutting, 3 Fishing, 3 Mining,
+3 Combat and 13 Wander characters. All 25 authenticated and retained that mix
+for **900,187 ms**. Every training character completed its controlled native
+event, resumed the same activity and earned new XP after the full-cohort
+baseline. Woodcutters solved 11, 10 and 9 actual boxes respectively, including
+boxes retained from the failed run and additional native replication. Native
+events remained enabled throughout.
+
+Native autosaves changed while authenticated ownership remained held. Final
+drain acknowledged all 25 saves with zero failed saves, unresolved sessions or
+SQL owners. See `mixed-endurance.json`. World processing over its final
+512-tick window was p95 **167 ms**, p99 **245 ms**, under the ordinary 600 ms
+tick interval; maximum **1,000 ms** over the whole run occurred during concurrent
+validation on the shared two-CPU machine. This is acceptance evidence, not an
+isolated capacity benchmark or a claim for 100 event-solving combatants.
+
+A controlled ignored Genie then ran its real warnings and native queued failure
+teleport in an authenticated session. The controller recorded failure and
+`UNSUPPORTED_EVENT_DESTINATION` at **3218, 9618, level 0**. After acknowledged
+logout and a stopped process, a new process admitted the saved Woodcutting goal
+at exactly that location and remained safely waiting. No convenience return,
+item grant or save reset occurred. See `authenticated-penalty.json` and
+`penalty-restart.json`; native save serialization and inventory/XP equality are
+checked separately after the restart.
+
+Read-only inspection after mixed shutdown passed native checksums and byte-exact
+load/save round trips for all 25 characters, with zero remaining boxes. The
+penalty save before and after its new-process restart matched exactly in saved
+position, XP, every inventory and durable goal. Evidence: `mixed-saved-integrity.json`
+and `penalty-saved-integrity.json`.
+
+Additional retained setup failures: a smoke build correctly refused occupied
+port 8888, then passed on isolated ports. Attempting account initialization after
+a native smoke had created a database correctly refused that existing database;
+it was preserved, and subsequent captured fixtures use a separate fresh native
+provisioning world. Captured fixtures against an earned save initially omitted
+its activity context and were refused outside initial operating regions. Their
+in-memory fixture goal now explicitly selects the tested profession without
+writing durable metadata or saved coordinates. A penalty trial omitted the
+controller enable flag and recorded zero encounters; fixtures now require that
+flag explicitly. An authenticated relocation trial selected a supported Draynor
+save, so its unsupported-destination assertion timed out; its earned logs were
+saved normally. The following controlled native Genie penalty and restart
+passed at the actual unsupported destination. All these failed logs remain in
+private disposable runtime evidence; none was relabelled as a passing test.

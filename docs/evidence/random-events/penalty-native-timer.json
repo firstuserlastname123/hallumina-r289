@@ -1,0 +1,79 @@
+{
+  "scenario": "penalty",
+  "result": "SAFE WAIT",
+  "transport": "captured",
+  "nativeOutcomes": true,
+  "controller": {
+    "kind": "genie",
+    "nativeId": 2,
+    "npc": {
+      "type": "macro_geni",
+      "uid": -1
+    },
+    "state": "MANUAL_INTERVENTION_REQUIRED",
+    "reason": "UNSUPPORTED_EVENT_DESTINATION",
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 89,
+    "attempts": 0,
+    "lastInteraction": null,
+    "outcome": "NATIVE_PENALTY_TELEPORT",
+    "health": {
+      "current": 10,
+      "maximum": 10,
+      "percent": 100
+    },
+    "xpTenthsGained": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "damageReceived": 0,
+    "teleportDestination": {
+      "x": 2700,
+      "z": 3403,
+      "level": 2
+    },
+    "threat": null,
+    "items": [],
+    "metrics": {
+      "encountered": 1,
+      "solved": 0,
+      "failed": 1,
+      "escaped": 0,
+      "interventions": 1,
+      "deaths": 0,
+      "teleports": 1,
+      "itemChanges": 0,
+      "resumptions": 0,
+      "boxesSolved": 0
+    },
+    "history": []
+  },
+  "penaltyFromNativeTimer": true,
+  "inventoryConserved": true,
+  "goalPreserved": true,
+  "saveRoundTrip": true,
+  "position": {
+    "x": 2700,
+    "z": 3403,
+    "level": 2
+  }
+}

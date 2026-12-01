@@ -35,3 +35,21 @@ its backed-up staged code/configuration after verification. Do not restore old
 character saves over newly earned state. Keep activation off until verification
 and save ownership are settled. An installer rollback marker requires repair
 while stopped; never bypass it.
+
+`event-retry UUID` re-observes the current native state after an operator has
+legitimately resolved a blocking condition. It preserves the inventory baseline
+and receipts. An unexplained item change still fails integrity reconciliation.
+The existing general activity-resume operation has broader signature-reset
+semantics; do not use it to conceal unexplained changes.
+
+Private `playerbots/activity-assignments/UUID.json` records the original goal.
+Keep it with the registry in stopped-world backups. Do not delete/reassign it to
+make a saved penalty location eligible. Disabling an activity or lowering its
+capacity pauses preserved goals; it never silently reassigns them to Wander.
+
+Current limits: Maze has no autonomous path/door/statue solver. Repair NPC routes
+for already broken axes/pickaxes and general bank replacement of a lost tool
+are not implemented. A private thrown tool or head outside an existing approved
+route, an expired drop, an unknown interface, a depleted safe escape, or an
+unsupported penalty destination requires intervention. Hostiles are escaped,
+not deliberately farmed. Safe waiting can still end in genuine native death.

@@ -13,8 +13,9 @@ const humans=humanMode?['observer','competitor'].map(label=>JSON.parse(fs.readFi
 let humanTriggered=false;
 const heldBots=new Set();
 const {playerVar}=await at('hallumina/CombatTargets');
-const mode=process.env.HALLUMINA_EVENT_CAMPAIGN??'mixed';assert(['mixed','hold','normal'].includes(mode));
+const mode=process.env.HALLUMINA_EVENT_CAMPAIGN??'mixed';assert(['mixed','hold','normal','penalty'].includes(mode));
 const triggered=new Set(),replicated=new Set();
+const ignored=new Map();
 const tick=runtime.tick.bind(runtime);
 runtime.tick=world=>{
  if(humanMode){
@@ -24,10 +25,12 @@ runtime.tick=world=>{
  for(const s of runtime.sessions.values()){
   const p=s.player;if(!p?.isActive||!s.desired||p.loggingOut||!p.canAccess()||p.activeScript||p.delayed||p.protect||world.currentTick<20)continue;
   const run=(name,args=[])=>{const script=Scripts.getByName(name);assert(script,name);p.executeScript(Runner.init(script,p,null,args),true);};
+  const withheld=ignored.get(s.id);if(withheld&&Math.max(Math.abs(p.x-withheld.x),Math.abs(p.z-withheld.z))>16){s.events.budget=withheld.budget;ignored.delete(s.id);}
   if(!triggered.has(s.id)&&mode!=='normal'&&(s.activity||mode==='hold')){
-   const id=mode==='hold'?6:({woodcutting:6,fishing:2,mining:4,combat:3}[s.activity]);
+   const id=mode==='penalty'?2:mode==='hold'?6:({woodcutting:6,fishing:2,mining:4,combat:3}[s.activity]);
    if(playerVar(p,'macro_event')>0)continue;
    triggered.add(s.id);if(id!==6||p.invTotal(Inv.INV,Obj.getId('macro_cube'))===0)run('[proc,macro_event_general_spawn]',[id]);
+   if(mode==='penalty'){ignored.set(s.id,{budget:s.events.budget,x:p.x,z:p.z});s.events.budget=()=>false;}
   }
   if(triggered.has(s.id)&&!replicated.has(s.id)&&(s.activity==='woodcutting'||mode==='hold')&&p.canAccess()&&!p.activeScript&&!p.delayed&&!p.protect&&p.invTotal(Inv.INV,Obj.getId('macro_cube'))>0){
    for(let i=p.invTotal(Inv.INV,Obj.getId('macro_cube'));i<7;i++)run('[timer,macro_cube_add]');replicated.add(s.id);
