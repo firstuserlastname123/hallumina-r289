@@ -1,0 +1,38 @@
+{
+  "engine": {
+    "src/network/game/client/handler/OpNpcHandler.ts": "cb3645cfd2cf677708145dc6a5ae86492e73f33361b07a263570fcbb219a1b52",
+    "src/engine/entity/Player.ts": "06138c7f0a8498a018a9ab22c56a06c2bb05d52f38bc9ee631f3d9c7123879c3",
+    "src/network/game/client/handler/OpLocHandler.ts": "171710bf84adbfef071f6b59f395da980eaabd8c46a582df084c0e4eeebc575b",
+    "src/engine/World.ts": "289a55115adad9eebb9e86fe2f2ff2c48cacdb017d53181f120f00486fd148a3",
+    "src/server/login/LoginThread.ts": "7f581d83ff17014d930013cfea7d21dc517449087659ea5c411c0db89f631285",
+    "src/server/login/LoginClient.ts": "f6032ef2a04fc9f7231a98a736048e78b4c41e9e099d5ec871b21c220951ff73",
+    "src/server/login/LoginServer.ts": "068477a70df0320a586e6772ade1720a81d5c3d8e54c97b26543b1deeacd4497"
+  },
+  "support": {
+    "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+    "Regions.ts": "b16e947f74ff2044ce1a6b2bb0f21b0dac544d83180e7c25dbe2c6bd18bbaf70",
+    "Accounts.ts": "6bcac3717daa189e0557be2bf7212ed21f72643b3182d789d7b732699659621d",
+    "Behavior.ts": "19e7a64207863849084733106f92f04b6e063a9a95831ede7ce0a9600c256329",
+    "ActivityConfig.ts": "c1b0688784c109f15d63013eba36ff13f0afe117e135c692c6aa3fc513693a45",
+    "Resources.ts": "192c1d179393039fb5fb512d13dd1ac8216b789824a529923ab99765b1029939",
+    "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+    "Travel.ts": "82dd4ac35a34e99bfb20a36cc1771926d917d68ea45dcd9c2fe99cd3dc5c08bf",
+    "Banking.ts": "4bc1b90fbd977ae2143ad218f09289ab30921eae713b4a6c709d06da376cadb8",
+    "Woodcutting.ts": "b42bc84c09d7bdfe839601f11432e8100969ccee1d8475ab386220209c4a7181",
+    "Gathering.ts": "49751fb394c757bdacf6aaa360461df6a3e7d79f29261e306057520a3665d35e",
+    "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+    "Fishing.ts": "16e95d15be0869ba54cd280942b88f2f78aa0f5df8c43291f09f74fe8e490486",
+    "Mining.ts": "7744d157c83d5aae8bb284f5074093a0e81c4ab67d63c4ba02ccf78a32da23a5",
+    "MiningResources.ts": "f2ced67d431bf8766e9ec915be35ae42c5aac8d87b7a25f6028f55c5c9db7c0a",
+    "Combat.ts": "2d7b8853c243d573bb04b2bd863ca06f71e795836b2fbde08759e467757fe460",
+    "CombatTargets.ts": "389a53dbe9e2086ccd0487e7996c0955c799a758c5a09d5542a3af81d6889f3b",
+    "CombatTravel.ts": "fc4fc861ddd88dbfd97d5a643adbf88cffce6f1ed3b75cca4c984f3eaadf714f",
+    "CombatSupplies.ts": "a24c9c2e181ebb9f3ed56607f07ed9ad00e0508e52ac1d883451bfcda4621c5e",
+    "NativeActions.ts": "efe209cc1d68b96a559130f6ac68aff6b44905022d968e6e2df491c16262216a",
+    "NativeObservation.ts": "c19d403765555b529d22dbca325e7eb56e5cf2a619f6466350c1d165aa41b9c3",
+    "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+    "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+    "PlayerbotRuntime.ts": "86e6cc303c8fb4db939187825b672b04f3f738cb2e3ddd087f96a83d718532be",
+    "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c"
+  }
+}

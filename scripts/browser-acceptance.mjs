@@ -82,6 +82,14 @@ try {
         assert(!loggedIn(credentials.first.username), 'Log out the first account before this test.');
         await page.goto(origin + '/rs2.cgi');
         await page.waitForFunction(() => document.querySelector('canvas')?.width === 765);
+        // The native title screen appears before its extra cache downloads
+        // finish. Preserve the login assertions, but wait before typing inputs
+        // that the still-loading native client would otherwise discard.
+        await page.waitForLoadState('networkidle', { timeout: 120_000 });
+        // Read the pinned native bundle's actual game-loop counter. GameShell
+        // awaits Vj (cache initialization) before Xj increments Client.If.
+        assert(fs.readFileSync(path.join(engine,'public/client/client.js'),'utf8').includes('async Xj(){this.Ot||this.Pt||this.Qt||(dN.If++'), 'Pinned native readiness observation changed');
+        await page.waitForFunction(async()=>Number((await import('/client/client.js')).Client.If)>10,undefined,{timeout:120_000});
         await delay(10_000);
         await page.locator('canvas#canvas').click({ position: { x: 462, y: 292 }, delay: 100 });
         await page.keyboard.type(credentials.first.username, { delay: 40 });

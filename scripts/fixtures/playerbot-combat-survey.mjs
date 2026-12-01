@@ -1,0 +1,25 @@
+// Offline native metadata/collision investigation; no accounts, sessions or save writes.
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
+const {default:World}=await at('engine/World');
+const {default:NpcType}=await at('cache/config/NpcType');
+const {default:LocType}=await at('cache/config/LocType');
+const {default:ObjType}=await at('cache/config/ObjType');
+const {default:DbRowType}=await at('cache/config/DbRowType');
+const {default:DbTableType}=await at('cache/config/DbTableType');
+const {findPath,findPathToEntity,reachedEntity}=await at('engine/GameMap');
+const {CoordGrid}=await at('engine/CoordGrid');
+World.reload();World.gameMap.init();
+const table=DbTableType.getByName('consume_table');assert(table);
+const col=name=>{const id=table.columnNames.indexOf(name);assert(id>=0);return id;};
+const foods=['shrimp','bread'].map(name=>{const id=ObjType.getId(name);const row=DbRowType.getInTable(table.id).find(r=>r.columnValues[col('consumable')]?.includes(id));assert(row);return {name,id,heals:row.columnValues[col('stat_heal')],op:ObjType.get(id).iop[0]};});
+const monsters=[...World.npcs].filter(n=>['chicken','cow'].includes(NpcType.get(n.type).debugname)&&n.x>=3170&&n.x<=3280&&n.z>=3220&&n.z<=3310).map(n=>({type:NpcType.get(n.type).debugname,x:n.x,z:n.z,hp:n.levels[3],op:NpcType.get(n.type).op[1]}));
+const legs=[[[3184,3236],[3184,3258]],[[3184,3258],[3188,3280]],[[3188,3280],[3188,3277]]].map(([from,to])=>{const path=Array.from(findPath(0,...from,...to),CoordGrid.unpackCoord);return {from,to,path,exact:path.at(-1)?.x===to[0]&&path.at(-1)?.z===to[1]};});
+assert(legs[0].exact&&legs[1].exact&&!legs[2].exact,'Closed native farm gate must prevent pen entry');
+const blocked=Array.from(findPathToEntity(0,3188,3280,3188,3277,1,1,1),CoordGrid.unpackCoord);
+const end=blocked.at(-1)??{x:3188,z:3280};
+assert(!reachedEntity(0,end.x,end.z,3188,3277,1,1,1),'Proximity across fence must not count as reachable');
+const gates=[];
+for(let x=3184;x<=3192;x+=8)for(let z=3272;z<=3280;z+=8)for(const l of World.gameMap.getZone(x,z,0).getAllLocsSafe())if(LocType.get(l.type).name==='Gate')gates.push({x:l.x,z:l.z,type:l.type,op:LocType.get(l.type).op[0]});
+console.log('HALLUMINA_COMBAT_SURVEY='+JSON.stringify({foods,monsters,legs,blocked,gates}));process.exit(0);

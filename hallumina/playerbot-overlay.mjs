@@ -10,6 +10,7 @@ import { assertAncestry } from './playerbots/paths.mjs';
 import { atomicWrite } from './tutorial-skip.mjs';
 
 const hashes = {
+    'src/network/game/client/handler/OpObjHandler.ts': 'c613b4143e8d7a735f068403ae8102f1c5cf57a390d30b3e6553507058c1763c',
     'src/network/game/client/handler/OpNpcHandler.ts': '23484f95b242019b08b3dc994f13208f64e8c10747d3ed4e7c7cde1403c179fc',
     'src/engine/entity/Player.ts': '1fe09118d6335adf857b1dc3c785c64e10e848d297b41113abf1ed8219f98459',
     'src/network/game/client/handler/OpLocHandler.ts': 'fb9a31977602f5f3bbb78c8aef7688a65220f237c1316c3fc5d814f08b48d4a2',
@@ -24,10 +25,11 @@ function once(source, before, after) {
 }
 export function patchedSource(file, source) {
     if (file.endsWith('/Player.ts')) {
-        source = "import { observeNativeScript } from '#/hallumina/NativeObservation.js';\n" + source;
+        source = "import { observeNativeScript, observeNativeDamage } from '#/hallumina/NativeObservation.js';\n" + source;
+        source = once(source, '        if (this.hitmarkSlot % 2 === 1) {', '        observeNativeDamage(this, damage);\n\n        if (this.hitmarkSlot % 2 === 1) {');
         source = once(source, '        const state = ScriptRunner.execute(script);', '        const entryName = script.script.name;\n        const state = ScriptRunner.execute(script);\n        observeNativeScript(this, entryName, state === ScriptState.ABORTED);');
     }
-    if (file.endsWith('/OpLocHandler.ts') || file.endsWith('/OpNpcHandler.ts')) {
+    if (file.endsWith('/OpLocHandler.ts') || file.endsWith('/OpNpcHandler.ts') || file.endsWith('/OpObjHandler.ts')) {
         // The handler uses only Player APIs. Share the exact client validation
         // and dispatcher with headless Players; no wire packet or cast required.
         source = once(source, "import { NetworkPlayer } from '#/engine/entity/NetworkPlayer.js';", "import Player from '#/engine/entity/Player.js';");
@@ -143,13 +145,23 @@ const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) =
     return [file, source];
 }));
 export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
-export const supportFiles = ['Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+export const supportFiles = ['Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
 const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));
 const population = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr6.json', import.meta.url)));
 const skilling = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr7.json', import.meta.url)));
 const gathering = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr8-v1.json', import.meta.url)));
+const mergedGathering = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr8.json', import.meta.url)));
+const initialCombat = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-initial.json', import.meta.url)));
+const combatPhase2 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase2.json', import.meta.url)));
+const initialLoot = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-loot-initial.json', import.meta.url)));
+const combatPhase3 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase3.json', import.meta.url)));
+const initialHealth = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-health-initial.json', import.meta.url)));
+const development = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-development.json', import.meta.url)));
+const combatPhase4 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase4.json', import.meta.url)));
+const combatPhase5 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase5.json', import.meta.url)));
+const combatPhase6 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase6.json', import.meta.url)));
 const legacy = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-v1.json', import.meta.url)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const failedMarker = runtime => path.join(runtime, '.hallumina-playerbot-install-failed.json');
@@ -169,7 +181,7 @@ export function inspectPlayerbotOverlay(requested, { recovering = false } = {}) 
     return Object.entries(overlaySources).map(([relative, sources]) => {
         const file = path.join(runtime, 'engine', relative); assert(regular(file), `Missing staged source: ${relative}`);
         const text = fs.readFileSync(file, 'utf8');
-        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative] || digest(text) === population.engine[relative] || digest(text) === skilling.engine[relative] || digest(text) === gathering.engine[relative], `Unexpected staged source: ${relative}`);
+        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative] || digest(text) === population.engine[relative] || digest(text) === skilling.engine[relative] || digest(text) === gathering.engine[relative] || digest(text) === mergedGathering.engine[relative] || digest(text) === initialCombat.engine[relative] || digest(text) === combatPhase2.engine[relative] || digest(text) === initialLoot.engine[relative] || digest(text) === combatPhase3.engine[relative] || digest(text) === initialHealth.engine[relative] || development.some(v=>digest(text)===v.engine[relative]) || digest(text) === combatPhase4.engine[relative] || digest(text) === combatPhase5.engine[relative] || digest(text) === combatPhase6.engine[relative], `Unexpected staged source: ${relative}`);
         return { file, ...sources, enabled: text === sources.patched, pristine: text === sources.original };
     });
 }
@@ -179,7 +191,7 @@ function supportPreflight(runtime) {
     const files = supportFiles.map(name => {
         const file = path.join(directory, name), present = regular(file);
         const bytes = present ? fs.readFileSync(file) : null, expected = supportSource(name);
-        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name] || digest(bytes) === population.support[name] || digest(bytes) === skilling.support[name] || digest(bytes) === gathering.support[name], `Unexpected staged support module: ${name}`);
+        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name] || digest(bytes) === population.support[name] || digest(bytes) === skilling.support[name] || digest(bytes) === gathering.support[name] || digest(bytes) === mergedGathering.support[name] || digest(bytes) === initialCombat.support[name] || digest(bytes) === combatPhase2.support[name] || digest(bytes) === initialLoot.support[name] || digest(bytes) === combatPhase3.support[name] || digest(bytes) === initialHealth.support[name] || development.some(v=>digest(bytes)===v.support[name]) || digest(bytes) === combatPhase4.support[name] || digest(bytes) === combatPhase5.support[name] || digest(bytes) === combatPhase6.support[name], `Unexpected staged support module: ${name}`);
         return { file, bytes, expected };
     });
     return { directory, stat, files };

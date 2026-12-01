@@ -10,9 +10,9 @@ export const refuge: Tile = {x:3100,z:3264,level:0};
 // One measured surface corridor. No permission for distant-city wanderers or
 // stairs. Admission preserves saved coordinates; pathfinding handles collision.
 export const approach: Tile[] = [
-    {x:3223,z:3237,level:0}, {x:3201,z:3237,level:0},
-    {x:3184,z:3236,level:0}, {x:3163,z:3238,level:0},
-    {x:3142,z:3238,level:0}, {x:3142,z:3264,level:0},
+    {x:3223,z:3237,level:0}, {x:3223,z:3264,level:0},
+    {x:3184,z:3264,level:0}, {x:3163,z:3264,level:0},
+    {x:3142,z:3264,level:0},
     {x:3118,z:3264,level:0}, refuge, trainingAnchor
 ];
 export const inTraining = (p: Tile) => p.level===0 && p.x>=training.minX && p.x<=training.maxX && p.z>=training.minZ && p.z<=training.maxZ;

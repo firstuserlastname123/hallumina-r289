@@ -1,0 +1,194 @@
+{
+  "result": "PASS",
+  "goal": "death",
+  "started": "2026-11-30T21:13:08.686Z",
+  "completed": {
+    "tick": 196,
+    "active": 1,
+    "unresolvedSessions": 0,
+    "activity": {
+      "activity": "combat",
+      "state": "ACTIVITY_WAITING",
+      "reason": "NATIVE_DEATH",
+      "paused": false,
+      "trainingRegion": "lumbridge-cows-draynor",
+      "target": null,
+      "hitpoints": {
+        "current": 10,
+        "maximum": 10,
+        "percent": 100
+      },
+      "food": 0,
+      "freeSlots": 25,
+      "loot": {
+        "bones": 0,
+        "feather": 0,
+        "raw_chicken": 0,
+        "cow_hide": 0,
+        "raw_beef": 0
+      },
+      "combatLevel": 3,
+      "xpTenths": {
+        "attack": 80,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 11566,
+        "prayer": 0
+      },
+      "levels": {
+        "attack": 1,
+        "defence": 1,
+        "strength": 1,
+        "hitpoints": 10,
+        "prayer": 1
+      },
+      "metrics": {
+        "attacksInitiated": 0,
+        "nativeHitsObserved": 0,
+        "damageDealt": 0,
+        "damageReceived": 10,
+        "kills": 0,
+        "xpTenthsEarned": {
+          "attack": 80,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 26,
+          "prayer": 0
+        },
+        "levelsGained": {
+          "attack": 0,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 0,
+        "deaths": 1,
+        "nativeScriptErrors": 0,
+        "controllerMs": 2.1919660000276053,
+        "maxControllerMs": 1.4876250000088476,
+        "dropsObserved": 0,
+        "pickupAttempts": 0,
+        "successfulPickups": 0,
+        "itemsCollected": {},
+        "lootDisappeared": 0,
+        "bonesBuried": 0,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "itemsDeposited": 0,
+        "itemsBanked": {},
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      },
+      "deathTest": {
+        "testOnly": true,
+        "done": true,
+        "equipped": true,
+        "initialOwned": 1,
+        "remainingOwned": 0,
+        "groundDagger": 1,
+        "history": [
+          {
+            "tick": 7,
+            "hp": 10,
+            "death": 0,
+            "x": 3222,
+            "z": 3222,
+            "damageReceived": 0
+          },
+          {
+            "tick": 146,
+            "hp": 8,
+            "death": 0,
+            "x": 3125,
+            "z": 3238,
+            "damageReceived": 2
+          },
+          {
+            "tick": 151,
+            "hp": 5,
+            "death": 0,
+            "x": 3125,
+            "z": 3238,
+            "damageReceived": 5
+          },
+          {
+            "tick": 161,
+            "hp": 4,
+            "death": 0,
+            "x": 3125,
+            "z": 3238,
+            "damageReceived": 6
+          },
+          {
+            "tick": 176,
+            "hp": 1,
+            "death": 0,
+            "x": 3125,
+            "z": 3238,
+            "damageReceived": 9
+          },
+          {
+            "tick": 181,
+            "hp": 0,
+            "death": 1,
+            "x": 3125,
+            "z": 3238,
+            "damageReceived": 10
+          },
+          {
+            "tick": 187,
+            "hp": 10,
+            "death": 0,
+            "x": 3222,
+            "z": 3220,
+            "damageReceived": 10
+          }
+        ],
+        "scripts": [
+          "[queue,player_death]",
+          "[proc,player_death]"
+        ],
+        "animations": [
+          388,
+          386,
+          836
+        ]
+      }
+    }
+  },
+  "drain": {
+    "active": 0,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 1,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 0,
+      "movementFailures": 0,
+      "completedMoves": 0,
+      "completedLogouts": 1,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 19.588295999968977,
+      "maxControllerMs": 4.49422800001048,
+      "maxWorldTickMs": 431,
+      "stateTicks": {
+        "ACTIVATING": 2,
+        "IDLE": 1,
+        "TRAVEL_TO_MONSTER": 135,
+        "FIGHTING": 39,
+        "ACTIVITY_WAITING": 14,
+        "DEACTIVATING": 1
+      }
+    }
+  },
+  "unreleasedOwners": 0
+}

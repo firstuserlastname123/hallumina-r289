@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "sourceCommit": "0fbf25b",
+  "markedRuntimeOrBackupTreesRead": 38,
+  "unreleasedNativeSqlOwners": 0,
+  "inspectionReadOnly": true,
+  "rawCredentialsDatabasesAndSavesPublished": false
+}

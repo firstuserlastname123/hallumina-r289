@@ -1,0 +1,85 @@
+{
+  "result": "FAIL",
+  "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+  "pauseValidation": {
+    "result": "PASS",
+    "character": 5,
+    "pausedAtTick": 755,
+    "waitingAtTick": 783,
+    "newXpAtTick": 821,
+    "newHitpointsXpTenths": 13,
+    "otherCombatantsUnpaused": true
+  },
+  "lastTick": 1329,
+  "drain": {
+    "active": 0,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 25,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 483,
+      "movementFailures": 162,
+      "completedMoves": 314,
+      "completedLogouts": 25,
+      "failedSaves": 0,
+      "controllerErrors": 1,
+      "controllerMs": 996.694692998426,
+      "maxControllerMs": 16.599061999993864,
+      "maxWorldTickMs": 492,
+      "stateTicks": {
+        "ACTIVATING": 50,
+        "IDLE": 3522,
+        "FIND_RESOURCE": 237,
+        "SELECT_MONSTER": 45,
+        "TRAVEL_TO_RESOURCE": 308,
+        "WAIT_FOR_NATIVE_ACTION": 2080,
+        "TRAVEL_TO_BANK": 1670,
+        "TRAVEL_TO_MONSTER": 229,
+        "INITIATE_COMBAT": 7,
+        "FIGHTING": 157,
+        "WANDERING": 4191,
+        "RETREAT": 27,
+        "DEPOSIT_ITEMS": 61,
+        "RETURN_TO_TRAINING": 1109,
+        "ACTIVITY_WAITING": 1204,
+        "FIND_LOOT": 16,
+        "PICKUP_LOOT": 34,
+        "BURY_BONES": 24,
+        "DEACTIVATING": 24
+      }
+    }
+  },
+  "nativeRelocation": {
+    "character": 25,
+    "savedLocation": {
+      "x": 2787,
+      "z": 3515,
+      "level": 0
+    },
+    "currentHitpoints": 10,
+    "inventoryItemKinds": [
+      "bronze_axe",
+      "tinderbox",
+      "net",
+      "shrimp",
+      "bucket_empty",
+      "pot_empty",
+      "bread",
+      "bronze_pickaxe",
+      "bronze_dagger",
+      "bronze_sword",
+      "wooden_shield",
+      "shortbow",
+      "bronze_arrow",
+      "airrune",
+      "mindrune",
+      "waterrune",
+      "earthrune",
+      "bodyrune"
+    ],
+    "matchesPinnedMacroFailTeleportEnum": "macro_event_fail_teleports_members[12] = 0_43_54_35_59"
+  },
+  "outcome": "Preserved the relocated character; no teleport back, random-event solver, or inventory replacement. This remains an interrupted FAIL trial."
+}

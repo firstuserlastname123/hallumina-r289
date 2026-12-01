@@ -1,5 +1,10 @@
 # Hallumina r289
 
+The [native melee PvE activity](docs/combat.md) adds default-off chicken/cow
+combat, legitimate loot, bone burial, existing-food consumption and protected
+banking. See the [native design](docs/combat-design.md) and
+[gameplay validation](docs/combat-validation.md).
+
 The [mixed gathering activities](docs/fishing-mining.md) add default-off native
 Fishing and Mining alongside Woodcutting, with shared budgets, protected native
 banking and independent progression. See the [design](docs/fishing-mining-design.md)

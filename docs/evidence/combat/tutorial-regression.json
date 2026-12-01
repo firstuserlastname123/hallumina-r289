@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "started": "2026-11-30T22:09:46.820Z",
+  "phases": [
+    {
+      "name": "fresh pinned runtime, native schema and original clients",
+      "result": "PASS",
+      "durationMs": 35654
+    },
+    {
+      "name": "A: production Yes, starter supplies, ordinary rights and movement",
+      "result": "PASS",
+      "durationMs": 31593
+    },
+    {
+      "name": "B: production No, unchanged welcome dialogue and native door progression",
+      "result": "PASS",
+      "durationMs": 36564
+    },
+    {
+      "name": "C: completed account progression fixture and stale-choice interpreter guards",
+      "result": "PASS",
+      "durationMs": 50673
+    },
+    {
+      "name": "stopped existing-world disable/enable/repeat, full backups and exact write scope",
+      "result": "PASS",
+      "durationMs": 47278
+    },
+    {
+      "name": "full restart: accepted, declined and progressed accounts retain state",
+      "result": "PASS",
+      "durationMs": 93988
+    },
+    {
+      "name": "full backup restore into a new stopped directory",
+      "result": "PASS",
+      "durationMs": 5442
+    }
+  ],
+  "durationMs": 301401
+}

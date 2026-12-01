@@ -1,0 +1,73 @@
+{
+  "result": "PASS",
+  "started": "2026-11-30T21:45:41.341Z",
+  "phases": [
+    {
+      "name": "fresh authenticated world, staged typecheck and progressed native characters",
+      "result": "PASS",
+      "durationMs": 162303
+    },
+    {
+      "name": "default-off startup and existing private provisioning lock",
+      "result": "PASS",
+      "durationMs": 10994
+    },
+    {
+      "name": "real headless admission, human observers, collision movement and exclusivity",
+      "result": "PASS",
+      "durationMs": 101956
+    },
+    {
+      "name": "full restart restores saved location and progression; active shutdown saves",
+      "result": "PASS",
+      "durationMs": 76398
+    },
+    {
+      "name": "eligibility and corrupt saves fail closed without account or save rewrites",
+      "result": "PASS",
+      "durationMs": 97602
+    },
+    {
+      "name": "original native client, rs2b0t, negative authentication and MultiBox regressions",
+      "result": "PASS",
+      "durationMs": 90726
+    },
+    {
+      "name": "stopped-world overlay rollback/reinstall preserves all native persistence",
+      "result": "PASS",
+      "durationMs": 27754
+    }
+  ],
+  "durationMs": 567754,
+  "persistenceComparison": "PASS: location, XP, levels, tutorial, all inventories and 214 permanent variables survived restart/relogin; playtime did not regress. Native last_logout clock: 125 -> 7 (expected).\n",
+  "rollbackPersistencePreserved": true,
+  "audit": {
+    "ok": true,
+    "nativeSavesChecked": 3
+  },
+  "browser": [
+    {
+      "mode": "native",
+      "result": "PASS for the listed checks only",
+      "checks": [
+        "Native browser login acknowledged by upstream account service; screenshot requires visual inspection.",
+        "Normal native logout acknowledged. Gameplay/XP and restart comparisons are separate acceptance steps."
+      ]
+    },
+    {
+      "mode": "bot",
+      "result": "PASS for the listed checks only",
+      "checks": [
+        "Incorrect password rejected by native authentication.",
+        "Original bot client login, scene 2, script library, state read and native logout. Script execution is a separate acceptance step."
+      ]
+    },
+    {
+      "mode": "multibox",
+      "result": "PASS for the listed checks only",
+      "checks": [
+        "Actual MultiBox profiles, two authenticated sessions with distinct player slots, independent logout/reconnect and normal logout. Script/action isolation is a separate acceptance step."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "result": "FAIL",
+  "sourceCommit": "0fbf25b",
+  "started": "2026-12-01T14:01:43.572Z",
+  "durationMs": 1066087,
+  "phases": [
+    {
+      "name": "fresh disposable runtime, unchanged pins, native starter tools",
+      "result": "PASS",
+      "durationMs": 62365
+    },
+    {
+      "name": "all activities disabled by default",
+      "result": "PASS",
+      "durationMs": 17817
+    },
+    {
+      "name": "25 authenticated characters, three per skill, sixteen wanderers",
+      "result": "FAIL",
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      count: 1,\n      id: 1351,\n      name: 'bronze_axe'\n...\n    },\n+   {\n+     count: 7,\n+     id: 3062,\n+     name: 'macro_cube'\n+   }\n  ]\n"
+    }
+  ],
+  "originalFailedAssertion": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      count: 1,\n      id: 1351,\n      name: 'bronze_axe'\n...\n    },\n+   {\n+     count: 7,\n+     id: 3062,\n+     name: 'macro_cube'\n+   }\n  ]\n",
+  "scope": "Original complete gathering suite remains FAIL on a native Mystery Box addition. Separate diagnostic and eligible restart results never replace this assertion.",
+  "mixed": {
+    "activities": {
+      "woodcutting": 3,
+      "fishing": 3,
+      "mining": 3,
+      "wander": 16
+    },
+    "completedAtTick": 862
+  },
+  "ordinaryAutosave": {
+    "tick": 1520,
+    "active": 9,
+    "ownershipHeld": true,
+    "allNativeSavesInspected": true,
+    "clockAccelerated": false
+  },
+  "actors": [
+    {
+      "character": "woodcutting-1",
+      "activity": "woodcutting",
+      "xpTenthsEarned": 7500,
+      "resourcesGained": {
+        "logs": 30,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "fishing-1",
+      "activity": "fishing",
+      "xpTenthsEarned": 2000,
+      "resourcesGained": {
+        "raw_shrimp": 20,
+        "raw_anchovies": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "mining-1",
+      "activity": "mining",
+      "xpTenthsEarned": 1575,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 9,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "woodcutting-2",
+      "activity": "woodcutting",
+      "xpTenthsEarned": 9750,
+      "resourcesGained": {
+        "logs": 39,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "fishing-2",
+      "activity": "fishing",
+      "xpTenthsEarned": 900,
+      "resourcesGained": {
+        "raw_shrimp": 9,
+        "raw_anchovies": 0
+      },
+      "exactProtectedInventory": false,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {
+        "macro_cube": 7
+      }
+    },
+    {
+      "character": "mining-2",
+      "activity": "mining",
+      "xpTenthsEarned": 2800,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 16,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "woodcutting-3",
+      "activity": "woodcutting",
+      "xpTenthsEarned": 8500,
+      "resourcesGained": {
+        "logs": 34,
+        "oak_logs": 0,
+        "willow_logs": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "fishing-3",
+      "activity": "fishing",
+      "xpTenthsEarned": 2500,
+      "resourcesGained": {
+        "raw_shrimp": 25,
+        "raw_anchovies": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    },
+    {
+      "character": "mining-3",
+      "activity": "mining",
+      "xpTenthsEarned": 4900,
+      "resourcesGained": {
+        "clay": 0,
+        "copper_ore": 28,
+        "tin_ore": 0,
+        "iron_ore": 0,
+        "uncut_sapphire": 0,
+        "uncut_emerald": 0,
+        "uncut_ruby": 0,
+        "uncut_diamond": 0
+      },
+      "exactProtectedInventory": true,
+      "originalProtectedItemsRetained": true,
+      "equipmentUnchanged": true,
+      "nativeAdditions": {}
+    }
+  ],
+  "itemXpConservation": true,
+  "worldEpochAcknowledgements": [
+    1,
+    25
+  ],
+  "failedSaves": 0,
+  "controllerErrors": 0,
+  "unresolvedSessions": 0,
+  "nativeBoxEvidence": "Pinned Content macro_event_strange_box.rs2 / try_add_macro_cube and native timers create and multiply Mystery Boxes. The box-bearing character and all original items are retained; no solver or item deletion was added."
+}

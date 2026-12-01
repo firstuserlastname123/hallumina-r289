@@ -20,5 +20,20 @@
     "bankWhenFull": true,
     "preferHigherRocks": true,
     "archetypes": []
+  },
+  "combat": {
+    "enabled": false,
+    "maxActive": 1,
+    "archetypes": [],
+    "targets": ["chicken", "cow"],
+    "lootEnabled": true,
+    "publicLoot": false,
+    "buryBones": true,
+    "bankWhenFull": true,
+    "eatBelowPercent": 55,
+    "retreatBelowPercent": 30,
+    "minimumFoodToFight": 2,
+    "restockFood": 4,
+    "bankAfterKills": 0
   }
 }

@@ -14,18 +14,21 @@ import { Woodcutting } from './Woodcutting.js';
 import { Fishing, usableNet, fishingTools } from './Fishing.js';
 import { Mining } from './Mining.js';
 import { Gathering } from './Gathering.js';
+import { Combat } from './Combat.js';
+import { combatCircuit } from './CombatTravel.js';
+import { meleeEligible } from './CombatTargets.js';
 import { usablePickaxe, pickaxes } from './MiningResources.js';
 import { usableAxe, axes } from './Resources.js';
 import InvType from '#/cache/config/InvType.js';
 import { fishingCircuit, miningCircuit } from './GatheringTravel.js';
 import { permittedTravel } from './Travel.js';
-import { observeWith } from './NativeObservation.js';
+import { observeWith,observeDamageWith } from './NativeObservation.js';
 import { configuration, populationEnabled, Pressure, Samples } from './Population.js';
 import { inside, pilotRegion, regionAt, seededRandom, type Region } from './Regions.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Phase = 'ACTIVATING' | BehaviorState | 'DEACTIVATING';
-type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'|'fishing'|'mining'; enteredAt?: number; saveAt?: number; };
+type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'|'fishing'|'mining'|'combat'; enteredAt?: number; saveAt?: number; };
 type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: { id: string; username: string; archetype?: string }[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
 
 export class PlayerbotRuntime {
@@ -108,7 +111,7 @@ export class PlayerbotRuntime {
         assert(Object.keys(request).every(key => ['command', 'id', 'target', 'seconds'].includes(key)), 'invalid_control_fields');
         if (request.command === 'activity-pause' || request.command === 'activity-resume') {
             const controller = this.sessions.get(request.id ?? '')?.controller;
-            assert(controller instanceof Woodcutting || controller instanceof Gathering, 'skiller_not_active');
+            assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat, 'skiller_not_active');
             if (request.command === 'activity-pause') controller.paused = true;
             else controller.resume(world.currentTick,this.sessions.get(request.id ?? '')?.player);
             return { ok: true, ...this.status() };
@@ -182,7 +185,7 @@ export class PlayerbotRuntime {
             regions: Object.fromEntries(Array.from(this.sessions.values()).filter(current => current.region).reduce((counts, current) => counts.set(current.region!.id, (counts.get(current.region!.id) ?? 0) + 1), new Map<string, number>())),
             unresolvedSessions: Array.from(this.sessions.values()).filter(current => current.aborting || current.saveAt).length,
             performance: { tick: this.tickSamples.summary(), tickWindow: this.tickSamples.window(), authentication: this.authSamples.summary(), logout: this.logoutSamples.summary(), overruns: this.overruns, tickIntervalMs: this.world?.tickRate, cpuPercent: this.cpuPercent, memory: process.memoryUsage(), saveQueueAgeMs: this.saveAge(), nativeLoginQueue: this.world?.loginRequests?.size ?? 0, nativeSaveQueue: this.world?.logoutRequests?.size ?? 0 },
-            service: this.service, configuration: this.config, activities: { configuration: this.activities, activeWoodcutters: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'woodcutting').length, activeFishermen: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'fishing').length, activeMiners: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'mining').length, history: this.activityHistory } };
+            service: this.service, configuration: this.config, activities: { configuration: this.activities, activeWoodcutters: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'woodcutting').length, activeFishermen: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'fishing').length, activeMiners: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'mining').length, activeCombatants: Array.from(this.sessions.values()).filter(s=>s.desired&&s.activity==='combat').length, history: this.activityHistory } };
     }
 
     private event(event: string, extra: Record<string, unknown> = {}, s = this.session) {
@@ -224,6 +227,7 @@ export class PlayerbotRuntime {
     }
 
     nativeScript(player: Player, name: string, aborted: boolean) { this.players.get(player)?.controller?.nativeScript?.(name, aborted); }
+    nativeDamage(player:Player,damage:number){this.players.get(player)?.controller?.nativeDamage?.(player,damage);}
 
     manages(player: Player) { return this.players.has(player); }
     token(player: Player) { return this.players.get(player)?.token; }
@@ -265,7 +269,7 @@ export class PlayerbotRuntime {
         const random=seededRandom(s.id),tick=this.world!.currentTick;
         s.controller = s.activity==='woodcutting'?new Woodcutting(player,this.activities.woodcutting,budget,discover,event,random,tick)
             :s.activity==='fishing'?new Fishing(player,this.activities.fishing,budget,discover,event,random,tick)
-                :s.activity==='mining'?new Mining(player,this.activities.mining,budget,discover,event,random,tick):new Wander((name, extra) => {
+                :s.activity==='mining'?new Mining(player,this.activities.mining,budget,discover,event,random,tick):s.activity==='combat'?new Combat(player,this.activities.combat,budget,discover,event,random,tick):new Wander((name, extra) => {
                     if (name === 'movement_attempt') { this.metrics.movementAttempts++; return; }
                     if (name === 'destination_unreachable') { this.metrics.movementFailures++; if (this.metrics.movementFailures % 10 !== 1) return; }
                     if (name === 'movement_completed') this.metrics.completedMoves++;
@@ -338,12 +342,12 @@ export class PlayerbotRuntime {
             s.region = populationEnabled() ? regionAt(player.x, player.z, player.level) : pilotRegion;
             const archetype = this.inventory.find(identity => identity.id === s.id)?.archetype;
             if(populationEnabled() && this.activities.enabled){
-                const candidates=(['woodcutting','fishing','mining'] as const).map(activity=>{
+                const candidates=(['woodcutting','fishing','mining','combat'] as const).map(activity=>{
                     const policy=this.activities[activity];
                     const active=Array.from(this.sessions.values()).filter(other=>other!==s && other.activity===activity).length;
-                    const permitted=activity==='woodcutting'?permittedTravel:activity==='fishing'?fishingCircuit.permitted:miningCircuit.permitted;
-                    const tool=activity==='woodcutting'?usableAxe(player):activity==='fishing'?usableNet(player):usablePickaxe(player);
-                    const tools=activity==='woodcutting'?axes():activity==='fishing'?fishingTools():pickaxes(player);
+                    const permitted=activity==='woodcutting'?permittedTravel:activity==='fishing'?fishingCircuit.permitted:activity==='combat'?combatCircuit(this.activities.combat.targets).permitted:miningCircuit.permitted;
+                    const tool=activity==='woodcutting'?usableAxe(player):activity==='fishing'?usableNet(player):activity==='combat'?(meleeEligible(player)?0:undefined):usablePickaxe(player);
+                    const tools=activity==='woodcutting'?axes():activity==='fishing'?fishingTools():activity==='combat'?[]:pickaxes(player);
                     return {activity,policy,active,eligible:permitted(player),hasTool:tool!==undefined || tools.some(id=>player.invTotal(InvType.getId('bank'),id)>0)};
                 }).filter(({policy,active,eligible})=>policy.enabled && active<policy.maxActive && eligible && (!policy.archetypes.length || policy.archetypes.includes(archetype??''))).sort((a,b)=>Number(b.hasTool)-Number(a.hasTool) || a.active/Math.max(1,a.policy.maxActive)-b.active/Math.max(1,b.policy.maxActive));
                 s.activity=candidates[0]?.activity;
@@ -472,4 +476,5 @@ export class PlayerbotRuntime {
 
 const runtime = new PlayerbotRuntime();
 observeWith((player,name,aborted)=>runtime.nativeScript(player,name,aborted));
+observeDamageWith((player,damage)=>runtime.nativeDamage(player,damage));
 export default runtime;

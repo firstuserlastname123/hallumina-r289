@@ -1,0 +1,106 @@
+{
+  "result": "PASS",
+  "testOnly": true,
+  "completed": {
+    "character": 1,
+    "phase": "ACTIVITY_WAITING",
+    "location": {
+      "x": 3092,
+      "z": 3245,
+      "level": 0
+    },
+    "activity": {
+      "activity": "combat",
+      "state": "ACTIVITY_WAITING",
+      "reason": null,
+      "paused": false,
+      "trainingRegion": "fred-chickens-draynor",
+      "target": null,
+      "hitpoints": {
+        "current": 10,
+        "maximum": 10,
+        "percent": 100
+      },
+      "food": 1,
+      "freeSlots": 11,
+      "loot": {
+        "bones": 0,
+        "feather": 0,
+        "raw_chicken": 0,
+        "cow_hide": 0,
+        "raw_beef": 0
+      },
+      "combatLevel": 3,
+      "xpTenths": {
+        "attack": 0,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 11540,
+        "prayer": 0
+      },
+      "levels": {
+        "attack": 1,
+        "defence": 1,
+        "strength": 1,
+        "hitpoints": 10,
+        "prayer": 1
+      },
+      "metrics": {
+        "attacksInitiated": 0,
+        "nativeHitsObserved": 0,
+        "damageDealt": 0,
+        "damageReceived": 0,
+        "kills": 0,
+        "xpTenthsEarned": {},
+        "levelsGained": {},
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 0,
+        "maxControllerMs": 0,
+        "dropsObserved": 0,
+        "pickupAttempts": 0,
+        "successfulPickups": 0,
+        "itemsCollected": {},
+        "lootDisappeared": 0,
+        "bonesBuried": 0,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "itemsDeposited": 0,
+        "itemsBanked": {},
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      },
+      "preparation": {
+        "testOnly": true,
+        "done": true,
+        "breadBanked": 1,
+        "carriedBread": 0,
+        "carriedShrimp": 1,
+        "events": [
+          {
+            "name": "bank_interaction",
+            "x": 3091,
+            "z": 3245,
+            "type": 2213
+          },
+          {
+            "name": "native_deposit",
+            "item": 2309,
+            "count": 1,
+            "inventory": 0,
+            "bank": 1
+          }
+        ]
+      }
+    }
+  },
+  "acknowledgedLogouts": 1,
+  "unreleasedOwners": 0
+}

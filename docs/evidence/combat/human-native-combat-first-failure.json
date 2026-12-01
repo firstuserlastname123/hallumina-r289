@@ -1,0 +1,51 @@
+{
+  "result": "FAIL",
+  "phases": [
+    {
+      "name": "human kill, private loot, contested target refusal, native bank deposit and logout",
+      "result": "PASS"
+    }
+  ],
+  "competition": {
+    "contestedRejected": true,
+    "privateRejected": true,
+    "pickedObjectRejected": true,
+    "contestedAt": 110,
+    "privateAt": 130,
+    "pickedAt": 135
+  },
+  "humanCombat": {
+    "xpBefore": [
+      0,
+      1154
+    ],
+    "xpAfter": [
+      12,
+      1157
+    ],
+    "ownBonesAndRawChickenPickedUp": true
+  },
+  "food": {
+    "initial": {
+      "name": "hitpoints",
+      "effective": 10,
+      "base": 10,
+      "xp": 1154
+    },
+    "injured": {
+      "name": "hitpoints",
+      "effective": 9,
+      "base": 10,
+      "xp": 1155
+    },
+    "healed": {
+      "name": "hitpoints",
+      "effective": 10,
+      "base": 10,
+      "xp": 1155
+    },
+    "consumedItem": 315
+  },
+  "nativeBankDeposit": true,
+  "error": "page.waitForFunction: Timeout 90000ms exceeded."
+}
