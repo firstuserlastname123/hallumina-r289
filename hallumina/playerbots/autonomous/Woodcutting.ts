@@ -1,3 +1,4 @@
+import {reconcileSignature,type ItemChange} from './RandomEventRecovery.js';
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import NpcType from '#/cache/config/NpcType.js';
@@ -40,6 +41,8 @@ export class Woodcutting implements BehaviorController {
         this.previousXp=player.stats[8]; this.previousLevel=player.baseLevels[8]; this.previousLogs=resourceCount(player); this.lastGain=tick;
         this.protectedItems=protectedItems(player);
     }
+    locationSupported(p:Player){return permittedTravel(p);}
+    reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const signature=protectedItems(p);if(!permittedTravel(p)||!reconcileSignature(this.protectedItems,signature,changes))return false;this.stop(p);this.target=undefined;this.bank=undefined;this.route=undefined;const paused=this.paused;this.resume(tick);this.paused=paused;this.protectedItems=signature;return true;}
     snapshot(player: Player) {
         return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,xpTenths:player.stats[8],level:player.baseLevels[8],hitpoints:player.levels[3],freeSlots:player.invFreeSpace(InvType.INV),logs:resourceCount(player),tool:usableAxe(player)??null,bankResources:Object.fromEntries([...new Set([...treeMetadata().values()].map(t=>t.product))].map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};
     }

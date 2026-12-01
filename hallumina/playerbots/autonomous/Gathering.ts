@@ -1,3 +1,4 @@
+import {reconcileSignature,type ItemChange} from './RandomEventRecovery.js';
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import NpcType from '#/cache/config/NpcType.js';
@@ -54,6 +55,8 @@ export class Gathering implements BehaviorController {
     private counts(player:Player){return new Map(this.method.products.map(id=>[id,player.invTotal(InvType.INV,id)]));}
     private signature(player:Player){return protectedItems(player,this.method.products,this.retained);}
     private bankable(player:Player){return this.method.products.reduce((n,id)=>n+Math.max(0,player.invTotal(InvType.INV,id)-(this.retained.get(id)??0)),0);}
+    locationSupported(p:Player){return this.method.circuit.permitted(p);}
+    reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const retained=new Map(this.retained);for(const c of changes)if(c.inventory===InvType.INV&&this.method.gems.includes(c.id)&&c.count>0)this.retained.set(c.id,(this.retained.get(c.id)??0)+c.count);const signature=this.signature(p);if(!this.method.circuit.permitted(p)||!reconcileSignature(this.protectedSignature,signature,changes)){this.retained=retained;return false;}const paused=this.paused;this.resume(tick,p);this.paused=paused;return true;}
     snapshot(player:Player){return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,trainingRegion:this.method.circuit.id,target:this.target?{key:this.target.key,type:this.target.type,x:this.target.x,z:this.target.z}:null,xpTenths:player.stats[this.method.stat],level:player.baseLevels[this.method.stat],hitpoints:player.levels[3],freeSlots:player.invFreeSpace(InvType.INV),tool:this.method.tool(player)??null,resources:Object.fromEntries([...this.counts(player)].map(([id,n])=>[ObjType.get(id).debugname,n])),bankResources:Object.fromEntries(this.method.products.map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};}
     nativeScript(name:string,aborted:boolean){
         if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}

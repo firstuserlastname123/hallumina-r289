@@ -11,6 +11,8 @@ export interface BehaviorController {
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
     nativeScript?(name: string,aborted: boolean): void;
+    locationSupported?(player:Player):boolean;
+    reconcileEvent?(player:Player,tick:number,changes:readonly import('./RandomEventRecovery.js').ItemChange[]):boolean;
     nativeDamage?(player:Player,damage:number):void;
 }
 export const inPilotArea = (x: number, z: number, level: number) => level === 0 && x >= 3218 && x <= 3226 && z >= 3218 && z <= 3226;
@@ -65,6 +67,7 @@ export class Wander implements BehaviorController {
         this.nextDecision = tick + Math.min(100, 10 * this.failures);
         if (this.failures >= 20) throw new Error('movement_unhealthy');
     }
+    locationSupported(player:Player){return inside(this.region,player.x,player.z,player.level);}
     private pause(player: Player, tick: number) {
         player.clearWaypoints(); this.destination = null; this.state = 'IDLE';
         this.nextDecision = tick + 4 + Math.floor(this.random() * 13) + Math.min(80, this.failures * 4);

@@ -23,7 +23,7 @@ import { usableAxe, axes } from './Resources.js';
 import InvType from '#/cache/config/InvType.js';
 import { fishingCircuit, miningCircuit } from './GatheringTravel.js';
 import { permittedTravel } from './Travel.js';
-import { observeWith,observeDamageWith } from './NativeObservation.js';
+import { observeWith,observeDamageWith,observeMessagesWith,observeBeforeWith } from './NativeObservation.js';
 import { configuration, populationEnabled, Pressure, Samples } from './Population.js';
 import { inside, pilotRegion, regionAt, seededRandom, type Region } from './Regions.js';
 
@@ -215,7 +215,7 @@ export class PlayerbotRuntime {
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
                 if (!s.events?.snapshot(world.currentTick).kind && (!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
                 const started = performance.now();
-                try { if(s.events?.tick(player,world.currentTick))s.phase=s.events.state;else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;} }
+                try { if(s.events?.tick(player,world.currentTick))s.phase=s.events.state;else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;s.events?.capture(player);} }
                 catch { this.fail(player); }
                 const elapsed = performance.now() - started;
                 this.metrics.controllerMs += elapsed; this.metrics.maxControllerMs = Math.max(this.metrics.maxControllerMs, elapsed);
@@ -227,9 +227,11 @@ export class PlayerbotRuntime {
         }
     }
 
-    nativeScript(player: Player, name: string, aborted: boolean) { this.players.get(player)?.controller?.nativeScript?.(name, aborted); }
+    nativeScript(player: Player, name: string, aborted: boolean) { this.players.get(player)?.events?.nativeScript(player,name,aborted);this.players.get(player)?.controller?.nativeScript?.(name, aborted); }
     nativeDamage(player:Player,damage:number){this.players.get(player)?.controller?.nativeDamage?.(player,damage);}
 
+    beforeScript(player:Player){this.players.get(player)?.events?.beforeScript(player);}
+    nativeMessage(player:Player,message:import('#/network/game/server/ServerGameMessage.js').default){this.players.get(player)?.events?.message(message);}
     manages(player: Player) { return this.players.has(player); }
     token(player: Player) { return this.players.get(player)?.token; }
     expired(player: Player, tick: number) { const s = this.players.get(player); return Boolean(s && (!s.desired || tick > s.leaseTick)); }
@@ -276,7 +278,7 @@ export class PlayerbotRuntime {
                     if (name === 'movement_completed') this.metrics.completedMoves++;
                     if (!populationEnabled()) this.event(name, extra, s);
                 }, seededRandom(s.id), s.region ?? pilotRegion, budget, this.world!.currentTick);
-        s.events=new RandomEvents(s.controller,discover,event);
+        s.events=new RandomEvents(player,s.controller,budget,discover,event);
         this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level }, s);
     }
 
@@ -480,3 +482,6 @@ const runtime = new PlayerbotRuntime();
 observeWith((player,name,aborted)=>runtime.nativeScript(player,name,aborted));
 observeDamageWith((player,damage)=>runtime.nativeDamage(player,damage));
 export default runtime;
+
+observeBeforeWith(player=>runtime.beforeScript(player));
+observeMessagesWith((player,message)=>runtime.nativeMessage(player,message));

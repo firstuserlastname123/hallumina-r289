@@ -1,0 +1,37 @@
+# Random-event operations
+
+The shared controller runs for managed authenticated playerbots whenever the
+playerbot overlay and pilot/population are enabled. It has no human-player hook
+that changes event behavior. Inspect `randomEvent` alongside `activity` in the
+existing private control-socket status. Never expose that socket publicly.
+
+`MANUAL_INTERVENTION_REQUIRED` retains the character and activity. Its reason
+identifies an unsupported event, inaccessible native NPC/interface, script
+failure, deadline, destination or unexplained inventory change. Native attacks,
+replication and penalty queues continue. Drain normally and wait for native save
+acknowledgements before any intervention. Resolve the event through the ordinary
+owned character login; preserve all items, XP and saved coordinates. Never edit
+a save, manufacture a replacement tool/reward, or reset event vars to recover.
+
+## Stopped-world upgrade and rollback
+
+Use the same private stopped-world workflow as PR9. Drain the population, verify
+zero unresolved ownership/save queues, request graceful shutdown and wait for
+process exit. Keep the existing complete private runtime backup outside source
+control. Do not install dependencies or overlays into a running world.
+
+Run `HALLUMINA_RUNTIME_DIR=/absolute/runtime node scripts/playerbot-overlay.mjs
+install /absolute/NEW/private-backup` with the reviewed source, then strict staged
+typecheck and verification. The installer checks known source hashes before any
+write and preserves account data, keys, registry and native saves. Start with
+automatic activation off and inspect state before enabling the intended cohort.
+This PR has not been installed into the existing Ubuntu world.
+
+For rollback while stopped, retain the complete backup and use the same reviewed
+installer's `rollback` command to restore pristine upstream staged sources.
+That removes the playerbot integration; native human login/saves remain available.
+To restore PR9 playerbots, use the exact reviewed PR9 checkout and restore only
+its backed-up staged code/configuration after verification. Do not restore old
+character saves over newly earned state. Keep activation off until verification
+and save ownership are settled. An installer rollback marker requires repair
+while stopped; never bypass it.
