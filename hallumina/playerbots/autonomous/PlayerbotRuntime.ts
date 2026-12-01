@@ -287,7 +287,7 @@ export class PlayerbotRuntime {
         if(s.recovery==='ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY'&&(s.controller instanceof Woodcutting||s.controller instanceof Gathering||s.controller instanceof Combat))s.controller.paused=true;
         // Only authoritative native-login sessions own durable goals and event
         // controllers. Scheduler-only reservations are not native characters.
-        if(s.loginReceived){if(s.activity)this.savedActivities.set(s.id,s.activity);this.assignments.remember(s.id,{activity:s.activity??'wander',...(s.region?{region:s.region.id}:{})});s.events=new RandomEvents(player,s.controller,budget,discover,event);}
+        if(s.loginReceived){if(s.activity)this.savedActivities.set(s.id,s.activity);if(s.activity||this.activities.enabled)this.assignments.remember(s.id,{activity:s.activity??'wander',...(s.region?{region:s.region.id}:{})});s.events=new RandomEvents(player,s.controller,budget,discover,event);}
         this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level }, s);
     }
 

@@ -1,0 +1,229 @@
+{
+  "scenario": "event_death",
+  "result": "SAFE WAIT",
+  "transport": "captured",
+  "controlledInitialHitpoints": 1,
+  "inputsWithheld": true,
+  "nativeOutcomes": true,
+  "controller": {
+    "kind": "swarm",
+    "nativeId": 0,
+    "npc": {
+      "type": "macro_swarm",
+      "uid": 26943438
+    },
+    "state": "MANUAL_INTERVENTION_REQUIRED",
+    "reason": "NATIVE_EVENT_DEATH",
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 14,
+    "attempts": 0,
+    "lastInteraction": null,
+    "outcome": null,
+    "health": {
+      "current": 10,
+      "maximum": 10,
+      "percent": 100
+    },
+    "xpTenthsGained": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "damageReceived": 1,
+    "teleportDestination": {
+      "x": 3222,
+      "z": 3219,
+      "level": 0
+    },
+    "threat": {
+      "policy": "escape",
+      "hitpoints": {
+        "current": 1,
+        "maximum": 10,
+        "percent": 10
+      },
+      "food": 2,
+      "combatLevel": 3,
+      "npcLevel": 0,
+      "equipment": []
+    },
+    "items": [
+      {
+        "inventory": 93,
+        "item": "bronze_axe",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "tinderbox",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "net",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "shrimp",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "bucket_empty",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "pot_empty",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "bread",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "bronze_pickaxe",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "bronze_dagger",
+        "count": -1
+      },
+      {
+        "inventory": 93,
+        "item": "bronze_arrow",
+        "count": -25
+      },
+      {
+        "inventory": 93,
+        "item": "airrune",
+        "count": -25
+      },
+      {
+        "inventory": 93,
+        "item": "mindrune",
+        "count": -15
+      },
+      {
+        "inventory": 93,
+        "item": "waterrune",
+        "count": -6
+      },
+      {
+        "inventory": 93,
+        "item": "earthrune",
+        "count": -4
+      },
+      {
+        "inventory": 93,
+        "item": "bodyrune",
+        "count": -2
+      }
+    ],
+    "metrics": {
+      "encountered": 1,
+      "solved": 0,
+      "failed": 1,
+      "escaped": 0,
+      "interventions": 1,
+      "deaths": 1,
+      "teleports": 1,
+      "itemChanges": 15,
+      "resumptions": 0,
+      "boxesSolved": 0
+    },
+    "history": []
+  },
+  "nativeLethalDamage": true,
+  "goalPreserved": true,
+  "saveRoundTrip": true,
+  "position": {
+    "x": 3222,
+    "z": 3219,
+    "level": 0
+  },
+  "items": [
+    {
+      "item": "bronze_axe",
+      "count": -1
+    },
+    {
+      "item": "tinderbox",
+      "count": -1
+    },
+    {
+      "item": "net",
+      "count": -1
+    },
+    {
+      "item": "shrimp",
+      "count": -1
+    },
+    {
+      "item": "bucket_empty",
+      "count": -1
+    },
+    {
+      "item": "pot_empty",
+      "count": -1
+    },
+    {
+      "item": "bread",
+      "count": -1
+    },
+    {
+      "item": "bronze_pickaxe",
+      "count": -1
+    },
+    {
+      "item": "bronze_dagger",
+      "count": -1
+    },
+    {
+      "item": "bronze_arrow",
+      "count": -25
+    },
+    {
+      "item": "airrune",
+      "count": -25
+    },
+    {
+      "item": "mindrune",
+      "count": -15
+    },
+    {
+      "item": "waterrune",
+      "count": -6
+    },
+    {
+      "item": "earthrune",
+      "count": -4
+    },
+    {
+      "item": "bodyrune",
+      "count": -2
+    }
+  ]
+}

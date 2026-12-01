@@ -60,3 +60,15 @@ boxes have been resolved. Completed owned NPC object identities are ignored
 until native despawn, while reused NPC slots remain eligible for detection.
 Ordinary pending movement is cancelled once at safe event takeover, after native
 script protection and delay checks. Native event scripts are never cancelled.
+
+An initial login with global skilling disabled does not permanently assign
+Wander. That preserves the established workflow of enabling skilling later.
+Once the population's activity configuration is enabled, selected training and
+Wander roles are durable. Existing training goals remain paused when disabled;
+this exception never reassigns them.
+
+During a genuine recent lethal hit, exact native `death.rs2` player-death frames
+may record inventory/worn-item loss and movement of kept equipment into inventory.
+The receipt refuses an increase in the total quantity of any item or a change to
+another inventory. It reports native loss; `NATIVE_EVENT_DEATH` remains waiting
+and does not resume the activity or restore any dropped item.

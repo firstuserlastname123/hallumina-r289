@@ -1,0 +1,57 @@
+{
+  "started": "2026-12-01T19:05:47.109Z",
+  "pins": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "phases": [
+    {
+      "name": "fresh disposable runtime, unchanged pins, native starter tools",
+      "result": "PASS",
+      "durationMs": 38463
+    },
+    {
+      "name": "all activities disabled by default",
+      "result": "PASS",
+      "durationMs": 10953
+    },
+    {
+      "name": "25 authenticated characters, three per skill, sixteen wanderers",
+      "result": "PASS",
+      "durationMs": 1029439
+    },
+    {
+      "name": "restart reloads saved XP, inventory, bank, equipment, position and variables",
+      "result": "PASS",
+      "durationMs": 256714
+    }
+  ],
+  "result": "PASS",
+  "durationMs": 1335729,
+  "sources": {
+    "PlayerbotRuntime.ts": "76be5bc0ad18fd67d0a6dc83d7d588fdbe0c699dd7f76917f42ca871f60ca2b1",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "RandomEvents.ts": "db85383b4a4f3d9dec5997a0fe0105d76b7b748be99afa88e07330a4ed34aa98"
+  },
+  "authenticatedPopulation": 25,
+  "woodcutting": 3,
+  "fishing": 3,
+  "mining": 3,
+  "wander": 16,
+  "nativeBankingAndReturn": true,
+  "nativeAutosave": true,
+  "savedProgressionRestartEquality": true
+}

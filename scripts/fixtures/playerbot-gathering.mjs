@@ -17,6 +17,7 @@ const skill=process.env.HALLUMINA_FIXTURE_SKILL;assert(['fishing','mining'].incl
 const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true});const bot=db.prepare('SELECT id,username,save_ref FROM playerbot ORDER BY id LIMIT 1').get();db.close();
 try{
  Font.load('data/pack');World.reload();World.gameMap.init();const traffic=[];World.loginThread.postMessage=m=>traffic.push(m);
+ runtime.assignments={read:()=>({activity:skill,region:'lumbridge'}),remember:()=>{}};
  runtime.world=World;runtime.ready=true;runtime.inventory=[bot];runtime.target=1;runtime.activities=validateActivities({enabled:true,[skill]:{enabled:true,maxActive:1}});
  runtime.control({command:'activate',id:bot.id});const session=runtime.sessions.get(bot.id);
  runtime.onMessage(World,{type:'headless_login',token:session.token,username:bot.username,reply:0,save:fs.readFileSync(bot.save_ref),staffmodlevel:0,members:true});World.processLogins();

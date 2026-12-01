@@ -4,7 +4,8 @@ Audited Content `a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe`. Engine and
 rs2b0t remain at the three commits in `hallumina/compatibility.json`.
 The reproducible [source manifest](evidence/random-event-source-audit.json)
 records every entry point and SHA256 for all 39 files under
-`content/scripts/macro events/` and all external references. Recheck with
+`content/scripts/macro events/` and all external references, plus the native death/drop dependency (89 files
+total). Recheck with
 `node scripts/random-event-audit.mjs`. Source inspection is not gameplay validation.
 
 The classifications below refer to the native-engine fixtures in

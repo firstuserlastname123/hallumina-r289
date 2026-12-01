@@ -15,7 +15,7 @@ import MessageGame from '#/network/game/server/model/MessageGame.js';
 import type {BehaviorController,BehaviorState} from './Behavior.js';
 import {detectEvent,type Detection,eventOwner} from './RandomEventDetector.js';
 import {EventInterfaceView,eventButton,eventContinue} from './RandomEventInteractions.js';
-import {eventItems,itemChanges,reconcileItemReceipts,boxReceipt,EventEscape,type ItemChange,type Items} from './RandomEventRecovery.js';
+import {eventItems,itemChanges,reconcileItemReceipts,boxReceipt,deathReceipt,EventEscape,type ItemChange,type Items} from './RandomEventRecovery.js';
 import {heldAction,npcAction,groundAction,heldUse,inventoryAction,acknowledgeWoodcuttingLevel} from './NativeActions.js';
 import {playerVar} from './CombatTargets.js';
 import {eatFood,foodCount,health} from './CombatSupplies.js';
@@ -78,7 +78,9 @@ export class RandomEvents {
         if(this.current?.kind==='mime'&&/mime/.test(name)&&((p.x>>6)!==31||(p.z>>6)!==74))this.nativeReturn=true;
         if(!changes.length)return;
         let accepted=false;
-        if(/macro_event_lost_(axe|pickaxe)/.test(source??name)){
+        if(this.current&&World.currentTick-this.deathAt<=10&&/^\[(queue|proc),player_death\]$/.test(name)&&source==='death.rs2'&&deathReceipt(changes)){
+            accepted=true; // telemetry receipt; NATIVE_EVENT_DEATH still waits
+        }else if(/macro_event_lost_(axe|pickaxe)/.test(source??name)){
             const removed=changes.find(c=>c.count===-1&&itemParam(c.id,'axe_head')>=0||c.count===-1&&itemParam(c.id,'pickaxe_head')>=0);
             const handle=changes.find(c=>c.count===1&&['macro_hatchethandle','macro_pickaxehandle'].includes(ObjType.get(c.id).debugname??''));
             if(changes.length===2&&removed&&handle&&removed.inventory===handle.inventory){accepted=true;this.originalTool=removed.id;}

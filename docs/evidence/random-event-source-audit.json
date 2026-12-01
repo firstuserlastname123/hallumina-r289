@@ -2989,6 +2989,17 @@
       ]
     },
     {
+      "path": "content/scripts/player/scripts/death.rs2",
+      "sha256": "f78f14fda97f9f633c6fe3e804efd966b5de29235bfd64d7a65cc194a1a0797e",
+      "entries": [
+        "proc,player_death",
+        "queue,player_death",
+        "proc,player_death_lose_items",
+        "proc,pvp_death_lose_items",
+        "proc,move_priciest_item_on_hero_to_death"
+      ]
+    },
+    {
       "path": "content/scripts/quests/quest_mm/scripts/aa_market.rs2",
       "sha256": "1d55f4bd973da25777481fca61885781b8b275f9672a1f4ab61d915db3fadd6a",
       "entries": [

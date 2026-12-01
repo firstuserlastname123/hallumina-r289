@@ -53,3 +53,10 @@ are not implemented. A private thrown tool or head outside an existing approved
 route, an expired drop, an unknown interface, a depleted safe escape, or an
 unsupported penalty destination requires intervention. Hostiles are escaped,
 not deliberately farmed. Safe waiting can still end in genuine native death.
+
+First logins while global skilling is disabled retain the earlier default Wander
+behavior and remain eligible for later configuration-based training assignment.
+Wander roles selected with the activity population enabled are durable, as are
+all training goals. The PR's early failed disposable Woodcutting trial retained
+its prematurely stored Wander goal as evidence; no native save or earned
+progression was reset to correct that test.

@@ -25,19 +25,22 @@ runtime.entered=p=>{
  const route=[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3163,z:3238},{x:3142,z:3238},{x:3128,z:3238}];
  const history=[],scripts=new Set(),animations=new Set();
  let equipped=false,target,attackAt=0,lethalAt=0,deathTile,completeAt=0,done=false,previous='';
+ const observeDeath=tick=>{
+  if(!lethalAt){lethalAt=tick;deathTile={x:p.x,z:p.z};}
+  if(p.levels[3]>0&&p.vars[deathVar]===0&&Math.max(Math.abs(p.x-3221),Math.abs(p.z-3218))<=5){
+   completeAt ||= tick;
+   if(tick-completeAt>=8){assert.equal(owned(),0,'Native death must actually lose the equipped dagger');assert.equal(controller.snapshot().deathTest.groundDagger,initialOwned,'Native ground drop conserves the lost item');assert(scripts.size>0);assert.equal(normal.reason,'NATIVE_DEATH');done=true;}
+  }
+  assert(tick-lethalAt<100,'Native death did not finish');
+ };
  const controller={activity:'combat',state:'TRAVEL_TO_MONSTER',stop(){cancelAction(p);},nativeDamage:(...args)=>normal.nativeDamage(...args),nativeScript(name,aborted){normal.nativeScript(name,aborted);if(name.includes('death'))scripts.add(name);if(p.animId>=0)animations.add(p.animId);},snapshot(){return {...normal.snapshot(p),state:this.state,deathTest:{testOnly:true,done,equipped,initialOwned,remainingOwned:owned(),groundDagger:deathTile?[...World.gameMap.getZone(deathTile.x,deathTile.z,0).getAllObjsSafe()].filter(o=>o.type===dagger&&o.receiver64===-1n&&o.lastLifecycleTick>=lethalAt&&o.isValid(p.hash64)).reduce((n,o)=>n+o.count,0):0,history,scripts:[...scripts],animations:[...animations]}};},tick(player,tick){
   const sample=`${p.levels[3]}:${p.vars[deathVar]}`;
   if(sample!==previous){previous=sample;history.push({tick,hp:p.levels[3],death:p.vars[deathVar],x:p.x,z:p.z,damageReceived:normal.metrics.damageReceived});assert(history.length<64);}
   if(p.animId>=0)animations.add(p.animId);
   if(done){normal.tick(p,tick);assert.equal(normal.reason,'NATIVE_DEATH');assert.equal(p.invTotal(InvType.WORN,dagger),0);return;}
   if(normal.metrics.deaths>0){
-   if(!lethalAt){lethalAt=tick;deathTile={x:p.x,z:p.z};}
    normal.tick(p,tick);this.state='ACTIVITY_WAITING';
-   if(p.levels[3]>0&&p.vars[deathVar]===0&&Math.max(Math.abs(p.x-3221),Math.abs(p.z-3218))<=5){
-    completeAt ||= tick;
-    if(tick-completeAt>=8){assert.equal(owned(),0,'Native death must actually lose the equipped dagger');assert.equal(this.snapshot().deathTest.groundDagger,initialOwned,'Native ground drop conserves the lost item');assert(scripts.size>0);assert.equal(normal.reason,'NATIVE_DEATH');done=true;}
-   }
-   assert(tick-lethalAt<100,'Native death did not finish');return;
+   observeDeath(tick);return;
   }
   if(p.delayed||p.protect||p.activeScript)return;
   if(!equipped){
@@ -49,5 +52,10 @@ runtime.entered=p=>{
   assert(tick-attackAt<300,'Real guard did not cause death within the bounded test');
  }};
  session.controller=controller;
+ // Observe native death at the world-output phase even when the shared event
+ // controller correctly suspends ordinary activity after the respawn teleport.
+ // This hook only reads/asserts state; it sends no input or recovery action.
+ const nativeScene=runtime.nativeScene.bind(runtime);
+ runtime.nativeScene=world=>{nativeScene(world);if(!done&&normal.metrics.deaths>0)observeDeath(world.currentTick);};
 };
 await import('../../hallumina/gameplay-entry.mjs');

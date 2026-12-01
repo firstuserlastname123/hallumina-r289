@@ -5,12 +5,12 @@
   "transport": "captured",
   "nativeOutcomes": true,
   "sources": {
-    "RandomEvents.ts": "a1db7fe4fd660958c01f8a35b0c05b799ef0dc911380e64aaf203392376e38e8",
+    "RandomEvents.ts": "db85383b4a4f3d9dec5997a0fe0105d76b7b748be99afa88e07330a4ed34aa98",
     "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
     "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
     "RandomEventRecovery.ts": "bb9be74fe6e72131c0fcbbeffb13416445ac8801ed17c62d02bdefc1d0cd68c7",
-    "NativeScene.ts": "999f39b9c59a6b5f5236eae31fd3b7a2625d9ec34257642171ce4ebf4186860d",
-    "PlayerbotRuntime.ts": "88c73c8d9b128f3ba893357655765899393076a800df53f98b0d1b5733e4e5a2"
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "PlayerbotRuntime.ts": "76be5bc0ad18fd67d0a6dc83d7d588fdbe0c699dd7f76917f42ca871f60ca2b1"
   },
   "controller": {
     "kind": null,
@@ -96,8 +96,8 @@
           },
           {
             "inventory": 93,
-            "item": "coins",
-            "count": 640
+            "item": "uncut_sapphire",
+            "count": 1
           }
         ],
         "metrics": {
@@ -124,8 +124,8 @@
   },
   "items": [
     {
-      "item": "coins",
-      "count": 640
+      "item": "uncut_sapphire",
+      "count": 1
     },
     {
       "item": "logs",

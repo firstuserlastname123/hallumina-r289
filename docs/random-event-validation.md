@@ -203,3 +203,111 @@ save, so its unsupported-destination assertion timed out; its earned logs were
 saved normally. The following controlled native Genie penalty and restart
 passed at the actual unsupported destination. All these failed logs remain in
 private disposable runtime evidence; none was relabelled as a passing test.
+
+## Reproduction boundaries
+
+Use Node 24 and the pinned frozen dependencies from `bash scripts/install.sh`.
+All acceptance worlds below must be new external directories. Never substitute
+an existing operator world. `combat-world-prepare.mjs` uses native tutorial
+provisioning, generates private disposable credentials/keys, and refuses an
+existing directory.
+
+```sh
+HALLUMINA_RUNTIME_DIR=/absolute/NEW/event-world HALLUMINA_COMBAT_PORT_BASE=18000 \
+  node scripts/combat-world-prepare.mjs 25 chicken
+cd /absolute/NEW/event-world/engine
+HALLUMINA_PLAYERBOT_POPULATION=1 HALLUMINA_EVENT_SCENARIO=multiple \
+  node --import tsx /absolute/checkout/scripts/fixtures/playerbot-random-events.mjs
+```
+
+The captured fixture reads a native save, uses an in-memory profession context,
+executes genuine event scripts and native world phases, and verifies the file
+remains unchanged. Use the scenario names in `coverage-*.json`; `penalty` is an
+intentional ignored-event negative case. These fixtures are not authentication
+or autosave endurance evidence.
+
+For authenticated mixed acceptance, start the marked world from the checkout in
+one terminal, then run the observer in another. The fixture injects only ordinary
+native event spawns/replication; production Content and event probabilities are
+unchanged. All rewards, damage, penalties, movement and saves remain native.
+
+```sh
+HALLUMINA_RUNTIME_DIR=/absolute/NEW/event-world HALLUMINA_EVENT_CAMPAIGN=mixed \
+  node scripts/combat-fixture-start.mjs events
+HALLUMINA_RUNTIME_DIR=/absolute/NEW/event-world \
+  node scripts/random-event-campaign.mjs mixed
+```
+
+The observer requires the exact 3/3/3/3/13 activity mix, new XP after resumption,
+more than 15 minutes at full population, an actual autosave while ownership is
+held, and fully acknowledged final drain. It records anonymous results next to
+the private runtime. After it finishes, request `playerbot-runtime.mjs shutdown 1`
+and wait for launcher exit. `playerbot-event-saves.mjs` can then inspect all native
+saves read-only. Preserve private logs/results from every failed run.
+
+Use `HALLUMINA_EVENT_CAMPAIGN=hold` with observer `hold` for unresolved boxes;
+after acknowledged drain and stopped process, start `normal` and observer
+`restart`. `penalty` deliberately withholds native inputs until the Genie issues
+its own failure teleport. A subsequent normal-process observer `unsupported`
+checks preserved unsupported coordinates and goal. The ordinary human helper
+requires the private observer/competitor accounts and an existing Wander goal;
+run `normal` with `HALLUMINA_EVENT_HUMAN=1`, then
+`random-event-human-acceptance.mjs`. Do not publish its private credentials,
+account-bearing logs, databases or raw saves.
+
+## Frozen-source event refresh and legacy regressions
+
+All 29 final captured scenarios passed their required classification: 27 PASS
+results, Maze SAFE WAIT, and the intentionally ignored Genie penalty SAFE WAIT.
+All 21 audited event families are represented. Big Fish's reachable pickup passed
+in this fresh native provisioning world; the earlier inaccessible-drop SAFE WAIT
+remains retained. Source hashes in `coverage-*.json` identify the exact tested
+controller, detector, interactions, recovery, native scene and runtime modules.
+
+The full existing 100-Wander driver passed, including 1/5/10/25/50/100 admissions,
+90 seconds at 100, native movement, two ordinary browser observers, scheduled
+mass shutdown/save acknowledgements, restart, original client, rs2b0t and
+MultiBox. See `wander-100-regression.json`. The separate existing gathering driver
+passed 25 authenticated players, 3 of each skill and 16 Wander, native banking and
+return, ordinary autosave, native save equality/restart and another gain in each
+profession. See `gathering-regression.json`.
+
+Legacy captured fixtures are now explicit about their in-memory profession
+context and do not write durable assignments. An earlier sequence wrote a
+Fishing goal and correctly refused a later attempted mining/Woodcutting
+reassignment; original assertions are retained with isolated fixture metadata.
+The shared-tree depletion fixture also previously waited five ticks after target
+selection, during which a genuine cut could already deplete that tree. It now
+waits for an actual selected target before removing it; the original removal,
+cooldown and reselection assertions are unchanged. The integrity model now
+terminates its imported Engine worker handles after its cleanup; the assertions
+had passed while the old command remained alive.
+
+The original Woodcutting acceptance found a real default-assignment regression:
+a first login with global skilling disabled pinned Wander before the operator
+enabled Woodcutting. The runtime now skips that initial default-only assignment;
+enabled-population Wander and every existing training goal remain durable.
+Captured authoritative-login checks confirm default-disabled Wander can later
+be selected for Woodcutting, enabled Wander is retained, disabled training stays
+paused, and known in-flight goals still reserve capacity. Native files remain
+unchanged. The failed authenticated world, including its old goal, is retained;
+the corrected full acceptance uses new native characters.
+
+The native event-death negative fixture starts at a controlled 1 HP and withholds
+inputs. A genuine Swarm attack causes lethal damage, native item drops and native
+respawn. It reports `NATIVE_EVENT_DEATH`, retains the goal, records losses through
+source-checked native death receipts, and does not claim an activity resumption.
+Pure receipt checks refuse new item quantities even alongside a legitimate loss.
+The existing authenticated jail-guard death fixture initially stopped observing
+its outcome when the new shared controller suspended activity after respawn. Its
+world-output observer now reads/asserts the same death, real ground-drop and
+respawn conditions independently of activity decisions; no gameplay action,
+damage, HP, reward or position is injected by that observer. The corrected
+fresh authenticated death trial passed and the original failure remains retained.
+
+The complete original autonomous lifecycle driver passed: native failed-save
+ownership retention/retry, human exclusivity, full process restart, corrupt-save
+fail-closed guards, native client/rs2b0t/MultiBox and stopped-world overlay
+rollback/reinstall with exact protected-persistence equality. Anonymous phase
+results are in `lifecycle-regression.json`. The ordinary authenticated jail-guard
+death/ground-drop result is `native-authenticated-death.json`.

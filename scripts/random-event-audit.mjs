@@ -6,7 +6,8 @@ import {createHash} from 'node:crypto';
 import {root,manifest,verify} from './verify-upstreams.mjs';
 verify();
 const files=[];
-function visit(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())visit(file);else if(/\.(rs2|if|npc|obj|loc|varp|varn|constant|enum|param|dbrow|dbtable|timer)$/.test(file)){const bytes=fs.readFileSync(file),source=bytes.toString();if(file.includes('/macro events/')||/macro_event|macro_random|macro_cube|npc_macro_event_target|macro_genilamp|macro_maze|macro_gas|macro_ent|to_be_fixed_by_bob|to_be_fixed_by_nurmof|axe_head|pickaxe_head/.test(source))files.push({path:path.relative(root,file),sha256:createHash('sha256').update(bytes).digest('hex'),entries:[...source.matchAll(/^\[([^\]\n]+)\]/gm)].map(m=>m[1])});}}}
+const nativeDependencies=new Set(['content/scripts/player/scripts/death.rs2']);
+function visit(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())visit(file);else if(/\.(rs2|if|npc|obj|loc|varp|varn|constant|enum|param|dbrow|dbtable|timer)$/.test(file)){const bytes=fs.readFileSync(file),source=bytes.toString();if(nativeDependencies.has(path.relative(root,file))||file.includes('/macro events/')||/macro_event|macro_random|macro_cube|npc_macro_event_target|macro_genilamp|macro_maze|macro_gas|macro_ent|to_be_fixed_by_bob|to_be_fixed_by_nurmof|axe_head|pickaxe_head/.test(source))files.push({path:path.relative(root,file),sha256:createHash('sha256').update(bytes).digest('hex'),entries:[...source.matchAll(/^\[([^\]\n]+)\]/gm)].map(m=>m[1])});}}}
 visit(path.join(root,'content/scripts'));
 files.sort((a,b)=>a.path.localeCompare(b.path));
 assert.equal(files.filter(f=>f.path.includes('/macro events/')).length,39);

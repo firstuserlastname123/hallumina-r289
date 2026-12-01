@@ -38,6 +38,17 @@ if(['multiple','restart','box_with_genie','box_with_swarm'].includes(scenario)){
 }else if(['box','wrong'].includes(scenario))native('[proc,macro_event_general_spawn]',[6]);
 else if(scenario==='genie_in_transit'){let moving=false;for(let i=0;i<60;i++){tick();if(p.hasWaypoints()){moving=true;break;}}assert(moving);native('[proc,macro_event_general_spawn]',[2]);}
 else if(scenario==='injured_swarm'){p.levels[3]=4;native('[proc,macro_event_general_spawn]',[1]);}
+else if(scenario==='event_death'){
+ // Controlled initial injury plus withheld inputs. The real Swarm attack and
+ // native death queue calculate lethal damage, item drops and respawn.
+ if(process.env.HALLUMINA_FIXTURE_TRACE==='1'){const observed=s.events.nativeScript.bind(s.events);s.events.nativeScript=(p,name,aborted,source)=>{if(name.includes('player_death'))console.log(JSON.stringify({deathSource:name,source}));observed(p,name,aborted,source);};}
+ p.levels[3]=1;native('[proc,macro_event_general_spawn]',[1]);s.events.budget=()=>false;
+ let respawned=false;
+ for(let i=0;i<400;i++){tick();if(s.events.metrics.deaths>0&&p.levels[3]>0&&p.vars[Var.getId('death')]===0){for(let n=0;n<8;n++)tick();respawned=true;break;}}
+ assert(respawned);const event=s.events.snapshot(World.currentTick);assert.equal(event.metrics.deaths,1);assert(event.metrics.failed>0);assert.equal(event.reason,'NATIVE_EVENT_DEATH');assert(event.damageReceived>0);assert(event.metrics.itemChanges>0);assert(event.items.some(c=>c.count<0));assert.equal(event.metrics.resumptions,0);assert.equal(s.controller.activity,skill);
+ const save=Buffer.from(p.save()),loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert(PlayerLoading.verify(new Packet(save)));assert(Buffer.from(loaded.save()).equals(save));assert.deepEqual(eventItems(loaded),eventItems(p));assert(fs.readFileSync(bot.save_ref).equals(original));
+ console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario,result:'SAFE WAIT',transport:'captured',controlledInitialHitpoints:1,inputsWithheld:true,nativeOutcomes:true,controller:event,nativeLethalDamage:true,goalPreserved:true,saveRoundTrip:true,position:{x:p.x,z:p.z,level:p.level},items:itemChanges(savedBefore,eventItems(p)).map(c=>({item:Obj.get(c.id).debugname,count:c.count}))}));process.exit(0);
+}
 else if(scenario==='penalty'){
  // Deliberately withhold ordinary input, retaining all native NPC timers,
  // warnings and the actual queued failure teleport. No destination is set.

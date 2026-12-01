@@ -1,0 +1,59 @@
+{
+  "started": "2026-12-01T19:30:16.718Z",
+  "pins": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "phases": [
+    {
+      "name": "fresh authenticated world, staged typecheck and progressed native characters",
+      "result": "PASS",
+      "durationMs": 45953
+    },
+    {
+      "name": "default-off startup and existing private provisioning lock",
+      "result": "PASS",
+      "durationMs": 5934
+    },
+    {
+      "name": "real headless admission, human observers, collision movement and exclusivity",
+      "result": "PASS",
+      "durationMs": 94761
+    },
+    {
+      "name": "full restart restores saved location and progression; active shutdown saves",
+      "result": "PASS",
+      "durationMs": 79961
+    },
+    {
+      "name": "eligibility and corrupt saves fail closed without account or save rewrites",
+      "result": "PASS",
+      "durationMs": 72964
+    },
+    {
+      "name": "original native client, rs2b0t, negative authentication and MultiBox regressions",
+      "result": "PASS",
+      "durationMs": 101395
+    },
+    {
+      "name": "stopped-world overlay rollback/reinstall preserves all native persistence",
+      "result": "PASS",
+      "durationMs": 18278
+    }
+  ],
+  "result": "PASS",
+  "durationMs": 419255
+}

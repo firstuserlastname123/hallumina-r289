@@ -20,6 +20,8 @@ try {
     Font.load('data/pack');World.reload();World.gameMap.init();
     const traffic=[];
     World.loginThread.postMessage=m=>traffic.push(m);
+    // Captured fixture profession context; never rewrite a real durable goal.
+    runtime.assignments={read:()=>({activity:'woodcutting',region:'lumbridge'}),remember:()=>{}};
     runtime.world=World;runtime.ready=true;runtime.inventory=[bot];runtime.target=1;
     runtime.activities=validateActivities({enabled:true,woodcutting:{enabled:true,maxActive:1}});
     runtime.control({command:'activate',id:bot.id});

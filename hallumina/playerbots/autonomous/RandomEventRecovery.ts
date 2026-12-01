@@ -25,6 +25,14 @@ export function reconcileItemReceipts(before:Items,after:Items,changes:readonly 
     for(const c of changes){const key=`${c.inventory}:${c.id}`;allowed.set(key,(allowed.get(key)??0)+c.count);}
     return [...new Set([...before.keys(),...after.keys(),...allowed.keys()])].every(key=>(after.get(key)??0)-(before.get(key)??0)===(allowed.get(key)??0));
 }
+// Native death may move kept worn items into inventory and drop other items.
+// It cannot explain a new item or an increase in the total owned quantity.
+export function deathReceipt(changes:readonly ItemChange[]):boolean {
+    if(!changes.length||changes.some(c=>c.inventory!==InvType.INV&&c.inventory!==InvType.WORN))return false;
+    const totals=new Map<number,number>();
+    for(const c of changes)totals.set(c.id,(totals.get(c.id)??0)+c.count);
+    return [...totals.values()].every(n=>n<=0);
+}
 const boxRewards=new Set(['coins','uncut_sapphire','uncut_emerald','uncut_ruby','uncut_diamond','keyhalf1','keyhalf2']);
 export function boxReceipt(changes:readonly ItemChange[],boxBefore:number):boolean {
     const box=ObjType.getId('macro_cube');
