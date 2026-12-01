@@ -15,6 +15,7 @@ import { Fishing, usableNet, fishingTools } from './Fishing.js';
 import { Mining } from './Mining.js';
 import { Gathering } from './Gathering.js';
 import { Combat } from './Combat.js';
+import { RandomEvents } from './RandomEvents.js';
 import { combatCircuit } from './CombatTravel.js';
 import { meleeEligible } from './CombatTargets.js';
 import { usablePickaxe, pickaxes } from './MiningResources.js';
@@ -28,7 +29,7 @@ import { inside, pilotRegion, regionAt, seededRandom, type Region } from './Regi
 
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Phase = 'ACTIVATING' | BehaviorState | 'DEACTIVATING';
-type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'|'fishing'|'mining'|'combat'; enteredAt?: number; saveAt?: number; };
+type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; events?: RandomEvents; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'|'fishing'|'mining'|'combat'; enteredAt?: number; saveAt?: number; };
 type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: { id: string; username: string; archetype?: string }[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
 
 export class PlayerbotRuntime {
@@ -178,7 +179,7 @@ export class PlayerbotRuntime {
             cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics,
             desiredPopulation: this.target, stored: this.stored, enabledIdentities: this.enabledIdentities,
             eligible: this.inventory.length, ineligible: this.ineligible, queuedActivations: Math.max(0, Math.min(this.target, this.inventory.length) - this.sessions.size),
-            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, activity: current.controller?.snapshot?.(current.player!) ?? null })),
+            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, activity: current.controller?.snapshot?.(current.player!) ?? null, randomEvent:current.events?.snapshot(this.world?.currentTick??0)??null })),
             failures: Array.from(this.failures, ([id, failure]) => ({ id, ...failure })),
             paused: this.paused, pressure: this.pressure.reason, shuttingDown: this.shuttingDown,
             humans: this.world ? Array.from(this.world.playerLoop.all()).filter(player => !this.manages(player)).length : 0,
@@ -212,9 +213,9 @@ export class PlayerbotRuntime {
                 if (this.shuttingDown) { s.controller?.stop?.(player); player.clearWaypoints(); continue; }
                 const position = `${player.x},${player.z},${player.level}`;
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
-                if ((!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
+                if (!s.events?.snapshot(world.currentTick).kind && (!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
                 const started = performance.now();
-                try { s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state; }
+                try { if(s.events?.tick(player,world.currentTick))s.phase=s.events.state;else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;} }
                 catch { this.fail(player); }
                 const elapsed = performance.now() - started;
                 this.metrics.controllerMs += elapsed; this.metrics.maxControllerMs = Math.max(this.metrics.maxControllerMs, elapsed);
@@ -275,6 +276,7 @@ export class PlayerbotRuntime {
                     if (name === 'movement_completed') this.metrics.completedMoves++;
                     if (!populationEnabled()) this.event(name, extra, s);
                 }, seededRandom(s.id), s.region ?? pilotRegion, budget, this.world!.currentTick);
+        s.events=new RandomEvents(s.controller,discover,event);
         this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level }, s);
     }
 

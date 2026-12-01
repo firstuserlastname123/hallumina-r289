@@ -145,7 +145,7 @@ const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) =
     return [file, source];
 }));
 export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
-export const supportFiles = ['Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+export const supportFiles = ['RandomEvents.ts', 'RandomEventDetector.ts', 'RandomEventRegistry.ts', 'Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
 const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));
@@ -162,6 +162,7 @@ const development = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-
 const combatPhase4 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase4.json', import.meta.url)));
 const combatPhase5 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase5.json', import.meta.url)));
 const combatPhase6 = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9-phase6.json', import.meta.url)));
+const mergedCombat = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr9.json', import.meta.url)));
 const legacy = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-v1.json', import.meta.url)));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const failedMarker = runtime => path.join(runtime, '.hallumina-playerbot-install-failed.json');
@@ -181,7 +182,7 @@ export function inspectPlayerbotOverlay(requested, { recovering = false } = {}) 
     return Object.entries(overlaySources).map(([relative, sources]) => {
         const file = path.join(runtime, 'engine', relative); assert(regular(file), `Missing staged source: ${relative}`);
         const text = fs.readFileSync(file, 'utf8');
-        assert(text === sources.original || text === sources.patched || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative] || digest(text) === population.engine[relative] || digest(text) === skilling.engine[relative] || digest(text) === gathering.engine[relative] || digest(text) === mergedGathering.engine[relative] || digest(text) === initialCombat.engine[relative] || digest(text) === combatPhase2.engine[relative] || digest(text) === initialLoot.engine[relative] || digest(text) === combatPhase3.engine[relative] || digest(text) === initialHealth.engine[relative] || development.some(v=>digest(text)===v.engine[relative]) || digest(text) === combatPhase4.engine[relative] || digest(text) === combatPhase5.engine[relative] || digest(text) === combatPhase6.engine[relative], `Unexpected staged source: ${relative}`);
+        assert(text === sources.original || text === sources.patched || digest(text) === mergedCombat.engine[relative] || digest(text) === legacy.engine[relative] || digest(text) === reviewed.engine[relative] || digest(text) === population.engine[relative] || digest(text) === skilling.engine[relative] || digest(text) === gathering.engine[relative] || digest(text) === mergedGathering.engine[relative] || digest(text) === initialCombat.engine[relative] || digest(text) === combatPhase2.engine[relative] || digest(text) === initialLoot.engine[relative] || digest(text) === combatPhase3.engine[relative] || digest(text) === initialHealth.engine[relative] || development.some(v=>digest(text)===v.engine[relative]) || digest(text) === combatPhase4.engine[relative] || digest(text) === combatPhase5.engine[relative] || digest(text) === combatPhase6.engine[relative], `Unexpected staged source: ${relative}`);
         return { file, ...sources, enabled: text === sources.patched, pristine: text === sources.original };
     });
 }
@@ -191,7 +192,7 @@ function supportPreflight(runtime) {
     const files = supportFiles.map(name => {
         const file = path.join(directory, name), present = regular(file);
         const bytes = present ? fs.readFileSync(file) : null, expected = supportSource(name);
-        assert(!bytes || bytes.equals(expected) || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name] || digest(bytes) === population.support[name] || digest(bytes) === skilling.support[name] || digest(bytes) === gathering.support[name] || digest(bytes) === mergedGathering.support[name] || digest(bytes) === initialCombat.support[name] || digest(bytes) === combatPhase2.support[name] || digest(bytes) === initialLoot.support[name] || digest(bytes) === combatPhase3.support[name] || digest(bytes) === initialHealth.support[name] || development.some(v=>digest(bytes)===v.support[name]) || digest(bytes) === combatPhase4.support[name] || digest(bytes) === combatPhase5.support[name] || digest(bytes) === combatPhase6.support[name], `Unexpected staged support module: ${name}`);
+        assert(!bytes || bytes.equals(expected) || digest(bytes) === mergedCombat.support[name] || digest(bytes) === legacy.support[name] || digest(bytes) === reviewed.support[name] || digest(bytes) === population.support[name] || digest(bytes) === skilling.support[name] || digest(bytes) === gathering.support[name] || digest(bytes) === mergedGathering.support[name] || digest(bytes) === initialCombat.support[name] || digest(bytes) === combatPhase2.support[name] || digest(bytes) === initialLoot.support[name] || digest(bytes) === combatPhase3.support[name] || digest(bytes) === initialHealth.support[name] || development.some(v=>digest(bytes)===v.support[name]) || digest(bytes) === combatPhase4.support[name] || digest(bytes) === combatPhase5.support[name] || digest(bytes) === combatPhase6.support[name], `Unexpected staged support module: ${name}`);
         return { file, bytes, expected };
     });
     return { directory, stat, files };
