@@ -8,7 +8,7 @@ const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
 await at('engine/World'); // pinned Engine bootstrap order
 const {ActivityAssignments}=await at('hallumina/ActivityAssignments');
 const {solveBox}=await at('hallumina/RandomEventInteractions');
-const {reconcileSignature}=await at('hallumina/RandomEventRecovery');
+const {reconcileSignature,reconcileItemReceipts}=await at('hallumina/RandomEventRecovery');
 const {updateNativeScene}=await at('hallumina/NativeScene');
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hallumina-event-goals-')),id='11111111-1111-4111-8111-111111111111';
 try{
@@ -24,5 +24,7 @@ try{
  assert(reconcileSignature('[[93,[[1,1]]]]','[[93,[[1,1],[2,1]]]]',[{inventory:93,id:2,count:1}]));
  assert(!reconcileSignature('[[93,[[1,1]]]]','[[93,[[1,1],[2,1],[3,1]]]]',[{inventory:93,id:2,count:1}]));
  assert(!reconcileSignature('[[93,[[1,1]]]]','[[93,[[1,1]]]]',[{inventory:93,id:2,count:1}]),'A reward lost after the receipt cannot disappear silently');
+ assert(!reconcileItemReceipts(new Map(),new Map(),[{inventory:93,id:2,count:1}]));
+ assert(reconcileItemReceipts(new Map([['93:1',1]]),new Map([['93:1',1],['93:2',1]]),[{inventory:93,id:2,count:1}]));
  console.log('HALLUMINA_EVENT_MODEL='+JSON.stringify({result:'PASS',synthetic:true,solverCases:cases,ambiguousRefused:true,assignmentRestart:true,reassignmentRefused:true,privateMetadata:true,symlinkRefused:true,nativeSceneTransitionQueue:true,unknownMutationRefused:true,lostRewardRefused:true}));
 }finally{fs.rmSync(dir,{recursive:true,force:true});}

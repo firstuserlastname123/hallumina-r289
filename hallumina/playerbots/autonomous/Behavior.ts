@@ -9,6 +9,7 @@ export type BehaviorState = 'IDLE' | 'WANDERING' | 'FIND_RESOURCE' | 'TRAVEL_TO_
 export interface BehaviorController {
     tick(player: Player, tick: number): void; state: BehaviorState;
     activity?: string;
+    paused?:boolean;
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
     nativeScript?(name: string,aborted: boolean): void;

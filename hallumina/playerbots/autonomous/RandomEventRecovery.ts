@@ -1,7 +1,6 @@
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import type Player from '#/engine/entity/Player.js';
-import type Npc from '#/engine/entity/Npc.js';
 import NpcType from '#/cache/config/NpcType.js';
 import {Travel,distance,type Tile} from './Travel.js';
 import {safeTile} from './Safety.js';
@@ -20,6 +19,11 @@ export function reconcileSignature(before:string,after:string,changes:readonly I
     const expected=parse(before),actual=parse(after),allowed=new Map<string,number>();
     for(const c of changes){const key=`${c.inventory}:${c.id}`;allowed.set(key,(allowed.get(key)??0)+c.count);}
     return [...new Set([...expected.keys(),...actual.keys(),...allowed.keys()])].every(key=>{const difference=(actual.get(key)??0)-(expected.get(key)??0);return difference===(allowed.get(key)??0);});
+}
+export function reconcileItemReceipts(before:Items,after:Items,changes:readonly ItemChange[]):boolean {
+    const allowed=new Map<string,number>();
+    for(const c of changes){const key=`${c.inventory}:${c.id}`;allowed.set(key,(allowed.get(key)??0)+c.count);}
+    return [...new Set([...before.keys(),...after.keys(),...allowed.keys()])].every(key=>(after.get(key)??0)-(before.get(key)??0)===(allowed.get(key)??0));
 }
 const boxRewards=new Set(['coins','uncut_sapphire','uncut_emerald','uncut_ruby','uncut_diamond','keyhalf1','keyhalf2']);
 export function boxReceipt(changes:readonly ItemChange[],boxBefore:number):boolean {

@@ -16,7 +16,7 @@ const {default:Var}=await at('cache/config/VarPlayerType'),{default:Packet}=awai
 const {eventItems,itemChanges,reconcileSignature}=await at('hallumina/RandomEventRecovery');
 const {solveBox,eventContinue,eventButton}=await at('hallumina/RandomEventInteractions');
 const scenario=process.env.HALLUMINA_EVENT_SCENARIO??'box';
-const skill=['mining_gas','lost_pickaxe'].includes(scenario)?'mining':['whirlpool','big_fish'].includes(scenario)?'fishing':'woodcutting',stat={woodcutting:8,mining:14,fishing:10}[skill];
+const skill=process.env.HALLUMINA_EVENT_ACTIVITY??(scenario==='genie_in_transit'?'fishing':['mining_gas','lost_pickaxe'].includes(scenario)?'mining':['whirlpool','big_fish'].includes(scenario)?'fishing':'woodcutting'),stat={woodcutting:8,mining:14,fishing:10,combat:0}[skill];
 const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true});const bot=db.prepare("SELECT id,username,save_ref FROM playerbot WHERE archetype='skiller' ORDER BY id LIMIT 1").get();db.close();
 const original=fs.readFileSync(bot.save_ref),traffic=[];
 Font.load('data/pack');World.reload();World.gameMap.init();World.loginThread.postMessage=m=>traffic.push(m);
@@ -27,12 +27,14 @@ function tick(controller=true){World.currentTick++;p.resetEntity(false);World.pr
 function native(name,args=[],target=null){const script=Scripts.getByName(name);assert(script,name);Random.setSeed(289);p.executeScript(Runner.init(script,p,target,args),true);}
 for(let i=0;i<12;i++)tick(false);
 const savedBefore=eventItems(p),xp=p.stats[stat];
-if(scenario==='multiple'||scenario==='restart'){
+if(['multiple','restart','box_with_genie','box_with_swarm'].includes(scenario)){
  native('[proc,give_strange_box]');for(let i=0;i<12;i++){tick(false);eventContinue(p);}for(let i=0;i<6;i++)native('[timer,macro_cube_add]');assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),7);
  if(scenario==='restart'){const save=Buffer.from(p.save());assert(PlayerLoading.verify(new Packet(save)));const loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert.equal(loaded.invTotal(Inv.INV,Obj.getId('macro_cube')),7);assert(Buffer.from(loaded.save()).equals(save));}
 }else if(scenario==='replication'){
  native('[proc,give_strange_box]');for(let i=0;i<170;i++){tick(false);eventContinue(p);}assert(p.invTotal(Inv.INV,Obj.getId('macro_cube'))>=2);
 }else if(['box','wrong'].includes(scenario))native('[proc,macro_event_general_spawn]',[6]);
+else if(scenario==='genie_in_transit'){let moving=false;for(let i=0;i<60;i++){tick();if(p.hasWaypoints()){moving=true;break;}}assert(moving);native('[proc,macro_event_general_spawn]',[2]);}
+else if(scenario==='injured_swarm'){p.levels[3]=4;native('[proc,macro_event_general_spawn]',[1]);}
 else if(['genie','dwarf','old_man','plant','swarm','mime','maze'].includes(scenario))native('[proc,macro_event_general_spawn]',[{genie:2,dwarf:3,old_man:4,plant:5,swarm:1,mime:7,maze:8}[scenario]]);
 else if(['dryad','troll','golem','zombie','shade','watchman'].includes(scenario))native(`[proc,macro_event_${{dryad:'dryad',troll:'river_troll',golem:'rock_golem',zombie:'zombie',shade:'shade',watchman:'watchman'}[scenario]}_spawn]`);
 else if(['ent','lost_axe','mining_gas','lost_pickaxe','whirlpool','big_fish'].includes(scenario)){
@@ -46,15 +48,18 @@ else if(scenario==='chest_gas'){
  const loc=new Loc(p.level,p.x+1,p.z,1,1,EntityLifeCycle.DESPAWN,LocType.getId('chest_macro_gas'),10,0);World.addLoc(loc,120);native('[proc,macro_event_macro_gas_chest]',[],loc);
 }
 else throw new Error('Unknown fixture scenario '+scenario);
-let result,wrongAnswerConfirmed=false,safeWait=false;
+let result,wrongAnswerConfirmed=false,safeWait=false,overlapTriggered=false;
 for(let i=0;i<1600;i++){
+ if(scenario.startsWith('box_with_')&&!overlapTriggered&&s.events.metrics.boxesSolved===1&&p.canAccess()&&!p.activeScript&&!p.delayed){native('[proc,macro_event_general_spawn]',[scenario==='box_with_genie'?2:1]);overlapTriggered=true;}
  if(scenario==='wrong'&&!wrongAnswerConfirmed){const answer=s.events.view.boxAnswer(p);if(answer!==null){const before=p.invTotal(Inv.INV,Obj.getId('macro_cube'));assert(eventButton(p,`macro_cube:answer_button${(answer+1)%3+1}`));assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),before+1);wrongAnswerConfirmed=true;}}
  tick();const event=s.events.snapshot(World.currentTick);
  if(process.env.HALLUMINA_FIXTURE_TRACE==='1'&&i%25===0)console.log(JSON.stringify({trace:i,position:[p.x,p.z],script:p.activeScript?.script.name,protect:p.protect,delayed:p.delayed,event}));
  if(event.state==='MANUAL_INTERVENTION_REQUIRED'){if(scenario==='maze'||['big_fish','lost_pickaxe','lost_axe'].includes(scenario)&&/OUTSIDE_APPROVED_ROUTE|UNAVAILABLE/.test(event.reason??'')){safeWait=true;result=event;for(let n=0;n<200;n++)tick();assert.equal(s.events.metrics.resumptions,0);break;}throw new Error(JSON.stringify(event));}
- if(event.metrics.resumptions>0&&p.stats[stat]>xp){result=event;break;}
+ if(event.metrics.resumptions>0&&(p.stats[stat]>xp||scenario==='injured_swarm')){result=event;break;}
 }
 if(scenario==='wrong')assert(wrongAnswerConfirmed);
+if(scenario.startsWith('box_with_')){assert(overlapTriggered);assert.equal(s.events.metrics.boxesSolved,7);assert.equal(s.events.metrics.encountered,2);assert.equal(s.events.metrics.resumptions,1);}
+if(scenario==='injured_swarm'){assert(p.invTotal(Inv.INV,Obj.getId('bread'))+p.invTotal(Inv.INV,Obj.getId('shrimp'))<2);assert(p.levels[3]>4,'Native food must heal controlled initial injury');}
 assert(result,JSON.stringify(s.events.snapshot(World.currentTick)));
 assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),0);assert.equal(p.invTotal(Inv.INV,Obj.getId('bronze_axe')),1);
 assert.equal(s.controller.activity,skill);if(!safeWait)assert.equal(s.controller.reason,null);assert.equal(runtime.metrics.controllerErrors,0);assert.equal(s.controller.metrics.nativeScriptErrors,0);

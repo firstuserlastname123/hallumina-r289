@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "transport": "captured",
+  "savedGoalPrioritized": true,
+  "pendingGoalReservesCapacity": true,
+  "responseOrderIndependent": true,
+  "nativeSavesUnchanged": true
+}

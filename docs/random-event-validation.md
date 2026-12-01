@@ -92,3 +92,37 @@ The full pinned rs2b0t suite passed: **12,450 pass, 355 skip, 0 fail**, 853 file
 Both upstream typechecks passed. Current focused overlay/config tests: **12 pass**.
 The native source pins remain unchanged. Authenticated unresolved-box save and
 acknowledged drain passed; the following actual process restart is in progress.
+
+## Authenticated restart and additional integrity checks
+
+The real authenticated seven-box hold, acknowledged logout, stopped process and
+new-process restart passed. Read-only native save inspection verified exactly
+seven unresolved boxes, the saved position and the Woodcutting goal. The restarted
+character solved all seven, earned a native reward, gained new Woodcutting XP,
+then saved with zero boxes. Native serialization was byte-exact, original items
+were conserved, and final SQL account owners and unresolved sessions were zero.
+See `authenticated-*.json` in the evidence directory.
+
+The population regression's scheduler-only 1,000-reservation model initially
+failed because durable goals were initialized for its non-character placeholders.
+Goal/event initialization now requires the authoritative native login response;
+the unchanged model passes. A mixed admission exposed saved goals being admitted
+after fresh assignments; known training goals are prioritized and in-flight goals
+reserve their activity slot. The captured native-response test verifies both
+response orders without modifying saves.
+
+The mixed run also exposed old activity waypoints delaying event interaction.
+The event controller now cancels ordinary pending movement at its first safe
+unprotected takeover point. Genie-in-transit passes. Verified food consumption
+is reconciled against Combat's existing protected-item policy; an injured Combat
+character used native food and escaped. Box-with-Genie and box-with-Swarm tests
+verify urgent-event preemption, remaining native boxes, two event encounters and
+exactly one actual activity resumption. The full-item Wander integrity check
+also refuses a reward that disappears after its receipt.
+
+Earlier 100-Wander capacity phases and ordinary browser observation passed, but
+the combined driver stopped on its later restart because source work had advanced
+past its staged overlay. This is a source-version guard refusal, not a completed
+full-suite result. The source is now frozen for the next complete regression.
+Failed mixed sessions were drained with every save acknowledged and retained;
+no character was reset or moved back to erase a native penalty.

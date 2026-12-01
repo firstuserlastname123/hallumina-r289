@@ -1,0 +1,128 @@
+{
+  "result": "PASS",
+  "exactNativeRoundTrip": true,
+  "boxes": 0,
+  "position": {
+    "x": 3100,
+    "z": 3253,
+    "level": 0
+  },
+  "xpTenths": [
+    0,
+    0,
+    0,
+    11540,
+    0,
+    0,
+    0,
+    0,
+    250,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "inventories": {
+    "inventory": [
+      {
+        "item": "bronze_axe",
+        "count": 1
+      },
+      {
+        "item": "tinderbox",
+        "count": 1
+      },
+      {
+        "item": "net",
+        "count": 1
+      },
+      {
+        "item": "shrimp",
+        "count": 1
+      },
+      {
+        "item": "bucket_empty",
+        "count": 1
+      },
+      {
+        "item": "pot_empty",
+        "count": 1
+      },
+      {
+        "item": "bread",
+        "count": 1
+      },
+      {
+        "item": "bronze_pickaxe",
+        "count": 1
+      },
+      {
+        "item": "bronze_dagger",
+        "count": 1
+      },
+      {
+        "item": "bronze_sword",
+        "count": 1
+      },
+      {
+        "item": "wooden_shield",
+        "count": 1
+      },
+      {
+        "item": "shortbow",
+        "count": 1
+      },
+      {
+        "item": "bronze_arrow",
+        "count": 25
+      },
+      {
+        "item": "airrune",
+        "count": 25
+      },
+      {
+        "item": "mindrune",
+        "count": 15
+      },
+      {
+        "item": "waterrune",
+        "count": 6
+      },
+      {
+        "item": "earthrune",
+        "count": 4
+      },
+      {
+        "item": "bodyrune",
+        "count": 2
+      },
+      {
+        "item": "coins",
+        "count": 320
+      },
+      {
+        "item": "logs",
+        "count": 1
+      }
+    ],
+    "worn": [],
+    "bank": [
+      {
+        "item": "coins",
+        "count": 25
+      }
+    ]
+  },
+  "assignment": {
+    "activity": "woodcutting",
+    "region": "lumbridge"
+  }
+}
