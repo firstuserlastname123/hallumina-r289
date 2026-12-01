@@ -374,3 +374,43 @@ loot, banking and save mechanics used by the endurance evidence. Final mixed
 pause/resume, native death-animation capture and steady-state performance checks
 are running against this final source; the original Fishing/Mining campaign is
 also being rerun independently.
+
+## Retained native interruptions during final confirmation
+
+The final-source mixed trial passed individual Combat pause, native retreat,
+resume and additional real XP. A normal human independently captured the compiled
+chicken death animation 57 with zero current HP and three maximum HP, followed by
+new native kill/XP and ordinary human logout.
+[Death-animation evidence](evidence/combat/native-npc-death-animation.json) and
+[actual scene](evidence/combat/native-npc-dying.png).
+
+That mixed trial later failed its zero-controller-error assertion when a Wander
+character left the supported region. Its native save moved from Lumbridge to
+2787,3515 while retaining its starter inventory. This destination exactly matches
+`macro_event_fail_teleports_members[12]` in the pinned Content; the native
+`macro_event_fail_teleport` queue implements that penalty. The character remains
+at the saved location. No event solver or teleport-back recovery was added.
+All 25 completed acknowledged saves; unresolved ownership and failed saves were
+zero. [Retained interrupted result](evidence/combat/interrupted-final-mixed.json).
+A fresh eligible disposable cohort is being used for the final confirmation.
+
+The dedicated Fishing/Mining campaign completed collection, native banking and
+return, crossed ordinary autosave with all nine skillers owned, and acknowledged
+all 25 logouts. Its legacy harness incorrectly expected 26 acknowledgements in a
+counter that resets on world restart. The earlier default-off world had exactly
+one acknowledgement; the later world had 25. The harness now checks both epochs
+separately, preserving the original failed result.
+
+A strict follow-up inspection also found that one fisher had returned to Lumbridge
+at 10 HP retaining only a shortbow, bronze sword and wooden shield, matching native
+three-item death retention. The protected-inventory assertion correctly failed;
+this was not relabeled as a successful no-loss run. The original save, progression
+and equipment loss are preserved. A complete fresh eligible campaign is running
+with the corrected per-world count assertions. [Interrupted gathering evidence](evidence/combat/interrupted-gathering-regression.json).
+
+Expanded synthetic model checks additionally cover equal-UID unregistered objects,
+native NPC despawn and native object expiry. The first expiry test changed the
+absolute clock alone, which does not run native lifetime countdowns; the corrected
+fixture executes `Obj.turn()` through expiry. That is explicitly synthetic time,
+separate from all ordinary-duration authenticated endurance evidence.
+[Model results](evidence/combat/native-model-regressions.json).

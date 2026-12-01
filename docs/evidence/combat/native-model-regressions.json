@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "hpXpSeparation": true,
+  "foodMetadata": true,
+  "meleeStyle": true,
+  "competition": true,
+  "uid": true,
+  "deadTarget": true,
+  "despawnedTarget": true,
+  "registrationIdentity": true,
+  "privateLoot": true,
+  "disappearedLoot": true,
+  "expiredLoot": true,
+  "publicOptIn": true
+}

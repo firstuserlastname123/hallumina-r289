@@ -100,7 +100,7 @@ try {
  await phase('all activities disabled by default',async()=>{
   await start();await control('activate',bots[0].id);
   const status=await poll('disabled skill admission',async()=>{const s=await control('status');return s.active===1?s:false;});assert(!status.sessions[0].activity);
-  await control('target',0);await poll('disabled run saved',async()=>!(await control('status')).sessions.length);await stop();
+  await control('target',0);const disabledDrain=await poll('disabled run saved',async()=>{const s=await control('status');return !s.sessions.length?s:false;});assert.equal(disabledDrain.metrics.completedLogouts,1);evidence.disabledAcknowledgedLogouts=disabledDrain.metrics.completedLogouts;await stop();
  });
  await phase('25 authenticated characters, three per skill, sixteen wanderers',async()=>{
   fs.writeFileSync(activityFile(),JSON.stringify({enabled:true,woodcutting:{enabled:true,maxActive:3},fishing:{enabled:true,maxActive:3},mining:{enabled:true,maxActive:3},discoveryBudgetPerTick:2}),{mode:0o600});
@@ -142,7 +142,9 @@ try {
   },1000000);
   assert((await control('target',0)).ok);
   const drained=await poll('all 25 acknowledged logout saves',async()=>{const s=await control('status');return !s.sessions.length&&!s.performance.nativeSaveQueue?s:false;},90000);
-  assert.equal(drained.metrics.completedLogouts,26);assert.equal(drained.unresolvedSessions,0);evidence.drain=drained;
+  // Runtime counters belong to this world process. The earlier default-off
+  // character was separately acknowledged before that process shut down.
+  assert.equal(evidence.disabledAcknowledgedLogouts,1);assert.equal(drained.metrics.completedLogouts,25);assert.equal(drained.unresolvedSessions,0);evidence.drain=drained;
   await stop();
   evidence.saved=Object.fromEntries(evidence.assigned.filter(a=>a.activity!=='wander').map(a=>{const bot=bots.find(b=>b.id===a.id);const save=inspect(bot.username,`saved-${a.id}.json`);assert(save.xpTenths[skillIndex[a.activity]]>savedBefore.get(a.id).xpTenths[skillIndex[a.activity]]);assert.deepEqual(save.inventories.worn,savedBefore.get(a.id).inventories.worn);const unrelated=s=>s.inventories.inv.filter(item=>item&&!products[a.activity].includes(item.name));assert.deepEqual(unrelated(save),unrelated(savedBefore.get(a.id)));return [a.id,save];}));
   assert.equal(db.prepare('SELECT count(*) AS n FROM account_login WHERE logged_in<>0').get().n,0);

@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "expectedAnimation": 57,
+  "npc": {
+    "index": 1800,
+    "id": 41,
+    "anim": 57,
+    "health": 0,
+    "totalHealth": 3,
+    "tile": {
+      "x": 3186,
+      "z": 3279,
+      "level": 0
+    }
+  },
+  "nativeCombat": {
+    "kills": 4,
+    "xp": 195
+  },
+  "humans": 1,
+  "ordinaryHumanLogout": true
+}

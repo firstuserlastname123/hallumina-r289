@@ -1,0 +1,54 @@
+{
+  "result": "FAIL",
+  "phases": [
+    {
+      "name": "fresh disposable runtime, unchanged pins, native starter tools",
+      "result": "PASS",
+      "durationMs": 40436
+    },
+    {
+      "name": "all activities disabled by default",
+      "result": "PASS",
+      "durationMs": 12322
+    },
+    {
+      "name": "25 authenticated characters, three per skill, sixteen wanderers",
+      "result": "FAIL",
+      "error": "Expected values to be strictly equal:\n\n25 !== 26\n"
+    }
+  ],
+  "error": "Expected values to be strictly equal:\n\n25 !== 26\n",
+  "atAutosave": {
+    "tick": 1520,
+    "active": 9,
+    "unresolvedSessions": 0
+  },
+  "worldEpochAcknowledgements": [
+    1,
+    25
+  ],
+  "interruptedCharacter": {
+    "activity": "fishing",
+    "savedLocation": {
+      "x": 3222,
+      "z": 3218,
+      "level": 0
+    },
+    "currentHitpoints": 10,
+    "retainedInventory": [
+      {
+        "name": "shortbow",
+        "count": 1
+      },
+      {
+        "name": "bronze_sword",
+        "count": 1
+      },
+      {
+        "name": "wooden_shield",
+        "count": 1
+      }
+    ]
+  },
+  "followup": "The separate strict protected-inventory comparison failed on the respawned fisher. Its save and lost equipment remain preserved. Fresh eligible confirmation accounts are being used."
+}

@@ -13,6 +13,9 @@ const runtime=externalPath(process.env.HALLUMINA_RUNTIME_DIR);
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 const dir=runtime+'-combat-'+goal+'-'+Date.now();fs.mkdirSync(dir,{mode:0o700});
 const evidence={goal,result:'RUNNING',started:new Date().toISOString(),samples:[]};
+const minimumFullMs=Number(process.env.HALLUMINA_COMBAT_HOLD_MS??0);assert(Number.isSafeInteger(minimumFullMs)&&minimumFullMs>=0&&minimumFullMs<=3600000);
+const validatePause=process.env.HALLUMINA_COMBAT_VALIDATE_PAUSE==='1';assert(!validatePause||goal==='mixed');
+evidence.sources=Object.fromEntries(['Combat.ts','CombatTravel.ts','Travel.ts','NativeActions.ts','Banking.ts','ActivityConfig.ts'].map(file=>[file,createHash('sha256').update(fs.readFileSync(path.join(runtime,'engine/src/hallumina',file))).digest('hex')]));
 const endurance=goal==='autosave'||process.env.HALLUMINA_COMBAT_ENDURANCE==='1';
 const requireFood=process.env.HALLUMINA_COMBAT_REQUIRE_FOOD==='1';
 const registry=new DatabaseSync(path.join(runtime,'playerbots/registry.sqlite'),{readOnly:true});
@@ -32,7 +35,7 @@ try{
  assert(ready,'Disposable world/login service not ready');
  const count=goal==='mixed'?25:1;assert((await control(process.env.HALLUMINA_COMBAT_ID?'activate':'target',process.env.HALLUMINA_COMBAT_ID??count)).ok);
  const until=Date.now()+Number(process.env.HALLUMINA_COMBAT_TIMEOUT_MS??(goal==='autosave'?1050000:goal==='loop'||goal==='mixed'?1200000:300000));
- let last=-1,assignment,fullBaseline;
+ let last=-1,assignment,fullBaseline,pauseCheck;
  while(Date.now()<until){
   const s=await control('status');assert.equal(s.metrics.controllerErrors,0);assert.equal(s.metrics.failedSaves,0);assert.equal(s.unresolvedSessions,0);
   assert(!interrupted,'Acceptance interrupted after observed failure');assert.equal(s.metrics.failedActivations,0,'Native admission failed');
@@ -50,7 +53,14 @@ try{
   }
   if(s.tick>=last+20){last=s.tick;evidence.samples.push(anonymous(s));save();console.log(JSON.stringify({tick:s.tick,active:s.active,combat:combat.map(v=>({state:v.activity.state,reason:v.activity.reason,kills:v.activity.metrics.kills,food:v.activity.food,metrics:v.activity.metrics}))}));}
   if(goal==='mixed'&&s.active===25){
-   const current=Object.fromEntries(s.sessions.map(v=>[v.id,v.activity?.activity??'wander']));if(!assignment){assignment=current;fullBaseline=new Map(s.sessions.filter(v=>v.activity).map(v=>[v.id,{xp:(v.activity.activity==='combat'?v.activity.metrics.xpTenthsEarned.hitpoints:v.activity.metrics.xpTenthsEarned)??0,loops:v.activity.metrics.completedCombatLoops??0}]));const values=Object.values(current);for(const kind of ['woodcutting','fishing','mining','combat'])assert.equal(values.filter(v=>v===kind).length,3);assert.equal(values.filter(v=>v==='wander').length,13);evidence.fullPopulationAt=s.tick;evidence.fullPopulationStarted=Date.now();evidence.fullPopulationBaseline=[...fullBaseline].map(([id,value])=>({character:identity.get(id).character,...value}));}else assert.deepEqual(current,assignment,'Activity assignment changed');
+   const current=Object.fromEntries(s.sessions.map(v=>[v.id,v.activity?.activity??'wander']));if(!assignment){assignment=current;fullBaseline=new Map(s.sessions.filter(v=>v.activity).map(v=>[v.id,{xp:(v.activity.activity==='combat'?v.activity.metrics.xpTenthsEarned.hitpoints:v.activity.metrics.xpTenthsEarned)??0,loops:v.activity.metrics.completedCombatLoops??0}]));const values=Object.values(current);for(const kind of ['woodcutting','fishing','mining','combat'])assert.equal(values.filter(v=>v===kind).length,3);assert.equal(values.filter(v=>v==='wander').length,13);evidence.fullPopulationAt=s.tick;evidence.fullPopulationProcessingCount=s.performance.tick.count;evidence.fullPopulationStarted=Date.now();evidence.fullPopulationBaseline=[...fullBaseline].map(([id,value])=>({character:identity.get(id).character,...value}));}else assert.deepEqual(current,assignment,'Activity assignment changed');
+  }
+  if(validatePause&&assignment){
+   if(!pauseCheck){const v=combat.find(v=>v.activity.state==='FIGHTING');if(v){pauseCheck={id:v.id,phase:'pausing',xp:v.activity.metrics.xpTenthsEarned.hitpoints,at:s.tick};assert((await control('activity-pause',v.id)).ok);}}
+   else{const v=combat.find(v=>v.id===pauseCheck.id);assert(v);assert(combat.filter(v=>v.id!==pauseCheck.id).every(v=>!v.activity.paused));
+    if(pauseCheck.phase==='pausing'&&v.activity.paused&&v.activity.state==='ACTIVITY_WAITING'&&v.activity.reason==='PAUSED'){pauseCheck.waitingAt=s.tick;pauseCheck.xp=v.activity.metrics.xpTenthsEarned.hitpoints;pauseCheck.phase='resuming';assert((await control('activity-resume',v.id)).ok);}
+    else if(pauseCheck.phase==='resuming'&&!v.activity.paused&&v.activity.metrics.xpTenthsEarned.hitpoints>pauseCheck.xp){pauseCheck.phase='done';evidence.pauseValidation={result:'PASS',character:identity.get(v.id).character,pausedAtTick:pauseCheck.at,waitingAtTick:pauseCheck.waitingAt,newXpAtTick:s.tick,newHitpointsXpTenths:v.activity.metrics.xpTenthsEarned.hitpoints-pauseCheck.xp,otherCombatantsUnpaused:true};evidence.measurementStarted=Date.now();evidence.measurementProcessingCount=s.performance.tick.count;}
+   }
   }
   const success=combat.length===(goal==='mixed'?3:1)&&combat.every(v=>{
    const m=v.activity.metrics;
@@ -67,7 +77,8 @@ try{
   })&&(goal!=='mixed'||assignment&&s.active===25&&s.sessions.filter(v=>['woodcutting','fishing','mining'].includes(v.activity?.activity)).every(v=>v.activity.metrics.xpTenthsEarned>fullBaseline.get(v.id).xp)&&combat.some(v=>v.activity.metrics.completedCombatLoops>fullBaseline.get(v.id).loops))
   &&(!endurance||s.tick>=1520&&combat.every(v=>autosaved.has(v.id)&&Date.now()-activeSince.get(v.id)>=900000))
   &&(!requireFood||combat.some(v=>v.activity.metrics.foodConsumed>0&&v.activity.metrics.hitpointsHealed>0));
-  if(success){evidence.completed=anonymous(s);evidence.autosaves=[...autosaved.values()];evidence.ownedDurations=[...activeSince].map(([id,at])=>({character:identity.get(id).character,ms:Date.now()-at}));evidence.fullPopulationDurationMs=evidence.fullPopulationStarted?Date.now()-evidence.fullPopulationStarted:undefined;evidence.drain=await drain();const db=new DatabaseSync(path.join(runtime,'engine/db.sqlite'),{readOnly:true});try{evidence.unreleasedOwners=db.prepare('SELECT count(*) n FROM account_login WHERE logged_in<>0').get().n;assert.equal(evidence.unreleasedOwners,0);}finally{db.close();}evidence.result='PASS';save();console.log('PASS: '+goal+'; anonymous evidence '+dir);process.exit(0);}
+  const held=(!validatePause||pauseCheck?.phase==='done')&&(!minimumFullMs||evidence.fullPopulationStarted&&Date.now()-(evidence.measurementStarted??evidence.fullPopulationStarted)>=minimumFullMs);
+  if(success&&held){evidence.completed=anonymous(s);evidence.autosaves=[...autosaved.values()];evidence.ownedDurations=[...activeSince].map(([id,at])=>({character:identity.get(id).character,ms:Date.now()-at}));evidence.fullPopulationDurationMs=evidence.fullPopulationStarted?Date.now()-evidence.fullPopulationStarted:undefined;evidence.drain=await drain();const db=new DatabaseSync(path.join(runtime,'engine/db.sqlite'),{readOnly:true});try{evidence.unreleasedOwners=db.prepare('SELECT count(*) n FROM account_login WHERE logged_in<>0').get().n;assert.equal(evidence.unreleasedOwners,0);}finally{db.close();}evidence.result='PASS';save();console.log('PASS: '+goal+'; anonymous evidence '+dir);process.exit(0);}
   await delay(200);
  }
  throw new Error('Combat '+goal+' acceptance timeout');
