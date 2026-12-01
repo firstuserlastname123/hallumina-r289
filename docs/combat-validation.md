@@ -445,3 +445,14 @@ preserved this cohort's partial XP, inventory and locations. Strict staged
 typechecking and all 23 parent tests pass; authenticated confirmation is running
 against the updated source. The harness now also requires observed native retreat
 before acknowledging a pause during an accepted encounter.
+
+The updated authenticated pause check passed: pause at tick 53, real refuge and
+PAUSED acknowledgement at tick 80, then further native Hitpoints XP at tick 120;
+the other combatants stayed unpaused. That trial later retained a separate moving
+encounter interruption: invalidating a target discarded its context while its own
+native retaliation still ran, causing permanent NATIVE_THREAT waiting after safe
+retreat. Its result stays FAIL, with all 25 saves acknowledged and partial XP
+preserved. [Interrupted encounter](evidence/combat/interrupted-moving-target.json).
+An interrupted selected encounter now finishes legitimate retreat before another
+selection, bounded by the existing eight-failure limit. Unexpected attackers still
+wait for review. The original target identity/area/ownership checks are unchanged.

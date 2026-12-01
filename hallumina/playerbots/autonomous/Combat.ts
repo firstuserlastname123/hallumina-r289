@@ -59,7 +59,17 @@ export class Combat implements BehaviorController {
     resume(tick:number,p?:Player){this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;this.loot=undefined;this.retreat=undefined;this.bank=undefined;this.foodFailures=0;this.failures=0;this.routeFailures=0;if(p){this.stop(p);this.protectedSignature=this.signature(p);this.dead=p.levels[3]===0||playerVar(p,'death')===1;}}
     tick(p:Player,tick:number){const at=performance.now();try{this.update(p,tick);}finally{const cost=performance.now()-at;this.metrics.controllerMs+=cost;this.metrics.maxControllerMs=Math.max(this.metrics.maxControllerMs,cost);}}
     private wait(p:Player,reason:string){if(this.reason!==reason||this.state!=='ACTIVITY_WAITING'){this.stop(p);this.event('combat_waiting',{reason});}this.reason=reason;this.state='ACTIVITY_WAITING';}
-    private retry(p:Player,tick:number,reason:string){if(['TARGET_INTERRUPTED','ATTACK_INTERRUPTED','COMBAT_STALLED'].includes(reason))this.metrics.interruptions++;if(this.target)this.cooldown.set(this.target.uid,tick+30);this.stop(p);this.target=undefined;this.attempts=0;this.metrics.failedInteractions++;this.failures++;this.next=tick+Math.min(60,5*this.failures);this.state='SELECT_MONSTER';this.reason=reason;if(this.failures>=8)this.wait(p,reason);}
+    private retry(p:Player,tick:number,reason:string){
+        if(['TARGET_INTERRUPTED','ATTACK_INTERRUPTED','COMBAT_STALLED'].includes(reason))this.metrics.interruptions++;
+        const ongoing=this.target&&nativeAttacker(p)===this.target.entity;
+        if(this.target){this.cooldown.set(this.target.uid,tick+30);this.event('combat_target_retry',{reason,uid:this.target.uid,x:this.target.entity.x,z:this.target.entity.z,hp:this.target.entity.levels[3],ownRetaliation:!!ongoing});}
+        this.stop(p);this.target=undefined;this.attempts=0;this.metrics.failedInteractions++;this.failures++;
+        this.next=tick+Math.min(60,5*this.failures);this.state='SELECT_MONSTER';this.reason=reason;
+        // Invalidate a moved/despawned encounter immediately, but let ordinary
+        // movement release its still-running native retaliation before retrying.
+        if(ongoing)this.flee(p,tick,'TARGET_INTERRUPTED');
+        else if(this.failures>=8)this.wait(p,reason);
+    }
     private signature(p:Player){return protectedItems(p,[...lootIds(),...foodMetadata().keys()]);}
     private flee(p:Player,tick:number,reason:string){if(this.retreat)return;const attacker=nativeAttacker(p)??this.target?.entity??null;this.stop(p);this.target=undefined;this.loot=undefined;this.route=undefined;this.bank=undefined;this.retreatReason=reason;this.reason=reason;this.metrics.retreats++;this.retreat=new Retreat(p,this.circuit,attacker,tick,this.budget,this.discover);this.event('native_retreat',{reason,hitpoints:health(p)});}
     private beginBank(p:Player){this.stop(p);this.target=undefined;this.loot=undefined;this.bank=undefined;this.retreat=undefined;this.route=combatBankPath(p,this.circuit);this.routePurpose='bank';this.routeFailures=0;this.reason=null;this.state='TRAVEL_TO_BANK';this.metrics.bankTrips++;}
@@ -110,7 +120,7 @@ export class Combat implements BehaviorController {
             if(!this.retreat&&!bankJourney){this.state='EAT_FOOD';return;}
         }
         if(this.target&&this.target.entity.levels[3]>0&&foodCount(p)===0)this.flee(p,tick,'NO_FOOD');
-        if(this.retreat){this.state='RETREAT';const result=this.retreat.tick(tick);if(result!=='working'){this.retreat=undefined;if(result==='complete'&&['NO_FOOD','LOW_HEALTH'].includes(this.retreatReason))this.beginBank(p);else this.wait(p,result==='complete'?this.retreatReason:result);}return;}
+        if(this.retreat){this.state='RETREAT';const result=this.retreat.tick(tick);if(result!=='working'){this.retreat=undefined;if(result==='complete'&&['NO_FOOD','LOW_HEALTH'].includes(this.retreatReason))this.beginBank(p);else if(result==='complete'&&this.retreatReason==='TARGET_INTERRUPTED'&&this.failures<8){this.reason=null;this.state='SELECT_MONSTER';this.next=tick+5;}else this.wait(p,result==='complete'?this.retreatReason:result);}return;}
         if(this.target){
             const n=this.target.entity,damage=ownDamage(p,n),delta=damage-this.target.heroPoints;
             if(delta>0){this.metrics.nativeHitsObserved++;this.metrics.damageDealt+=delta;this.target.lastProgress=tick;this.failures=0;this.event('native_combat_damage',{uid:this.target.uid,damage:delta,hp:n.levels[3]});}
