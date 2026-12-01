@@ -1,7 +1,8 @@
 # Autonomous native melee PvE
 
-Implementation and acceptance are in progress on PR9. Keep Combat disabled until
-the exact-source results in [combat validation](combat-validation.md) are reviewed.
+PR9 implements the measured chicken/cow melee circuits. Review exact-source
+results and retained native-event failures in [combat validation](combat-validation.md)
+before enabling Combat beyond a disposable character.
 The [design](combat-design.md) describes the pinned native action boundary.
 
 Combat uses existing authenticated playerbot identities and their own native

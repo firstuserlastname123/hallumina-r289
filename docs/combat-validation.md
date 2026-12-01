@@ -1,7 +1,9 @@
 # Combat validation
 
-Work in progress; the pull request remains a draft until the requested gameplay,
-population, persistence, browser and regression acceptance is satisfied.
+The requested native gameplay, population, persistence and browser scenarios are
+validated across retained eligible cohorts. Final recovery code is `0fbf25b`;
+later commits contain evidence/documentation. Native-event failures below remain
+FAIL, including the original gathering suite's strict Mystery Box comparison.
 
 ## Acceptance overview
 
@@ -17,7 +19,7 @@ population, persistence, browser and regression acceptance is satisfied.
 | H — Human compatibility | PASS: ordinary browser combat, observation, private pickup, food, banking and native logout; [human evidence](evidence/combat/human-native-combat.json) and linked scene captures. |
 | I — Mixed 25 | PASS on final recovery source: 3 each Woodcutting/Fishing/Mining/Combat + 13 Wander, all 12 new XP, all combatants killed, post-bank kill, 25 acknowledged saves and zero owners; [performance](evidence/combat/final-mixed-performance.json). |
 | J — Persistence | PASS: exact complete native load/save round trip, three further kills/XP gains and acknowledged saves on final source; [final restart](evidence/combat/final-native-restart.json). Ordinary owned autosave is separately proven by [complete endurance](evidence/combat/complete-endurance.json). |
-| K — Existing regressions | Core lifecycle, provisioning, population, Woodcutting, native browser/MultiBox, Tutorial, ownership/recovery, overlay and upstream suites passed below. The final complete Fishing/Mining confirmation is still running; its strict assertions remain intact. |
+| K — Existing regressions | Core lifecycle, provisioning, population, Woodcutting, native browser/MultiBox, Tutorial, ownership/recovery, overlay and upstream suites passed below. The full gathering run retained a native Mystery Box failure after owned autosave; [eligible profession restarts](evidence/combat/eligible-gathering-restarts.json) separately completed its deferred restart checks. The original strict assertion is unchanged and remains FAIL. |
 
 The final mixed cohort retained all 25 for 301,956 ms after full admission. Its
 last 300 consecutive native processing samples cover 180 seconds: mean 24.703 ms,
@@ -503,3 +505,37 @@ route policy, with no new Combat action involved; it is not evidence of successf
 banking from that saved position. Fixed navigation can legitimately wait rather
 than traverse a rejected path. The final performance campaign also records the
 concurrent native gathering world explicitly instead of claiming an isolated host.
+
+## Final native gathering interruption and deferred restart checks
+
+The fresh full gathering run completed its authenticated 25-player collection,
+banking and return phase at tick 862, saved all sixteen Wander characters, then
+held all nine gatherers through normal native autosave at tick 1520. All 25
+logout saves were acknowledged, with zero controller errors, failed saves or
+unresolved sessions. Its unchanged protected-inventory assertion then failed:
+one fisher acquired seven native `macro_cube` Mystery Boxes. Eight protected
+inventories match exactly; the ninth retains every original item plus those boxes.
+All nine saves have exact native product/XP conservation and unchanged equipment.
+[Original failed result and native additions](evidence/combat/interrupted-native-mystery-box.json).
+
+The pinned `macro_event_strange_box.rs2` content creates/multiplies these items.
+The box holder, all boxes and all earned progression remain retained. This is an
+expected native interruption under the requested no-solver/no-reset policy; it
+is not relabeled as an original-suite PASS. Existing conservative gathering
+waiting reasons, including late-action inventory guards and rejected bank paths,
+also remain visible in the evidence.
+
+The separate `gathering-interrupted-restart-acceptance.mjs` check selects eligible
+characters whose original protected inventories match exactly. One character per
+profession loaded its complete native save, gained further native XP (250/100/175
+tenths for Woodcutting/Fishing/Mining), retained exact protected inventory and worn
+equipment, acknowledged logout and released ownership. Its PASS applies only to
+these deferred restart checks; it never changes the original failed assertion.
+[Eligible restart results](evidence/combat/eligible-gathering-restarts.json).
+
+The final read-only audit found zero held native SQL owners across all 38 marked
+runtime/backup trees. [Ownership audit](evidence/combat/final-ownership-audit.json).
+All required native behavior is demonstrated across preserved eligible cohorts;
+random-event handling remains outside this PR, with the failed trials available
+for review. Combat stays disabled by default. No Ubuntu deployment, merge or PR10
+work was performed.

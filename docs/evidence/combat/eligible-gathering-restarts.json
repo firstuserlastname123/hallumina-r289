@@ -1,0 +1,123 @@
+{
+  "result": "PASS",
+  "sourceCommit": "0fbf25b",
+  "scope": "Separate deferred profession restart checks. Does not convert the original full-suite native-event failure to PASS.",
+  "originalSuiteResult": "FAIL",
+  "originalFailureEvidence": "interrupted-native-mystery-box.json",
+  "phases": [
+    {
+      "name": "separate world epochs each have their exact native acknowledgements",
+      "result": "PASS",
+      "durationMs": 9
+    },
+    {
+      "name": "inspect nine retained native saves and preserve the original item-difference failure",
+      "result": "PASS",
+      "durationMs": 11500
+    },
+    {
+      "name": "each profession reloads the same save and gains further native XP",
+      "result": "PASS",
+      "durationMs": 372717
+    }
+  ],
+  "durationMs": 384407,
+  "worldEpochAcknowledgements": [
+    1,
+    25
+  ],
+  "retainedSaveChecks": [
+    {
+      "character": 1,
+      "activity": "woodcutting",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 2,
+      "activity": "fishing",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 3,
+      "activity": "mining",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 4,
+      "activity": "woodcutting",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 5,
+      "activity": "fishing",
+      "exactProtectedInventory": false,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 6,
+      "activity": "mining",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 7,
+      "activity": "woodcutting",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 8,
+      "activity": "fishing",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    },
+    {
+      "character": 9,
+      "activity": "mining",
+      "exactProtectedInventory": true,
+      "equipmentUnchanged": true,
+      "nativeChecksumValid": true
+    }
+  ],
+  "eligibleProfessionRestarts": [
+    {
+      "activity": "woodcutting",
+      "xpTenthsEarned": 250,
+      "completeNativeSaveRoundTrip": true,
+      "acknowledgedLogouts": 1,
+      "equipmentUnchanged": true,
+      "protectedInventoryUnchanged": true
+    },
+    {
+      "activity": "fishing",
+      "xpTenthsEarned": 100,
+      "completeNativeSaveRoundTrip": true,
+      "acknowledgedLogouts": 1,
+      "equipmentUnchanged": true,
+      "protectedInventoryUnchanged": true
+    },
+    {
+      "activity": "mining",
+      "xpTenthsEarned": 175,
+      "completeNativeSaveRoundTrip": true,
+      "acknowledgedLogouts": 1,
+      "equipmentUnchanged": true,
+      "protectedInventoryUnchanged": true
+    }
+  ],
+  "auditOk": true,
+  "unreleasedOwners": 0,
+  "originalInterruptedCharacter": "The native Mystery Box holder remains unmodified with the boxes and all original items retained. It was excluded from these eligible restart checks."
+}
