@@ -25,7 +25,7 @@ export function build(){
  const entries=[],mappings=[],unresolved=new Set(),parseFailures=[];
  const analyzer=new Analyzer(scripts,constants,items);
  // Static fallback uses parsed call arguments; it never infers rates from text.
- function possibilities(script,npc,seen=new Set(),depth=0){if(!script||seen.has(script.trigger+','+script.name)||depth>10)return [];seen.add(script.trigger+','+script.name);const out=[];
+ function possibilities(script,npc,seen=new Set(),depth=0){if(!script||seen.has(script.trigger+','+script.name)||depth>10||script.trigger==='proc'&&analyzer.usedResolvedHelpers.has(script.name))return [];seen.add(script.trigger+','+script.name);const out=[];
   for(let i=0;i<script.tokens.length;i++){
    const token=script.tokens[i];if(token==='obj_add'&&script.tokens[i+1]==='('){try{const parser=new Parser(script.tokens.slice(i));const e=parser.expr(),arg=e.args[1];let item=arg?.value;if(arg?.call==='npc_param'&&arg.args[0]?.value==='death_drop')item=npc.deathDrop;if(items.has(item))out.push({item,file:script.file,entryPoint:script.trigger+','+script.name,site:i,quantity:e.args[2]?.value&&/^\d+$/.test(e.args[2].value)?Number(e.args[2].value):null});}catch{/* reported parser limit */}}
    if(token==='return'&&script.tokens[i+1]==='('){const candidate=script.tokens[i+2];if(items.has(candidate))out.push({item:candidate,file:script.file,entryPoint:script.trigger+','+script.name,site:i,quantity:/^\d+$/.test(script.tokens[i+4])?Number(script.tokens[i+4]):null});}
@@ -37,7 +37,7 @@ export function build(){
   const handler=scripts.get('ai_queue3,'+name)??scripts.get('ai_queue3,_'+config.category)??scripts.get('ai_queue3,_');
   mappings.push({npcId:npc.id,npc:name,config:npc.source,handler:handler?{file:handler.file,entryPoint:handler.trigger+','+handler.name}:null,attackable:config.op2?.toLowerCase()==='attack'});
   if(!handler){unresolved.add(name+': missing_death_handler');continue;}
-  analyzer.emissions=[];const localUnresolvedBefore=new Set(analyzer.unresolved);let failed=false;
+  analyzer.emissions=[];analyzer.usedResolvedHelpers.clear();const localUnresolvedBefore=new Set(analyzer.unresolved);let failed=false;
   for(const members of [false,true]){try{analyzer.run(handler,[{env:{},p:1,conditions:[]}],{npc,members});}catch(e){unresolved.add(name+': '+e.message);failed=true;}}
   const extracted=new Map();
   for(const e of analyzer.emissions){const key=JSON.stringify([e.item,e.file,e.entryPoint,e.site,e.members,e.conditions]);let row=extracted.get(key);if(!row){row={...e,p:0,expected:0,min:Infinity,max:0};extracted.set(key,row);}row.p+=e.p;row.expected+=e.p*e.quantity;row.min=Math.min(row.min,e.quantity);row.max=Math.max(row.max,e.quantity);}

@@ -26,7 +26,7 @@ Inspect metadata with `node scripts/npc-drop-index.mjs`; search feathers with
 `node scripts/npc-drop-index.mjs feather`, or restrict the result with
 `node scripts/npc-drop-index.mjs unidentified_guam chaos_druid`. Reproduce using
 `node scripts/build-npc-drop-index.mjs --check`. Generated knowledge loads once,
-on first opted-in planning, and is indexed by item. Source extraction never runs
+at opted-in runtime startup, and is indexed by item. Source extraction never runs
 inside a world tick.
 
 `ResourceGoals` stores private UUID records separately from immutable activity
@@ -42,9 +42,11 @@ complete a goal.
 refused. Only `ResourceSources` grants an executable source capability: the
 existing Fred chicken and Lumbridge cow circuits, including their existing bank
 routes and gate interactions. Other monsters remain visible as knowledge. Unknown
-conditions/rates, unsupported combat levels/styles, missing food, low health or
+conditions/rates, source-specific validated combat limits/styles, missing food, low health or
 unsupported navigation refuse execution. Registration is explicit; discovering
 a native drop does not register a route or grant permissions.
+
+Registry entries carry the validated NPC and player combat limits; future registrations do not require changing ResourcePlanner. Candidate assessments retain observed player stats, health, food and equipment, plus known secondary-goal yields when that policy is enabled.
 
 Expected kills use remaining quantity divided by expected emitted quantity.
 The initial deterministic score uses **work units**, combining native NPC HP

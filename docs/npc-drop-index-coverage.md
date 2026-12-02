@@ -8,8 +8,8 @@ Source digest: `d68865c6506ae10a282a8494874eb0f8a0223c96565bb90a6edee5b96a3de0eb
 - scriptFiles: 1542
 - deathEntryPoints: 234
 - npcsWithIndexedDrops: 1486
-- entries: 16979
-- classifications: {"GUARANTEED":1392,"EXACT_PROBABILITY":3388,"CONDITIONAL":8472,"POSSIBLE_UNKNOWN_PROBABILITY":3727,"UNRESOLVED":0}
+- entries: 15035
+- classifications: {"GUARANTEED":1381,"EXACT_PROBABILITY":3338,"CONDITIONAL":8455,"POSSIBLE_UNKNOWN_PROBABILITY":1861,"UNRESOLVED":0}
 - unresolvedDefinitions: 268
 - parseFailures: 13
 - missingMappings: 0

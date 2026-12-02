@@ -64,3 +64,68 @@ preflight failure because no fresh runtime was specified. A subsequent preflight
 found a missing marker on the model/smoke runtime, whose empty SQLite file was
 preserved. Native provisioning integration is rerunning in a new runtime rather
 than resetting any database or character save.
+
+## Native acquisition and circuit switching: PASS
+
+`native-sequential-acquisition.json` records three authenticated identities with
+1,290 actual position observations. Character 1 earned 5 feathers, deposited them,
+switched at native Draynor banking, earned/deposited one cowhide and stopped with
+both goals complete. It made 4 native kills and gained 840 Attack / 273 Hitpoints
+XP tenths. Character 2 independently killed a cow, banked its hide and stopped.
+Character 3 identified man and Chaos Druid herb sources and waited without an
+attack or kill. Both known circuits were exercised without any teleport or
+position reset. Completion stayed quiescent for 15 ticks. Native save
+acknowledgements and zero SQL owners were verified for all three.
+
+## Ordinary human compatibility: PASS
+
+Two ordinary browser clients performed native cow/chicken attacks, genuine damage,
+Eat, private loot, bank deposit and logout beside an enabled goal-driven Combat
+character. The normal activity was paused through its ordinary safe pause path
+while observing competition. Adapters rejected the human's contested NPC,
+foreign private drops and already-picked object identities. Evidence includes
+`human-native-compatibility.json` and two screenshots. No human receives a planner.
+
+## Partial native goal and restart: initial state PASS, continuation running
+
+The existing character's feather target was raised to 25 while retaining its
+actual earned bank contents. It acquired more native feathers, then logged out
+partway through; every native save was acknowledged. A complete process restart
+compared live initial inventory, bank, XP, equipment, coordinates, goal configuration
+and the original immutable activity assignment against the pre-save observation:
+all hashes matched before further input (`native-restart-initial-state.json`).
+The same goal has resumed. Final continuation/banking is still being observed.
+
+## Conservative extraction and safety corrections
+
+Unanalyzed control-changing statements now prevent exact classification for their
+component. Fully resolved shared herb/junk procedures no longer create duplicate
+unknown fallback entries. There are 15,035 emission rows over 1,486 mapped NPCs;
+268 unresolved definition analyses remain explicit. An unresolved definition
+without a known item has no invented item row; it is recorded in the artifact's
+`unresolved` analyses rather than as a fabricated drop.
+
+The planner refuses unresolved possible contributions when calculating efficiency.
+Validated combat limits live in the route registry. Candidate assessments include
+native stats, health, food, equipment and optional outstanding secondary-goal
+yields. Every goal has a bounded decision summary, including blocked priorities.
+The index loads before opted-in world ticking and status identifies its artifact
+hash as well as source digest.
+
+Verified event receipts are projected onto inventory reservation limits, preserving
+both essential supplies and legitimate rewards. Unrelated protected mutations
+remain refused. Native death reconciliation and live status reads invalidate a
+completed goal whose actual owned item has been lost. Synthetic model coverage
+now includes full slots, an existing stack at zero free slots, equipped counting,
+reserved rewards and completion invalidation after loss. Native loss/full-inventory
+campaigns are still pending. These model cases are not claimed as gameplay.
+
+The isolated index allocation check (explicit GC) measured 9,854,412 artifact bytes,
+about 11.7 MB retained JS heap and 234.8 ms load time. The separate native-model
+query benchmark overlapped extraction work; it is not an isolated population
+performance claim. See the final mixed-population evidence when available.
+
+The first full Wander campaign passed its 1/5/10/25/50/100 load phases, including
+90 seconds at 100, and human visibility. Its later restart was correctly refused
+because support files had changed during the campaign. That failed evidence and
+all native saves were retained; the complete campaign is rerun on frozen source.

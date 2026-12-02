@@ -22,7 +22,7 @@ runtime.entered=p=>{
  const dagger=ObjType.getId('bronze_dagger'),deathVar=VarPlayerType.getId('death');
  const owned=()=>[InvType.INV,InvType.WORN,InvType.getId('bank')].reduce((n,inv)=>n+p.invTotal(inv,dagger),0);
  const initialOwned=owned();assert.equal(initialOwned,1);
- const route=[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3163,z:3238},{x:3142,z:3238},{x:3128,z:3238}];
+ const route=process.env.HALLUMINA_COMBAT_DEATH_FROM_BANK==='1'?[{x:3100,z:3253},{x:3118,z:3244},{x:3128,z:3238}]:[{x:3223,z:3237},{x:3201,z:3237},{x:3184,z:3236},{x:3163,z:3238},{x:3142,z:3238},{x:3128,z:3238}];
  const history=[],scripts=new Set(),animations=new Set();
  let equipped=false,target,attackAt=0,lethalAt=0,deathTile,completeAt=0,done=false,previous='';
  const observeDeath=tick=>{

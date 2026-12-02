@@ -1,0 +1,57 @@
+{
+  "result": "FAIL",
+  "error": "Server exited during world readiness; see /tmp/hallumina-pr11-wander100-evidence/server-1796241024003.log",
+  "phases": [
+    {
+      "name": "fresh authenticated runtime, 100 existing generated identities, native build and browser assets",
+      "result": "PASS",
+      "durationMs": 67276
+    },
+    {
+      "name": "normal startup default-off and opt-in startup has zero admissions",
+      "result": "PASS",
+      "durationMs": 12611
+    },
+    {
+      "name": "actual native population 1 for 35s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 37581
+    },
+    {
+      "name": "actual native population 5 for 40s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 45022
+    },
+    {
+      "name": "actual native population 10 for 45s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 53478
+    },
+    {
+      "name": "actual native population 25 for 60s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 81795
+    },
+    {
+      "name": "actual native population 50 for 60s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 105454
+    },
+    {
+      "name": "actual native population 100 for 90s, then acknowledged drain",
+      "result": "PASS",
+      "durationMs": 180074
+    },
+    {
+      "name": "five autonomous sessions with two ordinary human browser observers and native movement",
+      "result": "PASS",
+      "durationMs": 28557
+    },
+    {
+      "name": "50 to 20 reduction and native scheduled shutdown with acknowledged mass saves",
+      "result": "FAIL",
+      "error": "Server exited during world readiness; see /tmp/hallumina-pr11-wander100-evidence/server-1796241024003.log"
+    }
+  ],
+  "reason": "Staged support changed in the checkout during the campaign; the restart guard refused the older staged runtime. Native population saves were preserved. Final-source campaign is rerun in a new world."
+}

@@ -6,8 +6,9 @@ export class NpcDropIndex {
  readonly byItem=new Map<string,readonly NpcDrop[]>();
  readonly bytes:number;
  readonly sourceDigest:string;
+ readonly artifactSha256:string;
  constructor(){
-  const bytes=fs.readFileSync(new URL('./npc-drop-index.json',import.meta.url));this.bytes=bytes.length;
+  const bytes=fs.readFileSync(new URL('./npc-drop-index.json',import.meta.url));this.bytes=bytes.length;this.artifactSha256=createHash('sha256').update(bytes).digest('hex');
   const artifact=JSON.parse(bytes.toString('utf8')) as DropArtifact;
   assert(artifact.schemaVersion===1&&artifact.contentCommit==='a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe'&&artifact.engineCommit==='ddd01b3f32f0a04a18f05a468da962f57d0a1708','invalid_drop_index_pin');
   assert.equal(createHash('sha256').update(JSON.stringify(artifact.sourceHashes)).digest('hex'),artifact.sourceDigest,'invalid_drop_index_sources');

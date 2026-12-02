@@ -53,8 +53,8 @@ const scalar=v=>[{value:v,p:1,conditions:[]}];
 const unknown=text=>scalar({unknown:text});
 const isUnknown=v=>v&&typeof v==='object'&&'unknown'in v;
 export class Analyzer {
- constructor(scripts,constants,items){this.scripts=scripts;this.constants=constants;this.items=items;this.unresolved=new Set();this.unsafeSources=new Set();this.emissions=[];this.stack=[];this.helperCache=new Map();}
- note(s,reason){if(['unsupported_loop','unknown_switch','external_assignment'].includes(reason))this.unsafeSources.add(s.file+':'+s.trigger+','+s.name);this.unresolved.add(s.file+' ['+s.trigger+','+s.name+']: '+reason);}
+ constructor(scripts,constants,items){this.scripts=scripts;this.constants=constants;this.items=items;this.unresolved=new Set();this.unsafeSources=new Set();this.emissions=[];this.stack=[];this.helperCache=new Map();this.resolvedHelpers=new Set();this.usedResolvedHelpers=new Set();}
+ note(s,reason){if(reason.startsWith('unsupported_statement:')||['unsupported_loop','unknown_switch','external_assignment'].includes(reason))this.unsafeSources.add(s.file+':'+s.trigger+','+s.name);this.unresolved.add(s.file+' ['+s.trigger+','+s.name+']: '+reason);}
  value(e,state,ctx){
   if(!e)return unknown('missing_expression');
   if(e.value!==undefined){const v=e.value;if(/^\d+$/.test(v))return scalar(Number(v));if(v.startsWith('"'))return scalar(v.slice(1,-1));if(v==='true')return scalar(1);if(v==='false')return scalar(0);if(v==='npc_findhero')return scalar(1);if(v==='map_members')return scalar(ctx.members?1:0);if(v==='npc_type')return scalar(ctx.npc.name);if(v==='npc_category')return scalar(ctx.npc.category??'null');if(v==='npc_name')return scalar(ctx.npc.displayName);if(v.startsWith('$'))return state.env[v]??unknown(v);if(v.startsWith('%'))return unknown(v);if(v.startsWith('^'))return scalar(this.constants.get(v.slice(1))??{unknown:v});return scalar(v);}
@@ -72,8 +72,9 @@ export class Analyzer {
    // Only pure, structured item/quantity helpers are executed for exact rates.
    if(!['randomherb','randomjunk','random_range','megararetable','ultrarare_getitem','randomjewel'].includes(name)){this.note(proc,'unsupported_return_procedure');return unknown(expressionText(e));}
    const key=name+':'+ctx.members;
-   if(this.helperCache.has(key))return this.helperCache.get(key);
+   if(this.helperCache.has(key)){if(this.resolvedHelpers.has(name))this.usedResolvedHelpers.add(name);return this.helperCache.get(key);}
    this.stack.push(name);const output=this.run(proc,[{env:{},p:1,conditions:[]}],ctx,true).filter(s=>s.returned).map(s=>({value:s.returned,p:s.p,conditions:s.conditions}));this.stack.pop();
+   if(output.length&&Math.abs(output.reduce((n,v)=>n+v.p,0)-1)<1e-10&&output.every(v=>v.conditions.length===0&&Array.isArray(v.value)&&v.value.length===2&&typeof v.value[0]==='string'&&this.items.has(v.value[0])&&Number.isInteger(v.value[1]))){this.resolvedHelpers.add(name);this.usedResolvedHelpers.add(name);}
    this.helperCache.set(key,output.length?output:unknown(expressionText(e)));return this.helperCache.get(key);
   }
   return unknown(expressionText(e));

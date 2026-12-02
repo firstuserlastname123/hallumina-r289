@@ -8,7 +8,7 @@ import {distance,type Tile,type TravelPolicy} from './Travel.js';
 
 export const lootIds=()=>['bones','feather','raw_chicken','cow_hide','raw_beef'].map(n=>ObjType.getId(n));
 export type LootPolicy={priorityIds:number[];allowedIds:number[]};
-export function validateLootPolicy(policy:LootPolicy){if(!Array.isArray(policy.allowedIds)||!Array.isArray(policy.priorityIds)||policy.allowedIds.length>64||policy.allowedIds.some(id=>!Number.isSafeInteger(id)||id<0||!ObjType.get(id).debugname)||policy.priorityIds.some(id=>!policy.allowedIds.includes(id)))throw new Error('invalid_loot_policy');return {priorityIds:[...new Set(policy.priorityIds)],allowedIds:[...new Set(policy.allowedIds)]};}
+export function validateLootPolicy(policy:LootPolicy){if(!Array.isArray(policy.allowedIds)||!Array.isArray(policy.priorityIds)||policy.allowedIds.length>64||policy.priorityIds.length>64||policy.allowedIds.some(id=>!Number.isSafeInteger(id)||id<0||!ObjType.get(id).debugname)||policy.priorityIds.some(id=>!policy.allowedIds.includes(id)))throw new Error('invalid_loot_policy');return {priorityIds:[...new Set(policy.priorityIds)],allowedIds:[...new Set(policy.allowedIds)]};}
 export const boneId=()=>ObjType.getId('bones');
 export type LootMetrics={dropsObserved:number;pickupAttempts:number;successfulPickups:number;itemsCollected:Record<string,number>;lootDisappeared:number;bonesBuried:number;failedInteractions:number};
 export function visibleDrop(p:Player,o:Obj,allowPublic:boolean){return o.isValid(p.hash64)&&World.getObj(o.x,o.z,o.level,o.type,p.hash64)===o&&(o.receiver64===p.hash64||allowPublic&&o.receiver64===Obj.NO_RECEIVER);}

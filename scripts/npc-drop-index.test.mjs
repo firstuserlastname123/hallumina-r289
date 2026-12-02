@@ -16,7 +16,7 @@ test('independent arithmetic oracle for ordered chicken branches and cow guarant
  const feather=rows('chicken','feather');assert.equal(feather.length,2);near(feather.reduce((s,r)=>s+r.probability,0),1/2);near(mean('chicken','feather'),5);assert.deepEqual(feather.map(r=>r.quantity.minimum).sort((a,b)=>a-b),[5,15]);near(mean('cow','cow_hide'),1);near(mean('cow','raw_beef'),1);near(mean('chicken','bones'),1);
 });
 test('shared herb distribution and two independent druid rolls retain member/free differences',()=>{
- near(mean('man','unidentified_guam'),23/512);near(mean('chaos_druid','unidentified_guam'),57/512);assert.equal(rows('chaos_druid','unidentified_guam').length,3);assert.equal(mean('man','unidentified_guam',false),0);assert(!x.entries.some(e=>e.npc==='man'&&e.item==='guam_leaf'));
+ near(mean('man','unidentified_guam'),23/512);near(mean('chaos_druid','unidentified_guam'),57/512);assert.equal(rows('chaos_druid','unidentified_guam').length,3);assert.equal(x.entries.filter(e=>e.npc==='man'&&e.item==='unidentified_guam').length,1,'Resolved helper must not also appear as an unknown duplicate');assert.equal(mean('man','unidentified_guam',false),0);assert(!x.entries.some(e=>e.npc==='man'&&e.item==='guam_leaf'));
  const shared=fs.readFileSync(new URL('../content/scripts/drop tables/scripts/shared_droptables.rs2',import.meta.url),'utf8');assert(shared.includes('return (coins, 10)'));
 });
 test('quest/inventory predicates and unresolved rates are never assigned unconditional scores',()=>{
