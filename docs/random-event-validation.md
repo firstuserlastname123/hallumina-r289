@@ -420,4 +420,36 @@ Focused native-world fixtures use captured login/save transport and call the ord
 
 Retained failed attempts: `/tmp/pr10-review-before-retry.log` is the original bug reproduction. `/tmp/pr10-review-after-retry.log` reached an accepted boundary tile whose existing resource route was unreachable, so its new-XP assertion failed. The fixture now walks back to its original supported starting location; `/tmp/pr10-review-final-retry.log` passes including new native XP. Production travel policies were not changed. Raw logs remain private; the public record includes the failure assertions and explanation.
 
-Staged Engine typecheck and all 23 fast lifecycle/activity/guard regressions pass. The correction changes no runtime admission, shared scheduling or upstream pins; the earlier full endurance campaign is not rerun. Authenticated interrupted-delivery and seven-box process-restart results are recorded below when completed.
+Staged Engine typecheck and all 23 fast lifecycle/activity/guard regressions pass. The correction changes no runtime admission, shared scheduling or upstream pins; the earlier full endurance campaign is not rerun. Authenticated interrupted-delivery and seven-box process-restart results follow.
+
+Authenticated checks use the corrected code commit `6a1ec66dfd7bf3f0aeb8f10f1c165ebf65b87910` with its exact source hashes. The test-only event entry and observer hashes are recorded in [interrupted delivery](evidence/random-events/review-2026-12-02/interrupted-delivery.json). Only the fresh world's private activity configuration selects Woodcutting for its one newly provisioned profile. No character state or prior goal is reset.
+
+- **G — interrupted delivery:** At native tick 62, the real MOM script was suspended with zero boxes, native event ID 6, zero solutions and zero resumptions. The ordinary administrator `deactivate` command requested logout. Native logout waited for the script, which delivered one real box before saving; no controller solution/reward was recorded. A checksum-valid, byte-exact save contained that unresolved box and the original bank/goal. The world then shut down cleanly. A new ordinary process detected the saved inventory box (native event ID 0), solved its visible puzzle, verified removal plus one native uncut emerald, resumed the original activity and earned 250 tenths of native Woodcutting XP. Exact comparison preserves every other inventory item, worn equipment, bank contents and assignment. Both drains released ownership.
+- **F — authenticated seven-box repeat:** Real delivery and the pinned native replication timer produced seven boxes. With decisions withheld, all seven survived native logout/save and a complete process restart. The ordinary new controller verified seven removals and the native final 320-coin reward, resumed Woodcutting and earned another 250 tenths of XP. Exact before/after comparisons permit only those seven box removals, the recorded reward, one native log and its XP; original supplies, equipment, bank and assignment remain equal. All saves pass checksums and byte-exact load/save. See [seven-box restart](evidence/random-events/review-2026-12-02/seven-box-restart.json).
+- **Retry during pending delivery:** An additional captured fixture invokes `event-retry` while the native MOM script is protected and inventory is empty. The same three pending ticks retain zero successes/resumptions; native delivery, visible solving, verified removal and reward then complete normally. See [protected-delivery retry](evidence/random-events/review-2026-12-02/retry-during-delivery.json).
+
+The focused existing event matrix reran **10 PASS / 1 expected SAFE WAIT**: Genie, Dwarf, Old Man, Mime, Maze, wrong answer/replication, multiple boxes, save/reload, box during active gathering, box with Genie and box with Swarm. Every successful training case earned new native activity XP. Native rewards, hidden-answer isolation, unexplained-mutation rejection and save round trips remain checked. See [regression results](evidence/random-events/review-2026-12-02/regressions.json).
+
+One read-only save inspection ran before the restart observer had drained/saved. It expected zero boxes while disk correctly still held the prior unresolved box, so `/tmp/pr10-review-auth-after-interrupt-save.log` failed. The attempt is retained. After acknowledged drain, `/tmp/pr10-review-auth-after-interrupt-verified-save.log` passes. No save was edited or restored.
+
+Final checks: all 23 fast regressions, staged Engine and pinned rs2b0t typechecks, pin verification, 72 published client assets, exact overlay verification and authenticated startup/protocol smoke pass. The smoke verifies web/cache assets, r289 configuration and the 17-byte native TCP handshake. All four authenticated world processes exited 0 with native graceful-shutdown confirmation; all four ports are stopped, the control socket is removed, native save queues are drained and SQL ownership is zero. [Check record](evidence/random-events/review-2026-12-02/checks.json). Earlier full upstream tests/endurance evidence remains intact; this focused change did not require repeating those campaigns.
+
+Reproduction uses a newly prepared, marked world, the existing stopped-world overlay installer, and the normal toolchain:
+
+```sh
+# In the fresh runtime's engine directory, before authenticated runs:
+HALLUMINA_PLAYERBOT_POPULATION=1 HALLUMINA_REVIEW_CASE=retry \
+  node --import tsx /workspace/hallumina-r289/scripts/fixtures/playerbot-event-review.mjs
+# Other cases: mutation pause budget maze delivery seven box_retry receipt pending_retry
+
+# From this checkout, start one process at a time and wait for native drain
+# and stopped-world verification between process restarts:
+HALLUMINA_RUNTIME_DIR=/tmp/NEW HALLUMINA_EVENT_CAMPAIGN=interrupt \
+  node scripts/combat-fixture-start.mjs events
+HALLUMINA_RUNTIME_DIR=/tmp/NEW node scripts/random-event-interruption.mjs interrupt
+# Inspect the actual saved box count; restart with campaign=normal, then:
+HALLUMINA_RUNTIME_DIR=/tmp/NEW HALLUMINA_EXPECT_BOXES=1 \
+  node scripts/random-event-interruption.mjs restart
+# Seven boxes use the existing campaign=hold / campaign=normal entry and
+# random-event-campaign.mjs hold / restart observers with the selected ID.
+```

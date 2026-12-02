@@ -94,13 +94,14 @@ if(['retry','mutation','pause','budget'].includes(mode)){
  for(let i=0;i<4;i++){retry();for(let n=0;n<3;n++)tick();assert.equal(session.events.reason,'UNSUPPORTED_NATIVE_EVENT_MAZE');}
  assert.deepEqual([p.x,p.z,p.level],position);assert.deepEqual(items(),inventory);assert.equal(session.events.metrics.resumptions,0);assert.equal(session.events.metrics.solved,0);
  assertions={mazeStillUnresolved:true,noReturnOrReward:true,retries:4};
-}else if(['delivery','seven','box_retry','receipt'].includes(mode)){
+}else if(['delivery','seven','box_retry','pending_retry','receipt'].includes(mode)){
  assert.equal(p.invTotal(Inv.INV,cube),0);native('[proc,macro_event_general_spawn]',[6]);
  assert.equal(p.invTotal(Inv.INV,cube),0);assert.equal(playerVar(p,'macro_event'),6);
  let observed=false,replicated=false,retried=false,receiptChecked=false,zeroBoxTicks=0;
  for(let i=0;i<1200;i++){
   if(mode==='seven'&&observed&&!replicated&&!p.activeScript&&!p.delayed&&!p.protect){for(let n=1;n<7;n++)native('[timer,macro_cube_add]');assert.equal(p.invTotal(Inv.INV,cube),7);replicated=true;}
   tick();const count=p.invTotal(Inv.INV,cube);
+  if(mode==='pending_retry'&&!retried&&count===0){assert(p.activeScript||p.delayed||p.protect);retry();retried=true;}
   if(!observed&&count===0){zeroBoxTicks++;assert.equal(session.events.metrics.solved,0);assert.equal(session.events.metrics.resumptions,0);}
   if(count>0)observed=true;
   if(mode==='box_retry'&&count>0&&!retried&&!p.activeScript&&!p.delayed&&!p.protect){
@@ -119,8 +120,8 @@ if(['retry','mutation','pause','budget'].includes(mode)){
  assert(observed&&zeroBoxTicks>0);assert.equal(session.events.metrics.resumptions,1);
  assert.equal(session.events.metrics.boxesSolved,mode==='seven'?7:1);
  if(mode==='seven')assert(replicated);
- if(mode==='box_retry')assert(retried);if(mode==='receipt')assert(receiptChecked);
- assertions={ordinaryNativeDelivery:true,pendingZeroBoxTicks:zeroBoxTicks,noPrematureCompletion:true,visibleSolver:true,verifiedRemovals:session.events.metrics.boxesSolved,...(retried?{retryRetainedUnresolvedBox:true}:{}),...(receiptChecked?{nativeRewardReceiptsSurvivedRetry:true,baselinePreservedUntilReconciliation:true}:{})};
+ if(mode==='box_retry'||mode==='pending_retry')assert(retried);if(mode==='receipt')assert(receiptChecked);
+ assertions={ordinaryNativeDelivery:true,pendingZeroBoxTicks:zeroBoxTicks,noPrematureCompletion:true,visibleSolver:true,verifiedRemovals:session.events.metrics.boxesSolved,...(mode==='box_retry'?{retryRetainedUnresolvedBox:true}:{}),...(mode==='pending_retry'?{retryDuringProtectedDelivery:true}:{}),...(receiptChecked?{nativeRewardReceiptsSurvivedRetry:true,baselinePreservedUntilReconciliation:true}:{})};
 }else throw new Error('Unknown review case '+mode);
 const save=Buffer.from(p.save());assert(PlayerLoading.verify(new Packet(save)));
 const loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert(Buffer.from(loaded.save()).equals(save));

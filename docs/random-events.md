@@ -38,7 +38,10 @@ while stopped; never bypass it.
 
 `event-retry UUID` re-observes the current native state after an operator has
 legitimately resolved a blocking condition. It preserves the inventory baseline
-and receipts. An unexplained item change still fails integrity reconciliation.
+and receipts, original assignment and per-character pause. Reobservation waits
+for native actions and a discovery budget; known events still require their
+native completion checks. Returning to a supported location records recovery
+without counting a puzzle solution. An unexplained item change still fails integrity reconciliation.
 The existing general activity-resume operation has broader signature-reset
 semantics; do not use it to conceal unexplained changes.
 

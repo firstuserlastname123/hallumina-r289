@@ -13,7 +13,7 @@ const humans=humanMode?['observer','competitor'].map(label=>JSON.parse(fs.readFi
 let humanTriggered=false;
 const heldBots=new Set();
 const {playerVar}=await at('hallumina/CombatTargets');
-const mode=process.env.HALLUMINA_EVENT_CAMPAIGN??'mixed';assert(['mixed','hold','normal','penalty'].includes(mode));
+const mode=process.env.HALLUMINA_EVENT_CAMPAIGN??'mixed';assert(['mixed','hold','normal','penalty','interrupt'].includes(mode));
 const triggered=new Set(),replicated=new Set();
 const ignored=new Map();
 const tick=runtime.tick.bind(runtime);
@@ -27,7 +27,7 @@ runtime.tick=world=>{
   const run=(name,args=[])=>{const script=Scripts.getByName(name);assert(script,name);p.executeScript(Runner.init(script,p,null,args),true);};
   const withheld=ignored.get(s.id);if(withheld&&Math.max(Math.abs(p.x-withheld.x),Math.abs(p.z-withheld.z))>16){s.events.budget=withheld.budget;ignored.delete(s.id);}
   if(!triggered.has(s.id)&&mode!=='normal'&&(s.activity||mode==='hold')){
-   const id=mode==='penalty'?2:mode==='hold'?6:({woodcutting:6,fishing:2,mining:4,combat:3}[s.activity]);
+   const id=mode==='penalty'?2:mode==='hold'||mode==='interrupt'?6:({woodcutting:6,fishing:2,mining:4,combat:3}[s.activity]);
    if(playerVar(p,'macro_event')>0)continue;
    triggered.add(s.id);if(id!==6||p.invTotal(Inv.INV,Obj.getId('macro_cube'))===0)run('[proc,macro_event_general_spawn]',[id]);
    if(mode==='penalty'){ignored.set(s.id,{budget:s.events.budget,x:p.x,z:p.z});s.events.budget=()=>false;}
@@ -42,5 +42,16 @@ runtime.tick=world=>{
   }
  }
  tick(world);
+ if(mode==='interrupt')for(const s of runtime.sessions.values()){
+  const p=s.player;if(!p?.isActive||!s.desired||!triggered.has(s.id))continue;
+  // Ordinary administrator logout while the real MOM script is suspended,
+  // before delivery. The native logout/save machinery chooses what persists.
+  assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),0);
+  assert(p.activeScript||p.delayed||p.protect);
+  const event=s.events.snapshot(world.currentTick);assert.equal(event.kind,'box');assert.equal(event.nativeId,6);
+  assert.equal(event.metrics.solved,0);assert.equal(event.metrics.resumptions,0);
+  fs.writeFileSync('../event-review-interrupted.json',JSON.stringify({tick:world.currentTick,event,inventory:p.getInventory(Inv.INV)?.items,xpTenths:Array.from(p.stats),logoutRequested:true}),{mode:0o600});
+  assert(runtime.control({command:'deactivate',id:s.id}).ok);
+ }
 };
 await import('../../hallumina/gameplay-entry.mjs');
