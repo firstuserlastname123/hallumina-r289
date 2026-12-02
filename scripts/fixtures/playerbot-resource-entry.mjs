@@ -8,13 +8,14 @@ assert.equal(JSON.parse(fs.readFileSync('../playerbot-acceptance-marker.json')).
 const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
 const {default:runtime}=await at('hallumina/PlayerbotRuntime'),{default:Scripts}=await at('engine/script/ScriptProvider'),{default:Runner}=await at('engine/script/ScriptRunner');
 const {heldAction}=await at('hallumina/NativeActions'),{eventItems,reconcileItemReceipts}=await at('hallumina/RandomEventRecovery');
+const {default:VarPlayerType}=await at('cache/config/VarPlayerType');
 const {default:Inv}=await at('cache/config/InvType'),{default:Obj}=await at('cache/config/ObjType');
 const first=JSON.parse(fs.readFileSync('../resource-test-identities.json'))[0];
 const event=process.env.HALLUMINA_RESOURCE_EVENT??'none';assert(['none','genie','boxes'].includes(event));
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const snapshot=(p,id)=>({inventory:hash(p.getInventory(Inv.INV)?.items),bank:hash(p.getInventory(Inv.getId('bank'))?.items),equipment:hash(p.getInventory(Inv.WORN)?.items),xp:hash([...p.stats]),location:{x:p.x,z:p.z,level:p.level},assignment:fs.existsSync('../playerbots/activity-assignments/'+id+'.json')?hash(fs.readFileSync('../playerbots/activity-assignments/'+id+'.json','utf8')):null,goals:hash(JSON.parse(fs.readFileSync('../playerbots/resource-goals/'+id+'.json')).goals.map(({state,...g})=>g))});
 const save=runtime.saveSubmitted.bind(runtime);runtime.saveSubmitted=p=>{const s=runtime.players.get(p);if(s?.id===first)fs.writeFileSync('../resource-restart-baseline.json',JSON.stringify(snapshot(p,s.id)),{mode:0o600});save(p);};
-const entered=runtime.entered.bind(runtime);runtime.entered=p=>{entered(p);const s=runtime.players.get(p);if(s?.id===first&&process.env.HALLUMINA_RESOURCE_VERIFY_RESTART==='1'){const before=JSON.parse(fs.readFileSync('../resource-restart-baseline.json')),after=snapshot(p,s.id);assert.deepEqual(after,before,'Native inventory, bank, XP, equipment, location, goals or original assignment changed across restart');fs.writeFileSync('../resource-restart-confirmed.json',JSON.stringify({result:'PASS',inventory:true,bank:true,equipment:true,xp:true,location:true,goals:true,originalActivityAssignment:true}),{mode:0o600});}};
+const entered=runtime.entered.bind(runtime);runtime.entered=p=>{entered(p);const s=runtime.players.get(p);if(s?.id===first&&process.env.HALLUMINA_RESOURCE_CHECK_INITIAL_FEATHER==='1'){const goal=s.controller.snapshot(p).resourceAcquisition.goals.find(g=>g.item==='feather');assert.equal(p.invTotal(Inv.INV,Obj.getId('feather')),0);assert.equal(p.invTotal(Inv.getId('bank'),Obj.getId('feather')),25);assert.equal(goal.targetQuantity,100);assert.equal(goal.remaining,75);fs.writeFileSync('../resource-existing-demand.json',JSON.stringify({result:'PASS',targetQuantity:100,inventory:0,bank:25,remaining:75,earnedNativeResources:true}),{mode:0o600});}if(s?.id===first&&process.env.HALLUMINA_RESOURCE_VERIFY_RESTART==='1'){const before=JSON.parse(fs.readFileSync('../resource-restart-baseline.json')),after=snapshot(p,s.id);assert.deepEqual(after,before,'Native inventory, bank, XP, equipment, location, goals or original assignment changed across restart');fs.writeFileSync('../resource-restart-confirmed.json',JSON.stringify({result:'PASS',inventory:true,bank:true,equipment:true,xp:true,location:true,goals:true,originalActivityAssignment:true}),{mode:0o600});}};
 let triggered=false,replicated=false,equipped=process.env.HALLUMINA_RESOURCE_EQUIP_EXISTING!=='1',equipPending; const tick=runtime.tick.bind(runtime);runtime.tick=world=>{
  const s=runtime.sessions.get(first),p=s?.player,normal=s?.controller;
  if(!equipped&&p?.isActive&&s.desired&&p.canAccess()&&!p.activeScript&&!p.delayed&&!p.protect){
@@ -31,9 +32,27 @@ let triggered=false,replicated=false,equipped=process.env.HALLUMINA_RESOURCE_EQU
  }
  if(event!=='none'&&p?.isActive&&s.desired&&!p.loggingOut&&p.canAccess()&&!p.activeScript&&!p.delayed&&!p.protect&&normal?.metrics.kills>0&&(normal.metrics.itemsCollected.feather??0)>0){
   const run=(name,args=[])=>{const script=Scripts.getByName(name);assert(script,name);p.executeScript(Runner.init(script,p,null,args),true);};
-  if(!triggered&&normal.snapshot(p).resourceAcquisition?.goals.some(g=>g.remaining>0)){triggered=true;run('[proc,macro_event_general_spawn]',[event==='genie'?2:6]);fs.writeFileSync('../resource-controlled-event.json',JSON.stringify({kind:event,goal:normal.snapshot(p).resourceAcquisition.objective,carriedResources:normal.metrics.itemsCollected.feather}),{mode:0o600});}
+  if(!triggered&&!s.events.snapshot(world.currentTick).kind&&p.vars[VarPlayerType.getId('macro_event')]<=0&&normal.snapshot(p).resourceAcquisition?.goals.some(g=>g.state==='active'&&g.remaining>0)){triggered=true;run('[proc,macro_event_general_spawn]',[event==='genie'?2:6]);fs.writeFileSync('../resource-controlled-event.json',JSON.stringify({kind:event,goal:normal.snapshot(p).resourceAcquisition.objective,carriedResources:normal.metrics.itemsCollected.feather}),{mode:0o600});}
   if(event==='boxes'&&triggered&&!replicated&&p.invTotal(Inv.INV,Obj.getId('macro_cube'))>0){for(let n=p.invTotal(Inv.INV,Obj.getId('macro_cube'));n<7;n++)run('[timer,macro_cube_add]');replicated=true;}
  }
  tick(world);
+};
+const observations={ticks:0,fullPopulationTicks:0,routeHistogram:{},discoveryHistogram:{},expiredUncollectedBones:0},tracked=[],seenDrops=new Set();
+const scene=runtime.nativeScene.bind(runtime);runtime.nativeScene=world=>{
+ scene(world);
+ if(process.env.HALLUMINA_RESOURCE_MONITOR!=='1'||!equipped)return;
+ const active=[...runtime.sessions.values()].filter(s=>s.player?.isActive).length,expected=Number(process.env.HALLUMINA_RESOURCE_EXPECT_POPULATION??1);
+ if(active===expected){
+  observations.ticks++;if(expected===25)observations.fullPopulationTicks++;
+  const route=runtime.config.routeBudgetPerTick-runtime.routesLeft,discovery=runtime.activities.discoveryBudgetPerTick-runtime.discoveriesLeft;
+  assert(route>=0&&route<=runtime.config.routeBudgetPerTick);assert(discovery>=0&&discovery<=runtime.activities.discoveryBudgetPerTick);
+  observations.routeHistogram[route]=(observations.routeHistogram[route]??0)+1;observations.discoveryHistogram[discovery]=(observations.discoveryHistogram[discovery]??0)+1;
+ }
+ const p=runtime.sessions.get(first)?.player;
+ if(process.env.HALLUMINA_RESOURCE_OBSERVE_EXPIRY==='1'&&p?.isActive){
+  const bones=Obj.getId('bones');for(let x=3184;x<=3192;x+=8)for(let z=3272;z<=3280;z+=8)for(const o of world.gameMap.getZone(x,z,0).getAllObjsSafe())if(o.type===bones&&o.isActive&&o.receiver64===p.hash64&&!seenDrops.has(o)&&tracked.length<32){seenDrops.add(o);tracked.push({obj:o,at:world.currentTick,expired:false});}
+  for(const sample of tracked){if(sample.obj.isActive){sample.removedAt=undefined;continue;}if(!sample.obj.isActive&&sample.removedAt===undefined)sample.removedAt=world.currentTick;if(!sample.expired&&sample.removedAt!==undefined&&sample.removedAt-sample.at>=195){sample.expired=true;observations.expiredUncollectedBones++;}}
+ }
+ if(world.currentTick%50===0)fs.writeFileSync('../resource-observation.json',JSON.stringify(observations),{mode:0o600});
 };
 await import('../../hallumina/gameplay-entry.mjs');

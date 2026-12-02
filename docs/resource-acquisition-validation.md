@@ -129,3 +129,49 @@ The first full Wander campaign passed its 1/5/10/25/50/100 load phases, includin
 90 seconds at 100, and human visibility. Its later restart was correctly refused
 because support files had changed during the campaign. That failed evidence and
 all native saves were retained; the complete campaign is rerun on frozen source.
+
+## Extended native acceptance
+
+The restarted character completed its feather goal and banked 20 carried/new
+feathers, retaining its prior 5 banked feathers. All saves acknowledged, zero
+owners unresolved (`native-restart-completion.json`).
+
+Seven native Strange Boxes interrupted acquisition after 5 genuine feathers had
+already been carried. The unchanged shared solver resolved all seven, received
+its legitimate reward, preserved the equipped starter dagger and original goal,
+resumed native acquisition and banked 35 feathers. A separate genuine Genie
+interruption also resolved, resumed acquisition and banked the larger objective.
+No event state/reward/probability was patched (`native-seven-box-interruption.json`
+and `native-genie-interruption.json`).
+
+The authenticated inventory campaign collected 12 non-stackable raw chicken,
+reached zero free slots, made two native bank trips, buried ordinary bones for
+native Prayer XP, retained its essential food exactly and kept its legitimately
+wielded starter dagger equipped. A deliberate isolated native jail-guard death
+then dropped that dagger. The goal changed from complete to blocked with deficit
+1; 12 banked chicken drops remained. Native death animations/scripts, ground-item
+conservation and acknowledged save passed. A further process restart preserved
+the lost-equipment state, bank, XP, goals and original assignment, with zero new
+attacks (`native-inventory-integrity.json`, `native-death-loss.json`,
+`native-death-restart.json`).
+
+The initial expiry observer counted object age after removal and could label an
+already-picked object as expired. That instrumentation claim is invalidated in
+`expiry-observer-correction.json`; owned-count, pickup, banking and equipment
+checks are unaffected. The corrected observer records the actual removal tick;
+exact native expiry is repeated during the mixed workload.
+
+Per-character opt-out also passed genuine legacy chicken loot and bone burying
+while global resource support remained enabled (`native-opt-out-legacy-loot.json`).
+
+The complete frozen-source 100-Wander driver passed all 11 phases: all six load
+levels through 100, native movement/visibility, mass save/shutdown, saved restart,
+original native client, rs2b0t and MultiBox (`wander100-final.json`). The earlier
+source-drift failure remains retained separately.
+
+The read-only native-query microbenchmark measured planner p95 0.117 ms for
+feathers, 7.650 ms for 1,276 bone candidates and 0.016 ms for cowhide; native
+bounded-zone target selection p95 was 0.008 ms across 1,000 queries. This is a
+synthetic query benchmark, not a population result (`query-performance.json`).
+The required 25-character native workload and final budget/CPU/tick observations
+are running with three distinct Combat goals and the exact requested role mix.

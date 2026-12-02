@@ -1,0 +1,126 @@
+{
+  "result": "PASS",
+  "initialNativeState": {
+    "result": "PASS",
+    "inventory": true,
+    "bank": true,
+    "equipment": true,
+    "xp": true,
+    "location": true,
+    "goals": true,
+    "originalActivityAssignment": true
+  },
+  "activity": {
+    "state": "ACTIVITY_WAITING",
+    "reason": "NO_INDEXED_NPC_SOURCE",
+    "goals": [
+      {
+        "id": "equipped-dagger",
+        "item": "bronze_dagger",
+        "targetQuantity": 1,
+        "priority": 0,
+        "countEquipment": true,
+        "state": "blocked",
+        "itemId": 1205,
+        "inventory": 0,
+        "bank": 0,
+        "equipment": 0,
+        "reserved": 0,
+        "ownedQuantity": 0,
+        "remaining": 1,
+        "decision": {
+          "reason": "NO_INDEXED_NPC_SOURCE",
+          "candidateCount": 0,
+          "rejections": []
+        }
+      },
+      {
+        "id": "chicken-meat",
+        "item": "raw_chicken",
+        "targetQuantity": 12,
+        "priority": 1,
+        "countEquipment": false,
+        "state": "complete",
+        "itemId": 2138,
+        "inventory": 0,
+        "bank": 12,
+        "equipment": 0,
+        "reserved": 0,
+        "ownedQuantity": 12,
+        "remaining": 0,
+        "decision": {
+          "reason": "OWNED_QUANTITY_SATISFIED",
+          "candidateCount": 0
+        }
+      },
+      {
+        "id": "feathers",
+        "item": "feather",
+        "targetQuantity": 100,
+        "priority": 10,
+        "countEquipment": false,
+        "state": "cancelled",
+        "itemId": 314,
+        "inventory": 0,
+        "bank": 0,
+        "equipment": 0,
+        "reserved": 0,
+        "ownedQuantity": 0,
+        "remaining": 100,
+        "decision": {
+          "reason": "CANCELLED",
+          "candidateCount": 0
+        }
+      }
+    ],
+    "metrics": {
+      "attacksInitiated": 0,
+      "nativeHitsObserved": 0,
+      "damageDealt": 0,
+      "damageReceived": 0,
+      "kills": 0,
+      "xpTenthsEarned": {
+        "attack": 0,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 0,
+        "prayer": 0
+      },
+      "levelsGained": {
+        "attack": 0,
+        "defence": 0,
+        "strength": 0,
+        "hitpoints": 0,
+        "prayer": 0
+      },
+      "interruptions": 0,
+      "failedInteractions": 0,
+      "retreats": 0,
+      "deaths": 0,
+      "nativeScriptErrors": 0,
+      "controllerMs": 13.439695999957621,
+      "maxControllerMs": 8.184914999990724,
+      "dropsObserved": 0,
+      "pickupAttempts": 0,
+      "successfulPickups": 0,
+      "itemsCollected": {},
+      "lootDisappeared": 0,
+      "bonesBuried": 0,
+      "foodConsumed": 0,
+      "hitpointsHealed": 0,
+      "bankTrips": 0,
+      "completedBankTrips": 0,
+      "itemsDeposited": 0,
+      "itemsBanked": {},
+      "foodWithdrawn": 0,
+      "foodWithdrawnByItem": {},
+      "completedCombatLoops": 0,
+      "foodEvents": []
+    }
+  },
+  "resourceKnowledge": {
+    "bytes": 9854412,
+    "sha256": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+    "sourceDigest": "d68865c6506ae10a282a8494874eb0f8a0223c96565bb90a6edee5b96a3de0eb"
+  }
+}

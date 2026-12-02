@@ -1,0 +1,6 @@
+{
+  "result": "INVALID_INSTRUMENTATION",
+  "reportedExpiryCount": 11,
+  "reason": "The first observer checked object age after removal rather than removal time, so pickup and expiry were not distinguished. Full inventory, actual owned counts, native transfers, food and equipment assertions are unaffected. Exact expiry observation is repeated in the mixed campaign.",
+  "coreGameplayAffected": false
+}
