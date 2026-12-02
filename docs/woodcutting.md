@@ -40,10 +40,12 @@ space, hitpoints and bank resource counts. `MISSING_TOOL` does not generate an a
 `NATIVE_THREAT`, `REFUGE_UNREACHABLE` and exhausted `ROUTE_UNREACHABLE`
 require inspection before resume. Ordinary depletion/interruption and temporary
 resource absence recover with bounded cooldowns. Resume clears a waiting decision,
-not character state. A native random-event dialogue other than level-up may need
-manual resolution; no generic quest/random-event solver is provided. A native
-relocation is saved in place and may prevent managed login until a human returns
-through ordinary gameplay. Lost equipment is never replaced automatically.
+not character state. Supported native events run through the
+[shared controller](random-events.md) before Woodcutting decisions; consult its
+[coverage matrix](random-event-inventory.md) for unsupported waiting cases.
+Native relocation is saved in place and retains the Woodcutting goal. A destination
+outside approved routes waits for ordinary player recovery. Reachable owned axe
+heads can be recovered and reassembled natively; no replacement tool is created.
 
 The measured approach turns north at `(3142,3238)` and crosses to Draynor at
 z3264, avoiding the jail guards. Native hunt metadata excludes dangerous resource

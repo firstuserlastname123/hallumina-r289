@@ -60,3 +60,12 @@ Wander roles selected with the activity population enabled are durable, as are
 all training goals. The PR's early failed disposable Woodcutting trial retained
 its prematurely stored Wander goal as evidence; no native save or earned
 progression was reset to correct that test.
+
+For a PR9-to-PR10 upgrade, retain a private status/role map before draining.
+PR9 did not store the live activity goal in the native character save. PR10
+persists goals for its own managed admissions and never guesses a missing legacy
+role from XP or a penalty destination. Review any legacy role map while stopped
+before seeding a new private UUID assignment; never overwrite an existing goal,
+change a native save, or use metadata to grant a broader route. Without an
+authoritative prior role, preserve an out-of-region character for ordinary owned
+player recovery and operator review.

@@ -5,12 +5,12 @@
   "transport": "captured",
   "nativeOutcomes": true,
   "sources": {
-    "RandomEvents.ts": "db85383b4a4f3d9dec5997a0fe0105d76b7b748be99afa88e07330a4ed34aa98",
+    "RandomEvents.ts": "fc4eaccc1c047019740c41dce7f1e9f7be533ddfcd98327b2b5347ec170e498b",
     "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
     "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
-    "RandomEventRecovery.ts": "bb9be74fe6e72131c0fcbbeffb13416445ac8801ed17c62d02bdefc1d0cd68c7",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
     "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
-    "PlayerbotRuntime.ts": "76be5bc0ad18fd67d0a6dc83d7d588fdbe0c699dd7f76917f42ca871f60ca2b1"
+    "PlayerbotRuntime.ts": "a485fb1bb768f955d24c592730f3ad6754b92f8580b6428808bfd0d5b183908b"
   },
   "controller": {
     "kind": null,
@@ -24,12 +24,12 @@
     "lastInteraction": null,
     "outcome": "NATIVE_ESCAPE",
     "health": {
-      "current": 9,
+      "current": 10,
       "maximum": 10,
-      "percent": 90
+      "percent": 100
     },
     "xpTenthsGained": [],
-    "damageReceived": 3,
+    "damageReceived": 1,
     "teleportDestination": null,
     "threat": null,
     "items": [],
@@ -61,9 +61,9 @@
         "lastInteraction": null,
         "outcome": "NATIVE_ESCAPE",
         "health": {
-          "current": 7,
+          "current": 9,
           "maximum": 10,
-          "percent": 70
+          "percent": 90
         },
         "xpTenthsGained": {
           "0": 0,
@@ -88,7 +88,7 @@
           "19": 0,
           "20": 0
         },
-        "damageReceived": 3,
+        "damageReceived": 1,
         "teleportDestination": null,
         "threat": {
           "policy": "escape",
@@ -115,10 +115,10 @@
           "resumptions": 1,
           "boxesSolved": 0
         },
-        "damageTaken": 3,
+        "damageTaken": 1,
         "destination": {
           "x": 3223,
-          "z": 3230,
+          "z": 3214,
           "level": 0
         },
         "activityResumed": true

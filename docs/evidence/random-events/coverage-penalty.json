@@ -2,6 +2,14 @@
   "scenario": "penalty",
   "result": "SAFE WAIT",
   "transport": "captured",
+  "sources": {
+    "RandomEvents.ts": "fc4eaccc1c047019740c41dce7f1e9f7be533ddfcd98327b2b5347ec170e498b",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "PlayerbotRuntime.ts": "a485fb1bb768f955d24c592730f3ad6754b92f8580b6428808bfd0d5b183908b"
+  },
   "nativeOutcomes": true,
   "controller": {
     "kind": "genie",
@@ -47,9 +55,9 @@
     ],
     "damageReceived": 0,
     "teleportDestination": {
-      "x": 2954,
-      "z": 3388,
-      "level": 2
+      "x": 2613,
+      "z": 3208,
+      "level": 1
     },
     "threat": null,
     "items": [],
@@ -72,8 +80,8 @@
   "goalPreserved": true,
   "saveRoundTrip": true,
   "position": {
-    "x": 2954,
-    "z": 3388,
-    "level": 2
+    "x": 2613,
+    "z": 3208,
+    "level": 1
   }
 }

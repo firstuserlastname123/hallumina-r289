@@ -1,0 +1,64 @@
+{
+  "started": "2026-12-01T19:43:17.796Z",
+  "pins": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "phases": [
+    {
+      "name": "fresh pinned runtime, native schema and original clients",
+      "result": "PASS",
+      "durationMs": 67760
+    },
+    {
+      "name": "A: production Yes, starter supplies, ordinary rights and movement",
+      "result": "PASS",
+      "durationMs": 51415
+    },
+    {
+      "name": "B: production No, unchanged welcome dialogue and native door progression",
+      "result": "PASS",
+      "durationMs": 47696
+    },
+    {
+      "name": "C: completed account progression fixture and stale-choice interpreter guards",
+      "result": "PASS",
+      "durationMs": 73899
+    },
+    {
+      "name": "stopped existing-world disable/enable/repeat, full backups and exact write scope",
+      "result": "PASS",
+      "durationMs": 71825
+    },
+    {
+      "name": "full restart: accepted, declined and progressed accounts retain state",
+      "result": "PASS",
+      "durationMs": 95108
+    },
+    {
+      "name": "full backup restore into a new stopped directory",
+      "result": "PASS",
+      "durationMs": 4206
+    }
+  ],
+  "result": "PASS",
+  "durationMs": 412076,
+  "sources": {
+    "PlayerbotRuntime.ts": "a485fb1bb768f955d24c592730f3ad6754b92f8580b6428808bfd0d5b183908b",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "RandomEvents.ts": "fc4eaccc1c047019740c41dce7f1e9f7be533ddfcd98327b2b5347ec170e498b"
+  }
+}

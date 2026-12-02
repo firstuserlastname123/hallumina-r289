@@ -83,3 +83,10 @@ For stopped-world account and native character provisioning, see the
 [playerbot foundation](docs/playerbots.md) and its
 [validation evidence](docs/playerbot-validation.md). See [population measurements and acceptance](docs/playerbot-population-validation.md)
 for verified concurrency, policy settings and remaining limits.
+
+Managed activities share the [native random-event controller](docs/random-events.md).
+Review the [complete event inventory and coverage](docs/random-event-inventory.md),
+[interaction design](docs/random-event-design.md) and
+[event/restart/endurance validation](docs/random-event-validation.md) before enabling
+a cohort. Maze, unsupported repair routes and inaccessible tool recovery require
+explicit waiting and ordinary player intervention.

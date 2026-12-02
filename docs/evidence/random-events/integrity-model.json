@@ -9,6 +9,7 @@
   "symlinkRefused": true,
   "nativeSceneTransitionQueue": true,
   "nativeAfkTracking": true,
+  "nativeDeathReceiptValidated": true,
   "unknownMutationRefused": true,
   "lostRewardRefused": true
 }

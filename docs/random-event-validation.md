@@ -311,3 +311,46 @@ fail-closed guards, native client/rs2b0t/MultiBox and stopped-world overlay
 rollback/reinstall with exact protected-persistence equality. Anonymous phase
 results are in `lifecycle-regression.json`. The ordinary authenticated jail-guard
 death/ground-drop result is `native-authenticated-death.json`.
+
+## Final event coverage and completed regression record
+
+The frozen implementation passed 38 captured event cases: 35 native resolution
+or recovery results and three explicit SAFE WAIT results (Maze, an intentional
+ignored-Genie penalty, and a genuine Swarm death). These cover all 21 audited
+families. Equipped axe/pickaxe loss now has separate native Wield, handle Remove,
+owned pickup and reassembly evidence. A box injected after a real gathering gain
+was solved, then gathering earned another gain. Seven-box cases passed in
+Fishing, Mining, Combat and Wander as well as Woodcutting. Mining retained its
+native gem reward without `INVENTORY_CHANGED`; Wander resumed real movement.
+
+The complete corrected Woodcutting, 25-account provisioning and Tutorial Island
+regressions passed. See `woodcutting-regression.json`, `provisioning-regression.json`
+and `tutorial-regression.json`. The first provisioning rerun failed at the native
+welcome screen: a later click could overwrite the native client's single pending
+click before its game loop consumed Existing User. The browser helper now waits
+for actual native loop turns between form actions; the original authentication,
+negative-login, scene, logout and MultiBox assertions remain unchanged. The full
+fresh rerun passed.
+
+The preserved 100-Wander cohort also passed a final-source continuation with
+100 authenticated characters for 90,146 ms, native movement and fully acknowledged
+drain. See `wander-100-final-source.json`. The complete earlier driver remains
+recorded separately; no 100-event-solving Combat capacity is claimed.
+
+Combat fixture setup failures are retained. A food-held chicken loop saw native
+kills, loot, Prayer, banking and return but no injury; default 55% eating therefore
+correctly spent no food. A concurrent second observer then collided with the
+first observer's admission/drain and hit its strict transient-ownership assertion.
+That trial remains FAIL, with zero native failed saves or controller errors.
+An unnecessary supply-preparation retry correctly refused already-banked bread.
+A cow-injury fixture run under a chicken-only circuit correctly entered
+`UNSUPPORTED_EVENT_DESTINATION`; movement permission was not expanded to make it
+pass. The corrected preparation used the approved cow circuit, real cow attacks,
+ordinary retreat and acknowledged logout at 7/10 HP, preserving the existing
+shrimp and banked bread. Its follow-up uses PR9's documented 90% test eating
+policy and the ordinary chicken circuit; repository defaults remain unchanged.
+
+After the usage-limit interruption, the launcher refused a stale control socket.
+All four runtime listeners were verified stopped, the stale launcher lock was
+preserved, the dead socket was removed, and SQL ownership was confirmed zero
+before restarting. No save, account, key, progression or assigned goal was reset.
