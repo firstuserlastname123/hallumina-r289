@@ -35,6 +35,7 @@ export class RandomEvents {
     private nextScan=0;
     private next=0;
     private attempts=0;
+    private retryPending=false;
     private receipts:ItemChange[]=[];
     private frames:{items:Items;box:number}[]=[];
     private baseline:Items;
@@ -64,7 +65,7 @@ export class RandomEvents {
     metrics={encountered:0,solved:0,failed:0,escaped:0,interventions:0,deaths:0,teleports:0,itemChanges:0,resumptions:0,boxesSolved:0};
     constructor(p:Player,private activity:BehaviorController,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
     damage(p:Player,damage:number){if(this.current)this.damageReceived+=damage;if(p.levels[3]===0)this.deathAt=World.currentTick;}
-    retry(tick:number){this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;}
+    retry(tick:number){if(!this.current)return;this.retryPending=true;this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;}
     capture(p:Player){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
     snapshot(tick:number){return {kind:this.current?.kind??null,nativeId:this.current?.id??null,npc:this.current?.npc?{type:NpcType.get(this.current.npc.type).debugname,uid:this.current.npc.uid}:null,state:this.current?this.state:null,reason:this.reason,triggeringActivity:this.activity.activity??'wander',ageTicks:this.current?tick-this.detectedAt:0,attempts:this.attempts,lastInteraction:this.lastInteraction,outcome:this.outcome,health:health(this.player),xpTenthsGained:this.current?Array.from(this.player.stats,(n,i)=>n-(this.xp[i]??n)):[],damageReceived:this.damageReceived,teleportDestination:this.lastTeleport,threat:this.threat,items:this.receipts.map(c=>({inventory:c.inventory,item:ObjType.get(c.id).debugname,count:c.count})),metrics:{...this.metrics},history:this.history};}
     message(message:ServerGameMessage){this.view.message(message);if(message instanceof MessageGame&&message.msg.startsWith('You have been given a Mysterious box!'))this.gift=true;}
@@ -122,12 +123,12 @@ export class RandomEvents {
         if(!this.activity.reconcileEvent&&!reconcileItemReceipts(this.baseline,eventItems(p),this.receipts)){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return;}
         const resumed=!this.activity.paused&&!(this.current?.kind!=='box'&&p.invTotal(InvType.INV,ObjType.getId('macro_cube'))>0);
         this.state=resumed?'RESUMING_ACTIVITY':'EVENT_COMPLETED';if(resumed)this.metrics.resumptions++;
-        if(!this.outcome){this.outcome='NATIVE_RESOLUTION';this.metrics.solved++;}
+        if(!this.outcome){this.outcome=this.current?.kind==='unknown'?'NATIVE_RECOVERY':'NATIVE_RESOLUTION';if(this.outcome==='NATIVE_RESOLUTION')this.metrics.solved++;}
         this.history.push({...this.snapshot(tick),history:undefined,xpTenthsGained:p.stats.map((n,i)=>n-(this.xp[i]??n)),damageTaken:this.damageReceived,destination:{x:p.x,z:p.z,level:p.level},activityResumed:resumed});if(this.history.length>16)this.history.shift();
         this.event('random_event_completed',{kind:this.current?.kind,outcome:this.outcome,activityResumed:resumed});
         if(this.current?.npc&&this.current.uid!==undefined)this.completedNpcs.set(this.current.uid,this.current.npc);
         this.escape=undefined;this.mime=undefined;this.threat=null;this.originalTool=undefined;this.head=undefined;
-        this.current=null;this.receipts=[];this.reason=null;this.capture(p);
+        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.capture(p);
     }
     tick(p:Player,tick:number):boolean {
         for(const [uid,previous] of this.completedNpcs){const n=World.getNpc(uid&0xffff);if(!n?.isActive||n.uid!==uid||n!==previous)this.completedNpcs.delete(uid);}
@@ -154,6 +155,19 @@ export class RandomEvents {
         }
         if(eventContinue(p,['lost_axe','lost_pickaxe','big_fish'].includes(kind))||acknowledgeWoodcuttingLevel(p)){this.next=tick+2;return true;}
         if(p.activeScript||p.delayed||p.protect){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>600)this.wait('NATIVE_EVENT_SCRIPT_TIMEOUT');return true;}
+        if(this.retryPending){
+            // Reobserve only after native actions finish. A denied discovery
+            // budget is not evidence that an owned event has disappeared.
+            let scanned=false;
+            const found=detectEvent(p,()=>{if(!this.discover())return false;scanned=true;return true;},new Set(this.completedNpcs.keys()));
+            if(!found&&!scanned){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>600)this.wait('NATIVE_EVENT_RETRY_OBSERVATION_TIMEOUT');return true;}
+            this.retryPending=false;
+            // Preserve known-event completion evidence and all item baselines
+            // and receipts. Their handlers must still verify native completion.
+            if(found&&(found.kind===kind||kind==='unknown')){this.current=found;return true;}
+            delete this.current.reason;
+            if(!found&&kind==='unknown'){this.finish(p,tick);return true;}
+        }
         if(!this.suspended){if(kind!=='mime'&&kind!=='maze'){p.clearPendingAction();p.clearWaypoints();}this.suspended=true;}
         if(this.current.reason){this.wait(this.current.reason);return true;}
         if(tick-this.detectedAt>1200||this.attempts>=64){this.wait('NATIVE_EVENT_RETRY_LIMIT');return true;}

@@ -395,3 +395,29 @@ not presented as passing tests.
 All acceptance activity used marked private disposable worlds. Every completed
 cohort was drained through native save acknowledgement. The existing Ubuntu
 world was not modified or deployed, PR10 was not merged, and PR11 was not started.
+
+## Focused final review — retry and Strange Box delivery (2026-12-02)
+
+Reviewed base: `8ceacc50f28cfb3a00654c4731e7f5f884eb0668` on the existing PR #10 branch. A fresh marked disposable world at `/tmp/hallumina-pr10-focused-review` uses the same three pinned upstream commits, native tutorial provisioning and private keys. Node 24.22.3 / Bun 1.4.5. Existing acceptance evidence is retained. The exact changed source hashes and assertions are in [the focused review record](evidence/random-events/review-2026-12-02/retry-and-delivery.json).
+
+The stale detection finding reproduced before correction: ordinary `MoveClickHandler` movement returned the native player from outside the activity boundary to a supported location, but `event-retry` restored the old `UNSUPPORTED_EVENT_DESTINATION`. Retry now schedules a budgeted native reobservation after native delays/dialogue finish. It refreshes matching detections, retains known-event completion checks, and permits a recovered unknown-location interruption to reconcile through the original activity. Neither the activity object nor its assignment, inventory baseline, receipts, equipment, bank, XP or pause flag is reset. A recovered location is recorded as `NATIVE_RECOVERY`, without claiming a random-event puzzle was solved.
+
+The ordinary Strange Box finding did **not** reproduce on the reviewed base: the real pinned MOM sequence spent three observed ticks with zero boxes, zero successes and zero resumptions. Native active-script/delay protection already prevents the zero-count branch from running during delivery. Delivery, visible-content solving, exact native removal and the 640-coin native reward passed before and after the retry change. The existing solver, detector and interactions remain unchanged; no hidden answers are read.
+
+Focused native-world fixtures use captured login/save transport and call the ordinary native movement handler for the operator intervention. They do not claim authenticated gameplay. All nine cases pass with checksum-valid, byte-exact native serialization and unchanged original on-disk saves:
+
+| Request/check | Exact result |
+| --- | --- |
+| A: legitimate recovery | Same activity object/assignment, inventory, worn equipment, bank and XP before resumption; one resumption and subsequent native Woodcutting XP |
+| B: still unsupported | Retry returns to `UNSUPPORTED_EVENT_DESTINATION`; no resumption; baseline and receipts unchanged |
+| C: synthetic unexplained coin | Repeated retry retains `UNEXPLAINED_EVENT_INVENTORY_CHANGE`, the original baseline and zero resumptions |
+| D: unresolved Maze / box | Four Maze retries keep position/items and zero successes/resumptions; box retry retains the actual delivered box and receipts before ordinary solving |
+| E: ordinary delivery | Three pending zero-box ticks; no premature success; visible solution; one verified removal and native reward |
+| F: seven boxes | Native replication to seven, seven verified removals, native final reward and exact native save round trip |
+| Per-character pause | Recovery preserves pause and zero resumptions; separate ordinary activity-resume still works |
+| Discovery pressure | Eight denied discovery ticks cannot authorize recovery; reobservation succeeds when the budget returns |
+| Receipt conservation | A verified box reward survives an unsupported-location wait and retries, with baseline/receipts retained until successful reconciliation |
+
+Retained failed attempts: `/tmp/pr10-review-before-retry.log` is the original bug reproduction. `/tmp/pr10-review-after-retry.log` reached an accepted boundary tile whose existing resource route was unreachable, so its new-XP assertion failed. The fixture now walks back to its original supported starting location; `/tmp/pr10-review-final-retry.log` passes including new native XP. Production travel policies were not changed. Raw logs remain private; the public record includes the failure assertions and explanation.
+
+Staged Engine typecheck and all 23 fast lifecycle/activity/guard regressions pass. The correction changes no runtime admission, shared scheduling or upstream pins; the earlier full endurance campaign is not rerun. Authenticated interrupted-delivery and seven-box process-restart results are recorded below when completed.
