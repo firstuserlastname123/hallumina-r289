@@ -46,7 +46,9 @@ Neither is permission for a controller to teleport.
 The controller/test column reports measured native outcomes. Exact fixture
 provenance and authenticated results are maintained in
 [validation](random-event-validation.md); SAFE WAIT never means solved.
-Every listed event has executable native mechanics; historical reconstruction
+PASS labels apply to the cited fixtures. Unsupported repair/replacement branches
+state their waiting policy; no complete repair or bank-replacement acceptance is
+claimed. Every listed event has executable native mechanics; historical reconstruction
 TODOs below describe limitations of that implementation, not missing handlers.
 
 | Event / identifier | Source | Trigger / eligibility | Native resolution, success and reward | Failure / deadlines / risk | Initial handler / test |

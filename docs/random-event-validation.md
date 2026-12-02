@@ -4,8 +4,28 @@ Current authenticated results include seven-box logout/process restart, ordinary
 human event ownership, native ignored-event penalty/restart, and the required
 25 mixed population across ordinary autosave. Every source-audited family has a
 native fixture with an explicit resolution, recovery or SAFE WAIT result. The
-full PR5–9 regression record is still being completed. Captured transport
-fixtures remain distinct from authenticated and wall-clock results.
+required PR5–9 regression categories have passed. Captured transport fixtures
+remain distinct from authenticated and wall-clock results. Earlier failed trials
+are retained below; unsupported mechanics remain explicit waiting cases.
+
+## Review summary
+
+| Check | Result |
+| --- | --- |
+| Source audit and pins | PASS — 89 files, all 39 macro-event files, 21 families; pins unchanged |
+| Native event fixtures | 35 PASS and 3 expected SAFE WAIT cases; all families covered |
+| Visible box solver | 2,160 model cases; seven boxes in every activity; actual authenticated restart |
+| Human events | PASS — visible box, Genie ownership, foreign denial, nearby bot isolation |
+| Mixed 25 and autosave | PASS — 3/3/3/3/13 for 900,187 ms; all 25 native saves validated |
+| Wander 100 | PASS — complete driver and final-source 90-second continuation |
+| Native penalty persistence | PASS — saved destination, items, XP and goal retained across process restart |
+| PR5–9 regressions | PASS — lifecycle, ownership, provisioning, skills, combat/loot/Prayer/food/bank/return, death, browser/MultiBox, tutorial, rollback |
+| Toolchain and application checks | PASS — typechecks, native build/startup smoke, 23 parent checks, 12,450 pinned rs2b0t tests; 355 upstream skips retained |
+
+Maze navigation, native repair routes and inaccessible or expired tool recovery
+remain unsupported. SAFE WAIT preserves the character while native mechanics
+continue; it is not event completion. Source hashes in individual evidence files
+identify each tested implementation cut.
 
 ## Milestone results
 
@@ -354,3 +374,24 @@ After the usage-limit interruption, the launcher refused a stale control socket.
 All four runtime listeners were verified stopped, the stale launcher lock was
 preserved, the dead socket was removed, and SQL ownership was confirmed zero
 before restarting. No save, account, key, progression or assigned goal was reset.
+
+## Final authenticated Combat result
+
+The ordinary controller passed the complete native food/bank/return check after
+the retained real cow injury: **2 kills, 3 loot pickups, 1 bone buried, 1 food
+consumed for 3 HP, 1 food withdrawn from the character's own bank, and 1 completed
+Combat loop**. Final drain had zero failed saves, controller errors, unresolved
+sessions or SQL owners. See `authenticated-injury-preparation.json` and
+`combat-food-bank-return.json`. The 90% eating threshold is the documented PR9
+acceptance policy, not a change to repository defaults. No HP, food, XP, position
+or saved progression was assigned to obtain this authenticated result.
+
+Final verification also passed the 89-file source audit, unchanged upstream pins,
+stock/staged Engine and rs2b0t typechecks, 23 parent checks, isolated native
+startup/protocol smoke and the full pinned rs2b0t suite: **12,450 pass, 355 skip,
+0 fail across 853 files**. The skipped upstream tests remain skipped; they are
+not presented as passing tests.
+
+All acceptance activity used marked private disposable worlds. Every completed
+cohort was drained through native save acknowledgement. The existing Ubuntu
+world was not modified or deployed, PR10 was not merged, and PR11 was not started.
