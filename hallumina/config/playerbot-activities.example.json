@@ -25,7 +25,10 @@
     "enabled": false,
     "maxActive": 1,
     "archetypes": [],
-    "targets": ["chicken", "cow"],
+    "targets": [
+      "chicken",
+      "cow"
+    ],
     "lootEnabled": true,
     "publicLoot": false,
     "buryBones": true,
@@ -35,5 +38,9 @@
     "minimumFoodToFight": 2,
     "restockFood": 4,
     "bankAfterKills": 0
+  },
+  "resourceGoals": {
+    "enabled": false,
+    "secondaryLoot": "none"
   }
 }

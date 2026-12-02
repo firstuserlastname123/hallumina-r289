@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "quantityExample": {
+    "inventory": 15,
+    "bank": 40,
+    "deficit": 45
+  },
+  "privatePersistence": true,
+  "schema": true,
+  "revisionConflict": true,
+  "symlinkAndHardlink": true,
+  "reservations": true,
+  "identityIsolation": true,
+  "sourceSelection": true,
+  "unsupportedHerbs": true,
+  "sharedBankGate": true,
+  "nativeLossRecount": true,
+  "index": {
+    "bytes": 15406683,
+    "indexMs": 160.30126800000016,
+    "heapDelta": 24291168
+  },
+  "planner": {
+    "samples": 100,
+    "p95Ms": 0.3626119999998991,
+    "maxMs": 0.4322940000001836
+  }
+}

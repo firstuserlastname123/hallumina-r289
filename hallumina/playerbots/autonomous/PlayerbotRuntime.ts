@@ -1,3 +1,4 @@
+import {ResourceGoals} from './ResourceGoals.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import net from 'node:net';
@@ -44,6 +45,7 @@ export class PlayerbotRuntime {
     private pressure = new Pressure(this.config);
     private activities = activityConfiguration();
     private assignments = new ActivityAssignments();
+    private resourceGoals = new ResourceGoals();
     private savedActivities = new Map<string,NonNullable<Session['activity']>>();
     private discoveriesLeft = 0;
     private activityHistory: unknown[] = [];
@@ -269,6 +271,11 @@ export class PlayerbotRuntime {
         return true;
     }
 
+    private resourceContext(id:string){
+        if(!this.activities.resourceGoals.enabled)return undefined;
+        const record=this.resourceGoals.read(id);return record?.enabled?{id,record,store:this.resourceGoals,secondaryLoot:this.activities.resourceGoals.secondaryLoot}:undefined;
+    }
+
     entered(player: Player) {
         if (!this.manages(player)) return;
         const s = this.players.get(player)!; s.enteredAt = this.now(); this.authSamples.add(this.now() - s.requestedAt); s.phase = 'IDLE'; s.leaseTick = this.world!.currentTick + 10;
@@ -278,7 +285,7 @@ export class PlayerbotRuntime {
         const random=seededRandom(s.id),tick=this.world!.currentTick;
         s.controller = s.activity==='woodcutting'?new Woodcutting(player,this.activities.woodcutting,budget,discover,event,random,tick)
             :s.activity==='fishing'?new Fishing(player,this.activities.fishing,budget,discover,event,random,tick)
-                :s.activity==='mining'?new Mining(player,this.activities.mining,budget,discover,event,random,tick):s.activity==='combat'?new Combat(player,this.activities.combat,budget,discover,event,random,tick):new Wander((name, extra) => {
+                :s.activity==='mining'?new Mining(player,this.activities.mining,budget,discover,event,random,tick):s.activity==='combat'?new Combat(player,this.activities.combat,budget,discover,event,random,tick,this.resourceContext(s.id)):new Wander((name, extra) => {
                     if (name === 'movement_attempt') { this.metrics.movementAttempts++; return; }
                     if (name === 'destination_unreachable') { this.metrics.movementFailures++; if (this.metrics.movementFailures % 10 !== 1) return; }
                     if (name === 'movement_completed') this.metrics.completedMoves++;
@@ -354,6 +361,7 @@ export class PlayerbotRuntime {
             this.lastLocations.set(s.id, { x: player.x, z: player.z, level: player.level });
             s.region = populationEnabled() ? regionAt(player.x, player.z, player.level) : pilotRegion;
             const assignment=this.assignments.read(s.id);
+            if(this.activities.resourceGoals.enabled)this.resourceGoals.read(s.id);
             if(assignment?.region)s.region=regions.find(r=>r.id===assignment.region)??s.region;
             if(assignment&&assignment.activity!=='wander'){s.activity=assignment.activity;if(!this.activities.enabled||!this.activities[s.activity].enabled)s.recovery='ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY';}
             const archetype = this.inventory.find(identity => identity.id === s.id)?.archetype;
