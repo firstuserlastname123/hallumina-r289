@@ -1,0 +1,22 @@
+{
+  "codeCommit": "6a1ec66dfd7bf3f0aeb8f10f1c165ebf65b87910",
+  "fastRegressions": {
+    "passed": 23,
+    "failed": 0,
+    "privateLog": "/tmp/pr10-focused-fast.log"
+  },
+  "stagedEngineTypecheck": "PASS",
+  "rs2b0tTypecheck": "PASS",
+  "nativePinnedBuild": "PASS",
+  "pins": "unchanged",
+  "deploymentAssets": 72,
+  "overlayInstallBackup": "/tmp/hallumina-pr10-focused-review-before-retry-fix",
+  "overlayVerification": "PASS",
+  "authenticatedStartupAndProtocolSmoke": "PASS: native web/cache assets, r289 configuration, 17-byte TCP handshake",
+  "allFourWorldProcessesExitedZero": true,
+  "allFourGracefulShutdowns": true,
+  "allFourPortsStopped": true,
+  "controlSocketRemoved": true,
+  "unreleasedSqlOwners": 0,
+  "fullEnduranceRepeated": false
+}

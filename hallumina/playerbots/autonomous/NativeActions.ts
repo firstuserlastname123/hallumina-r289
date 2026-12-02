@@ -24,6 +24,8 @@ import OpHeldHandler from '#/network/game/client/handler/OpHeldHandler.js';
 import OpHeld from '#/network/game/client/model/OpHeld.js';
 import {CoordGrid} from '#/engine/CoordGrid.js';
 import {routePermitted,type TravelPolicy} from './Travel.js';
+import OpHeldUHandler from '#/network/game/client/handler/OpHeldUHandler.js';
+import OpHeldU from '#/network/game/client/model/OpHeldU.js';
 
 // Invoke decoded gameplay requests, never encode/inject packets or call labels.
 // Callers hold the shared route budget. With clientRoutefinder enabled, normal
@@ -91,4 +93,11 @@ export function acknowledgeWoodcuttingLevel(player: Player): boolean {
     const script = player.activeScript;
     if (!script || script.execution!==ScriptState.PAUSEBUTTON || !(script.script.fileName.includes('levelup') || script.frames.slice(0,script.fp).some(frame=>frame.script.fileName.includes('levelup')))) return false;
     return new ResumePauseButtonHandler().handle(new ResumePauseButton(),player);
+}
+
+// Native inventory Use-on-item, including its visibility/listener/slot guards.
+export function heldUse(p:Player,slot:number,obj:number,useSlot:number,useObj:number){
+    if(!p.isActive||World.getPlayer(p.slot)!==p||p.loggingOut||p.delayed||p.protect||p.activeScript)return false;
+    const com=Component.getId('inventory:inv');
+    return com>=0&&new OpHeldUHandler().handle(new OpHeldU(obj,slot,com,useObj,useSlot,com),p);
 }

@@ -7,9 +7,11 @@ The [design](combat-design.md) describes the pinned native action boundary.
 
 Combat uses existing authenticated playerbot identities and their own native
 characters. It must never provision accounts, grant equipment/food, alter XP or
-HP, replace dropped items, solve random events or recover death by teleporting.
+HP, replace dropped items or recover death by teleporting.
 Raw fish is not cooked food. A character without supported supplies waits with
 an actionable reason. Its activity assignment remains Combat while waiting.
+The [shared random-event controller](random-events.md) handles supported events
+before ordinary Combat planning and preserves native attacks, death and penalties.
 
 ## Configuration and operation
 

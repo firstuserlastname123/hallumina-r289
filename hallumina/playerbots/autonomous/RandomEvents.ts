@@ -1,0 +1,282 @@
+import InvType from '#/cache/config/InvType.js';
+import ObjType from '#/cache/config/ObjType.js';
+import NpcType from '#/cache/config/NpcType.js';
+import SeqType from '#/cache/config/SeqType.js';
+import CategoryType from '#/cache/config/CategoryType.js';
+import LocType from '#/cache/config/LocType.js';
+import Component from '#/cache/config/Component.js';
+import ParamType from '#/cache/config/ParamType.js';
+import {ParamHelper} from '#/cache/config/ParamHelper.js';
+import type Obj from '#/engine/entity/Obj.js';
+import World from '#/engine/World.js';
+import type Player from '#/engine/entity/Player.js';
+import type ServerGameMessage from '#/network/game/server/ServerGameMessage.js';
+import MessageGame from '#/network/game/server/model/MessageGame.js';
+import type {BehaviorController,BehaviorState} from './Behavior.js';
+import {detectEvent,type Detection,eventOwner} from './RandomEventDetector.js';
+import {EventInterfaceView,eventButton,eventContinue} from './RandomEventInteractions.js';
+import {eventItems,itemChanges,reconcileItemReceipts,boxReceipt,deathReceipt,EventEscape,type ItemChange,type Items} from './RandomEventRecovery.js';
+import {heldAction,npcAction,groundAction,heldUse,inventoryAction,acknowledgeWoodcuttingLevel} from './NativeActions.js';
+import {playerVar} from './CombatTargets.js';
+import {eatFood,foodCount,health} from './CombatSupplies.js';
+import {findPathToEntity} from '#/engine/GameMap.js';
+import {routePermitted} from './Travel.js';
+import {visibleDrop} from './Looting.js';
+
+function itemParam(id:number,name:string){const param=ParamType.getByName(name);return param?ParamHelper.getIntParam(param.id,ObjType.get(id),param.defaultInt):-1;}
+
+// The activity object and assignment survive every interruption. This class
+// observes native state and sends ordinary inputs; it never writes game vars.
+export class RandomEvents {
+    state:BehaviorState='EVENT_DETECTED';
+    reason:string|null=null;
+    private current:Detection|null=null;
+    private detectedAt=0;
+    private nextScan=0;
+    private next=0;
+    private attempts=0;
+    private retryPending=false;
+    private receipts:ItemChange[]=[];
+    private frames:{items:Items;box:number}[]=[];
+    private baseline:Items;
+    private view=new EventInterfaceView();
+    private gift=false;
+    private interacted=false;
+    private suspended=false;
+    private rewardConfirmed=false;
+    private nativeReturn=false;
+    private outcome:string|null=null;
+    private suspendedBox=false;
+    private lastTeleport:{x:number;z:number;level:number}|null=null;
+    private previousPosition:{x:number;z:number;level:number};
+    private xp:number[]=[];
+    private player:Player;
+    private damageReceived=0;
+    private penaltyAt=-10000;
+    private deathAt=-10000;
+    private history:unknown[]=[];
+    private lastInteraction:string|null=null;
+    private escape?:EventEscape;
+    private mime?:{button:number;at:number};
+    private threat:unknown=null;
+    private completedNpcs=new Map<number,NonNullable<Detection['npc']>>();
+    private originalTool?:number;
+    private head?:{obj:Obj;deadline:number};
+    metrics={encountered:0,solved:0,failed:0,escaped:0,interventions:0,deaths:0,teleports:0,itemChanges:0,resumptions:0,boxesSolved:0};
+    constructor(p:Player,private activity:BehaviorController,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
+    damage(p:Player,damage:number){if(this.current)this.damageReceived+=damage;if(p.levels[3]===0)this.deathAt=World.currentTick;}
+    retry(tick:number){if(!this.current)return;this.retryPending=true;this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;}
+    capture(p:Player){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
+    snapshot(tick:number){return {kind:this.current?.kind??null,nativeId:this.current?.id??null,npc:this.current?.npc?{type:NpcType.get(this.current.npc.type).debugname,uid:this.current.npc.uid}:null,state:this.current?this.state:null,reason:this.reason,triggeringActivity:this.activity.activity??'wander',ageTicks:this.current?tick-this.detectedAt:0,attempts:this.attempts,lastInteraction:this.lastInteraction,outcome:this.outcome,health:health(this.player),xpTenthsGained:this.current?Array.from(this.player.stats,(n,i)=>n-(this.xp[i]??n)):[],damageReceived:this.damageReceived,teleportDestination:this.lastTeleport,threat:this.threat,items:this.receipts.map(c=>({inventory:c.inventory,item:ObjType.get(c.id).debugname,count:c.count})),metrics:{...this.metrics},history:this.history};}
+    message(message:ServerGameMessage){this.view.message(message);if(message instanceof MessageGame&&message.msg.startsWith('You have been given a Mysterious box!'))this.gift=true;}
+    beforeScript(p:Player){this.frames.push({items:eventItems(p),box:p.invTotal(InvType.INV,ObjType.getId('macro_cube'))});}
+    nativeScript(p:Player,name:string,aborted:boolean,source?:string){
+        const before=this.frames.pop();
+        if(aborted){if(this.current)this.wait('NATIVE_EVENT_SCRIPT_ERROR');return;}
+        if(name.includes('macro_event_fail_teleport')){if(World.currentTick-this.penaltyAt>10)this.metrics.failed++;this.penaltyAt=World.currentTick;this.outcome='NATIVE_PENALTY_TELEPORT';}
+        if(!before)return;
+        const changes=itemChanges(before.items,eventItems(p));
+        if(this.current?.kind==='mime'&&/mime/.test(name)&&((p.x>>6)!==31||(p.z>>6)!==74))this.nativeReturn=true;
+        if(!changes.length)return;
+        let accepted=false;
+        if(this.current&&World.currentTick-this.deathAt<=10&&/^\[(queue|proc),player_death\]$/.test(name)&&source==='death.rs2'&&deathReceipt(changes)){
+            accepted=true; // telemetry receipt; NATIVE_EVENT_DEATH still waits
+        }else if(/macro_event_lost_(axe|pickaxe)/.test(source??name)){
+            const removed=changes.find(c=>c.count===-1&&itemParam(c.id,'axe_head')>=0||c.count===-1&&itemParam(c.id,'pickaxe_head')>=0);
+            const handle=changes.find(c=>c.count===1&&['macro_hatchethandle','macro_pickaxehandle'].includes(ObjType.get(c.id).debugname??''));
+            if(changes.length===2&&removed&&handle&&removed.inventory===handle.inventory){accepted=true;this.originalTool=removed.id;}
+            const part=changes.find(c=>c.count===-1&&/head$/.test(ObjType.get(c.id).debugname??''));
+            const fixed=changes.find(c=>c.count===1&&part&&c.id===itemParam(part.id,'fixed'));
+            if(changes.length===3&&part&&fixed&&changes.every(c=>c.inventory===InvType.INV)&&changes.some(c=>c.count===-1&&['macro_hatchethandle','macro_pickaxehandle'].includes(ObjType.get(c.id).debugname??'')))accepted=true;
+        }else if(/macro_event_big_fish/.test(source??'')&&changes.length===1&&changes[0].inventory===InvType.INV&&changes[0].count===-1&&['net','fishing_rod','fly_fishing_rod','big_net','harpoon','lobster_pot'].includes(ObjType.get(changes[0].id).debugname??'')){
+            accepted=true;this.originalTool=changes[0].id;
+        }else if(this.head&&changes.length===1&&changes[0].inventory===InvType.INV&&changes[0].id===this.head.obj.type&&changes[0].count===1&&/opobj|take|pickup/.test(name)){
+            accepted=true;
+        }else if(/macro_cube/.test(name)&&boxReceipt(changes,before.box)){
+            accepted=true;if(changes.some(c=>c.id===ObjType.getId('macro_cube')&&c.count===-1))this.metrics.boxesSolved++;
+        }else if(this.gift){
+            // Delivery can occur inside a suspended gathering script. Authorize
+            // the single native box, retaining all other signature checks.
+            const cube=changes.find(c=>c.inventory===InvType.INV&&c.id===ObjType.getId('macro_cube')&&c.count===1);
+            if(cube)this.receipt([cube]);this.gift=false;
+        }else if(this.current?.kind==='mime'&&/mime/.test(name)){
+            const outfit=['macro_mime_mask','macro_mime_top','macro_mime_legs','macro_mime_gloves','macro_mime_boots'];
+            accepted=changes.length<=2&&changes.every(c=>c.inventory===InvType.INV&&(outfit.includes(ObjType.get(c.id).debugname??'')&&c.count===1||ObjType.get(c.id).debugname==='coins'&&c.count===500));
+        }else if(this.current?.npc&&this.current.uid===this.current.npc.uid&&World.getNpc(this.current.npc.nid)===this.current.npc&&eventOwner(p,this.current.npc)&&this.interacted&&/^\[opnpc1,macro_(geni|dwarf|mage|triffidseed)\]$/.test(name)){
+            const kind=this.current.kind;
+            const expected:Record<string,number>=kind==='genie'?{macro_genilamp:1}:kind==='dwarf'?{kebab:1,beer:1}:kind==='plant'?{macro_triffidfruit:1}:{};
+            if(Object.keys(expected).length&&Object.keys(expected).length===changes.length&&changes.every(c=>c.inventory===InvType.INV&&expected[ObjType.get(c.id).debugname??'']===c.count))accepted=true;
+            if(kind==='old_man'&&changes.length===1){const c=changes[0],n=ObjType.get(c.id).debugname;accepted=c.inventory===InvType.INV&&((n==='coins'&&c.count===240)||(['kebab','spinach_roll','casket'].includes(n??'')&&c.count===1));}
+        }
+        if(accepted){this.receipt(changes);if(this.current&&/opnpc1/.test(name)&&['genie','dwarf','old_man','plant'].includes(this.current.kind))this.rewardConfirmed=true;}
+    }
+    private receipt(changes:ItemChange[]){
+        for(const c of changes){const prior=this.receipts.find(v=>v.inventory===c.inventory&&v.id===c.id);if(prior)prior.count+=c.count;else if(this.receipts.length<64)this.receipts.push({...c});else this.wait('EVENT_RECEIPT_LIMIT');}
+        this.metrics.itemChanges+=changes.length;
+    }
+    private wait(reason:string){if(this.reason!==reason){this.metrics.interventions++;this.event('random_event_waiting',{kind:this.current?.kind,reason});}this.reason=reason;this.state='MANUAL_INTERVENTION_REQUIRED';}
+    private finish(p:Player,tick:number){
+        if(p.activeScript||p.delayed||p.protect)return;
+        if(this.activity.locationSupported&&!this.activity.locationSupported(p)){this.wait('UNSUPPORTED_EVENT_DESTINATION');return;}
+        if(this.activity.reconcileEvent&&!this.activity.reconcileEvent(p,tick,this.receipts)){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return;}
+        // Wander has no inventory-integrity exception. Verify every item itself.
+        if(!this.activity.reconcileEvent&&!reconcileItemReceipts(this.baseline,eventItems(p),this.receipts)){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return;}
+        const resumed=!this.activity.paused&&!(this.current?.kind!=='box'&&p.invTotal(InvType.INV,ObjType.getId('macro_cube'))>0);
+        this.state=resumed?'RESUMING_ACTIVITY':'EVENT_COMPLETED';if(resumed)this.metrics.resumptions++;
+        if(!this.outcome){this.outcome=this.current?.kind==='unknown'?'NATIVE_RECOVERY':'NATIVE_RESOLUTION';if(this.outcome==='NATIVE_RESOLUTION')this.metrics.solved++;}
+        this.history.push({...this.snapshot(tick),history:undefined,xpTenthsGained:p.stats.map((n,i)=>n-(this.xp[i]??n)),damageTaken:this.damageReceived,destination:{x:p.x,z:p.z,level:p.level},activityResumed:resumed});if(this.history.length>16)this.history.shift();
+        this.event('random_event_completed',{kind:this.current?.kind,outcome:this.outcome,activityResumed:resumed});
+        if(this.current?.npc&&this.current.uid!==undefined)this.completedNpcs.set(this.current.uid,this.current.npc);
+        this.escape=undefined;this.mime=undefined;this.threat=null;this.originalTool=undefined;this.head=undefined;
+        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.capture(p);
+    }
+    tick(p:Player,tick:number):boolean {
+        for(const [uid,previous] of this.completedNpcs){const n=World.getNpc(uid&0xffff);if(!n?.isActive||n.uid!==uid||n!==previous)this.completedNpcs.delete(uid);}
+        const displaced=p.level!==this.previousPosition.level||Math.max(Math.abs(p.x-this.previousPosition.x),Math.abs(p.z-this.previousPosition.z))>2;
+        if(displaced){this.metrics.teleports++;this.lastTeleport={x:p.x,z:p.z,level:p.level};}
+        this.previousPosition={x:p.x,z:p.z,level:p.level};
+        if(!this.current){
+            const found=detectEvent(p,()=>{if(tick<this.nextScan||!this.discover())return false;this.nextScan=tick+50;return true;},new Set(this.completedNpcs.keys()));
+            if(!found&&!displaced&&(!this.activity.locationSupported||this.activity.locationSupported(p)))return false;
+            this.current=found??{kind:'unknown',id:0,reason:tick-this.deathAt<30?'NATIVE_DEATH_RESPAWN':'UNSUPPORTED_EVENT_DESTINATION'};this.detectedAt=tick;if(found?.kind==='box'&&this.suspendedBox)this.suspendedBox=false;else this.metrics.encountered++;this.lastInteraction=null;this.xp=[...p.stats];this.damageReceived=0;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.nativeReturn=false;this.attempts=0;this.next=tick;this.outcome=tick-this.penaltyAt<=10?'NATIVE_PENALTY_TELEPORT':null;this.state='EVENT_DETECTED';this.reason=null;
+            this.event('random_event_detected',this.snapshot(tick));
+        }
+        if(this.current.kind==='box'){const urgent=detectEvent(p,()=>false,new Set(this.completedNpcs.keys()));if(urgent&&urgent.kind!=='box'&&urgent.kind!=='unknown'){this.suspendedBox=true;this.current=urgent;this.detectedAt=tick;this.metrics.encountered++;this.attempts=0;this.next=tick;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.outcome=null;this.event('random_event_preempted_box',{kind:urgent.kind});}}
+        if(playerVar(p,'death')===1||p.levels[3]<=0){if(this.reason!=='NATIVE_EVENT_DEATH'){this.metrics.deaths++;this.metrics.failed++;}this.wait('NATIVE_EVENT_DEATH');return true;}
+        if(this.reason&&this.state==='MANUAL_INTERVENTION_REQUIRED')return true;
+        const kind=this.current.kind;
+        if(kind==='mime'){
+            // Observe the public animation while it is actually in the scene.
+            // The NPC's private npc_int answer never enters this path.
+            const emotes=['emote_cry','emote_think','emote_laugh','emote_dance','emote_climbing_rope','emote_mime_lean','emote_glass_wall','emote_glass_box'];
+            for(const n of World.gameMap.getZone(2011,4762,0).getAllNpcsSafe())if(n.isActive&&n.type===NpcType.getId('macro_mime')&&n.level===p.level&&Math.max(Math.abs(n.x-p.x),Math.abs(n.z-p.z))<=15){
+                const button=emotes.findIndex(name=>SeqType.getId(name)===n.animId);if(button>=0)this.mime={button,at:tick};
+            }
+        }
+        if(eventContinue(p,['lost_axe','lost_pickaxe','big_fish'].includes(kind))||acknowledgeWoodcuttingLevel(p)){this.next=tick+2;return true;}
+        if(p.activeScript||p.delayed||p.protect){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>600)this.wait('NATIVE_EVENT_SCRIPT_TIMEOUT');return true;}
+        if(this.retryPending){
+            // Reobserve only after native actions finish. A denied discovery
+            // budget is not evidence that an owned event has disappeared.
+            let scanned=false;
+            const found=detectEvent(p,()=>{if(!this.discover())return false;scanned=true;return true;},new Set(this.completedNpcs.keys()));
+            if(!found&&!scanned){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>600)this.wait('NATIVE_EVENT_RETRY_OBSERVATION_TIMEOUT');return true;}
+            this.retryPending=false;
+            // Preserve known-event completion evidence and all item baselines
+            // and receipts. Their handlers must still verify native completion.
+            if(found&&(found.kind===kind||kind==='unknown')){this.current=found;return true;}
+            delete this.current.reason;
+            if(!found&&kind==='unknown'){this.finish(p,tick);return true;}
+        }
+        if(!this.suspended){if(kind!=='mime'&&kind!=='maze'){p.clearPendingAction();p.clearWaypoints();}this.suspended=true;}
+        if(this.current.reason){this.wait(this.current.reason);return true;}
+        if(tick-this.detectedAt>1200||this.attempts>=64){this.wait('NATIVE_EVENT_RETRY_LIMIT');return true;}
+        if(tick<this.next)return true;
+        this.next=tick+2;
+        if(kind==='chest_gas'){
+            const loc=this.current.loc;
+            if(!loc||loc.type!==LocType.getId('chest_macro_gas')||World.getLoc(loc.x,loc.z,loc.level,loc.type)!==loc){this.outcome='NATIVE_ESCAPE';this.metrics.escaped++;this.finish(p,tick);return true;}
+            this.escape??=new EventEscape(p,loc,tick,this.budget,tile=>Boolean(this.activity.locationSupported?.(tile)),1);
+            this.state='EVADING_EVENT_THREAT';
+            if(this.escape.tick(p,tick)==='failed')this.wait('CHEST_GAS_REFUGE_UNREACHABLE');return true;
+        }
+        if(kind==='big_fish'){
+            if(!this.head){p.clearPendingAction();p.clearWaypoints();}
+            if(this.originalTool===undefined){this.wait('NATIVE_FISHING_TOOL_LOSS_UNOBSERVED');return true;}
+            if(p.invTotal(InvType.INV,this.originalTool)>0){this.finish(p,tick);return true;}
+            if(this.head&&visibleDrop(p,this.head.obj,false)&&tick<this.head.deadline)return true;
+            this.head=undefined;if(!this.discover())return true;
+            const drops:Obj[]=[];
+            for(let x=(p.x-15)&~7;x<=p.x+15;x+=8)for(let z=(p.z-15)&~7;z<=p.z+15;z+=8)for(const o of World.gameMap.getZone(x,z,p.level).getAllObjsSafe())if(o.type===this.originalTool&&visibleDrop(p,o,false))drops.push(o);
+            const drop=drops[0];if(!drop){if(tick-this.detectedAt>30)this.wait('OWNED_FISHING_TOOL_UNAVAILABLE');return true;}
+            if(!this.budget())return true;
+            this.attempts++;this.lastInteraction='Take owned fishing tool';this.head={obj:drop,deadline:tick+60};
+            if(!groundAction(p,drop,tile=>Boolean(this.activity.locationSupported?.(tile)))){this.head=undefined;if(this.attempts>=4)this.wait('FISHING_TOOL_OUTSIDE_APPROVED_ROUTE');}
+            return true;
+        }
+        if(kind==='ent'||kind==='whirlpool'||kind==='mining_gas'){
+            p.clearPendingAction();p.clearWaypoints();this.state='WAITING_FOR_NATIVE_ACTION';
+            const n=this.current.npc,loc=this.current.loc;
+            const present=kind==='mining_gas'?loc&&LocType.get(loc.type).category===CategoryType.getId('mining_rock_macro_gas')&&World.getLoc(loc.x,loc.z,loc.level,loc.type)===loc:n?.isActive&&(kind==='ent'?(NpcType.get(n.type).debugname??'').startsWith('macro_ent_'):(NpcType.get(n.type).debugname??'').startsWith('macro_whirlpool_'));
+            if(!present)this.finish(p,tick);return true;
+        }
+        if(kind==='lost_axe'||kind==='lost_pickaxe'){
+            if(!this.head){p.clearPendingAction();p.clearWaypoints();}
+            const handle=ObjType.getId(kind==='lost_axe'?'macro_hatchethandle':'macro_pickaxehandle');
+            const items=p.getInventory(InvType.INV)?.items??[];
+            const handleSlot=items.findIndex(i=>i?.id===handle);
+            if(p.invTotal(InvType.WORN,handle)>0){
+                if(p.invFreeSpace(InvType.INV)===0){this.wait('TOOL_HANDLE_INVENTORY_FULL');return true;}
+                if(!this.budget())return true;
+                const before=eventItems(p);this.attempts++;this.lastInteraction='Remove native tool handle';
+                if(!inventoryAction(p,'wornitems:wear',3,handle,1)){this.wait('TOOL_HANDLE_REMOVE_REFUSED');return true;}
+                const changes=itemChanges(before,eventItems(p));
+                if(changes.length===2&&changes.some(c=>c.inventory===InvType.WORN&&c.id===handle&&c.count===-1)&&changes.some(c=>c.inventory===InvType.INV&&c.id===handle&&c.count===1))this.receipt(changes);else this.wait('UNEXPLAINED_TOOL_HANDLE_TRANSFER');return true;
+            }
+            if(handleSlot<0){this.finish(p,tick);return true;}
+            const partSlot=items.findIndex(i=>i&&(ObjType.get(i.id).debugname??'').startsWith('macro_')&&(ObjType.get(i.id).debugname??'').endsWith(kind==='lost_axe'?'hatchethead':'pickaxehead')&&(!this.originalTool||itemParam(i.id,'fixed')===this.originalTool));
+            if(partSlot>=0){if(!this.budget())return true;this.attempts++;this.lastInteraction='Use native head with handle';if(!heldUse(p,handleSlot,handle,partSlot,items[partSlot]!.id))this.wait('NATIVE_TOOL_REATTACH_REFUSED');return true;}
+            if(this.head&&visibleDrop(p,this.head.obj,false)&&tick<this.head.deadline)return true;
+            this.head=undefined;
+            if(!this.discover())return true;
+            const drops:Obj[]=[];
+            for(let x=(p.x-15)&~7;x<=p.x+15;x+=8)for(let z=(p.z-15)&~7;z<=p.z+15;z+=8)for(const o of World.gameMap.getZone(x,z,p.level).getAllObjsSafe()){
+                const name=ObjType.get(o.type).debugname??'';
+                if(name.startsWith('macro_')&&name.endsWith(kind==='lost_axe'?'hatchethead':'pickaxehead')&&visibleDrop(p,o,false)&&(!this.originalTool||itemParam(o.type,'fixed')===this.originalTool))drops.push(o);
+            }
+            const drop=drops.sort((a,b)=>Math.max(Math.abs(p.x-a.x),Math.abs(p.z-a.z))-Math.max(Math.abs(p.x-b.x),Math.abs(p.z-b.z)))[0];
+            if(!drop){if(tick-this.detectedAt>30)this.wait('OWNED_TOOL_HEAD_UNAVAILABLE');return true;}
+            if(!this.budget())return true;
+            this.attempts++;this.lastInteraction='Take owned native tool head';this.head={obj:drop,deadline:tick+60};
+            if(!groundAction(p,drop,tile=>Boolean(this.activity.locationSupported?.(tile)))){this.head=undefined;if(this.attempts>=4)this.wait('TOOL_HEAD_OUTSIDE_APPROVED_ROUTE');}
+            return true;
+        }
+        if(kind==='mime'){
+            if((p.x>>6)!==31||(p.z>>6)!==74){if(playerVar(p,'macro_event')===0&&this.nativeReturn)this.finish(p,tick);return true;}
+            const button=Component.getByName('macro_mime_emotes:com_2');
+            if(button&&p.isComponentVisible(button)&&this.mime&&tick-this.mime.at<=16){
+                this.state='SOLVING_EVENT';this.attempts++;this.lastInteraction=`macro_mime_emotes:com_${this.mime.button+2}`;this.mime=undefined;
+                if(!eventButton(p,this.lastInteraction))this.wait('NATIVE_MIME_BUTTON_REFUSED');
+            }
+            return true;
+        }
+        if(['swarm','dryad','troll','golem','zombie','shade','watchman'].includes(kind)||kind==='plant'&&this.current.npc&&NpcType.get(this.current.npc.type).debugname==='macro_triffidseed_angry'){
+            const n=this.current.npc;
+            if(!n||!n.isActive||!eventOwner(p,n)){if(this.escape){this.outcome='NATIVE_ESCAPE';this.metrics.escaped++;this.finish(p,tick);}else this.wait('OWNED_EVENT_THREAT_UNAVAILABLE');return true;}
+            if(!this.escape){this.threat={policy:'escape',hitpoints:health(p),food:foodCount(p),combatLevel:p.getCombatLevel(),npcLevel:NpcType.get(n.type).vislevel,equipment:p.getInventory(InvType.WORN)?.items.flatMap(i=>i?[ObjType.get(i.id).debugname]:[])};this.escape=new EventEscape(p,n,tick,this.budget,tile=>Boolean(this.activity.locationSupported?.(tile)));}
+            this.state='EVADING_EVENT_THREAT';
+            if(health(p).percent<=60&&foodCount(p)>0){
+                const before=eventItems(p),ate=eatFood(p,tick,this.budget);
+                if(ate.result==='ate'){const changes=itemChanges(before,eventItems(p));if(changes.length===1&&changes[0].inventory===InvType.INV&&changes[0].id===ate.item&&changes[0].count===-1)this.receipt(changes);else this.wait('UNEXPLAINED_EVENT_FOOD_CHANGE');return true;}
+            }
+            const result=this.escape.tick(p,tick);if(result==='failed')this.wait('EVENT_REFUGE_UNREACHABLE');return true;
+        }
+        if(kind==='box'){
+            const id=ObjType.getId('macro_cube'),count=p.invTotal(InvType.INV,id);
+            if(count===0){this.finish(p,tick);return true;}
+            const answer=this.view.boxAnswer(p);
+            if(answer!==null){this.state='SOLVING_EVENT';this.attempts++;this.lastInteraction=`macro_cube:answer_button${answer+1}`;if(!eventButton(p,this.lastInteraction))this.wait('NATIVE_EVENT_BUTTON_REFUSED');return true;}
+            this.view.reset();const slot=p.getInventory(InvType.INV)?.items.findIndex(i=>i?.id===id)??-1;
+            this.attempts++;this.lastInteraction='Open macro_cube';if(!heldAction(p,slot,id))this.wait('NATIVE_EVENT_ITEM_REFUSED');return true;
+        }
+        if(['genie','dwarf','old_man','plant'].includes(kind)){
+            if(this.interacted&&this.rewardConfirmed&&playerVar(p,'macro_event')===0){this.finish(p,tick);return true;}
+            const n=this.current.npc;
+            if(!n||!n.isActive||!eventOwner(p,n)){
+                const found=detectEvent(p,()=>this.discover());
+                if(found?.kind===kind&&found.npc){this.current=found;return true;}
+                if(playerVar(p,'macro_event')===0&&this.outcome){this.finish(p,tick);return true;}
+                this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>120)this.wait('OWNED_EVENT_NPC_UNAVAILABLE');return true;
+            }
+            if(p.target===n||p.hasWaypoints())return true;
+            if(!this.budget())return true;
+            const route=findPathToEntity(p.level,p.x,p.z,n.x,n.z,p.width,n.width,n.length);
+            if(!routePermitted(p,route,false,tile=>Boolean(this.activity.locationSupported?.(tile)))){this.wait('EVENT_NPC_OUTSIDE_APPROVED_ROUTE');return true;}
+            this.interacted=true;this.attempts++;this.lastInteraction=`Talk/Pick ${kind}`;
+            if(!npcAction(p,n,1)){this.next=tick+3;if(this.attempts>=4)this.wait('NATIVE_EVENT_NPC_REFUSED');}
+            return true;
+        }
+        p.clearPendingAction();p.clearWaypoints();
+        this.wait(`UNSUPPORTED_NATIVE_EVENT_${kind.toUpperCase()}`);return true;
+    }
+}

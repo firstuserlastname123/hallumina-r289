@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "synthetic": true,
+  "solverCases": 2160,
+  "ambiguousRefused": true,
+  "assignmentRestart": true,
+  "reassignmentRefused": true,
+  "privateMetadata": true,
+  "symlinkRefused": true,
+  "nativeSceneTransitionQueue": true,
+  "nativeAfkTracking": true,
+  "nativeDeathReceiptValidated": true,
+  "unknownMutationRefused": true,
+  "lostRewardRefused": true
+}

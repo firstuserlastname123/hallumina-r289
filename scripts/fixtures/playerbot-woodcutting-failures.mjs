@@ -51,7 +51,7 @@ try {
     // Wrong plane is an externally relocated character, never a teleport recovery.
     make();p.level=1;c=controller();tick(c,100);assert.equal(c.reason,'UNSUPPORTED_LOCATION');assert.equal(p.stats[8],0);results.push('unsupported relocated character waits with progression intact');
     make();arrive();const rejected=new Banking(()=>true,()=>true,()=>{});rejected.booth={x:3091,z:3243,type:-1};assert.equal(rejected.tick(p,World.currentTick,false),'BANK_REJECTED');results.push('invalid location identity is never converted into a bank transaction');
-    make();arrive();c=controller();tick(c,5);assert(c.target);const oldKey=c.target.key;World.removeLoc(c.target.loc,1000);tick(c,2);assert(!c.target || c.target.key!==oldKey);assert(c.cooldown.has(oldKey));results.push('another player depleting/removing a shared tree forces reselection and cooldown');
+    make();arrive();c=controller();for(let i=0;i<20&&!c.target;i++)tick(c);assert(c.target);const oldKey=c.target.key;World.removeLoc(c.target.loc,1000);tick(c,2);assert(!c.target || c.target.key!==oldKey);assert(c.cooldown.has(oldKey));results.push('another player depleting/removing a shared tree forces reselection and cooldown');
     c.stop(p);for(const loc of nearbyLocations(training.minX,training.maxX,training.minZ,training.maxZ))if(treeMetadata().has(loc.type))World.removeLoc(loc,1000);
     c=controller();tick(c,50);assert.equal(c.reason,'NO_SUITABLE_RESOURCE');assert.equal(p.invTotal(Inv.INV,logs),0);results.push('no real available resources yields a reported cooldown without fake logs');
     make();assert(!safeTile({x:3120,z:3238,level:0},p));assert(safeTile({x:3100,z:3264,level:0},p));results.push('beginner safety rejects native jail-guard hunting space and permits northern refuge');

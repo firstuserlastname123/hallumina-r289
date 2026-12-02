@@ -92,9 +92,16 @@ try {
         await page.waitForFunction(async()=>Number((await import('/client/client.js')).Client.If)>10,undefined,{timeout:120_000});
         await delay(10_000);
         await page.locator('canvas#canvas').click({ position: { x: 462, y: 292 }, delay: 100 });
+        // Native input uses a single pending mouse-click field. Let its actual
+        // game loop consume Existing User before typing or queuing Login,
+        // especially while concurrent cache decoding slows the browser.
+        const formCycle=await page.evaluate(async()=>Number((await import('/client/client.js')).Client.If));
+        await page.waitForFunction(async cycle=>Number((await import('/client/client.js')).Client.If)>=cycle+4,formCycle);
         await page.keyboard.type(credentials.first.username, { delay: 40 });
         await page.keyboard.press('Tab');
         await page.keyboard.type(credentials.first.password, { delay: 40 });
+        const typedCycle=await page.evaluate(async()=>Number((await import('/client/client.js')).Client.If));
+        await page.waitForFunction(async cycle=>Number((await import('/client/client.js')).Client.If)>=cycle+4,typedCycle);
         await page.locator('canvas#canvas').click({ position: { x: 302, y: 322 }, delay: 100 });
         await waitAccount(credentials.first.username, true);
         await delay(3000);

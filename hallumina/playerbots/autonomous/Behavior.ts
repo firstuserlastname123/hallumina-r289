@@ -1,16 +1,20 @@
+import type {Tile} from './Travel.js';
 import type Player from '#/engine/entity/Player.js';
 import { CoordGrid } from '#/engine/CoordGrid.js';
 import { findPath } from '#/engine/GameMap.js';
 
 import { inside, pilotRegion, type Region } from './Regions.js';
 
-export type BehaviorState = 'IDLE' | 'WANDERING' | 'FIND_RESOURCE' | 'TRAVEL_TO_RESOURCE' | 'WAIT_FOR_NATIVE_ACTION' | 'TRAVEL_TO_BANK' | 'DEPOSIT_ITEMS' | 'RETURN_TO_TRAINING' | 'EVADING_NATIVE_THREAT' | 'ACTIVITY_WAITING' | 'SELECT_MONSTER' | 'TRAVEL_TO_MONSTER' | 'INITIATE_COMBAT' | 'FIGHTING' | 'FIND_LOOT' | 'PICKUP_LOOT' | 'BURY_BONES' | 'EAT_FOOD' | 'RETREAT' | 'WITHDRAW_FOOD';
+export type BehaviorState = 'IDLE' | 'WANDERING' | 'FIND_RESOURCE' | 'TRAVEL_TO_RESOURCE' | 'WAIT_FOR_NATIVE_ACTION' | 'TRAVEL_TO_BANK' | 'DEPOSIT_ITEMS' | 'RETURN_TO_TRAINING' | 'EVADING_NATIVE_THREAT' | 'ACTIVITY_WAITING' | 'SELECT_MONSTER' | 'TRAVEL_TO_MONSTER' | 'INITIATE_COMBAT' | 'FIGHTING' | 'FIND_LOOT' | 'PICKUP_LOOT' | 'BURY_BONES' | 'EAT_FOOD' | 'RETREAT' | 'WITHDRAW_FOOD' | 'EVENT_DETECTED' | 'WAITING_FOR_NATIVE_ACTION' | 'SOLVING_EVENT' | 'EVADING_EVENT_THREAT' | 'EVENT_COMPLETED' | 'EVENT_FAILED' | 'RESUMING_ACTIVITY' | 'MANUAL_INTERVENTION_REQUIRED';
 export interface BehaviorController {
     tick(player: Player, tick: number): void; state: BehaviorState;
     activity?: string;
+    paused?:boolean;
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
     nativeScript?(name: string,aborted: boolean): void;
+    locationSupported?(player:Tile):boolean;
+    reconcileEvent?(player:Player,tick:number,changes:readonly import('./RandomEventRecovery.js').ItemChange[]):boolean;
     nativeDamage?(player:Player,damage:number):void;
 }
 export const inPilotArea = (x: number, z: number, level: number) => level === 0 && x >= 3218 && x <= 3226 && z >= 3218 && z <= 3226;
@@ -65,6 +69,7 @@ export class Wander implements BehaviorController {
         this.nextDecision = tick + Math.min(100, 10 * this.failures);
         if (this.failures >= 20) throw new Error('movement_unhealthy');
     }
+    locationSupported(player:Tile){return inside(this.region,player.x,player.z,player.level);}
     private pause(player: Player, tick: number) {
         player.clearWaypoints(); this.destination = null; this.state = 'IDLE';
         this.nextDecision = tick + 4 + Math.floor(this.random() * 13) + Math.min(80, this.failures * 4);

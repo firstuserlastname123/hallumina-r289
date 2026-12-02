@@ -1,0 +1,224 @@
+{
+  "scenario": "box_with_swarm",
+  "result": "PASS",
+  "seed": 289,
+  "transport": "captured",
+  "nativeOutcomes": true,
+  "sources": {
+    "RandomEvents.ts": "db85383b4a4f3d9dec5997a0fe0105d76b7b748be99afa88e07330a4ed34aa98",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "bb9be74fe6e72131c0fcbbeffb13416445ac8801ed17c62d02bdefc1d0cd68c7",
+    "NativeScene.ts": "999f39b9c59a6b5f5236eae31fd3b7a2625d9ec34257642171ce4ebf4186860d",
+    "PlayerbotRuntime.ts": "76be5bc0ad18fd67d0a6dc83d7d588fdbe0c699dd7f76917f42ca871f60ca2b1"
+  },
+  "controller": {
+    "kind": null,
+    "nativeId": null,
+    "npc": null,
+    "state": null,
+    "reason": null,
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 0,
+    "attempts": 12,
+    "lastInteraction": "macro_cube:answer_button3",
+    "outcome": "NATIVE_RESOLUTION",
+    "health": {
+      "current": 9,
+      "maximum": 10,
+      "percent": 90
+    },
+    "xpTenthsGained": [],
+    "damageReceived": 0,
+    "teleportDestination": null,
+    "threat": null,
+    "items": [],
+    "metrics": {
+      "encountered": 2,
+      "solved": 1,
+      "failed": 0,
+      "escaped": 1,
+      "interventions": 0,
+      "deaths": 0,
+      "teleports": 0,
+      "itemChanges": 15,
+      "resumptions": 1,
+      "boxesSolved": 7
+    },
+    "history": [
+      {
+        "kind": "swarm",
+        "nativeId": 0,
+        "npc": {
+          "type": "macro_swarm",
+          "uid": -1
+        },
+        "state": "EVENT_COMPLETED",
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 40,
+        "attempts": 0,
+        "lastInteraction": "macro_cube:answer_button1",
+        "outcome": "NATIVE_ESCAPE",
+        "health": {
+          "current": 8,
+          "maximum": 10,
+          "percent": 80
+        },
+        "xpTenthsGained": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "20": 0
+        },
+        "damageReceived": 2,
+        "teleportDestination": null,
+        "threat": {
+          "policy": "escape",
+          "hitpoints": {
+            "current": 10,
+            "maximum": 10,
+            "percent": 100
+          },
+          "food": 2,
+          "combatLevel": 3,
+          "npcLevel": 0,
+          "equipment": []
+        },
+        "items": [
+          {
+            "inventory": 93,
+            "item": "macro_cube",
+            "count": 6
+          }
+        ],
+        "metrics": {
+          "encountered": 2,
+          "solved": 0,
+          "failed": 0,
+          "escaped": 1,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 8,
+          "resumptions": 0,
+          "boxesSolved": 1
+        },
+        "damageTaken": 2,
+        "destination": {
+          "x": 3076,
+          "z": 3253,
+          "level": 0
+        },
+        "activityResumed": false
+      },
+      {
+        "kind": "box",
+        "nativeId": 0,
+        "npc": null,
+        "state": "RESUMING_ACTIVITY",
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 24,
+        "attempts": 12,
+        "lastInteraction": "macro_cube:answer_button3",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 8,
+          "maximum": 10,
+          "percent": 80
+        },
+        "xpTenthsGained": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "20": 0
+        },
+        "damageReceived": 0,
+        "teleportDestination": null,
+        "threat": null,
+        "items": [
+          {
+            "inventory": 93,
+            "item": "macro_cube",
+            "count": -6
+          },
+          {
+            "inventory": 93,
+            "item": "coins",
+            "count": 240
+          }
+        ],
+        "metrics": {
+          "encountered": 2,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 1,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 15,
+          "resumptions": 1,
+          "boxesSolved": 7
+        },
+        "damageTaken": 0,
+        "destination": {
+          "x": 3076,
+          "z": 3253,
+          "level": 0
+        },
+        "activityResumed": true
+      }
+    ]
+  },
+  "items": [
+    {
+      "item": "coins",
+      "count": 240
+    },
+    {
+      "item": "logs",
+      "count": 1
+    }
+  ],
+  "activity": "woodcutting",
+  "newActivityXpTenths": 250,
+  "saveRoundTrip": true,
+  "hiddenAnswerIsolation": true,
+  "wrongAnswerConfirmed": false,
+  "unexplainedMutationRejected": true
+}

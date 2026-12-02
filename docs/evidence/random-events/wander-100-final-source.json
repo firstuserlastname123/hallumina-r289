@@ -1,0 +1,149 @@
+{
+  "mode": "wander100",
+  "result": "PASS",
+  "started": "2026-12-01T19:39:07.389Z",
+  "sources": {
+    "RandomEvents.ts": "fc4eaccc1c047019740c41dce7f1e9f7be533ddfcd98327b2b5347ec170e498b",
+    "PlayerbotRuntime.ts": "a485fb1bb768f955d24c592730f3ad6754b92f8580b6428808bfd0d5b183908b",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "ActivityAssignments.ts": "8ae01f38f8524725a6ad6bbd88d33029cbf956a325fb5a2d706edf2f26298ac8"
+  },
+  "fullPopulationAtTick": 185,
+  "completed": {
+    "tick": 335,
+    "active": 100,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 100,
+      "failedActivations": 8,
+      "failedLogins": 0,
+      "admissionDeferrals": 8,
+      "movementAttempts": 1715,
+      "movementFailures": 579,
+      "completedMoves": 1088,
+      "completedLogouts": 0,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 4375.188982000545,
+      "maxControllerMs": 55.25818800000707,
+      "maxWorldTickMs": 1092,
+      "stateTicks": {
+        "ACTIVATING": 261,
+        "IDLE": 11978,
+        "WANDERING": 12859,
+        "MANUAL_INTERVENTION_REQUIRED": 1007,
+        "DEACTIVATING": 8
+      }
+    },
+    "all100WereWander": true,
+    "performance": {
+      "tick": {
+        "count": 335,
+        "mean": 134.55522388059703,
+        "p95": 297,
+        "p99": 523,
+        "max": 1092,
+        "window": 335
+      },
+      "authentication": {
+        "count": 100,
+        "mean": 909.49,
+        "p95": 1796,
+        "p99": 2392,
+        "max": 2480,
+        "window": 100
+      },
+      "logout": {
+        "count": 0,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "window": 0
+      },
+      "overruns": 2,
+      "tickIntervalMs": 600,
+      "cpuPercent": 8.744578313253012,
+      "memory": {
+        "rss": 831303680,
+        "heapTotal": 414351360,
+        "heapUsed": 340229488,
+        "external": 66197446,
+        "arrayBuffers": 44720977
+      },
+      "saveQueueAgeMs": 0,
+      "nativeLoginQueue": 0,
+      "nativeSaveQueue": 0
+    }
+  },
+  "autosaves": [],
+  "fullPopulationDurationMs": 90146,
+  "drain": {
+    "tick": 358,
+    "active": 0,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 100,
+      "failedActivations": 8,
+      "failedLogins": 0,
+      "admissionDeferrals": 8,
+      "movementAttempts": 1773,
+      "movementFailures": 589,
+      "completedMoves": 1138,
+      "completedLogouts": 100,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 4451.0904960001935,
+      "maxControllerMs": 55.25818800000707,
+      "maxWorldTickMs": 1092,
+      "stateTicks": {
+        "ACTIVATING": 261,
+        "IDLE": 12495,
+        "WANDERING": 13419,
+        "MANUAL_INTERVENTION_REQUIRED": 1055,
+        "DEACTIVATING": 197
+      }
+    },
+    "performance": {
+      "tick": {
+        "count": 358,
+        "mean": 138.2905027932961,
+        "p95": 298,
+        "p99": 523,
+        "max": 1092,
+        "window": 358
+      },
+      "authentication": {
+        "count": 100,
+        "mean": 909.49,
+        "p95": 1796,
+        "p99": 2392,
+        "max": 2480,
+        "window": 100
+      },
+      "logout": {
+        "count": 100,
+        "mean": 674.51,
+        "p95": 944,
+        "p99": 1308,
+        "max": 1309,
+        "window": 100
+      },
+      "overruns": 2,
+      "tickIntervalMs": 600,
+      "cpuPercent": 13.333,
+      "memory": {
+        "rss": 834519040,
+        "heapTotal": 415924224,
+        "heapUsed": 348188216,
+        "external": 68698560,
+        "arrayBuffers": 47222091
+      },
+      "saveQueueAgeMs": 0,
+      "nativeLoginQueue": 0,
+      "nativeSaveQueue": 0
+    },
+    "sessions": []
+  },
+  "unreleasedOwners": 0
+}

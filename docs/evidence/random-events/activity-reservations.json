@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "transport": "captured",
+  "savedGoalPrioritized": true,
+  "pendingGoalReservesCapacity": true,
+  "responseOrderIndependent": true,
+  "defaultDisabledWanderUnassigned": true,
+  "enabledWanderDurable": true,
+  "disabledTrainingGoalPaused": true,
+  "nativeSavesUnchanged": true
+}

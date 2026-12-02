@@ -37,7 +37,10 @@ the actual current inventory; it does not restore items, health or location.
 `BANK_FULL_OR_REJECTED`, `BANK_UNREACHABLE`, `NATIVE_THREAT` and
 `REFUGE_UNREACHABLE` describe actionable waiting reasons. Normal depletion,
 relocation and interruption use bounded retries. A character relocated by a
-native random event remains at its real position and may need manual recovery.
+native random event remains at its real position with its original goal and may
+need manual recovery. The [shared event controller](random-events.md) handles
+supported hazards, puzzles and owned tool recovery before ordinary gathering;
+the [coverage matrix](random-event-inventory.md) identifies unsupported cases.
 
 The [design](fishing-mining-design.md) specifies native entrypoints and supported
 circuits. The [validation record](fishing-mining-validation.md) distinguishes

@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "phases": [
+    {
+      "name": "ordinary human visible Strange Box and native answer removal",
+      "result": "PASS",
+      "question": "What colour is the Circle?",
+      "renderedObjectIds": [
+        3073,
+        3065,
+        3075
+      ]
+    },
+    {
+      "name": "foreign human denied Genie reward, owner rewarded, managed bot ignored human events",
+      "result": "PASS",
+      "twoNativeHumanSessions": true,
+      "managedBotEncountered": 0
+    }
+  ],
+  "nativeLogoutAcknowledged": true
+}

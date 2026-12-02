@@ -1,0 +1,1223 @@
+{
+  "reviewedBase": "8ceacc50f28cfb3a00654c4731e7f5f884eb0668",
+  "environment": {
+    "runtime": "/tmp/hallumina-pr10-focused-review",
+    "transport": "captured",
+    "node": "v24.22.3",
+    "nativePinsUnchanged": true,
+    "fixtureSha256": "e123b70db5e7cfc5ec7f86be288e6c86aede590bac1661b78c2d123181d30f9f"
+  },
+  "beforeCorrection": {
+    "retry": {
+      "result": "FAIL",
+      "privateLog": "/tmp/pr10-review-before-retry.log",
+      "assertion": "Expected reason null after native return and event-retry; actual UNSUPPORTED_EVENT_DESTINATION"
+    },
+    "ordinaryDelivery": {
+      "case": "delivery",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "ordinaryNativeDelivery": true,
+        "pendingZeroBoxTicks": 3,
+        "noPrematureCompletion": true,
+        "visibleSolver": true,
+        "verifiedRemovals": 1
+      },
+      "sources": {
+        "RandomEvents.ts": "fc4eaccc1c047019740c41dce7f1e9f7be533ddfcd98327b2b5347ec170e498b",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 2,
+        "lastInteraction": "macro_cube:answer_button2",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": null,
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 3,
+          "resumptions": 1,
+          "boxesSolved": 1
+        },
+        "history": [
+          {
+            "kind": "box",
+            "nativeId": 6,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 10,
+            "attempts": 2,
+            "lastInteraction": "macro_cube:answer_button2",
+            "outcome": "NATIVE_RESOLUTION",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": null,
+            "threat": null,
+            "items": [
+              {
+                "inventory": 93,
+                "item": "macro_cube",
+                "count": 0
+              },
+              {
+                "inventory": 93,
+                "item": "coins",
+                "count": 640
+              }
+            ],
+            "metrics": {
+              "encountered": 1,
+              "solved": 1,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 0,
+              "deaths": 0,
+              "teleports": 0,
+              "itemChanges": 3,
+              "resumptions": 1,
+              "boxesSolved": 1
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    }
+  },
+  "retainedFixtureFailure": {
+    "privateLog": "/tmp/pr10-review-after-retry.log",
+    "result": "FAIL",
+    "assertion": "Expected new woodcutting XP",
+    "cause": "Returned only to boundary tile: location accepted, existing activity resource route unreachable. Corrected fixture uses ordinary movement back to its starting location; production routes unchanged."
+  },
+  "results": [
+    {
+      "privateLog": "/tmp/pr10-review-final-retry.log",
+      "case": "retry",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "stillUnsupportedWait": true,
+        "nativeHumanMovement": true,
+        "inventoryEquipmentXpBankPreserved": true,
+        "originalActivityResumed": true,
+        "newNativeWoodcuttingXp": true
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 0,
+        "lastInteraction": null,
+        "outcome": "NATIVE_RECOVERY",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 0,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 2,
+          "deaths": 0,
+          "teleports": 2,
+          "itemChanges": 0,
+          "resumptions": 1,
+          "boxesSolved": 0
+        },
+        "history": [
+          {
+            "kind": "unknown",
+            "nativeId": 0,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 1,
+            "attempts": 0,
+            "lastInteraction": null,
+            "outcome": "NATIVE_RECOVERY",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "threat": null,
+            "items": [],
+            "metrics": {
+              "encountered": 1,
+              "solved": 0,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 2,
+              "deaths": 0,
+              "teleports": 2,
+              "itemChanges": 0,
+              "resumptions": 1,
+              "boxesSolved": 0
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-mutation.log",
+      "case": "mutation",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "syntheticNegative": true,
+        "mutationStillPresent": true,
+        "baselinePreserved": true,
+        "resumptionDenied": true
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": "unknown",
+        "nativeId": 0,
+        "npc": null,
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 3,
+        "attempts": 0,
+        "lastInteraction": null,
+        "outcome": null,
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damageReceived": 0,
+        "teleportDestination": {
+          "x": 3233,
+          "z": 3277,
+          "level": 0
+        },
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 0,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 4,
+          "deaths": 0,
+          "teleports": 1,
+          "itemChanges": 0,
+          "resumptions": 0,
+          "boxesSolved": 0
+        },
+        "history": []
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-pause.log",
+      "case": "pause",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "stillUnsupportedWait": true,
+        "recoveredWhilePausePreserved": true,
+        "ordinaryResumeStillWorks": true
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 0,
+        "lastInteraction": null,
+        "outcome": "NATIVE_RECOVERY",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 0,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 2,
+          "deaths": 0,
+          "teleports": 2,
+          "itemChanges": 0,
+          "resumptions": 0,
+          "boxesSolved": 0
+        },
+        "history": [
+          {
+            "kind": "unknown",
+            "nativeId": 0,
+            "npc": null,
+            "state": "EVENT_COMPLETED",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 1,
+            "attempts": 0,
+            "lastInteraction": null,
+            "outcome": "NATIVE_RECOVERY",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "threat": null,
+            "items": [],
+            "metrics": {
+              "encountered": 1,
+              "solved": 0,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 2,
+              "deaths": 0,
+              "teleports": 2,
+              "itemChanges": 0,
+              "resumptions": 0,
+              "boxesSolved": 0
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": false
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-budget.log",
+      "case": "budget",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "stillUnsupportedWait": true,
+        "nativeHumanMovement": true,
+        "inventoryEquipmentXpBankPreserved": true,
+        "originalActivityResumed": true,
+        "newNativeWoodcuttingXp": true
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 0,
+        "lastInteraction": null,
+        "outcome": "NATIVE_RECOVERY",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 0,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 2,
+          "deaths": 0,
+          "teleports": 2,
+          "itemChanges": 0,
+          "resumptions": 1,
+          "boxesSolved": 0
+        },
+        "history": [
+          {
+            "kind": "unknown",
+            "nativeId": 0,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 9,
+            "attempts": 0,
+            "lastInteraction": null,
+            "outcome": "NATIVE_RECOVERY",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "threat": null,
+            "items": [],
+            "metrics": {
+              "encountered": 1,
+              "solved": 0,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 2,
+              "deaths": 0,
+              "teleports": 2,
+              "itemChanges": 0,
+              "resumptions": 1,
+              "boxesSolved": 0
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-maze.log",
+      "case": "maze",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "mazeStillUnresolved": true,
+        "noReturnOrReward": true,
+        "retries": 4
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": "maze",
+        "nativeId": 8,
+        "npc": null,
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 3,
+        "attempts": 0,
+        "lastInteraction": null,
+        "outcome": null,
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "damageReceived": 0,
+        "teleportDestination": {
+          "x": 2891,
+          "z": 4555,
+          "level": 0
+        },
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 0,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 5,
+          "deaths": 0,
+          "teleports": 1,
+          "itemChanges": 0,
+          "resumptions": 0,
+          "boxesSolved": 0
+        },
+        "history": []
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-delivery.log",
+      "case": "delivery",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "ordinaryNativeDelivery": true,
+        "pendingZeroBoxTicks": 3,
+        "noPrematureCompletion": true,
+        "visibleSolver": true,
+        "verifiedRemovals": 1
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 2,
+        "lastInteraction": "macro_cube:answer_button2",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": null,
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 3,
+          "resumptions": 1,
+          "boxesSolved": 1
+        },
+        "history": [
+          {
+            "kind": "box",
+            "nativeId": 6,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 10,
+            "attempts": 2,
+            "lastInteraction": "macro_cube:answer_button2",
+            "outcome": "NATIVE_RESOLUTION",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": null,
+            "threat": null,
+            "items": [
+              {
+                "inventory": 93,
+                "item": "macro_cube",
+                "count": 0
+              },
+              {
+                "inventory": 93,
+                "item": "coins",
+                "count": 160
+              }
+            ],
+            "metrics": {
+              "encountered": 1,
+              "solved": 1,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 0,
+              "deaths": 0,
+              "teleports": 0,
+              "itemChanges": 3,
+              "resumptions": 1,
+              "boxesSolved": 1
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-seven.log",
+      "case": "seven",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "ordinaryNativeDelivery": true,
+        "pendingZeroBoxTicks": 3,
+        "noPrematureCompletion": true,
+        "visibleSolver": true,
+        "verifiedRemovals": 7
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 14,
+        "lastInteraction": "macro_cube:answer_button1",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": null,
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 15,
+          "resumptions": 1,
+          "boxesSolved": 7
+        },
+        "history": [
+          {
+            "kind": "box",
+            "nativeId": 6,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 34,
+            "attempts": 14,
+            "lastInteraction": "macro_cube:answer_button1",
+            "outcome": "NATIVE_RESOLUTION",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": null,
+            "threat": null,
+            "items": [
+              {
+                "inventory": 93,
+                "item": "macro_cube",
+                "count": 0
+              },
+              {
+                "inventory": 93,
+                "item": "coins",
+                "count": 640
+              }
+            ],
+            "metrics": {
+              "encountered": 1,
+              "solved": 1,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 0,
+              "deaths": 0,
+              "teleports": 0,
+              "itemChanges": 15,
+              "resumptions": 1,
+              "boxesSolved": 7
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-box_retry.log",
+      "case": "box_retry",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "ordinaryNativeDelivery": true,
+        "pendingZeroBoxTicks": 3,
+        "noPrematureCompletion": true,
+        "visibleSolver": true,
+        "verifiedRemovals": 1,
+        "retryRetainedUnresolvedBox": true
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 2,
+        "lastInteraction": "macro_cube:answer_button1",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": null,
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 3,
+          "resumptions": 1,
+          "boxesSolved": 1
+        },
+        "history": [
+          {
+            "kind": "box",
+            "nativeId": 0,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 6,
+            "attempts": 2,
+            "lastInteraction": "macro_cube:answer_button1",
+            "outcome": "NATIVE_RESOLUTION",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": null,
+            "threat": null,
+            "items": [
+              {
+                "inventory": 93,
+                "item": "macro_cube",
+                "count": 0
+              },
+              {
+                "inventory": 93,
+                "item": "uncut_sapphire",
+                "count": 1
+              }
+            ],
+            "metrics": {
+              "encountered": 1,
+              "solved": 1,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 0,
+              "deaths": 0,
+              "teleports": 0,
+              "itemChanges": 3,
+              "resumptions": 1,
+              "boxesSolved": 1
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "privateLog": "/tmp/pr10-review-after-receipt.log",
+      "case": "receipt",
+      "result": "PASS",
+      "transport": "captured",
+      "assertions": {
+        "ordinaryNativeDelivery": true,
+        "pendingZeroBoxTicks": 3,
+        "noPrematureCompletion": true,
+        "visibleSolver": true,
+        "verifiedRemovals": 1,
+        "nativeRewardReceiptsSurvivedRetry": true,
+        "baselinePreservedUntilReconciliation": true
+      },
+      "sources": {
+        "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2"
+      },
+      "event": {
+        "kind": null,
+        "nativeId": null,
+        "npc": null,
+        "state": null,
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 0,
+        "attempts": 0,
+        "lastInteraction": "macro_cube:answer_button2",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 10,
+          "maximum": 10,
+          "percent": 100
+        },
+        "xpTenthsGained": [],
+        "damageReceived": 0,
+        "teleportDestination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "threat": null,
+        "items": [],
+        "metrics": {
+          "encountered": 1,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 2,
+          "deaths": 0,
+          "teleports": 2,
+          "itemChanges": 3,
+          "resumptions": 1,
+          "boxesSolved": 1
+        },
+        "history": [
+          {
+            "kind": "box",
+            "nativeId": 6,
+            "npc": null,
+            "state": "RESUMING_ACTIVITY",
+            "reason": null,
+            "triggeringActivity": "woodcutting",
+            "ageTicks": 1,
+            "attempts": 0,
+            "lastInteraction": "macro_cube:answer_button2",
+            "outcome": "NATIVE_RESOLUTION",
+            "health": {
+              "current": 10,
+              "maximum": 10,
+              "percent": 100
+            },
+            "xpTenthsGained": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0
+            },
+            "damageReceived": 0,
+            "teleportDestination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "threat": null,
+            "items": [
+              {
+                "inventory": 93,
+                "item": "macro_cube",
+                "count": 0
+              },
+              {
+                "inventory": 93,
+                "item": "coins",
+                "count": 160
+              }
+            ],
+            "metrics": {
+              "encountered": 1,
+              "solved": 1,
+              "failed": 0,
+              "escaped": 0,
+              "interventions": 2,
+              "deaths": 0,
+              "teleports": 2,
+              "itemChanges": 3,
+              "resumptions": 1,
+              "boxesSolved": 1
+            },
+            "damageTaken": 0,
+            "destination": {
+              "x": 3222,
+              "z": 3222,
+              "level": 0
+            },
+            "activityResumed": true
+          }
+        ]
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {assertAncestry} from './paths.mjs';
+const uuid=(id:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+export type Assignment={activity:'woodcutting'|'fishing'|'mining'|'combat'|'wander';region?:string};
+
+// Private orchestration metadata, never part of or a replacement for the native
+// save. Remembering a goal grants no travel permission at its saved location.
+export class ActivityAssignments {
+    constructor(private directory=path.resolve(process.cwd(),'../playerbots/activity-assignments')){}
+    read(id:string):Assignment|undefined {
+        assert(uuid(id),'invalid_assignment_identity');
+        const file=path.join(this.directory,id+'.json');assertAncestry(file);
+        if(!fs.existsSync(file))return undefined;
+        const stat=fs.lstatSync(file);assert(stat.isFile()&&stat.nlink===1&&stat.size<512,'unsafe_activity_assignment');
+        const value=JSON.parse(fs.readFileSync(file,'utf8'));
+        assert(value&&Object.keys(value).every(k=>['activity','region'].includes(k))&&['woodcutting','fishing','mining','combat','wander'].includes(value.activity)&&(!value.region||typeof value.region==='string'&&/^[a-z0-9-]{1,40}$/.test(value.region)),'invalid_activity_assignment');
+        return value;
+    }
+    remember(id:string,assignment:Assignment){
+        const previous=this.read(id);if(previous){assert.deepEqual(previous,assignment,'activity_assignment_conflict');return;}
+        assertAncestry(this.directory);fs.mkdirSync(this.directory,{recursive:true,mode:0o700});
+        const file=path.join(this.directory,id+'.json'),temporary=path.join(this.directory,randomUUID()+'.tmp');
+        try{fs.writeFileSync(temporary,JSON.stringify(assignment)+'\n',{flag:'wx',mode:0o600});fs.renameSync(temporary,file);}finally{if(fs.existsSync(temporary))fs.unlinkSync(temporary);}
+    }
+}

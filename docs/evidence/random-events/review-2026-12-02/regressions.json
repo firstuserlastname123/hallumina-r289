@@ -1,0 +1,391 @@
+{
+  "codeCommit": "6a1ec66dfd7bf3f0aeb8f10f1c165ebf65b87910",
+  "transport": "captured",
+  "sources": {
+    "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "PlayerbotRuntime.ts": "a485fb1bb768f955d24c592730f3ad6754b92f8580b6428808bfd0d5b183908b"
+  },
+  "results": [
+    {
+      "scenario": "box_during_gathering",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-box_during_gathering.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 3,
+        "resumptions": 1,
+        "boxesSolved": 1
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "logs",
+          "count": 2
+        },
+        {
+          "item": "coins",
+          "count": 320
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "box_with_genie",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-box_with_genie.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 2,
+        "solved": 2,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 16,
+        "resumptions": 1,
+        "boxesSolved": 7
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "macro_genilamp",
+          "count": 1
+        },
+        {
+          "item": "uncut_sapphire",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "box_with_swarm",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-box_with_swarm.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 2,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 1,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 15,
+        "resumptions": 1,
+        "boxesSolved": 7
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "coins",
+          "count": 240
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "dwarf",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-dwarf.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 2,
+        "resumptions": 1,
+        "boxesSolved": 0
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "kebab",
+          "count": 1
+        },
+        {
+          "item": "beer",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "genie",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-genie.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 1,
+        "resumptions": 1,
+        "boxesSolved": 0
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "macro_genilamp",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "maze",
+      "result": "SAFE WAIT",
+      "privateLog": "/tmp/pr10-review-regression-maze.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 0,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 1,
+        "deaths": 0,
+        "teleports": 1,
+        "itemChanges": 0,
+        "resumptions": 0,
+        "boxesSolved": 0
+      },
+      "reason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+      "items": [],
+      "newActivityXpTenths": 0,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "mime",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-mime.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 2,
+        "itemChanges": 2,
+        "resumptions": 1,
+        "boxesSolved": 0
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "macro_mime_legs",
+          "count": 1
+        },
+        {
+          "item": "macro_mime_gloves",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "multiple",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-multiple.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 15,
+        "resumptions": 1,
+        "boxesSolved": 7
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "uncut_emerald",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "old_man",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-old_man.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 1,
+        "resumptions": 1,
+        "boxesSolved": 0
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "kebab",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "restart",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-restart.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 15,
+        "resumptions": 1,
+        "boxesSolved": 7
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "coins",
+          "count": 160
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": false
+    },
+    {
+      "scenario": "wrong",
+      "result": "PASS",
+      "privateLog": "/tmp/pr10-review-regression-wrong.log",
+      "activity": "woodcutting",
+      "metrics": {
+        "encountered": 1,
+        "solved": 1,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 5,
+        "resumptions": 1,
+        "boxesSolved": 2
+      },
+      "reason": null,
+      "items": [
+        {
+          "item": "uncut_sapphire",
+          "count": 1
+        },
+        {
+          "item": "logs",
+          "count": 1
+        }
+      ],
+      "newActivityXpTenths": 250,
+      "saveRoundTrip": true,
+      "hiddenAnswerIsolation": true,
+      "unexplainedMutationRejected": true,
+      "wrongAnswerConfirmed": true
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "scenario": "old_man",
+  "result": "PASS",
+  "transport": "captured",
+  "nativeOutcomes": true,
+  "controller": {
+    "kind": null,
+    "nativeId": null,
+    "npc": null,
+    "state": null,
+    "reason": null,
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 0,
+    "attempts": 1,
+    "lastInteraction": "Talk/Pick old_man",
+    "outcome": "NATIVE_RESOLUTION",
+    "items": [],
+    "metrics": {
+      "encountered": 3,
+      "solved": 3,
+      "failed": 0,
+      "escaped": 0,
+      "interventions": 0,
+      "deaths": 0,
+      "teleports": 0,
+      "itemChanges": 2,
+      "resumptions": 3,
+      "boxesSolved": 0
+    },
+    "history": [
+      {
+        "kind": "old_man",
+        "nativeId": 4,
+        "npc": {
+          "type": "macro_mage",
+          "uid": 26877903
+        },
+        "state": "RESUMING_ACTIVITY",
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 9,
+        "attempts": 1,
+        "lastInteraction": "Talk/Pick old_man",
+        "outcome": "NATIVE_RESOLUTION",
+        "items": [
+          {
+            "inventory": 93,
+            "item": "casket",
+            "count": 1
+          }
+        ],
+        "metrics": {
+          "encountered": 3,
+          "solved": 3,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 2,
+          "resumptions": 3,
+          "boxesSolved": 0
+        },
+        "xpTenthsGained": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "20": 0
+        },
+        "damageTaken": 0,
+        "destination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "activityResumed": true
+      },
+      {
+        "kind": "old_man",
+        "nativeId": 0,
+        "npc": {
+          "type": "macro_mage",
+          "uid": -1
+        },
+        "state": "RESUMING_ACTIVITY",
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 3,
+        "attempts": 1,
+        "lastInteraction": "Talk/Pick old_man",
+        "outcome": "NATIVE_RESOLUTION",
+        "items": [],
+        "metrics": {
+          "encountered": 3,
+          "solved": 3,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 2,
+          "resumptions": 3,
+          "boxesSolved": 0
+        },
+        "xpTenthsGained": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "20": 0
+        },
+        "damageTaken": 0,
+        "destination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "activityResumed": true
+      },
+      {
+        "kind": "old_man",
+        "nativeId": 0,
+        "npc": {
+          "type": "macro_mage",
+          "uid": 26877902
+        },
+        "state": "RESUMING_ACTIVITY",
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 3,
+        "attempts": 1,
+        "lastInteraction": "Talk/Pick old_man",
+        "outcome": "NATIVE_RESOLUTION",
+        "items": [
+          {
+            "inventory": 93,
+            "item": "kebab",
+            "count": 1
+          }
+        ],
+        "metrics": {
+          "encountered": 3,
+          "solved": 3,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 2,
+          "resumptions": 3,
+          "boxesSolved": 0
+        },
+        "xpTenthsGained": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "20": 0
+        },
+        "damageTaken": 0,
+        "destination": {
+          "x": 3222,
+          "z": 3222,
+          "level": 0
+        },
+        "activityResumed": true
+      }
+    ]
+  },
+  "items": [
+    {
+      "item": "casket",
+      "count": 1
+    },
+    {
+      "item": "kebab",
+      "count": 1
+    },
+    {
+      "item": "logs",
+      "count": 1
+    }
+  ],
+  "newWoodcuttingXpTenths": 250,
+  "saveRoundTrip": true,
+  "hiddenAnswerIsolation": true,
+  "wrongAnswerConfirmed": false,
+  "unexplainedMutationRejected": true
+}

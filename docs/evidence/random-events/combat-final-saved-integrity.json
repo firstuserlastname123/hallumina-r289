@@ -1,0 +1,132 @@
+{
+  "result": "PASS",
+  "exactNativeRoundTrip": true,
+  "boxes": 0,
+  "position": {
+    "x": 3186,
+    "z": 3277,
+    "level": 0
+  },
+  "xpTenths": [
+    1680,
+    0,
+    0,
+    12086,
+    0,
+    180,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "inventories": {
+    "inventory": [
+      {
+        "item": "bronze_axe",
+        "count": 1
+      },
+      {
+        "item": "tinderbox",
+        "count": 1
+      },
+      {
+        "item": "net",
+        "count": 1
+      },
+      {
+        "item": "bread",
+        "count": 1
+      },
+      {
+        "item": "bucket_empty",
+        "count": 1
+      },
+      {
+        "item": "pot_empty",
+        "count": 1
+      },
+      {
+        "item": "bronze_pickaxe",
+        "count": 1
+      },
+      {
+        "item": "bronze_dagger",
+        "count": 1
+      },
+      {
+        "item": "bronze_sword",
+        "count": 1
+      },
+      {
+        "item": "wooden_shield",
+        "count": 1
+      },
+      {
+        "item": "shortbow",
+        "count": 1
+      },
+      {
+        "item": "bronze_arrow",
+        "count": 25
+      },
+      {
+        "item": "airrune",
+        "count": 25
+      },
+      {
+        "item": "mindrune",
+        "count": 15
+      },
+      {
+        "item": "waterrune",
+        "count": 6
+      },
+      {
+        "item": "earthrune",
+        "count": 4
+      },
+      {
+        "item": "bodyrune",
+        "count": 2
+      }
+    ],
+    "worn": [],
+    "bank": [
+      {
+        "item": "coins",
+        "count": 25
+      },
+      {
+        "item": "feather",
+        "count": 15
+      },
+      {
+        "item": "raw_chicken",
+        "count": 3
+      },
+      {
+        "item": "cow_hide",
+        "count": 1
+      },
+      {
+        "item": "raw_beef",
+        "count": 1
+      }
+    ]
+  },
+  "assignment": {
+    "activity": "combat",
+    "region": "lumbridge"
+  }
+}
