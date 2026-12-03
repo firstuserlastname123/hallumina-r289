@@ -5,14 +5,16 @@ import { findPath } from '#/engine/GameMap.js';
 
 import { inside, pilotRegion, type Region } from './Regions.js';
 
-export type BehaviorState = 'IDLE' | 'WANDERING' | 'FIND_RESOURCE' | 'TRAVEL_TO_RESOURCE' | 'WAIT_FOR_NATIVE_ACTION' | 'TRAVEL_TO_BANK' | 'DEPOSIT_ITEMS' | 'RETURN_TO_TRAINING' | 'EVADING_NATIVE_THREAT' | 'ACTIVITY_WAITING' | 'SELECT_MONSTER' | 'TRAVEL_TO_MONSTER' | 'INITIATE_COMBAT' | 'FIGHTING' | 'FIND_LOOT' | 'PICKUP_LOOT' | 'BURY_BONES' | 'EAT_FOOD' | 'RETREAT' | 'WITHDRAW_FOOD' | 'EVENT_DETECTED' | 'WAITING_FOR_NATIVE_ACTION' | 'SOLVING_EVENT' | 'EVADING_EVENT_THREAT' | 'EVENT_COMPLETED' | 'EVENT_FAILED' | 'RESUMING_ACTIVITY' | 'MANUAL_INTERVENTION_REQUIRED';
+export type BehaviorState = import('./NavigationExecutor.js').NavigationState |  'IDLE' | 'WANDERING' | 'FIND_RESOURCE' | 'TRAVEL_TO_RESOURCE' | 'WAIT_FOR_NATIVE_ACTION' | 'TRAVEL_TO_BANK' | 'DEPOSIT_ITEMS' | 'RETURN_TO_TRAINING' | 'EVADING_NATIVE_THREAT' | 'ACTIVITY_WAITING' | 'SELECT_MONSTER' | 'TRAVEL_TO_MONSTER' | 'INITIATE_COMBAT' | 'FIGHTING' | 'FIND_LOOT' | 'PICKUP_LOOT' | 'BURY_BONES' | 'EAT_FOOD' | 'RETREAT' | 'WITHDRAW_FOOD' | 'EVENT_DETECTED' | 'WAITING_FOR_NATIVE_ACTION' | 'SOLVING_EVENT' | 'EVADING_EVENT_THREAT' | 'EVENT_COMPLETED' | 'EVENT_FAILED' | 'RESUMING_ACTIVITY' | 'MANUAL_INTERVENTION_REQUIRED';
 export interface BehaviorController {
     tick(player: Player, tick: number): void; state: BehaviorState;
     activity?: string;
     paused?:boolean;
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
-    nativeScript?(name: string,aborted: boolean): void;
+    nativeScript?(name: string,aborted: boolean,source?:string): void;
+    suspendNavigation?(player:Player):void;
+    approvedNavigationTransition?(from:Tile,to:Tile,tick:number):boolean;
     locationSupported?(player:Tile):boolean;
     reconcileEvent?(player:Player,tick:number,changes:readonly import('./RandomEventRecovery.js').ItemChange[]):boolean;
     nativeDamage?(player:Player,damage:number):void;

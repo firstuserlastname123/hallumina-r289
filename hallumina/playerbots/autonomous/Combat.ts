@@ -20,6 +20,13 @@ import {attackers,Retreat} from './CombatRecovery.js';
 import {Banking} from './Banking.js';
 import {protectedItems} from './Resources.js';
 
+import {NavigationExecutor} from './NavigationExecutor.js';
+import {navigationEnabled} from './NavigationGoals.js';
+import {worldGraph,type BankDestination} from './WorldGraph.js';
+import {navigationAccess} from './NavigationSafety.js';
+import {reachableBank} from './NavigationSources.js';
+import {EventEscape} from './RandomEventRecovery.js';
+
 export type CombatPolicy=ActivityConfig['combat'];
 const skills={attack:0,defence:1,strength:2,hitpoints:3,prayer:5};
 export class Combat implements BehaviorController {
@@ -28,6 +35,11 @@ export class Combat implements BehaviorController {
     reason:string|null=null;
     paused=false;
     private resources?:ResourceAcquisition;
+    private worldNavigation=navigationEnabled();
+    private navigator?:NavigationExecutor;
+    private navigationPending=false;
+    private selectedBank?:BankDestination;
+    private worldEscape?:EventEscape;
     private actor:Player;
     private target?:Monster&{lootPolicy?:LootPolicy};
     private next:number;
@@ -56,16 +68,18 @@ export class Combat implements BehaviorController {
     metrics={attacksInitiated:0,nativeHitsObserved:0,damageDealt:0,damageReceived:0,kills:0,xpTenthsEarned:{} as Record<string,number>,levelsGained:{} as Record<string,number>,interruptions:0,failedInteractions:0,retreats:0,deaths:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,dropsObserved:0,pickupAttempts:0,successfulPickups:0,itemsCollected:{} as Record<string,number>,lootDisappeared:0,bonesBuried:0,foodConsumed:0,hitpointsHealed:0,bankTrips:0,completedBankTrips:0,itemsDeposited:0,itemsBanked:{} as Record<string,number>,foodWithdrawn:0,foodWithdrawnByItem:{} as Record<string,number>,completedCombatLoops:0,foodEvents:[] as Record<string,number|string>[]};
     constructor(p:Player,private policy:CombatPolicy,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void,random:()=>number,tick:number,resourceContext?:ResourceContext){
         this.actor=p;this.circuit=combatCircuit(policy.targets);
-        if(resourceContext){this.resources=new ResourceAcquisition(resourceContext);if(!this.circuit.permitted(p)&&cowCircuit.permitted(p))this.circuit=cowCircuit;this.resources.refresh(p,tick,this.circuit,policy.minimumFoodToFight);const source=this.resources.plan?.source;if(source&&source.circuit.permitted(p)&&!within(this.circuit.area,p))this.circuit=source.circuit;}
+        if(resourceContext){this.resources=new ResourceAcquisition({...resourceContext,navigationDiscover:discover});if(!this.circuit.permitted(p)&&cowCircuit.permitted(p))this.circuit=cowCircuit;this.resources.refresh(p,tick,this.circuit,policy.minimumFoodToFight);const source=this.resources.plan?.source;if(source&&source.circuit.permitted(p)&&!within(this.circuit.area,p))this.circuit=source.circuit;}
         this.xp=[...p.stats];this.levels=[...p.baseLevels];this.next=tick+1+Math.floor(random()*12);this.travel=new Travel(budget,this.circuit.permitted);this.protectedSignature=this.signature(p);
     }
-    locationSupported(p:Tile){return this.circuit.permitted(p);}
-    reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const signature=this.signature(p);if(!this.circuit.permitted(p)||!reconcileSignature(this.protectedSignature,signature,this.protectedEventChanges(p,changes)))return false;const paused=this.paused;this.resume(tick,p);this.paused=paused;return true;}
-    snapshot(p:Player){return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,trainingRegion:this.circuit.id,resourceAcquisition:this.resources?.snapshot(p)??null,target:this.target?{uid:this.target.uid,type:NpcType.get(this.target.type).debugname,hp:this.target.entity.levels[3]}:null,hitpoints:health(p),food:foodCount(p),freeSlots:p.invFreeSpace(InvType.INV),loot:Object.fromEntries(lootIds().map(id=>[ObjType.get(id).debugname,p.invTotal(InvType.INV,id)])),combatLevel:p.getCombatLevel(),xpTenths:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.stats[i]])),levels:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.baseLevels[i]])),metrics:this.metrics};}
-    nativeScript(name:string,aborted:boolean){if(this.dead&&name.includes('player_death'))this.resources?.refresh(this.actor,World.currentTick,this.circuit,this.policy.minimumFoodToFight,'NATIVE_DEATH');if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}if((name.includes('npc2')||name.includes('combat')||name.includes('retaliate')||name.includes('opobj')||name.includes('opheld')||name.includes('bury')||aborted)&&this.scripts.size<64&&!this.scripts.has(name)){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}}
+    locationSupported(p:Tile){return this.worldNavigation?navigationAccess(worldGraph(),this.actor).tile(p):this.circuit.permitted(p);}
+    reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const signature=this.signature(p);if(!this.locationSupported(p)||!reconcileSignature(this.protectedSignature,signature,this.protectedEventChanges(p,changes)))return false;const paused=this.paused;this.resume(tick,p);this.paused=paused;return true;}
+    snapshot(p:Player){return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,trainingRegion:this.circuit.id,navigation:this.navigator?.snapshot()??null,selectedBank:this.selectedBank?.id??null,resourceAcquisition:this.resources?.snapshot(p)??null,target:this.target?{uid:this.target.uid,type:NpcType.get(this.target.type).debugname,hp:this.target.entity.levels[3]}:null,hitpoints:health(p),food:foodCount(p),freeSlots:p.invFreeSpace(InvType.INV),loot:Object.fromEntries(lootIds().map(id=>[ObjType.get(id).debugname,p.invTotal(InvType.INV,id)])),combatLevel:p.getCombatLevel(),xpTenths:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.stats[i]])),levels:Object.fromEntries(Object.entries(skills).map(([n,i])=>[n,p.baseLevels[i]])),metrics:this.metrics};}
+    suspendNavigation(p:Player){if(this.navigator&&this.navigator.state!=='SUSPENDED_BY_EVENT')this.navigator.suspend(p);}
+    approvedNavigationTransition(from:Tile,to:Tile,tick:number){return this.navigator?.approvedNavigationTransition(from,to,tick)??false;}
+    nativeScript(name:string,aborted:boolean,source?:string){this.navigator?.nativeScript(name,aborted,source);if(this.dead&&name.includes('player_death'))this.resources?.refresh(this.actor,World.currentTick,this.circuit,this.policy.minimumFoodToFight,'NATIVE_DEATH');if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}if((name.includes('npc2')||name.includes('combat')||name.includes('retaliate')||name.includes('opobj')||name.includes('opheld')||name.includes('bury')||aborted)&&this.scripts.size<64&&!this.scripts.has(name)){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}}
     nativeDamage(p:Player,damage:number){this.metrics.damageReceived+=damage;if(p.levels[3]===0&&!this.dead){this.dead=true;this.metrics.deaths++;}}
-    stop(p:Player){cancelAction(p);this.travel.cancel();}
-    resume(tick:number,p?:Player){this.resources?.invalidate();this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.target=undefined;this.loot=undefined;this.retreat=undefined;this.bank=undefined;this.foodFailures=0;this.failures=0;this.routeFailures=0;if(p){this.stop(p);this.protectedSignature=this.signature(p);this.dead=p.levels[3]===0||playerVar(p,'death')===1;}}
+    stop(p:Player){cancelAction(p);this.travel.cancel();this.navigator?.suspend(p);}
+    resume(tick:number,p?:Player){this.resources?.invalidate();this.paused=false;this.reason=null;this.next=tick+1;this.state='SELECT_MONSTER';this.route=undefined;this.navigator=undefined;this.navigationPending=false;this.worldEscape=undefined;this.target=undefined;this.loot=undefined;this.retreat=undefined;this.bank=undefined;this.foodFailures=0;this.failures=0;this.routeFailures=0;if(p){this.stop(p);this.protectedSignature=this.signature(p);this.dead=p.levels[3]===0||playerVar(p,'death')===1;}}
     tick(p:Player,tick:number){const at=performance.now();try{this.update(p,tick);}finally{const cost=performance.now()-at;this.metrics.controllerMs+=cost;this.metrics.maxControllerMs=Math.max(this.metrics.maxControllerMs,cost);}}
     private wait(p:Player,reason:string){if(this.reason!==reason||this.state!=='ACTIVITY_WAITING'){this.stop(p);this.event('combat_waiting',{reason});}this.reason=reason;this.state='ACTIVITY_WAITING';}
     private retry(p:Player,tick:number,reason:string){
@@ -93,9 +107,9 @@ export class Combat implements BehaviorController {
     }
     private bankableIds(){return this.resources?.bankItems()??lootIds();}
     private signature(p:Player){return protectedItems(p,[...this.bankableIds(),...foodMetadata().keys()],this.resources?.retained());}
-    private flee(p:Player,tick:number,reason:string){if(this.retreat)return;const attacker=nativeAttacker(p)??this.target?.entity??null;this.stop(p);this.target=undefined;this.loot=undefined;this.route=undefined;this.bank=undefined;this.retreatReason=reason;this.reason=reason;this.metrics.retreats++;this.retreat=new Retreat(p,this.circuit,attacker,tick,this.budget,this.discover);this.event('native_retreat',{reason,hitpoints:health(p)});}
-    private beginBank(p:Player){this.stop(p);this.target=undefined;this.loot=undefined;this.bank=undefined;this.retreat=undefined;this.route=combatBankPath(p,this.circuit);this.routePurpose='bank';this.routeFailures=0;this.reason=null;this.state='TRAVEL_TO_BANK';this.metrics.bankTrips++;}
-    private openBank(){this.bank=new Banking(this.budget,this.discover,this.event,{resources:this.bankableIds().filter(id=>!!this.resources||!this.policy.buryBones||id!==ObjType.getId('bones')),retain:this.resources?.retained(),tools:()=>[],area:this.circuit.bankArea,permitted:this.circuit.permitted,stock:this.resources&&!this.resources.plan?undefined:{items:[...foodMetadata().keys()],minimum:this.policy.minimumFoodToFight,target:this.policy.restockFood}});this.state='DEPOSIT_ITEMS';}
+    private flee(p:Player,tick:number,reason:string){if(this.retreat||this.worldEscape)return;const attacker=nativeAttacker(p)??this.target?.entity??null;this.stop(p);this.target=undefined;this.loot=undefined;this.route=undefined;this.bank=undefined;this.retreatReason=reason;this.reason=reason;this.metrics.retreats++;if(this.worldNavigation&&attacker)this.worldEscape=new EventEscape(p,attacker,tick,this.budget,navigationAccess(worldGraph(),p).tile);else this.retreat=new Retreat(p,this.circuit,attacker,tick,this.budget,this.discover);this.event('native_retreat',{reason,hitpoints:health(p)});}
+    private beginBank(p:Player){this.stop(p);this.target=undefined;this.loot=undefined;this.bank=undefined;this.retreat=undefined;this.navigator=undefined;this.navigationPending=this.worldNavigation;this.route=this.worldNavigation?undefined:combatBankPath(p,this.circuit);this.routePurpose='bank';this.routeFailures=0;this.reason=null;this.state='TRAVEL_TO_BANK';this.metrics.bankTrips++;}
+    private openBank(){this.bank=new Banking(this.budget,this.discover,this.event,{resources:this.bankableIds().filter(id=>!!this.resources||!this.policy.buryBones||id!==ObjType.getId('bones')),retain:this.resources?.retained(),tools:()=>[],area:this.worldNavigation&&this.selectedBank?this.selectedBank.area:this.circuit.bankArea,permitted:this.worldNavigation?navigationAccess(worldGraph(),this.actor).tile:this.circuit.permitted,stock:this.resources&&!this.resources.plan?undefined:{items:[...foodMetadata().keys()],minimum:this.policy.minimumFoodToFight,target:this.policy.restockFood}});this.state='DEPOSIT_ITEMS';}
     private bankTick(p:Player,tick:number){
         const bank=this.bank!,deposits={...bank.depositedByItem},stock={...bank.withdrawnByItem},before=bank.deposited,withdrawn=bank.withdrawn;
         const result=bank.tick(p,tick,false);
@@ -111,12 +125,28 @@ export class Combat implements BehaviorController {
                 const plan=this.resources.plan;
                 if(!plan){this.wait(p,this.resources.waitingReason??'NO_ELIGIBLE_GOAL');return;}
                 if(plan.source.circuit!==this.circuit){
-                    if(nativeAttacker(p)||!sharedBankSwitch(p,this.circuit,plan.source.circuit)){this.wait(p,'MISSING_VALIDATED_SOURCE_CONNECTION');return;}
-                    const previous=this.circuit.id;this.circuit=plan.source.circuit;this.travel=new Travel(this.budget,this.circuit.permitted);this.event('resource_source_switched',{from:previous,to:this.circuit.id,via:'native_draynor_bank'});
+                    if(nativeAttacker(p)||!this.worldNavigation&&!sharedBankSwitch(p,this.circuit,plan.source.circuit)){this.wait(p,'MISSING_VALIDATED_SOURCE_CONNECTION');return;}
+                    const previous=this.circuit.id;this.circuit=plan.source.circuit;this.travel=new Travel(this.budget,this.circuit.permitted);this.event('resource_source_switched',{from:previous,to:this.circuit.id,via:this.worldNavigation?'independently_validated_native_bank':'native_draynor_bank'});
                 }
             }
-            this.route=combatTrainingPath(p,this.circuit);this.routePurpose='training';this.state='RETURN_TO_TRAINING';this.next=tick+2;
+            if(this.worldNavigation)this.beginWorldTraining(p);else this.route=combatTrainingPath(p,this.circuit);this.routePurpose='training';this.state='RETURN_TO_TRAINING';this.next=tick+2;
         }else if(result!=='working')this.wait(p,result);
+    }
+    private beginWorldTraining(p:Player){
+        const destination=this.resources?.plan?.source.navigation?.destination??this.circuit.path.at(-1);
+        if(!destination){this.wait(p,'UNSUPPORTED_DESTINATION');return;}
+        this.navigator=new NavigationExecutor(destination,worldGraph(),this.budget,this.discover,this.event);this.navigationPending=false;this.route=undefined;this.routePurpose='training';this.state='TRAVEL_TO_MONSTER';
+    }
+    private tickWorldJourney(p:Player,tick:number){
+        if(this.navigationPending){
+            if(!this.discover())return;
+            const target=this.resources?.plan?.source.navigation?.destination??this.circuit.path.at(-1)??p;
+            const selected=reachableBank(p,p,target);if(!selected){this.navigationPending=false;this.wait(p,'BANK_UNREACHABLE');return;}
+            this.selectedBank=selected.bank;this.navigator=new NavigationExecutor(selected.bank.anchor,worldGraph(),this.budget,this.discover,this.event);this.navigationPending=false;
+        }
+        const result=this.navigator!.tick(p,tick);this.state=this.routePurpose==='bank'?'TRAVEL_TO_BANK':'TRAVEL_TO_MONSTER';
+        if(result==='ARRIVED'){this.navigator=undefined;if(this.routePurpose==='bank')this.openBank();else this.state='SELECT_MONSTER';}
+        else if(result==='ROUTE_BLOCKED'||result==='MANUAL_INTERVENTION_REQUIRED'){const reason=this.navigator!.reason??'NO_SUPPORTED_PATH';this.navigator=undefined;this.wait(p,reason);}
     }
     private update(p:Player,tick:number){
         for(const [name,index] of Object.entries(skills)){
@@ -130,11 +160,12 @@ export class Combat implements BehaviorController {
             // aggressive_npc is visible. Leave the encounter before acknowledging
             // pause, including that interval between input and the first hit.
             if(!this.retreat&&(nativeAttacker(p)||this.target))this.flee(p,tick,'PAUSED');
+            if(this.worldEscape){this.state='RETREAT';const result=this.worldEscape.tick(p,tick);if(result!=='working'){this.worldEscape=undefined;this.navigator=undefined;this.navigationPending=false;if(result==='arrived'&&['NO_FOOD','LOW_HEALTH'].includes(this.retreatReason))this.beginBank(p);else this.wait(p,result==='arrived'?this.retreatReason:'REFUGE_UNREACHABLE');}return;}
             if(this.retreat){this.state='RETREAT';const result=this.retreat.tick(tick);if(result!=='working'){this.retreat=undefined;this.wait(p,result==='complete'?'PAUSED':result);}}
             else this.wait(p,'PAUSED');return;
         }
         if(this.reason==='NATIVE_SCRIPT_ERROR'){this.wait(p,this.reason);return;}
-        if(!this.circuit.permitted(p)){this.wait(p,'UNSUPPORTED_LOCATION');return;}
+        if(!this.locationSupported(p)){this.wait(p,'UNSUPPORTED_LOCATION');return;}
         if(!meleeEligible(p)){this.wait(p,'UNSUPPORTED_COMBAT_STYLE');return;}
         if(this.signature(p)!==this.protectedSignature){this.wait(p,'INVENTORY_CHANGED');return;}
         this.resources?.refresh(p,tick,this.circuit,this.policy.minimumFoodToFight);
@@ -144,7 +175,7 @@ export class Combat implements BehaviorController {
         const attacker=nativeAttacker(p);
         if(!this.retreat&&((attacker&&attacker!==this.target?.entity)||!safeTile(p,p)||playerVar(p,'poison')>0||pvpThreat(p,tick)))this.flee(p,tick,'NATIVE_THREAT');
         if(!this.retreat&&tick>=this.threatCheck&&this.discover()){this.threatCheck=tick+5;if(attackers(p).length>1)this.flee(p,tick,'MULTIPLE_NATIVE_ATTACKERS');}
-        const bankJourney=Boolean(this.bank||this.route&&this.routePurpose==='bank');
+        const bankJourney=Boolean(this.bank||(this.route||this.navigator||this.navigationPending)&&this.routePurpose==='bank');
         if(!bankJourney&&health(p).percent<this.policy.retreatBelowPercent)this.flee(p,tick,'LOW_HEALTH');
         if(!this.bank&&health(p).percent<this.policy.eatBelowPercent&&tick>=this.healthNext){
             const meal=eatFood(p,tick,this.budget);
@@ -154,6 +185,7 @@ export class Combat implements BehaviorController {
             if(!this.retreat&&!bankJourney){this.state='EAT_FOOD';return;}
         }
         if(this.target&&this.target.entity.levels[3]>0&&foodCount(p)===0)this.flee(p,tick,'NO_FOOD');
+        if(this.worldEscape){this.state='RETREAT';const result=this.worldEscape.tick(p,tick);if(result!=='working'){this.worldEscape=undefined;this.navigator=undefined;this.navigationPending=false;if(result==='arrived'&&['NO_FOOD','LOW_HEALTH'].includes(this.retreatReason))this.beginBank(p);else this.wait(p,result==='arrived'?this.retreatReason:'REFUGE_UNREACHABLE');}return;}
         if(this.retreat){this.state='RETREAT';const result=this.retreat.tick(tick);if(result!=='working'){this.retreat=undefined;if(result==='complete'&&['NO_FOOD','LOW_HEALTH'].includes(this.retreatReason))this.beginBank(p);else if(result==='complete'&&this.retreatReason==='TARGET_INTERRUPTED'&&this.failures<8){this.reason=null;this.state='SELECT_MONSTER';this.next=tick+5;}else this.wait(p,result==='complete'?this.retreatReason:result);}return;}
         if(this.target){
             const n=this.target.entity,damage=ownDamage(p,n),delta=damage-this.target.heroPoints;
@@ -182,12 +214,14 @@ export class Combat implements BehaviorController {
         if(this.loot){const result=this.loot.tick(p,tick);this.state=this.loot.state;if(result==='complete'){this.loot=undefined;this.state='SELECT_MONSTER';this.next=tick+2;}else if(result==='INVENTORY_FULL'&&this.policy.bankWhenFull)this.beginBank(p);else if(result!=='working')this.wait(p,result);return;}
         if(this.resources&&!this.target&&!bankJourney&&!nativeAttacker(p)){
             const plan=this.resources.plan;
+            if(this.worldNavigation&&plan&&plan.source.circuit!==this.circuit&&!this.resources.needsSecuring(p)&&!this.resources.hasBankable(p)){this.circuit=plan.source.circuit;this.travel=new Travel(this.budget,this.circuit.permitted);this.beginWorldTraining(p);return;}
             if(this.resources.needsSecuring(p)||!plan&&this.resources.hasBankable(p)||plan&&plan.source.circuit!==this.circuit){this.beginBank(p);return;}
             if(!plan){this.wait(p,this.resources.waitingReason??'NO_ELIGIBLE_GOAL');return;}
         }
         if(!this.target&&!bankJourney&&(foodCount(p)<this.policy.minimumFoodToFight||this.policy.bankWhenFull&&p.invFreeSpace(InvType.INV)===0||this.policy.bankAfterKills>0&&this.killsSinceBank>=this.policy.bankAfterKills)){
             if(nativeAttacker(p))this.flee(p,tick,'NO_FOOD');else this.beginBank(p);return;
         }
+        if(this.navigationPending||this.navigator){this.tickWorldJourney(p,tick);return;}
         if(this.route){
             if(nearCombatGate(p,this.circuit)&&this.discover()&&this.budget()&&openPenGate(p,this.circuit)){this.travel.cancel();this.next=tick+3;return;}
             const result=this.travel.tick(p,tick,this.route[0]);
@@ -203,7 +237,7 @@ export class Combat implements BehaviorController {
             if(result==='arrived'){this.routeFailures=0;this.route.shift();if(!this.route.length){this.route=undefined;if(this.routePurpose==='bank')this.openBank();else this.state='SELECT_MONSTER';}}
             return;
         }
-        if(!within(this.circuit.area,p)){this.route=combatTrainingPath(p,this.circuit);this.routePurpose='training';this.state='TRAVEL_TO_MONSTER';return;}
+        if(!within(this.circuit.area,p)){if(this.worldNavigation)this.beginWorldTraining(p);else this.route=combatTrainingPath(p,this.circuit);this.routePurpose='training';this.state='TRAVEL_TO_MONSTER';return;}
         if(this.target){
             if(p.target===this.target.entity||p.hasWaypoints()){this.state='FIGHTING';return;}
             if(this.attempts>=3){this.retry(p,tick,'ATTACK_INTERRUPTED');return;}

@@ -132,7 +132,9 @@ export class RandomEvents {
     }
     tick(p:Player,tick:number):boolean {
         for(const [uid,previous] of this.completedNpcs){const n=World.getNpc(uid&0xffff);if(!n?.isActive||n.uid!==uid||n!==previous)this.completedNpcs.delete(uid);}
-        const displaced=p.level!==this.previousPosition.level||Math.max(Math.abs(p.x-this.previousPosition.x),Math.abs(p.z-this.previousPosition.z))>2;
+        const moved=p.level!==this.previousPosition.level||Math.max(Math.abs(p.x-this.previousPosition.x),Math.abs(p.z-this.previousPosition.z))>2;
+        const approved=moved&&!this.current&&tick-this.penaltyAt>10&&tick-this.deathAt>30&&playerVar(p,'macro_event')<=0&&this.activity.approvedNavigationTransition?.(this.previousPosition,p,tick);
+        const displaced=moved&&!approved;
         if(displaced){this.metrics.teleports++;this.lastTeleport={x:p.x,z:p.z,level:p.level};}
         this.previousPosition={x:p.x,z:p.z,level:p.level};
         if(!this.current){

@@ -32,6 +32,11 @@ import { observeWith,observeDamageWith,observeMessagesWith,observeBeforeWith } f
 import { configuration, populationEnabled, Pressure, Samples } from './Population.js';
 import { inside, pilotRegion, regionAt, regions, seededRandom, type Region } from './Regions.js';
 
+import {WorldNavigation} from './WorldNavigation.js';
+import {NavigationGoals,navigationEnabled} from './NavigationGoals.js';
+import {worldGraph} from './WorldGraph.js';
+import {navigationPlanningMetrics} from './NavigationPlanner.js';
+
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Phase = 'ACTIVATING' | BehaviorState | 'DEACTIVATING';
 type Session = { id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; events?: RandomEvents; reservedActivity?: 'woodcutting'|'fishing'|'mining'|'combat'; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'|'fishing'|'mining'|'combat'; enteredAt?: number; saveAt?: number; };
@@ -122,8 +127,8 @@ export class PlayerbotRuntime {
         if(request.command==='event-retry'){const session=this.sessions.get(request.id??'');assert(session?.player?.isActive&&session.events,'event_character_not_active');session.events.retry(world.currentTick);return {ok:true,...this.status()};}
         if (request.command === 'activity-pause' || request.command === 'activity-resume') {
             const controller = this.sessions.get(request.id ?? '')?.controller;
-            assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat, 'skiller_not_active');
-            if (request.command === 'activity-pause') controller.paused = true;
+            assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat || controller instanceof WorldNavigation, 'skiller_not_active');
+            if (request.command === 'activity-pause') {if(controller instanceof WorldNavigation)controller.pause();else controller.paused=true;}
             else controller.resume(world.currentTick,this.sessions.get(request.id ?? '')?.player);
             return { ok: true, ...this.status() };
         }
@@ -180,7 +185,7 @@ export class PlayerbotRuntime {
 
     status() {
         const s = this.session;
-        return { resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
+        return { navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
             active: Array.from(this.sessions.values()).filter(current => current.player?.isActive).length, pendingActivation: this.inFlight(),
             pendingDeactivation: Array.from(this.sessions.values()).filter(current => current.phase === 'DEACTIVATING').length, state: s?.phase ?? 'OFFLINE',
             id: s?.id ?? null, username: s?.username ?? null, slot: s?.player?.slot ?? null,
@@ -225,7 +230,7 @@ export class PlayerbotRuntime {
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
                 if (!s.events?.snapshot(world.currentTick).kind && (!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
                 const started = performance.now();
-                try { if(s.events?.tick(player,world.currentTick))s.phase=s.events.state;else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;s.events?.capture(player);} }
+                try { if(s.events?.tick(player,world.currentTick)){s.controller?.suspendNavigation?.(player);s.phase=s.events.state;}else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;s.events?.capture(player);} }
                 catch { this.fail(player); }
                 const elapsed = performance.now() - started;
                 this.metrics.controllerMs += elapsed; this.metrics.maxControllerMs = Math.max(this.metrics.maxControllerMs, elapsed);
@@ -238,7 +243,7 @@ export class PlayerbotRuntime {
     }
 
     nativeScene(world:NativeWorld){for(const s of this.sessions.values())if(s.player?.isActive&&!s.player.loggingOut)updateNativeScene(s.player);}
-    nativeScript(player: Player, name: string, aborted: boolean,source?:string) { this.players.get(player)?.events?.nativeScript(player,name,aborted,source);this.players.get(player)?.controller?.nativeScript?.(name, aborted); }
+    nativeScript(player: Player, name: string, aborted: boolean,source?:string) { this.players.get(player)?.events?.nativeScript(player,name,aborted,source);this.players.get(player)?.controller?.nativeScript?.(name, aborted,source); }
     nativeDamage(player:Player,damage:number){this.players.get(player)?.events?.damage(player,damage);this.players.get(player)?.controller?.nativeDamage?.(player,damage);}
 
     beforeScript(player:Player){this.players.get(player)?.events?.beforeScript(player);}
@@ -295,6 +300,7 @@ export class PlayerbotRuntime {
                     if (!populationEnabled()) this.event(name, extra, s);
                 }, seededRandom(s.id), s.region ?? pilotRegion, budget, this.world!.currentTick);
         if(s.recovery==='ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY'&&(s.controller instanceof Woodcutting||s.controller instanceof Gathering||s.controller instanceof Combat))s.controller.paused=true;
+        if(s.loginReceived&&navigationEnabled()){const goals=new NavigationGoals(),goal=goals.read(s.id);if(goal){s.controller.stop?.(player);s.controller=new WorldNavigation(s.id,goal,goals,budget,discover,event);}}
         // Only authoritative native-login sessions own durable goals and event
         // controllers. Scheduler-only reservations are not native characters.
         if(s.loginReceived){if(s.activity)this.savedActivities.set(s.id,s.activity);if(s.activity||this.activities.enabled)this.assignments.remember(s.id,{activity:s.activity??'wander',...(s.region?{region:s.region.id}:{})});s.events=new RandomEvents(player,s.controller,budget,discover,event);}

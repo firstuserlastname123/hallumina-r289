@@ -6,7 +6,7 @@ import {spawn} from 'node:child_process';
 import {root,verify} from './verify-upstreams.mjs';
 import {runtimeInfo,lock,assertStopped,requireBuild} from './runtime-lib.mjs';
 import {verifyPlayerbotOverlay} from '../hallumina/playerbot-overlay.mjs';
-const entries={resourceCompetition:'playerbot-resource-competition-entry.mjs',resources:'playerbot-resource-entry.mjs',events:'playerbot-random-events-entry.mjs',native:'playerbot-native-combat-entry.mjs',supplies:'playerbot-combat-supplies-entry.mjs',death:'playerbot-combat-death-entry.mjs',competition:'playerbot-combat-competition-entry.mjs',injury:'playerbot-combat-injury-entry.mjs'};
+const entries={navigation:'playerbot-navigation-entry.mjs',resourceCompetition:'playerbot-resource-competition-entry.mjs',resources:'playerbot-resource-entry.mjs',events:'playerbot-random-events-entry.mjs',native:'playerbot-native-combat-entry.mjs',supplies:'playerbot-combat-supplies-entry.mjs',death:'playerbot-combat-death-entry.mjs',competition:'playerbot-combat-competition-entry.mjs',injury:'playerbot-combat-injury-entry.mjs'};
 const entry=entries[process.argv[2]];assert(entry,'Usage: combat-fixture-start.mjs native|supplies|death|competition');
 verify();const info=runtimeInfo(),release=lock(info.runtime);
 try{

@@ -12,6 +12,8 @@ const runtime=externalPath(process.env.HALLUMINA_RUNTIME_DIR),info=runtimeInfo()
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 const dir=runtime+'-combat-human-'+Date.now();fs.mkdirSync(dir,{mode:0o700});
 const evidence={result:'RUNNING',phases:[]};let browser;
+const continueFrom=process.env.HALLUMINA_HUMAN_CONTINUE_FROM;
+if(continueFrom){const previous=JSON.parse(fs.readFileSync(externalPath(continueFrom)));assert.equal(previous.result,'FAIL');assert.equal(previous.phases[0]?.name,'ordinary human native cow attack, real damage, Eat, retreat and logout');assert.equal(previous.phases[0].result,'PASS');assert(previous.food?.healed.effective>previous.food?.injured.effective);evidence.continuedFrom=continueFrom;evidence.phases.push(previous.phases[0]);evidence.food=previous.food;}
 async function control(command,target){return new Promise((resolve,reject)=>{const s=net.createConnection(path.join(runtime,'playerbot-control.sock'));let t='';s.setTimeout(5000,()=>s.destroy(new Error('Control timeout')));s.on('error',reject);s.on('connect',()=>s.write(JSON.stringify({command,...(target===undefined?{}:typeof target==='string'?{id:target}:{target})})+'\n'));s.on('data',c=>t+=c);s.on('end',()=>{try{resolve(JSON.parse(t));}catch(e){reject(e);}});});}
 async function poll(fn,ms=60000){const until=Date.now()+ms;while(Date.now()<until){const v=await fn();if(v)return v;await delay(200);}throw new Error('Human gameplay timeout');}
 async function walk(page,points){for(const t of points){await page.waitForFunction(()=>rs2b0t.client.ingame&&rs2b0t.client.sceneState===2,undefined,{timeout:30000});const p=await page.evaluate(()=>rs2b0t.reader.worldTile());if(p.x===t.x&&p.z===t.z)continue;let next=0;await poll(async()=>{const p=await page.evaluate(()=>rs2b0t.reader.worldTile());if(p.x===t.x&&p.z===t.z)return true;if(Date.now()>=next){assert(await page.evaluate(t=>{const c=rs2b0t.client;return rs2b0t.actions.walkTo(t.x-c.mapBuildBaseX,t.z-c.mapBuildBaseZ);},t));next=Date.now()+5000;}return false;},90000);}}
@@ -23,8 +25,8 @@ try{
  await poll(async()=>{try{const s=await control('status');return s.ready&&s.eligible>0;}catch{return false;}},90000);
  const {chromium}=createRequire(path.join(root,'rs2b0t/package.json'))('playwright-core');browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
  assert((await control(process.env.HALLUMINA_HUMAN_RESOURCE_ID?'activate':'target',process.env.HALLUMINA_HUMAN_RESOURCE_ID??1)).ok);
- const [observer,competitor]=await Promise.all([login('observer'),login('competitor')]);
- const meal=(async()=>{
+ const [observer,competitor]=await Promise.all([login('observer'),continueFrom?null:login('competitor')]);
+ const meal=continueFrom?Promise.resolve():(async()=>{
   await walk(competitor,[{x:3223,z:3237},{x:3240,z:3225},{x:3253,z:3225},{x:3253,z:3243},{x:3252,z:3266}]);await gate(competitor,3253,3266);await walk(competitor,[{x:3255,z:3266}]);
   const hp=await competitor.evaluate(()=>rs2b0t.reader.stat(3));
   const cow=await poll(()=>competitor.evaluate(()=>rs2b0t.reader.npcs().filter(n=>n.name==='Cow'&&!n.inCombat).sort((a,b)=>a.distance-b.distance)[0]));
@@ -42,7 +44,8 @@ try{
   else if(position.x<3160)await walk(observer,[{x:3100,z:3264},{x:3118,z:3264},{x:3142,z:3264},{x:3163,z:3264},{x:3184,z:3264}]);
   await walk(observer,[{x:3188,z:3280}]);await gate(observer,3188,3279);await walk(observer,[{x:3188,z:3277}]);
   const xp=await observer.evaluate(()=>[rs2b0t.reader.stat(0).xp,rs2b0t.reader.stat(3).xp]);
-  const n=await poll(()=>observer.evaluate(()=>rs2b0t.reader.npcs().filter(n=>n.name==='Chicken'&&!n.inCombat).sort((a,b)=>a.distance-b.distance)[0]));
+  const area=await poll(async()=>{const s=await control('status');return s.sessions[0]?.activity?.competitionTest?.sourceArea;});
+  const n=await poll(()=>observer.evaluate(area=>rs2b0t.reader.npcs().filter(n=>n.name==='Chicken'&&!n.inCombat&&n.tile.x>=area.minX&&n.tile.x<=area.maxX&&n.tile.z>=area.minZ&&n.tile.z<=area.maxZ).sort((a,b)=>a.distance-b.distance)[0],area));
   assert(await observer.evaluate(n=>rs2b0t.input.interactNpc(n.index,2),n));
   await poll(async()=>{const s=await control('status');return s.sessions[0]?.activity?.competitionTest?.contestedRejected;},120000);
   await poll(()=>observer.evaluate(xp=>rs2b0t.reader.stat(0).xp>=xp[0]+12&&rs2b0t.reader.stat(3).xp>xp[1],xp),240000);
@@ -63,5 +66,5 @@ try{
  })();
  await Promise.all([meal,chicken]);
  await control('target',0);const drained=await poll(async()=>{const s=await control('status');return !s.sessions.length&&s.humans===0?s:false;},90000);assert.equal(drained.unresolvedSessions,0);assert.equal(drained.metrics.failedSaves,0);evidence.logouts=drained.metrics.completedLogouts;evidence.unresolvedSessions=drained.unresolvedSessions;evidence.result='PASS';console.log('PASS: ordinary human combat, private loot, food, banking and native competition boundaries');
-}catch(error){evidence.result='FAIL';evidence.error=error.message;throw error;}
+}catch(error){evidence.result='FAIL';evidence.error=error.message;evidence.browser=[];for(const [i,page]of (browser?.contexts().flatMap(c=>c.pages())??[]).entries()){try{evidence.browser.push(await page.evaluate(()=>({tile:rs2b0t.reader.worldTile(),ingame:rs2b0t.client.ingame,npcs:rs2b0t.reader.npcs().slice(0,12).map(n=>({name:n.name,tile:n.tile,inCombat:n.inCombat})),stats:[rs2b0t.reader.stat(0),rs2b0t.reader.stat(3)]})));await page.screenshot({path:path.join(dir,'failure-'+i+'.png')});}catch{}}throw error;}
 finally{try{await control('target',0);}catch{}await browser?.close();fs.writeFileSync(path.join(dir,'result.json'),JSON.stringify(evidence,null,2)+'\n',{mode:0o600});}
