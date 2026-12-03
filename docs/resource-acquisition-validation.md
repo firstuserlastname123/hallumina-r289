@@ -313,3 +313,30 @@ took 17.294 seconds. No corrected mixed PASS is claimed until the complete
 observer result. Keep source frozen while running. Preserve every attempt and
 all earned saves; do not attach another supervisor to this world. On completion,
 commit the anonymous result/performance and update this document and PR #11.
+
+### Corrected attempt 2: native Mime movement instrumentation failure
+
+The corrected Mining controller ran without the prior mutation failure. All nine
+gatherers earned fresh XP, five had deposited, and both chicken-resource Combat
+goals banked their new items. At tick 506 a genuine Mime event teleported
+Woodcutting character 4 to its native room. The movement observer sampled after
+that native script but before the event controller's next scan updated its
+teleport counter, so it reported `Non-native coordinate jump` incorrectly.
+`mixed25-attempt2-instrumentation-failed.json` preserves this failed attempt.
+All 25 logout saves acknowledged, SQL owners and unresolved sessions zero,
+source/goal/assignment hashes unchanged, server exit 0. The character's actual
+Mime-room state remains saved; it was not returned or reset artificially.
+
+Only instrumentation is corrected for attempt 3: read-only script receipts now
+record native teleport source, tick and endpoints immediately. The movement
+assertion requires a matching native event-script receipt with both endpoints
+and timing; unrelated, aborted, stale and mismatched receipts remain rejected.
+Three focused movement tests cover those cases. All ordinary movement bounds
+remain enforced. Combat targets are revisioned to 40 feathers, 3 cowhides and
+9 raw chicken for fresh native acquisition on the same progressed saves; every
+native save hash stayed unchanged during metadata setup.
+
+**Next action:** push/freeze the observer correction and rerun the complete
+900,000-ms campaign. The existing Mime event must resume through native mechanics.
+No implementation changed since `8040324`; no prior non-mixed evidence is
+invalidated by this observer-only correction.

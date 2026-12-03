@@ -16,14 +16,15 @@ const selected=JSON.parse(fs.readFileSync('../resource-test-identities.json')),f
 const monitored=process.env.HALLUMINA_RESOURCE_MONITOR==='1',frames=new WeakMap(),nativeReceipts={};
 const nativeItems=p=>{const counts={};for(const type of [Inv.INV,Inv.WORN,Inv.getId('bank')])for(const item of p.getInventory(type)?.items??[])if(item){const key=Obj.get(item.id).debugname;counts[key]=(counts[key]??0)+item.count;}return counts;};
 const persistReceipts=()=>{if(monitored)fs.writeFileSync('../resource-native-receipts.json',JSON.stringify(nativeReceipts),{mode:0o600});};
-const beforeScript=runtime.beforeScript.bind(runtime);runtime.beforeScript=p=>{beforeScript(p);if(monitored&&runtime.players.has(p)){const stack=frames.get(p)??[];stack.push({items:nativeItems(p),xp:[...p.stats]});frames.set(p,stack);}};
+const beforeScript=runtime.beforeScript.bind(runtime);runtime.beforeScript=p=>{beforeScript(p);if(monitored&&runtime.players.has(p)){const stack=frames.get(p)??[];stack.push({items:nativeItems(p),xp:[...p.stats],location:{x:p.x,z:p.z,level:p.level}});frames.set(p,stack);}};
 const nativeScript=runtime.nativeScript.bind(runtime);runtime.nativeScript=(p,...args)=>{
  nativeScript(p,...args);if(!monitored||!runtime.players.has(p))return;
  const stack=frames.get(p),before=stack?.pop();if(!before||stack.length)return;
  const character=selected.indexOf(runtime.players.get(p).id)+1;assert(character>0);
- const receipt=nativeReceipts[character]??={items:{},xpTenths:Array(p.stats.length).fill(0),scripts:0};receipt.scripts++;
+ const receipt=nativeReceipts[character]??={items:{},xpTenths:Array(p.stats.length).fill(0),scripts:0,teleports:[]};receipt.scripts++;
  const after=nativeItems(p);for(const item of new Set([...Object.keys(before.items),...Object.keys(after)]))receipt.items[item]=(receipt.items[item]??0)+(after[item]??0)-(before.items[item]??0);
  for(let i=0;i<p.stats.length;i++)receipt.xpTenths[i]+=p.stats[i]-before.xp[i];
+ const to={x:p.x,z:p.z,level:p.level};if(to.level!==before.location.level||Math.max(Math.abs(to.x-before.location.x),Math.abs(to.z-before.location.z))>2){receipt.teleports.push({tick:runtime.world.currentTick,from:before.location,to,script:args[0],aborted:args[1],source:args[2]});persistReceipts();}
 };
 const event=process.env.HALLUMINA_RESOURCE_EVENT??'none';assert(['none','genie','boxes'].includes(event));
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
