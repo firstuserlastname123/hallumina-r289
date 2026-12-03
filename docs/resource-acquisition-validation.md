@@ -340,3 +340,21 @@ native save hash stayed unchanged during metadata setup.
 900,000-ms campaign. The existing Mime event must resume through native mechanics.
 No implementation changed since `8040324`; no prior non-mixed evidence is
 invalidated by this observer-only correction.
+
+### Attempt 3: native saved Mime solved; return-source observer corrected
+
+The Mime-room character authenticated, solved its saved native event through
+ordinary public emote inputs and returned to its original Woodcutting location.
+The verified return receipt at tick 147 had entry `[label,mime_random_emote]` but
+final procedure source `chat.rs2`. The observer's event-source-file-only predicate
+incorrectly refused it. Attempt 3 remains recorded as FAIL with its native receipt,
+saved progression, 25 acknowledged saves, zero owners and clean exit in
+`mixed25-attempt3-mime-return-observer-failed.json`.
+
+The observer now recognizes the authoritative native entry name as well as the
+final source file, retaining exact endpoint/time/owner matching. Four movement
+tests include this shared-procedure return and refusals for unexplained movement.
+No gameplay implementation changed. Before attempt 4, targets are revisioned from
+actual saved owned quantities plus fresh deficits (10 feathers, 1 cowhide,
+3 raw chicken), with all native save hashes unchanged. Next: push/freeze and run
+the complete original 900,000-ms campaign again on the same progressed population.
