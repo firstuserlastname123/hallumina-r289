@@ -242,3 +242,25 @@ a second supervisor against a running world. If complete, preserve the actual
 outcome and anonymous evidence, verify zero owners/clean exit, then perform final
 checks. If interrupted, preserve this runtime's earned saves and private logs;
 drain before stopping or correcting instrumentation. Never reset progression.
+
+### Recovery mixed attempt 1: FAIL, safely drained
+
+On frozen `7523c42`, all 25 authenticated with the required roles and remained
+active from tick 42 through tick 511. The stricter integrity check stopped the
+campaign when Mining character 10 reported `INVENTORY_CHANGED`: one actual copper
+ore and 175 tenths of native Mining XP arrived after its target had been
+invalidated. The pinned mining script yields via protected `p_delay(0)` before
+depletion/reward. Cancellation clears the input but cannot cancel that suspended
+native script. Investigation is focused on retaining the pending action's context
+until its native result is observed; the unexplained-mutation assertion remains.
+
+The failed evidence is `mixed25-attempt1-failed.json`. All 25 native logout saves
+were acknowledged, failed saves/controller errors/unreleased SQL owners were zero,
+source/goal/assignment hashes were unchanged, and the server exited cleanly.
+Native expiry observation also recorded two genuinely uncollected bone removals.
+Every earned item and XP point remains in the external runtime; no save was reset.
+Next: isolate the delayed-result race, apply the smallest controller correction,
+run a focused regression and typechecks, commit/push, update the stopped runtime
+through the guarded overlay installer, then rerun the full 900,000-ms campaign
+using the same progressed characters. Preserve completed goals and their items;
+raise targets through revisioned goal metadata only if fresh acquisition is needed.
