@@ -227,3 +227,18 @@ Next: commit/push this instrumentation, then run
 `HALLUMINA_RUNTIME_DIR=/workspace/hallumina-resource-mixed-20261203 node scripts/resource-mixed-campaign.mjs`.
 Private logs, database and earned saves stay in that external runtime; the
 supervisor writes its durable result to the adjacent `-campaign/result.json`.
+
+### Active recovery campaign checkpoint
+
+The campaign started at `2026-12-03T12:13:00.181Z` on pushed frozen source
+`7523c426b369faead4762f2bb766347d2af26b02`. All 25 authenticated and the exact
+3/3/3/3/13 population was reached at world tick 42. The full-population hold is
+running; no final result is claimed. The 23 fast parent tests passed before
+admission, as did frozen installs and the native Content build (12.983 seconds).
+
+**Resume:** first inspect `/workspace/hallumina-resource-mixed-20261203-campaign/result.json`
+and the adjacent external `*-resource-mixed-*.json` observer result. Do not start
+a second supervisor against a running world. If complete, preserve the actual
+outcome and anonymous evidence, verify zero owners/clean exit, then perform final
+checks. If interrupted, preserve this runtime's earned saves and private logs;
+drain before stopping or correcting instrumentation. Never reset progression.
