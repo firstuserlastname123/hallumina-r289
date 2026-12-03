@@ -5,10 +5,11 @@ Research milestone records native dispatch, ownership, random rolls, shared
 herb distributions and conditional/tertiary limits. Frozen dependency installs
 passed without modifying upstream manifests or lockfiles.
 
-Implementation and acceptance A–L are pending. This draft must remain a draft
-until genuine authenticated acquisition, source switching, event interruption,
-restart, human compatibility, populations and performance have been verified.
-Builds and model tests must not be reported as gameplay evidence.
+The pushed native acceptance below covers acquisition, switching, interruption,
+restart, human compatibility and the complete 100-Wander regression. Review
+readiness still requires the final mixed 25-character campaign, current-source
+checks and population performance evidence. Builds and model tests are not
+gameplay evidence.
 
 ## Drop-index milestone
 
@@ -175,3 +176,27 @@ bounded-zone target selection p95 was 0.008 ms across 1,000 queries. This is a
 synthetic query benchmark, not a population result (`query-performance.json`).
 The required 25-character native workload and final budget/CPU/tick observations
 are running with three distinct Combat goals and the exact requested role mix.
+
+## Recovery checkpoint — 2026-12-03
+
+Recovered existing PR #11 branch `feat/goal-driven-resource-acquisition` at
+`f3c318619240a4c33b23db7584c4b62909aeff9a`, matching GitHub. The available Cloud
+checkout was an older clean PR #9 snapshot. No uncommitted newer work, running
+campaign, private native saves or unpublished mixed result was available. All
+seven PR #11 commits and their evidence remain intact. No progression was reset.
+
+**Next action:** initialize the exact pinned submodules and frozen dependencies,
+provision a new external disposable acceptance world, inspect and use
+`scripts/resource-acquisition-acceptance.mjs mixed`, and retain its outcome.
+The required distribution is 3 Woodcutting, 3 Fishing, 3 Mining, 3 independent
+resource-goal Combat and 13 Wander characters, held continuously for at least
+900,000 ms. Freeze and hash implementation and instrumentation before admission;
+do not edit staged runtime source while the population is active. Preserve failed
+outcomes and earned saves, drain and shut down cleanly before any correction.
+Record native autosave ownership, all 25 acknowledged logout saves, zero SQL
+owners, clean process exit, per-character native progression/deposits, events,
+inventory integrity and actual performance observations. Then rerun final-source
+index/model/fast/build/typecheck/overlay/protocol checks as appropriate, update
+this checkpoint and the existing PR description, and push each completed
+milestone. The complete 100-Wander and earlier lengthy native campaigns already
+passed; repeat only if source changes invalidate them. PR #11 remains draft.
