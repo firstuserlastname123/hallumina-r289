@@ -1,0 +1,48 @@
+# World navigation validation and recovery
+
+PR #12 is a draft. No authenticated world-navigation acceptance is claimed yet.
+All native saves and upstream pins remain unchanged.
+
+## Completed checkpoints
+
+1. Source audit: `25ead9a`.
+2. Reproducible regional graph and bounded queries: `564ab0e`.
+3. Exact native walking legs: `9cda3ec`.
+4. Native environmental actions and transition receipts: `000e85d`.
+
+Graph tests and byte-identical index regeneration pass. Staged strict Engine
+typecheck passes. The native collision/model fixture checks exact endpoints,
+height mismatch rejection, intermediate safety, shared input/discovery tokens,
+pause/resume/cancel and approach-state selection. These offline checks do not
+prove authenticated gameplay, native script completion, item acquisition,
+banking, random events, death, restart or human compatibility.
+
+## Disposable workspace
+
+Repository: `/workspace/hallumina-r289`.
+Offline native index/model runtime: `/workspace/hallumina-navigation-audit`.
+This runtime has fresh keys and no accounts. Build output:
+`/tmp/hallumina-navigation-build.log`; model output:
+`/tmp/hallumina-navigation-model.log`; index reproduction output:
+`/tmp/hallumina-navigation-index-check.log`.
+
+No acceptance supervisor is running at this checkpoint. Before any lengthy test,
+commit/push the tested implementation, freeze its source hash, and record exact
+runtime, process and observer/result paths here. A later session must inspect
+those paths and running processes before launching a campaign.
+
+## Findings preserved during implementation
+
+Initial graph generation omitted implicit ground tiles with no textual MAP
+record and overcombined hazard envelopes within native zones. Native Engine
+loads those implicit ground tiles. Generation now includes the pinned ground
+map extent and splits components at hazard/multicombat boundaries. It does not
+weaken native collision or aggression. Falador-farm chickens overlap an
+aggressive envelope for a level-3 character; they remain ineligible. A safe
+graph path to northeastern Lumbridge chickens is an unaccepted candidate.
+
+Initial strict typecheck caught a duplicate diagnostic field and use of a
+protected native collision accessor. Those were corrected to use the public
+native NORMAL strategy. Guarded overlay installation correctly refused an
+unrecognized intermediate staged support hash; explicitly recorded development
+hashes allow upgrading only the known implementation. No save was changed.

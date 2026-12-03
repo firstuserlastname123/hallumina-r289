@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "category": "offline native model; not authenticated gameplay",
+  "checks": {
+    "synthetic": true,
+    "durablePrivateIntent": true,
+    "revisionConflict": true,
+    "unsafeAliasesRejected": true,
+    "nativeCollision": true,
+    "exactEndpoint": true,
+    "levelMismatchRejected": true,
+    "unsafeIntermediateRejected": true,
+    "sharedInputBudget": true,
+    "discoveryBudget": true,
+    "pauseResumeCancel": true,
+    "unsupportedTransitionBlocked": true
+  },
+  "strictStagedTypecheck": "PASS"
+}
