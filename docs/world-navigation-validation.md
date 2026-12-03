@@ -181,3 +181,33 @@ independently checked. Banking itself and its transfer/protection rules are
 unchanged. The same character's goal is extended to two owned bones, preserving
 its first earned bone, XP and equipment. The retry must bank that earned item,
 complete another native acquisition and deposit it through the normal interface.
+
+### Preserved supply exhaustion and browser continuation
+
+The banking retry at `29ed722` deposited the already-earned bone through the
+native interface and returned to another native source. It consumed both owned
+starter foods in a genuine fight, retreated, banked safely and stopped with
+`INSUFFICIENT_FOOD` among the resource rejection reasons. The second bone remains
+pending. The acquisition campaign is still FAIL. It was explicitly drained and
+stopped after persistent supply exhaustion; its later control-socket error is
+not an acquisition PASS. `native-supplies-exhausted.json` independently checks
+all native item/XP deltas against script receipts and the exact saved round trip.
+No supplies, XP, equipment or position were reset. This covers acceptance K's
+unsafe-interruption alternative without manufacturing a death.
+
+Dynamic source areas now follow the native `wanderrange`, capped at 16 tiles
+(at most 25 discovery zones), rather than one 8x8 graph component. Every actual
+combat approach still uses unchanged native ownership, level, collision and
+route safety checks. Offline source-model and graph checks pass.
+
+Frozen 100-Wander phases 1–10 passed, including all sustained populations,
+two-human compatibility and scheduled native shutdown/restart. The last phase
+initially failed because the original browser login form had not opened. The
+browser harness now observes the native title state before typing. Native and
+rs2b0t login/logout retries pass against the same preserved frozen runtime with
+five bots. MultiBox continuation is pending. The original FAIL evidence remains.
+
+Next acquisition uses untouched anonymous character 2 and an ordinary revisioned
+one-bone goal. Character 3 remains saved with its earned bone and exhausted food;
+it is not recreated or replenished. Inspect the exclusive campaign lock, result
+and PID before starting or resuming any acceptance supervisor.

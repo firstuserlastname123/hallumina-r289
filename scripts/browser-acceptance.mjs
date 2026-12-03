@@ -90,18 +90,23 @@ try {
         // awaits Vj (cache initialization) before Xj increments Client.If.
         assert(fs.readFileSync(path.join(engine,'public/client/client.js'),'utf8').includes('async Xj(){this.Ot||this.Pt||this.Qt||(dN.If++'), 'Pinned native readiness observation changed');
         await page.waitForFunction(async()=>Number((await import('/client/client.js')).Client.If)>10,undefined,{timeout:120_000});
-        await delay(10_000);
-        await page.locator('canvas#canvas').click({ position: { x: 462, y: 292 }, delay: 100 });
-        // Native input uses a single pending mouse-click field. Let its actual
-        // game loop consume Existing User before typing or queuing Login,
-        // especially while concurrent cache decoding slows the browser.
-        const formCycle=await page.evaluate(async()=>Number((await import('/client/client.js')).Client.If));
-        await page.waitForFunction(async cycle=>Number((await import('/client/client.js')).Client.If)>=cycle+4,formCycle);
+        // Observe the pinned native title handler without changing its result.
+        // A game-loop counter alone does not prove that a click opened the form.
+        await page.evaluate(async () => {
+            const {Client}=await import('/client/client.js'), original=Client.prototype.IA;
+            Client.prototype.IA=async function(...args) { globalThis.__nativeTitle=this; return original.apply(this,args); };
+        });
+        await page.waitForFunction(() => globalThis.__nativeTitle?.Rv === 0);
+        for (let attempt=0;attempt<3;attempt++) {
+            await page.locator('canvas#canvas').click({ position: { x: 462, y: 292 }, delay: 100 });
+            try { await page.waitForFunction(() => globalThis.__nativeTitle?.Rv === 2, undefined, {timeout:5000}); break; }
+            catch (error) { if(attempt===2)throw error; }
+        }
         await page.keyboard.type(credentials.first.username, { delay: 40 });
         await page.keyboard.press('Tab');
         await page.keyboard.type(credentials.first.password, { delay: 40 });
-        const typedCycle=await page.evaluate(async()=>Number((await import('/client/client.js')).Client.If));
-        await page.waitForFunction(async cycle=>Number((await import('/client/client.js')).Client.If)>=cycle+4,typedCycle);
+        await page.waitForFunction(({nameLength,passwordLength}) => globalThis.__nativeTitle?.Vv.length===nameLength && globalThis.__nativeTitle?.Wv.length===passwordLength,
+            {nameLength:credentials.first.username.length,passwordLength:credentials.first.password.length});
         await page.locator('canvas#canvas').click({ position: { x: 302, y: 322 }, delay: 100 });
         await waitAccount(credentials.first.username, true);
         await delay(3000);
