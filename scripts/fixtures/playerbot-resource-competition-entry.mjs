@@ -11,14 +11,15 @@ const {attackMonster,unclaimed,liveMonster}=await at('hallumina/CombatTargets'),
 const {visibleDrop,lootIds}=await at('hallumina/Looting'),{groundAction}=await at('hallumina/NativeActions');
 const entered=runtime.entered.bind(runtime);runtime.entered=p=>{
  if(!runtime.manages(p))return;entered(p);const normal=runtime.players.get(p).controller,evidence={contestedRejected:false,privateRejected:false,pickedObjectRejected:false};let retained;
- const snapshot=normal.snapshot.bind(normal),tick=normal.tick.bind(normal);normal.snapshot=player=>({...snapshot(player),competitionTest:evidence});
+ const snapshot=normal.snapshot.bind(normal),tick=normal.tick.bind(normal);normal.snapshot=player=>({...snapshot(player),competitionTest:{...evidence,sourceArea:{...(normal.circuit??chickenCircuit).area}}});
  normal.tick=(player,clock)=>{
   const humans=[...World.playerLoop.all()].filter(other=>!runtime.manages(other)&&other.isActive&&other.level===0&&Math.max(Math.abs(other.x-3188),Math.abs(other.z-3277))<=8);
   if(humans.length&&p.x>=3176&&p.x<=3200&&p.z>=3268&&p.z<=3284)normal.paused=true;
   if(clock%5===0&&!p.target&&p.canAccess()&&!p.activeScript&&!p.protect&&!p.delayed){
-   for(let x=3184;x<=3192;x+=8)for(let z=3272;z<=3280;z+=8){
+   const circuit=normal.circuit??chickenCircuit,area=circuit.area;assert(area.maxX-area.minX<=32&&area.maxZ-area.minZ<=32);
+   for(let x=area.minX&~7;x<=area.maxX;x+=8)for(let z=area.minZ&~7;z<=area.maxZ;z+=8){
     for(const n of World.gameMap.getZone(x,z,0).getAllNpcsSafe())if(!evidence.contestedRejected&&NpcType.get(n.type).debugname==='chicken'&&!unclaimed(p,n)){
-     const target={entity:n,uid:n.uid,type:n.type,selectedAt:clock,heroPoints:0,lastProgress:clock};if(!liveMonster(p,target,chickenCircuit))continue;assert.equal(attackMonster(p,target,chickenCircuit),false);assert.equal(p.target,null);evidence.contestedRejected=true;
+     const target={entity:n,uid:n.uid,type:n.type,selectedAt:clock,heroPoints:0,lastProgress:clock};if(!liveMonster(p,target,circuit))continue;assert.equal(attackMonster(p,target,circuit),false);assert.equal(p.target,null);evidence.contestedRejected=true;
     }
     if(!retained)for(const o of World.gameMap.getZone(x,z,0).getAllObjsSafe())if(lootIds().includes(o.type)&&o.receiver64!==Obj.NO_RECEIVER&&o.receiver64!==p.hash64&&o.isValid(o.receiver64)){
      assert(!visibleDrop(p,o,false));assert(!visibleDrop(p,o,true));assert.equal(groundAction(p,o,chickenCircuit.permitted),false);retained=o;evidence.privateRejected=true;break;

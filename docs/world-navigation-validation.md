@@ -304,3 +304,22 @@ navigator's Open was followed by the character's visible Close, with an exact
 native `[oploc1,_door_opened]` receipt and closed location. One replan and one
 bounded failed leg ended at NO_SUPPORTED_PATH; there were zero oscillations,
 no extra movement/transition bypass, and native accounting/save checks passed.
+
+### Live retry checkpoint
+
+Mixed retry is frozen at `22dc1b6` with PID 28516 and output
+`/workspace/hallumina-navigation-mixed25-r1-navigation-mixed-1796323903322.json`;
+log `/tmp/hallumina-navigation-mixed25-retry.log`. Its earlier cohort/native
+progression is preserved. Inspect its exclusive navigation lock before resuming.
+
+Human compatibility's cow/damage/Eat/retreat/logout phase passed. Its chicken
+competition observation timed out with the old fixed pen bounds; this FAIL is
+retained in `human-attempt1-source-area.json`. The fixture now observes the real
+controller's bounded source area and the browser selects an eligible native
+Chicken inside it, preserving all original ownership/private-loot assertions.
+The continuation explicitly requires the earlier passing food phase and reuses
+the same human saves; no food is restored to replay that phase. It adds failure
+browser snapshots for diagnosis. Current private logs are
+`/tmp/hallumina-navigation-human-continuation.log` and matching `-server.log`;
+results are timestamped `/workspace/hallumina-navigation-auth-combat-human-*`.
+The original result remains FAIL; only completed continuation checks may pass.
