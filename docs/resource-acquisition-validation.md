@@ -358,3 +358,19 @@ No gameplay implementation changed. Before attempt 4, targets are revisioned fro
 actual saved owned quantities plus fresh deficits (10 feathers, 1 cowhide,
 3 raw chicken), with all native save hashes unchanged. Next: push/freeze and run
 the complete original 900,000-ms campaign again on the same progressed population.
+
+### Attempt 4 running on frozen `08d6cf1`
+
+Started at `2026-12-03T12:40:41.063Z`; all 25 authenticated with the exact required
+roles. The implementation still differs from recovery only by the six-line
+suspended-gathering correction. The movement observer correction has four passing
+focused tests. Three authentic failed attempts are retained with their acknowledged
+drains, native save summaries and source hashes; their arrays were compacted with
+an exact parsed-JSON equality check to keep the PR reviewable.
+
+**Resume here:** inspect the newest external `-campaign-*/result.json` first.
+Leave the source frozen and do not start another supervisor while it is RUNNING.
+The required full hold is still 900,000 ms. After PASS, verify saved native deltas
+and ownership, preserve anonymous result/performance, rerun the final index/model
+checks on identical source, update this document and PR #11, push, then mark the
+existing draft ready if all acceptance requirements are supported. Do not merge.
