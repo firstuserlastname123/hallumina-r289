@@ -253,3 +253,19 @@ Next authenticated blocked case uses the pinned locked door at 3216,3381
 locked and no supported graph connection enters its component. The blocked
 supervisor requires one plan, zero movement attempts, 20 stable native ticks,
 unchanged actual position, receipt-backed save integrity and normal logout.
+
+The locked-room authenticated run is PASS in
+`native-locked-route-blocked.json`: one graph search, NO_SUPPORTED_PATH, zero
+walking attempts, exact saved position unchanged over 20 native ticks, conserved
+items/XP, acknowledged saves and released ownership. Its first harness attempt
+asserted before the normal admission delay ended; that FAIL and clean drain are
+retained in `locked-attempt1-admission-timing.json`. The corrected check waits for
+the first controller plan while still requiring no movement or repeated searches.
+
+The next dynamic-obstacle case uses a test-only ordinary visible Close action
+on a generic straight door immediately after the navigator's verified Open.
+The same authenticated character invokes Close through `locationAction` under
+its existing shared budget; the native script alone changes collision. The
+fixture records the native Close receipt and closed location, then requires
+bounded replanning and stable arrival or a safe blocked state. There is no
+collision/location injection, coordinate change or controller-state rewrite.

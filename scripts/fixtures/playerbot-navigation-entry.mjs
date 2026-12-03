@@ -8,13 +8,21 @@ assert.equal(JSON.parse(fs.readFileSync('../playerbot-acceptance-marker.json')).
 const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
 const {default:runtime}=await at('hallumina/PlayerbotRuntime'),{default:Inv}=await at('cache/config/InvType'),{default:Obj}=await at('cache/config/ObjType');
 const {default:Scripts}=await at('engine/script/ScriptProvider'),{default:Runner}=await at('engine/script/ScriptRunner'),{playerVar}=await at('hallumina/CombatTargets');
-const {heldAction}=await at('hallumina/NativeActions');
+const {heldAction,locationAction}=await at('hallumina/NativeActions');
+const {nearbyLocations}=await at('hallumina/Resources');
+const {default:LocType}=await at('cache/config/LocType');
 const {NavigationExecutor}=await at('hallumina/NavigationExecutor');
 const selected=JSON.parse(fs.readFileSync('../resource-test-identities.json')),frames=new WeakMap();
 const observation={entries:[],saved:[],receipts:{},ticks:0,routeHistogram:{},discoveryHistogram:{},controlledEvent:null,autosaves:[],journeys:[],worldTicks:[]};
 const pendingAutosaves=[],journeys=new WeakMap();let observedWorker=false;
 const navigationTick=NavigationExecutor.prototype.tick;
-NavigationExecutor.prototype.tick=function(p,clock){const state=navigationTick.call(this,p,clock),ordinal=character(p);if(ordinal){let row=journeys.get(this);if(!row){assert(observation.journeys.length<512);row={character:ordinal,startedTick:clock};journeys.set(this,row);observation.journeys.push(row);}Object.assign(row,{tick:clock,...this.snapshot()});}return state;};
+NavigationExecutor.prototype.tick=function(p,clock){const state=navigationTick.call(this,p,clock),ordinal=character(p);if(ordinal){let row=journeys.get(this);if(!row){assert(observation.journeys.length<512);row={character:ordinal,startedTick:clock};journeys.set(this,row);observation.journeys.push(row);}Object.assign(row,{tick:clock,...this.snapshot()});
+ const edge=this.currentEdge,l=edge?.transition?.loc;
+ if(process.env.HALLUMINA_NAVIGATION_CLOSE_DOOR_ONCE==='1'&&!observation.dynamicObstacle&&state==='TRAVELING'&&this.metrics.transitions>0&&edge?.transition?.kind==='open'&&edge.transition.source.endsWith('/doors.rs2')&&l&&this.discover()){
+  const opened=nearbyLocations(l.x-1,l.x+1,l.z-1,l.z+1).find(loc=>loc.isValid()&&loc.shape===0&&LocType.get(loc.type).op?.[0]==='Close');
+  if(opened&&this.budget()){assert(locationAction(p,opened,1));observation.dynamicObstacle={character:ordinal,tick:clock,action:'Close',loc:{x:opened.x,z:opened.z,level:opened.level,type:opened.type},closedLoc:l,nativeReceipt:null};persist();}
+ }
+ }return state;};
 const items=p=>{const counts={};for(const type of [Inv.INV,Inv.WORN,Inv.getId('bank')])for(const item of p.getInventory(type)?.items??[])if(item){const name=Obj.get(item.id).debugname;counts[name]=(counts[name]??0)+item.count;}return counts;};
 const inventories=p=>Object.fromEntries([['inventory',Inv.INV],['equipment',Inv.WORN],['bank',Inv.getId('bank')]].map(([name,type])=>[name,p.getInventory(type)?.items.flatMap(item=>item?[{item:Obj.get(item.id).debugname,count:item.count}]:[])??[]]));
 const snapshot=p=>({items:items(p),inventories:inventories(p),xpTenths:[...p.stats],location:{x:p.x,z:p.z,level:p.level}});
@@ -26,6 +34,7 @@ const save=runtime.saveSubmitted.bind(runtime);runtime.saveSubmitted=p=>{const o
 const before=runtime.beforeScript.bind(runtime);runtime.beforeScript=p=>{before(p);if(character(p)){const stack=frames.get(p)??[];stack.push(snapshot(p));frames.set(p,stack);}};
 const script=runtime.nativeScript.bind(runtime);runtime.nativeScript=(p,name,aborted,source)=>{
  script(p,name,aborted,source);const ordinal=character(p);if(!ordinal)return;const stack=frames.get(p),initial=stack?.pop();if(!initial||stack.length)return;
+ if(observation.dynamicObstacle?.character===ordinal&&name.startsWith('[oploc1,')&&source?.split('/').at(-1)==='doors.rs2'&&!aborted){const l=observation.dynamicObstacle.closedLoc;if(runtime.world.getLoc(l.x,l.z,l.level,l.type)){observation.dynamicObstacle.nativeReceipt={script:name,source,tick:runtime.world.currentTick};persist();}}
  const result=observation.receipts[ordinal]??={items:{},xpTenths:Array(p.stats.length).fill(0),scripts:0,aborted:0,teleports:[]};result.scripts++;if(aborted)result.aborted++;
  const after=items(p);for(const item of new Set([...Object.keys(initial.items),...Object.keys(after)]))result.items[item]=(result.items[item]??0)+(after[item]??0)-(initial.items[item]??0);
  for(let i=0;i<p.stats.length;i++)result.xpTenths[i]+=p.stats[i]-initial.xpTenths[i];
