@@ -1,5 +1,70 @@
 # Resource acquisition validation
 
+## Final review status — 2026-12-03: PASS
+
+Existing PR #11 is ready for review. Frozen implementation and acceptance source:
+`d942ab728db76d78fcfb82d2ccc56fa8d04ccda4`. Later commits contain documentation and
+anonymous evidence only. No acceptance work remains pending. Do not merge or deploy
+automatically. **Next action: review the existing PR #11.** The historical progress
+and failed attempts below are retained as history, not current next actions.
+
+| Requirement | Final supported result |
+| --- | --- |
+| Pinned NPC drop knowledge | PASS: identical artifact reproduced; 1,596 definitions, 234 death entries, 1,486 mapped NPCs, 15,035 emissions, 268 explicit unresolved analyses |
+| Independent extraction tests | PASS: 5; conditional/unknown probabilities and unsupported routes stay explicit |
+| Goals, accounting, reservations and eligibility | PASS: current resource model, including private persistence/isolation, inventory/bank/equipment, full slots, native-loss invalidation and blocked herbs |
+| Authenticated acquisition | PASS: preserved sequential feathers → cowhide and independent goals; final mixed cohort independently killed, newly collected and natively banked 15 feathers, 1 cowhide and 3 raw chicken |
+| Full mixed population | PASS: exact 3 Woodcutting / 3 Fishing / 3 Mining / 3 Combat / 13 Wander, all authenticated and continuously active for **900,145 ms** |
+| Gathering and Wander | PASS: fresh native XP and deposits for all nine gatherers; all 13 Wander characters still moved in the final 100 ticks |
+| Native events | PASS: preserved seven-box/Genie goal interruption and native Mime restart/recovery; final mixed Genie/Old Man/Plant resolutions resumed ordinary activity; goal definitions/assignments unchanged |
+| Inventory, equipment, death and restart | PASS: preserved genuine full-inventory, native banking/Prayer, equipped loss/death, completion invalidation and process-restart evidence; final all-25 item/XP deltas exactly match native script receipts and equipment is preserved |
+| Human and legacy compatibility | PASS: retained ordinary browser combat/loot/banking/competition and default-off legacy results; their input/ownership paths are unchanged |
+| Complete 100-Wander regression | PASS: retained all 11 phases, six loads through 100, native shutdown/restart, original client, rs2b0t and MultiBox; changed code is not executed by that default-off campaign |
+| Autosave and shutdown | PASS: native tick-1503 autosave under 25 authenticated owners; 25 acknowledged logout saves; zero controller errors, failed saves, unresolved sessions or SQL owners; clean server exit |
+| Final checks | PASS: 5 independent index tests, 27 fast checks, current resource/committed-loot/suspended-gathering models, strict staged Engine typecheck, stock Engine and rs2b0t typechecks, native Content build/protocol smoke, exact overlay and all 26 retained native saves |
+
+Primary evidence: `mixed25-final-summary.json`, complete anonymous observations in
+`mixed25-final.json`, and `final-checks.json`, under `docs/evidence/resource-acquisition/`.
+All source hashes, native progression, events, conservation checks, admission/logout
+timings and actual performance observations are included. No credentials, native save
+payloads, private databases or private logs are committed.
+
+World processing mean/p95/p99/max: **20.773 / 30 / 46 / 459 ms** across 1,499
+full-population ticks; native interval **600 ms**, **0 overruns**. Full-population
+process CPU mean/p95/max: **4.443 / 6.420 / 10.201%** (one core = 100%); peak sampled
+RSS **1,015.93 MiB**. Cumulative campaign controller dispatch cost: **1,847.899 ms**,
+maximum **9.122 ms**; planner cost **23.818 ms** total, maximum replan **4.486 ms**.
+Admission including readiness **30.193 s**; all-save drain **3.033 s**. Native
+authentication mean/p95/max **603.76 / 610 / 660 ms**, logout **506 / 510 / 510 ms**.
+Persisted route/discovery histograms cover 1,459 full-population observations and
+stay within budgets **4 / 2**; per-turn assertions never failed. Index retained
+heap: **11,734,048 bytes** in a separate explicit-GC measurement; artifact
+**9,854,412 bytes**. Population measurements include acceptance instrumentation.
+
+The final default-heap reproduction attempt failed with a Node heap-limit error.
+The unchanged command passed with `--max-old-space-size=4096`; both actual outcomes
+are recorded. No extraction assertion, source, rate or generated artifact changed.
+The pinned rs2b0t suite remains prior evidence: **12,450 pass / 355 skip / 0 fail**;
+the client was unchanged, so it was not repeated and no skip was converted to PASS.
+
+Acceptance found and corrected two small integration defects: attribution of a
+protected native Mining result after rival depletion, and preservation of an
+encounter's committed resource loot policy when food blocks another fight.
+Focused regressions fail on old source and pass with corrections while retaining
+mutation refusal and the original food minimum. Four failed campaigns and observer
+corrections remain recorded. Every earned native save was preserved. The depleted
+cow character remains disabled and supply-blocked with its exact saved state;
+one normally provisioned native replacement joined the final 25-person cohort
+(26 identities retained, exactly 25 enabled).
+
+Limits remain explicit: executable chicken/cow circuits only; no Chaos Druid
+farming, unrestricted navigation, quests, new skills or PvP. Unknown/conditional
+drop contributions are not fabricated. Food is a reserved supply: no automatic
+food production/procurement or invented restock is provided. All upstream pins,
+native drop rates, ownership rules and earned progression are unchanged.
+
+## Historical milestone and recovery record
+
 Base: merged PR #10 `9692284`. All three requested upstream pins verified.
 Research milestone records native dispatch, ownership, random rolls, shared
 herb distributions and conditional/tertiary limits. Frozen dependency installs
