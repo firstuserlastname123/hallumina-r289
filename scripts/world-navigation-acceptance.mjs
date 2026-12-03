@@ -9,7 +9,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {DatabaseSync} from 'node:sqlite';
 import {runtimeInfo,assertStopped} from './runtime-lib.mjs';
 import {root} from './verify-upstreams.mjs';
-const mode=process.argv[2]??'journey';assert(['journey','acquire','mixed'].includes(mode));
+const mode=process.argv[2]??'journey';assert(['journey','blocked','acquire','mixed'].includes(mode));
 const {runtime,engine,config}=runtimeInfo();await assertStopped(config);
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 const lock=path.join(runtime,'navigation-campaign.lock'),lockFd=fs.openSync(lock,'wx',0o600);fs.writeFileSync(lockFd,JSON.stringify({pid:process.pid,mode,started:new Date().toISOString()}));fs.closeSync(lockFd);
@@ -38,7 +38,7 @@ function conservation(before,after,observation){
 }
 try{
  evidence.before=saves();await start();assert((await control(mode==='mixed'?'target':'activate',mode==='mixed'?{target:25}:{id})).ok);
- const goal=mode==='journey'?JSON.parse(fs.readFileSync(path.join(runtime,'playerbots/navigation-goals',id+'.json'))):null;evidence.destination=goal?.destination;
+ const goal=['journey','blocked'].includes(mode)?JSON.parse(fs.readFileSync(path.join(runtime,'playerbots/navigation-goals',id+'.json'))):null;evidence.destination=goal?.destination;
  let last=-1,previous,paused=false,resumed=false,pauseTick,restarted=false,restartChecked=false,mixedAt;const positions=new Map(),recentPositions=new Map();
  const until=Date.now()+Number(process.env.HALLUMINA_NAVIGATION_TIMEOUT_MS??1500000);
  while(Date.now()<until){
@@ -48,7 +48,9 @@ try{
   for(const actor of s.sessions.filter(v=>v.active)){const position=`${actor.location.level}:${actor.location.x}:${actor.location.z}`;let seen=positions.get(actor.character);if(!seen){seen=new Set();positions.set(actor.character,seen);}seen.add(position);const recent=recentPositions.get(actor.character)??[];if(recent.at(-1)?.tick!==s.tick)recent.push({tick:s.tick,position});while(recent[0]?.tick<s.tick-100)recent.shift();recentPositions.set(actor.character,recent);}
   if(bot?.active){
    assert.notEqual(bot.event?.state,'MANUAL_INTERVENTION_REQUIRED',bot.event?.reason);const nav=bot.activity.navigation;
-   if(mode==='journey'){
+   if(mode==='blocked'){
+    assert(nav,'expected_navigation_controller');assert.equal(nav.state,'ROUTE_BLOCKED');assert.equal(nav.reason,process.env.HALLUMINA_NAVIGATION_EXPECT_BLOCKED??'NO_SUPPORTED_PATH');assert.equal(nav.metrics.plans,1);assert.equal(nav.metrics.routeAttempts,0);assert.deepEqual(bot.location,evidence.before.find(v=>v.character===ordinal).location);if(pauseTick===undefined)pauseTick=s.tick;if(s.tick>=pauseTick+20){evidence.completed=s;break;}
+   }else if(mode==='journey'){
     assert(nav,'expected_navigation_controller');assert(!['ROUTE_BLOCKED','MANUAL_INTERVENTION_REQUIRED'].includes(nav.state),nav.reason??nav.state);
     if(previous&&s.tick!==previous.tick){const gap=s.tick-previous.tick,jump=bot.location.level!==previous.location.level||Math.max(Math.abs(bot.location.x-previous.location.x),Math.abs(bot.location.z-previous.location.z))>gap+1;if(jump)assert(nav.metrics.transitions>previous.transitions||nav.receipts.some(r=>!r.aborted&&/stairs|ladders|trapdoors/.test(r.source))||(bot.event?.metrics.teleports??0)>previous.teleports,'unexplained_relocation');}
     previous={tick:s.tick,location:bot.location,transitions:nav.metrics.transitions,teleports:bot.event?.metrics.teleports??0};

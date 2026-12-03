@@ -227,3 +227,29 @@ pack files were deduplicated, preserving every backup path and all private data.
 repeats the complete final three-mode phase with five confirmed active bots,
 fresh frozen server processes, native drains and zero unreleased ownership. It
 requires the earlier ten phases to have passed and preserves their failed result.
+
+### Authenticated source and legacy continuation PASS
+
+`native-additional-source-bank.json` records character 2's genuine native Man
+source selection, one kill, private bone pickup and native bank deposit. Both
+starter foods remain owned; native Attack/Hitpoints XP increased by 320/104
+tenths. All item/XP deltas match native script receipts, exact native save
+round trips pass, all logout saves are acknowledged and SQL owners return to
+zero. This is a new acquisition from an additional source, independent of the
+preserved failed character-3 attempts. Returning to a source for another kill
+is separately required by the mixed cohort's first two-item goal.
+
+`wander100-browser-continuation.json` is PASS for the complete final three-mode
+phase: original native client, rs2b0t and actual MultiBox. Each has five confirmed
+active autonomous characters before and after browser actions, a fresh frozen
+server process, clean native drain/shutdown and zero unreleased owners. Combined
+with the unchanged frozen campaign's first ten passing phases, all original
+legacy phases have passing observations. The original campaign FAIL is retained
+because its initial native title click was not consumed; it is not relabeled.
+
+Next authenticated blocked case uses the pinned locked door at 3216,3381
+(`maps/m50_52.jm2:5819`, `locked_doors.rs2`) and the isolated destination
+3214,3381. Native source/model confirms that the visible Open handler leaves it
+locked and no supported graph connection enters its component. The blocked
+supervisor requires one plan, zero movement attempts, 20 stable native ticks,
+unchanged actual position, receipt-backed save integrity and normal logout.
