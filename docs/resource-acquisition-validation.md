@@ -403,3 +403,32 @@ lower the food threshold to manufacture success. Provision a fresh ordinary
 native Combat test identity with the existing CLI for the final 25-person cohort,
 retaining the earlier identity disabled in the registry with its saves and goals.
 This uses legitimate initial native provisioning and preserves all earned state.
+
+### Committed loot correction and final cohort prepared
+
+Combat now records the goal-derived loot policy when selecting its eligible native
+target and uses that same policy when the committed encounter dies. A later
+food/health replan can still block a new fight, but cannot erase the existing
+encounter's legitimate drop allowlist. Legacy Combat still passes no override
+and retains its ordinary native loot policy. No food threshold, combat ownership,
+drop probability, XP, route or native save behavior changed.
+
+The focused model fails on old source and passes with the correction: after food
+falls from two to one and the planner blocks another fight, the committed private
+resource drop remains eligible. The full resource model, staged strict Engine
+typecheck and 27 fast parent/movement checks pass (`committed-loot-correction.json`).
+The corrected model explicitly waits for the planner's normal 30-tick refresh;
+an initial test run checked before that deadline and is not claimed as passing.
+
+The exhausted cow character remains disabled with its exact earned native save and
+blocked goal retained. One fresh Combat identity was provisioned through the
+ordinary native CLI and tutorial-complete state. Registry: 26 retained, exactly
+25 enabled. Every earlier native save hash is unchanged, the minimum food remains
+two, and fresh feather/cowhide/raw-chicken deficits use ordinary revisioned goals.
+See `mixed25-final-cohort-setup.json`. No supplies were injected or replenished.
+
+Next: commit/push this correction, use the guarded stopped-world overlay installer,
+then freeze and run the full mixed campaign again. Earlier long Wander/legacy/
+human/death/restart cases do not execute the changed resource-policy snapshot;
+retain those results. The focused regression and new native mixed cohort cover
+the changed behavior. The final status remains draft until that cohort passes.

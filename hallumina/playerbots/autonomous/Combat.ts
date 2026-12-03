@@ -13,7 +13,7 @@ import {foodCount,foodMetadata,health,eatFood} from './CombatSupplies.js';
 import {within} from './GatheringTravel.js';
 import {Travel,type Tile} from './Travel.js';
 import {nativeAttacker,safeTile} from './Safety.js';
-import {Looting,lootIds} from './Looting.js';
+import {Looting,lootIds,type LootPolicy} from './Looting.js';
 import InvType from '#/cache/config/InvType.js';
 import ObjType from '#/cache/config/ObjType.js';
 import {attackers,Retreat} from './CombatRecovery.js';
@@ -29,7 +29,7 @@ export class Combat implements BehaviorController {
     paused=false;
     private resources?:ResourceAcquisition;
     private actor:Player;
-    private target?:Monster;
+    private target?:Monster&{lootPolicy?:LootPolicy};
     private next:number;
     private failures=0;
     private attempts=0;
@@ -163,7 +163,10 @@ export class Combat implements BehaviorController {
                 if(!n.isActive){
                     if(World.getNpc(n.nid)===n&&n.uid===this.target.uid&&damage>0&&n.heroPoints.findHero()===p.hash64){
                         this.metrics.kills++;this.killsSinceBank++;if(this.returnPending){this.metrics.completedCombatLoops++;this.returnPending=false;}this.event('native_kill',{uid:this.target.uid,type:NpcType.get(n.type).debugname,x:n.x,z:n.z});
-                        if(this.policy.lootEnabled)this.loot=new Looting({x:n.x,z:n.z,level:n.level},tick,this.policy.publicLoot,this.policy.buryBones&&!(this.resources?.resourceIds().includes(ObjType.getId('bones'))??false),this.circuit.permitted,this.budget,this.discover,this.metrics,this.event,this.resources?.lootPolicy());
+                        // Food/health can invalidate the next fight's plan while
+                        // this committed encounter is finishing. Its legitimate
+                        // resource drops still use the policy chosen at selection.
+                        if(this.policy.lootEnabled)this.loot=new Looting({x:n.x,z:n.z,level:n.level},tick,this.policy.publicLoot,this.policy.buryBones&&!(this.resources?.resourceIds().includes(ObjType.getId('bones'))??false),this.circuit.permitted,this.budget,this.discover,this.metrics,this.event,this.target.lootPolicy);
                     }
                     this.stop(p);this.target=undefined;this.state=this.loot?'FIND_LOOT':'SELECT_MONSTER';this.next=tick+2;return;
                 }
@@ -213,6 +216,6 @@ export class Combat implements BehaviorController {
         for(const [uid,until] of this.cooldown)if(until<=tick)this.cooldown.delete(uid);
         const npc=monsters(p,this.circuit,this.resources?.plan?[this.resources.plan.source.npc]:this.policy.targets,this.resources?.plan?.source.maximumNpcLevel??2).find(n=>(this.cooldown.get(n.uid)??0)<=tick);
         if(!npc){this.next=tick+5;this.reason='NO_LEGAL_TARGET';return;}
-        this.target={entity:npc,uid:npc.uid,type:npc.type,selectedAt:tick,heroPoints:ownDamage(p,npc),lastProgress:tick};this.attempts=0;this.state='INITIATE_COMBAT';this.reason=null;
+        this.target={entity:npc,uid:npc.uid,type:npc.type,selectedAt:tick,heroPoints:ownDamage(p,npc),lastProgress:tick,lootPolicy:this.resources?.lootPolicy()};this.attempts=0;this.state='INITIATE_COMBAT';this.reason=null;
     }
 }

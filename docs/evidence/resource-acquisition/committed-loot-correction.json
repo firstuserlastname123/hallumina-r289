@@ -1,0 +1,27 @@
+{
+  "result": "PASS",
+  "scope": "synthetic committed-loot regression and source checks, not authenticated low-food pickup",
+  "oldSourceFailure": "Committed encounter did not retain its resource loot policy",
+  "corrected": {
+    "result": "PASS",
+    "synthetic": true,
+    "committedPolicyRetained": true,
+    "insufficientFoodStillBlocksNewFight": true,
+    "privateDropStillEligible": true
+  },
+  "unchangedMinimumFoodToFight": 2,
+  "checks": {
+    "fastParentAndMovement": {
+      "pass": 27,
+      "fail": 0,
+      "skip": 0
+    },
+    "resourceModel": "PASS",
+    "stagedEngineTypecheck": "PASS"
+  },
+  "sourceHashes": {
+    "hallumina/playerbots/autonomous/Combat.ts": "a3541eeaacd18c776e6a31e409aa1c2f5096a680f963ad954d5acd4b235ee769",
+    "hallumina/playerbots/autonomous/Gathering.ts": "f80569fa19324acf007b359248b0080dd7392e45b41b749d35b1bd052630d7f2",
+    "scripts/fixtures/resource-committed-loot-regression.mjs": "2a8ef86c37af30d18275caeaff9c759f8a6dc7561e4fe040c9db484e435faee2"
+  }
+}
