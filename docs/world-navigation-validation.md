@@ -396,9 +396,10 @@ p95/p99/max **1.95/5.86/9.48/14.42 ms**. All 375 fit the bounded timing window.
 Process CPU samples averaged 7.90%, maximum 70.68%; peak RSS was 1073659904
 bytes (about 1024 MiB), including native Engine and the acceptance observer.
 The 33 navigator plans made 520 native route attempts with zero replans, failed
-legs, stuck detections or oscillations in this passing run. Six native
-interactions were verified. The shared budgets remained 4 route requests and 2
-discoveries per tick.
+legs, stuck detections or oscillations in this passing run. Six passage
+transitions were verified against native state: one native Open input and five
+traversals of an already-open passage. The shared budgets remained 4 route
+requests and 2 discoveries per tick.
 These are observations for 25 mixed characters; the 100-Wander regression does
 not imply 100 simultaneous world navigators have been measured.
 
