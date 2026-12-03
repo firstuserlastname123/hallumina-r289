@@ -297,3 +297,19 @@ solver, Wander, native clients and all upstream pins are unchanged; prior native
 Combat/event/death/restart/human and complete 100-Wander evidence stays applicable.
 No full pinned client-suite rerun is required by this server-only delta; the prior
 12,450 passes and 355 explicit upstream skips remain recorded as prior evidence.
+
+### Corrected full retry in progress
+
+Frozen implementation/instrumentation is pushed at `8040324`; the full supervisor
+has restarted on the same 25 progressed native saves. Heavy offline checks are
+finished before population performance measurement. Fresh isolated native
+startup/protocol smoke passed web/cache/configuration and the r289 TCP handshake,
+then graceful SIGTERM shutdown with exit 0. The independent smoke Content build
+took 17.294 seconds. No corrected mixed PASS is claimed until the complete
+900,000-ms hold, native receipt/save integrity and clean shutdown finish.
+
+**Next action:** inspect the latest
+`/workspace/hallumina-resource-mixed-20261203-campaign-*/result.json` and its
+observer result. Keep source frozen while running. Preserve every attempt and
+all earned saves; do not attach another supervisor to this world. On completion,
+commit the anonymous result/performance and update this document and PR #11.
