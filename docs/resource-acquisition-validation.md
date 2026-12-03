@@ -374,3 +374,32 @@ The required full hold is still 900,000 ms. After PASS, verify saved native delt
 and ownership, preserve anonymous result/performance, rerun the final index/model
 checks on identical source, update this document and PR #11, push, then mark the
 existing draft ready if all acceptance requirements are supported. Do not merge.
+
+### Attempt 4: full hold/autosave passed, fresh cow acquisition failed
+
+All 25 stayed active beyond the full required hold; all nine gatherers earned new
+XP and deposited resources, all 13 Wander characters moved, three ordinary random
+events resolved/resumed, native autosave passed at tick 1503 with all ownership
+held, and there were no controller/save errors or tick overruns. **Overall FAIL:**
+the cow character killed a cow but collected no new hide. It deposited two hides
+carried from earlier attempts; the explicit `itemsCollected > 0` requirement
+correctly prevented a false PASS. Earlier progress updates overstated that
+character's fresh acquisition based on kills/deposits alone.
+
+Diagnosis at tick 1767: one carried food remained, below the unchanged minimum of
+two. Replanning dropped the fight's resource plan before its death/loot handling,
+so the newly created looter received an empty allowlist. The character safely
+banked prior hides, then remained blocked with deficit one. Its actual bank has
+zero spare food. The population was deliberately drained for correction: all
+25 saves acknowledged, zero SQL owners/unresolved sessions, clean server exit,
+unchanged source/goals/assignments. See `mixed25-attempt4-acquisition-failed.json`
+and `mixed25-attempt4-low-food-investigation.json`. All earned progression stays.
+
+**Next:** preserve the committed encounter's loot policy through native death,
+without relaxing food eligibility for another fight. Add a focused regression,
+validate/commit/push, and rerun mixed acceptance on frozen source. The depleted
+character must remain preserved and supply-blocked; do not replenish/reset it or
+lower the food threshold to manufacture success. Provision a fresh ordinary
+native Combat test identity with the existing CLI for the final 25-person cohort,
+retaining the earlier identity disabled in the registry with its saves and goals.
+This uses legitimate initial native provisioning and preserves all earned state.
