@@ -12,7 +12,7 @@ import {runtimeInfo,assertStopped} from './runtime-lib.mjs';
 const info=runtimeInfo(),{runtime,engine}=info;
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 await assertStopped(info.config);
-const directory=runtime+'-campaign';fs.mkdirSync(directory,{mode:0o700});
+const directory=runtime+'-campaign-'+Date.now();fs.mkdirSync(directory,{mode:0o700});
 const output=path.join(directory,'result.json');
 const evidence={result:'RUNNING',started:new Date().toISOString(),pins:manifest.upstreams,requiredHoldMs:900000};
 const persist=()=>fs.writeFileSync(output,JSON.stringify(evidence,null,2)+'\n',{mode:0o600});
@@ -56,17 +56,14 @@ finally{
   assert.deepEqual(sources(),evidence.sources,'Source changed during campaign');evidence.sourceUnchanged=true;
   assert.deepEqual(metadata(),evidence.metadata,'Resource goal definitions or immutable assignments changed');evidence.goalsAndAssignmentsPreserved=true;
   if(evidence.campaign?.result==='PASS'&&evidence.cleanServerExit&&evidence.result!=='FAIL'){
-   evidence.integrity=[];
+   evidence.integrity=[];evidence.nativeReceipts=JSON.parse(fs.readFileSync(path.join(runtime,'resource-native-receipts.json')));
    for(const after of evidence.finalSaves){
     const before=evidence.initialSaves.find(v=>v.character===after.character),session=evidence.campaign.completed.sessions.find(v=>v.character===after.character),activity=session.activity;
     const delta=totals(after),initial=totals(before);for(const [item,count] of Object.entries(initial))delta[item]=(delta[item]??0)-count;
-    const expected={...(activity?.metrics.itemsCollected??{})};if(activity?.activity==='woodcutting'){const logs=['logs','oak_logs','willow_logs'];assert.equal(logs.reduce((n,item)=>n+(delta[item]??0),0),activity.metrics.logsCollected,'Native log conservation');for(const item of logs)expected[item]=delta[item]??0;}
-    if(activity?.metrics.foodConsumed){assert.equal(Object.keys(initial).filter(k=>['shrimp','trout','salmon','lobster','swordfish','tuna'].includes(k)).length,1,'Food conservation needs unambiguous native supply');const food=Object.keys(initial).find(k=>['shrimp','trout','salmon','lobster','swordfish','tuna'].includes(k));expected[food]=(expected[food]??0)-activity.metrics.foodConsumed;}
-    if(activity?.metrics.bonesBuried)expected.bones=(expected.bones??0)-activity.metrics.bonesBuried;
-    for(const event of session.randomEvent?.history??[])for(const {item,count} of event.items??[])expected[item]=(expected[item]??0)+count;
-    if(session.randomEvent?.kind)for(const {item,count} of session.randomEvent.items??[])expected[item]=(expected[item]??0)+count;
+    const receipt=evidence.nativeReceipts[after.character]??{items:{},xpTenths:before.xpTenths.map(()=>0),scripts:0};const expected=receipt.items;
     for(const item of new Set([...Object.keys(delta),...Object.keys(expected)]))assert.equal(delta[item]??0,expected[item]??0,`Unexplained item mutation for character ${after.character}: ${item}`);
     assert.deepEqual(after.inventories.equipment,before.inventories.equipment,'Unexpected equipped-item change');
+    assert.deepEqual(after.xpTenths.map((v,i)=>v-before.xpTenths[i]),receipt.xpTenths,'Native saved XP disagrees with observed script receipts');
     const skill={woodcutting:8,fishing:10,mining:14}[activity?.activity];
     if(skill!==undefined){assert(after.xpTenths[skill]>before.xpTenths[skill]);assert((activity.activity==='woodcutting'?activity.metrics.logsDeposited:activity.metrics.itemsDeposited)>0);}
     const goals=activity?.resourceAcquisition?.goals;if(goals)for(const goal of goals){const own=after.inventories.inventory.filter(v=>v.item===goal.item).reduce((a,v)=>a+v.count,0)+after.inventories.bank.filter(v=>v.item===goal.item).reduce((a,v)=>a+v.count,0);assert.equal(goal.ownedQuantity,own);}

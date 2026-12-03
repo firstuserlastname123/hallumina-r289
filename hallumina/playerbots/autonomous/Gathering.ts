@@ -5,6 +5,7 @@ import NpcType from '#/cache/config/NpcType.js';
 import type Player from '#/engine/entity/Player.js';
 import type Loc from '#/engine/entity/Loc.js';
 import type Npc from '#/engine/entity/Npc.js';
+import ScriptState from '#/engine/script/ScriptState.js';
 import { Banking } from './Banking.js';
 import type { BehaviorController, BehaviorState } from './Behavior.js';
 import { acknowledgeWoodcuttingLevel, cancelAction } from './NativeActions.js';
@@ -90,6 +91,11 @@ export class Gathering implements BehaviorController {
         // Validate live identity/coordinates before the next native player turn,
         // including during suspended actions. Cancelling never resumes a label.
         if(this.target&&!this.method.valid(this.target,player)){
+            // A protected native mining roll yields before granting its ore/XP.
+            // A rival can deplete the rock during that yield. Cancel further
+            // input now, but retain the action context until its native script
+            // finishes, so the next observed reward is still attributable.
+            if(player.activeScript?.execution===ScriptState.SUSPENDED){this.stop(player);return;}
             if(this.activity==='fishing')this.metrics.relocations++;else this.metrics.depletions++;
             this.cooldown.set(this.target.key,tick+20);this.stop(player);this.target=undefined;this.state='FIND_RESOURCE';this.metrics.interruptions++;this.next=Math.max(this.next,tick+2);
         }

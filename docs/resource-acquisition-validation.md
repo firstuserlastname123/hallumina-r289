@@ -264,3 +264,36 @@ run a focused regression and typechecks, commit/push, update the stopped runtime
 through the guarded overlay installer, then rerun the full 900,000-ms campaign
 using the same progressed characters. Preserve completed goals and their items;
 raise targets through revisioned goal metadata only if fresh acquisition is needed.
+
+### Mining correction validated; full retry next
+
+The fix retains the invalidated target's attribution context only while its native
+script is `ScriptState.SUSPENDED`, cancelling further input immediately. Once the
+script finishes, normal counts observe its reward and the stale target is cleared.
+The focused synthetic regression fails on the original source, passes with this
+six-line correction, and still rejects an unexplained ore/XP increase with no
+pending action. The existing gathering failure/progression fixture passes in a
+fresh model world; its first run on a progressed character hit the fixture's fresh
+inventory assumption and is recorded separately, not reported as passing.
+
+All 23 fast parent checks, five independent drop-index tests, artifact reproduction,
+resource-planner/accounting/eligibility model, stock/staged Engine and rs2b0t
+typechecks pass. Native Content builds pass. See `mining-correction-checks.json`.
+The guarded overlay installer backed up and verified all protected state before
+updating the stopped mixed runtime. Three revisioned targets are extended to
+25 feathers, 2 cowhides and 6 raw chicken; all 25 native save hashes stayed exactly
+unchanged (`mixed25-retry-goals.json`). The full retry must earn and bank new
+resources and fresh XP without discarding the failed attempt's progression.
+
+Read-only native script receipts now account for genuine item/XP results that may
+finish during native logout after ordinary controller ticking stops. Each source
+freeze is unchanged throughout a campaign, and each supervisor writes a unique
+timestamped `-campaign-*/result.json`, preserving earlier failures. Final native
+save deltas must exactly match observed native script receipts.
+
+This correction affects Fishing/Mining's shared gathering controller. The retry
+and focused gathering cases cover that change. Combat, planner, random-event
+solver, Wander, native clients and all upstream pins are unchanged; prior native
+Combat/event/death/restart/human and complete 100-Wander evidence stays applicable.
+No full pinned client-suite rerun is required by this server-only delta; the prior
+12,450 passes and 355 explicit upstream skips remain recorded as prior evidence.

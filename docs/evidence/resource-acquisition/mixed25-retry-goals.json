@@ -1,0 +1,112 @@
+{
+  "result": "PASS",
+  "purpose": "fresh acquisition using the same natively progressed characters",
+  "nativeSavesUnchanged": true,
+  "changes": [
+    {
+      "character": 1,
+      "previous": {
+        "schemaVersion": 1,
+        "revision": 2,
+        "enabled": true,
+        "goals": [
+          {
+            "id": "mixed_feather",
+            "item": "feather",
+            "targetQuantity": 10,
+            "priority": 1,
+            "countEquipment": false,
+            "state": "complete"
+          }
+        ],
+        "reservations": []
+      },
+      "next": {
+        "schemaVersion": 1,
+        "revision": 3,
+        "enabled": true,
+        "goals": [
+          {
+            "id": "mixed_feather",
+            "item": "feather",
+            "targetQuantity": 25,
+            "priority": 1,
+            "countEquipment": false,
+            "state": "pending"
+          }
+        ],
+        "reservations": []
+      }
+    },
+    {
+      "character": 2,
+      "previous": {
+        "schemaVersion": 1,
+        "revision": 2,
+        "enabled": true,
+        "goals": [
+          {
+            "id": "mixed_cow_hide",
+            "item": "cow_hide",
+            "targetQuantity": 1,
+            "priority": 1,
+            "countEquipment": false,
+            "state": "complete"
+          }
+        ],
+        "reservations": []
+      },
+      "next": {
+        "schemaVersion": 1,
+        "revision": 3,
+        "enabled": true,
+        "goals": [
+          {
+            "id": "mixed_cow_hide",
+            "item": "cow_hide",
+            "targetQuantity": 2,
+            "priority": 1,
+            "countEquipment": false,
+            "state": "pending"
+          }
+        ],
+        "reservations": []
+      }
+    },
+    {
+      "character": 3,
+      "previous": {
+        "schemaVersion": 1,
+        "revision": 2,
+        "enabled": true,
+        "goals": [
+          {
+            "id": "mixed_raw_chicken",
+            "item": "raw_chicken",
+            "targetQuantity": 3,
+            "priority": 1,
+            "countEquipment": false,
+            "state": "complete"
+          }
+        ],
+        "reservations": []
+      },
+      "next": {
+        "schemaVersion": 1,
+        "revision": 3,
+        "enabled": true,
+        "goals": [
+          {
+            "id": "mixed_raw_chicken",
+            "item": "raw_chicken",
+            "targetQuantity": 6,
+            "priority": 1,
+            "countEquipment": false,
+            "state": "pending"
+          }
+        ],
+        "reservations": []
+      }
+    }
+  ]
+}
