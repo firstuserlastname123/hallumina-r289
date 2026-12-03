@@ -22,6 +22,7 @@ async function control(command,extra={}){return new Promise((resolve,reject)=>{c
 function saves(){const r=spawnSync(process.execPath,['--import','tsx',path.join(root,'scripts/fixtures/resource-population-saves.mjs')],{cwd:engine,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return JSON.parse(r.stdout);}
 const compact=s=>({tick:s.tick,active:s.active,unresolvedSessions:s.unresolvedSessions,metrics:s.metrics,performance:s.performance,navigation:s.navigation,sessions:s.sessions.map(v=>({character:selected.indexOf(v.id)+1,active:v.active,location:v.location,phase:v.phase,activity:v.activity??{activity:'wander'},event:v.randomEvent}))});
 let server,serverExit,run,drained=false;
+let stopRequested=false;for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{stopRequested=true;});
 async function start(){
  run={serverLog:output+'-server-'+evidence.runs.length+'.log'};evidence.runs.push(run);const log=fs.openSync(run.serverLog,'wx',0o600);serverExit=undefined;
  server=spawn(process.execPath,[path.join(root,'scripts/combat-fixture-start.mjs'),'navigation'],{cwd:root,env:{...process.env,HALLUMINA_PLAYERBOT_POPULATION:'1',HALLUMINA_PLAYERBOT_PILOT:'0'},stdio:['ignore',log,log]});fs.closeSync(log);server.on('exit',code=>{serverExit=code;});run.pid=server.pid;persist();
@@ -38,12 +39,13 @@ function conservation(before,after,observation){
 try{
  evidence.before=saves();await start();assert((await control(mode==='mixed'?'target':'activate',mode==='mixed'?{target:25}:{id})).ok);
  const goal=mode==='journey'?JSON.parse(fs.readFileSync(path.join(runtime,'playerbots/navigation-goals',id+'.json'))):null;evidence.destination=goal?.destination;
- let last=-1,previous,paused=false,resumed=false,pauseTick,restarted=false,restartChecked=false,mixedAt;const positions=new Map();
+ let last=-1,previous,paused=false,resumed=false,pauseTick,restarted=false,restartChecked=false,mixedAt;const positions=new Map(),recentPositions=new Map();
  const until=Date.now()+Number(process.env.HALLUMINA_NAVIGATION_TIMEOUT_MS??1500000);
  while(Date.now()<until){
+  assert(!stopRequested,'acceptance_cancelled_safely');
   const status=await control('status'),s=compact(status),bot=s.sessions.find(v=>v.character===ordinal);assert.equal(status.metrics.controllerErrors,0);assert.equal(status.metrics.failedSaves,0);
   if(mode==='mixed'&&s.active===25&&mixedAt===undefined)mixedAt=Date.now();if(mixedAt!==undefined){assert.equal(s.active,25);assert.equal(s.sessions.length,25);assert.equal(s.unresolvedSessions,0);}
-  for(const actor of s.sessions.filter(v=>v.active)){let seen=positions.get(actor.character);if(!seen){seen=new Set();positions.set(actor.character,seen);}seen.add(`${actor.location.level}:${actor.location.x}:${actor.location.z}`);}
+  for(const actor of s.sessions.filter(v=>v.active)){const position=`${actor.location.level}:${actor.location.x}:${actor.location.z}`;let seen=positions.get(actor.character);if(!seen){seen=new Set();positions.set(actor.character,seen);}seen.add(position);const recent=recentPositions.get(actor.character)??[];if(recent.at(-1)?.tick!==s.tick)recent.push({tick:s.tick,position});while(recent[0]?.tick<s.tick-100)recent.shift();recentPositions.set(actor.character,recent);}
   if(bot?.active){
    assert.notEqual(bot.event?.state,'MANUAL_INTERVENTION_REQUIRED',bot.event?.reason);const nav=bot.activity.navigation;
    if(mode==='journey'){
@@ -63,6 +65,8 @@ try{
    }else if(mixedAt!==undefined&&Date.now()-mixedAt>=Number(process.env.HALLUMINA_NAVIGATION_MIXED_HOLD_MS??900000)){
     const counts={};for(const actor of s.sessions)counts[actor.activity.activity]=(counts[actor.activity.activity]??0)+1;assert.deepEqual(counts,{combat:3,woodcutting:3,fishing:3,mining:3,wander:13});
     for(const actor of s.sessions){const a=actor.activity;if(a.activity==='combat'){assert(a.metrics.kills>0);assert(a.metrics.itemsDeposited>0);assert(a.resourceAcquisition.goals.every(g=>g.state==='complete'));}else if(a.activity==='woodcutting'){assert(a.metrics.xpTenthsEarned>0);assert(a.metrics.logsDeposited>0);}else if(['fishing','mining'].includes(a.activity)){assert(a.metrics.xpTenthsEarned>0);assert(a.metrics.itemsDeposited>0);}else assert(positions.get(actor.character).size>1);}
+    for(const actor of s.sessions.filter(v=>v.activity.activity==='wander'))assert(new Set(recentPositions.get(actor.character).map(v=>v.position)).size>1,'wander_stalled_in_last_100_ticks');
+    const native=JSON.parse(fs.readFileSync(path.join(runtime,'navigation-native-observation.json')));assert.equal(new Set(native.autosaves.filter(v=>v.verifiedTick!==null).map(v=>v.character)).size,25,'all_native_autosaves_required');assert(native.journeys.some(v=>v.metrics.routeAttempts>0),'new_navigation_not_exercised');
     evidence.completed=s;evidence.fullPopulationMs=Date.now()-mixedAt;break;
    }
   }

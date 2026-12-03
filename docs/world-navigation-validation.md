@@ -211,3 +211,19 @@ Next acquisition uses untouched anonymous character 2 and an ordinary revisioned
 one-bone goal. Character 3 remains saved with its earned bone and exhausted food;
 it is not recreated or replenished. Inspect the exclusive campaign lock, result
 and PID before starting or resuming any acceptance supervisor.
+
+The mixed acceptance supervisor now verifies all 25 native autosaves on disk,
+continuous population, fresh native progress/deposits, the last 100 ticks of
+Wander movement, complete native item/XP accounting and shared budgets. Its
+read-only fixture records every world tick and each navigator's bounded metrics.
+The dedicated mixed cohort is NEW `/workspace/hallumina-navigation-mixed25-r1`,
+ports 18300–18303, prepared with untouched native starter supplies. It does not
+replace or reset the preserved supply-exhausted character in the other world.
+An earlier setup stopped before creating accounts because disk space ran out;
+its partial directory and setup log remain. Identical immutable backup source and
+pack files were deduplicated, preserving every backup path and all private data.
+
+`playerbot-browser-continuation.mjs /workspace/hallumina-navigation-frozen-65f62da`
+repeats the complete final three-mode phase with five confirmed active bots,
+fresh frozen server processes, native drains and zero unreleased ownership. It
+requires the earlier ten phases to have passed and preserves their failed result.
