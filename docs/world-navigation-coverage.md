@@ -72,12 +72,20 @@ With navigation explicitly enabled, source candidates derive from loaded static
 spawn instances, live ownership/availability, native Attack, the unchanged
 level-2 melee ceiling, supplies, safe regional paths and independently planned
 bank returns. At most two nearby spawn components and three banks are assessed
-per NPC discovery. Graph costs are bounded route estimates for ranking, not
+per NPC discovery. Native wander radii up to 16 tiles define bounded source
+areas across component boundaries, with at most 25 discovery zones. Graph costs are bounded route estimates for ranking, not
 seconds, exact step counts or death probabilities. Drop knowledge and unknown
 drop conditions remain independent. Dynamic/conditional unindexed spawns do
 not become executable merely because a drop definition exists.
 
-Woodcutting, Fishing and Mining retain their established circuits. Their known
+Authenticated acquisition currently accepts one additional native Man source
+(component 2839) and a Draynor deposit. Rat capability is an offline source/route
+check; unknown rat drop conditions do not become accepted acquisition knowledge.
+The mixed workload exercises native chicken acquisition through generic routes.
+
+Woodcutting, Fishing and Mining retain their established circuits. Navigation
+opt-in gives Woodcutting a graph approach to a safe booth within its existing
+Draynor bank area, before the unchanged native transfer controller. Their known
 resource areas lie within indexed surface bounds where native/risk checks allow;
 future controllers can use the same NavigationExecutor with their shared route
 and discovery tokens. No new skilling method or higher-level gathering selector

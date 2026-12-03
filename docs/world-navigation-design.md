@@ -25,5 +25,12 @@ spawn or bank does not imply a safe executable acquisition capability. Regions
 whose aggressive NPC envelopes threaten the current combat level are rejected.
 Unknown conditional and high-risk passages remain blocked.
 
-Implementation and authenticated validation are in progress; consult the
-validation checkpoint before treating any journey as accepted.
+Durable intent stores a destination or existing resource goal, never native
+character state or intermediate waypoints. RandomEvents owns active events;
+only an exact, one-use native transition receipt can classify a navigation
+relocation. Restart replans from authoritative saved coordinates.
+
+Combat combines independent spawn, drop and route capabilities. Woodcutting
+can reuse a graph approach to its registered bank when opted in. Native
+Banking retains all transfer and protected-inventory checks. Default gathering
+circuits remain unchanged. Consult the acceptance matrix for tested coverage.

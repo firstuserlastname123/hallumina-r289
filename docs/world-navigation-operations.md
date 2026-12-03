@@ -67,3 +67,11 @@ The generator reads pinned map definitions and native collision in memory. It
 does not load accounts or change saves. Index coverage grants no unconditional
 permission to farm every NPC or traverse every door; consult coverage and
 authenticated validation before enabling a destination.
+
+With navigation enabled, Woodcutting uses a safe graph approach to a booth in
+its existing registered Draynor bank area. Fishing and Mining retain their
+measured circuits. A blocked approach preserves resources and stops; inspect
+the reason before resuming. Completed standalone navigation holds its character
+for review. A cancelled intent also holds; archiving a test-only intent while
+stopped may return control to the existing durable activity assignment. Preserve
+that intent in private history and never edit the native character save.

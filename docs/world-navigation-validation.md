@@ -7,6 +7,35 @@ refusal and dynamic-door recovery have passed. Native progression is preserved
 in every attempt; all upstream pins remain unchanged. The dated checkpoints
 below retain earlier pending states and failed evidence for recovery.
 
+## Acceptance matrix
+
+| Check | Result | Evidence / boundary |
+| --- | --- | --- |
+| A. Native connectivity | PASS | Reproducible index, native collision models, connected/disconnected graph checks |
+| B. Surface travel | PASS | Exact Draynor -> Varrock arrival beyond legacy corridors |
+| C. Native obstruction | PASS | Native Morgan door handlers and verified collision outcome |
+| D. Locked obstacle | PASS | Isolated room refused; one plan, no movement, preserved save |
+| E. Level transition | PASS | Native Morgan stairs, exact descent and safe return |
+| F. Edgeville | Explicit gap | Source-backed entrance/interior/exit; level-3 landing fails spider risk policy |
+| G. Additional NPC source | PASS | Native Man kill, private bone pickup, native Draynor deposit |
+| H. Bank and original source | RUNNING | Derived original Man spawn; native bank and return journeys |
+| I. Dynamic obstacle | PASS | Native Close after Open; one replan and stable safe stop |
+| J. Random event | PASS | Native Genie interruption, suspension and fresh safe route |
+| K. Lost supplies / unsafe interruption | PASS | Genuine food exhaustion, retreat, preserved items/XP and pending goal |
+| L. Restart | PASS | Exact native position/containers/XP/equipment and fresh destination plan |
+| M. Human compatibility | PASS | Cow combat/food, chicken/private loot, competition, gate, bank and logout |
+| N. Mixed 25 | RUNNING | Same saved cohort retry; continuous 900000 ms and all native autosaves required |
+| O. 100 Wander | PASS by preserved campaign + continuation | Ten unchanged frozen phases plus full final browser phase; original FAIL retained |
+| P. Performance | Pending final mixed summary | Offline construction/query evidence plus full-duration native tick/budget observations |
+
+Build/guard checks: exact upstream pins; stock and strict staged Engine typechecks;
+pinned Engine/Content build; rs2b0t typecheck (0 errors, existing warnings);
+20 focused graph/runtime/activity/movement checks; 16 other parent checks; and
+16 fresh registry integration cases all pass. An initial registry invocation
+without an external runtime failed its setup guard before touching persistence;
+the complete fresh-runtime retry passed. Isolated cache/web/native-handshake
+startup and graceful shutdown smoke also pass for the final implementation.
+
 ## Completed checkpoints
 
 1. Source audit: `25ead9a`.
