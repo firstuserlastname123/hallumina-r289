@@ -26,7 +26,7 @@ try{
  let ready=false;for(let n=0;n<300;n++){try{const s=await control('status');if(s.ready&&s.eligible){ready=true;break;}}catch{}if(exitCode!==undefined)throw Error('server_exited_before_ready');await delay(200);}assert(ready,'native_readiness_timeout');assert((await control('activate',{id})).ok);
  let previous,last=-1,paused=false,resumed=false,pauseTick;const until=Date.now()+600000;
  while(Date.now()<until){const s=await control('status'),bot=s.sessions.find(v=>v.id===id);assert.equal(s.metrics.controllerErrors,0);assert.equal(s.metrics.failedSaves,0);
-  if(bot?.active){const nav=bot.activity.navigation;assert(nav,'expected_navigation_controller');
+  if(bot?.active){assert.notEqual(bot.randomEvent?.state,'MANUAL_INTERVENTION_REQUIRED',bot.randomEvent?.reason);const nav=bot.activity.navigation;assert(nav,'expected_navigation_controller');
    if(previous&&s.tick!==previous.tick){const gap=s.tick-previous.tick,jump=bot.location.level!==previous.location.level||Math.max(Math.abs(bot.location.x-previous.location.x),Math.abs(bot.location.z-previous.location.z))>gap+1;if(jump){assert(nav.metrics.transitions>previous.transitions||nav.receipts.some(r=>!r.aborted&&/stairs|ladders|trapdoors/.test(r.source)),'unexplained_relocation');}}
    previous={tick:s.tick,location:bot.location,transitions:nav.metrics.transitions};
    if(!paused&&nav.metrics.routeAttempts>=2){assert((await control('activity-pause',{id})).ok);paused=true;pauseTick=s.tick;}

@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "category": "offline source model; not authenticated acquisition",
+  "checks": {
+    "synthetic": true,
+    "spawnProvenance": true,
+    "navigationAndCombatEligibility": true,
+    "independentBankReturn": true,
+    "selectedNpc": "woman",
+    "rat": {
+      "spawn": {
+        "x": 3222,
+        "z": 3215,
+        "level": 0,
+        "npc": 47,
+        "name": "rat",
+        "source": "maps/m50_50.jm2",
+        "line": 9686,
+        "loaded": true
+      },
+      "destination": {
+        "x": 3222,
+        "z": 3215,
+        "level": 0
+      },
+      "bank": {
+        "id": "bank-0-3091-3242",
+        "loc": {
+          "x": 3091,
+          "z": 3242,
+          "level": 0,
+          "type": 2213
+        },
+        "anchor": {
+          "x": 3092,
+          "z": 3242,
+          "level": 0
+        },
+        "area": {
+          "minX": 3091,
+          "maxX": 3091,
+          "minZ": 3242,
+          "maxZ": 3242
+        },
+        "source": "maps/m48_50.jm2:4979"
+      },
+      "travelCost": 15,
+      "bankCost": 354,
+      "returnCost": 354
+    },
+    "discoveries": 51
+  }
+}

@@ -16,6 +16,7 @@ export class NavigationExecutor {
  readonly metrics={plans:0,routeAttempts:0,replans:0,failedLegs:0,stuck:0,oscillations:0,interactions:0,transitions:0,budgetWaits:0,planningMs:0,maxPlanningMs:0,executorMs:0,maxExecutorMs:0};
  constructor(readonly destination:WorldTile,private graph:WorldGraph,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void=()=>{}){}
  get currentEdge(){return this.plan?.edges[this.edgeIndex];}
+ approvedNavigationTransition(from:WorldTile,to:WorldTile,tick:number){return this.interaction?.approveRelocation(from,to,tick)??false;}
  nativeScript(name:string,aborted:boolean,source?:string){this.interaction?.nativeScript(name,aborted,source);}
  snapshot(){return {receipts:this.interaction?.receipts??[],state:this.state,reason:this.reason,destination:this.destination,edge:this.currentEdge?.id??null,leg:this.edgeIndex,legs:this.plan?.edges.length??0,excludedEdges:[...this.excluded],metrics:{...this.metrics}};}
  cancel(p:Player){cancelAction(p);this.plan=undefined;this.interaction=undefined;this.movementTarget=undefined;this.state='ROUTE_BLOCKED';this.reason='CANCELLED';}

@@ -9,6 +9,7 @@ All native saves and upstream pins remain unchanged.
 2. Reproducible regional graph and bounded queries: `564ab0e`.
 3. Exact native walking legs: `9cda3ec`.
 4. Native environmental actions and transition receipts: `000e85d`.
+5. Durable destination intent and per-character lifecycle: `7068344`.
 
 Graph tests and byte-identical index regeneration pass. Staged strict Engine
 typecheck passes. The native collision/model fixture checks exact endpoints,
@@ -63,3 +64,32 @@ hashes in each result freeze the staged implementation. Planned acceptance:
 real authenticated surface walking, individual pause/resume, native Morgan's
 stairs, exact destination, native logout/save, unchanged items/XP and clean
 shutdown. No PASS is claimed before that result exists.
+
+### Attempt 1: failed safely; native progression retained
+
+Frozen source `4a3f05b` genuinely authenticated, walked across the surface,
+paused/resumed, opened Morgan's native door, invoked `[oploc1,stairs]` from
+`stairs.rs2` and arrived at the script's exact level-one destination. The
+existing random-event movement classifier then treated the legitimate stair
+relocation as an unsupported event. This is a **FAIL**, not completed acceptance.
+Anonymous observations and the receipt are retained in
+`docs/evidence/world-navigation/attempt1-transition-event-failure.json`.
+
+The operator requested a native drain: one acknowledged logout, zero failed
+saves and zero unresolved sessions. Server shutdown exited 0. The character's
+actual upstairs save was preserved. The supervisor's final socket error occurred
+after this controlled stop; the retained annotation identifies the earlier
+classification failure. No campaign remains running.
+
+The correction accepts an ordinary navigation relocation only when the pending
+visible operation has a successful matching native script receipt, the actual
+origin and destination match its source-backed edge, no event/death/penalty
+owns the movement, and the bounded receipt is consumed once. Other relocations
+still enter the existing event/intervention path. Active native events now
+explicitly suspend navigation without discarding its durable destination.
+
+Resource integration separately indexes spawn provenance and queries bounded
+safe source/bank/return paths. It retains the level-2 native melee ceiling,
+live target ownership, food, private banking and item-conservation guards.
+Offline source-model selection passes, including a source-backed rat capability
+and rejection of Chaos Druids; this is not an authenticated acquisition PASS.

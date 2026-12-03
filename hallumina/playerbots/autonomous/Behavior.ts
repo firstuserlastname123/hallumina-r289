@@ -13,6 +13,8 @@ export interface BehaviorController {
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
     nativeScript?(name: string,aborted: boolean,source?:string): void;
+    suspendNavigation?(player:Player):void;
+    approvedNavigationTransition?(from:Tile,to:Tile,tick:number):boolean;
     locationSupported?(player:Tile):boolean;
     reconcileEvent?(player:Player,tick:number,changes:readonly import('./RandomEventRecovery.js').ItemChange[]):boolean;
     nativeDamage?(player:Player,damage:number):void;

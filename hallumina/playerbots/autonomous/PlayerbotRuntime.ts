@@ -228,7 +228,7 @@ export class PlayerbotRuntime {
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
                 if (!s.events?.snapshot(world.currentTick).kind && (!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
                 const started = performance.now();
-                try { if(s.events?.tick(player,world.currentTick))s.phase=s.events.state;else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;s.events?.capture(player);} }
+                try { if(s.events?.tick(player,world.currentTick)){s.controller?.suspendNavigation?.(player);s.phase=s.events.state;}else {s.controller!.tick(player, world.currentTick); s.phase = s.controller!.state;s.events?.capture(player);} }
                 catch { this.fail(player); }
                 const elapsed = performance.now() - started;
                 this.metrics.controllerMs += elapsed; this.metrics.maxControllerMs = Math.max(this.metrics.maxControllerMs, elapsed);

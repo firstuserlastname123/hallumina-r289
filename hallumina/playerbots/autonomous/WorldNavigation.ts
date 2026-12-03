@@ -16,6 +16,8 @@ export class WorldNavigation implements BehaviorController {
  private budget:()=>boolean;
  snapshot(_p:Player){return {activity:this.activity,state:this.state,paused:this.paused,navigation:this.journey.snapshot()};}
  locationSupported(p:WorldTile){return !!worldGraph().at(p);}
+ suspendNavigation(p:Player){if(this.journey.state!=='SUSPENDED_BY_EVENT')this.journey.suspend(p);}
+ approvedNavigationTransition(from:WorldTile,to:WorldTile,tick:number){return this.journey.approvedNavigationTransition(from,to,tick);}
  nativeScript(name:string,aborted:boolean,source?:string){this.journey.nativeScript(name,aborted,source);}
  stop(p:Player){this.journey.suspend(p);}
  resume(_tick:number,p?:Player){this.paused=false;if(this.record.state==='paused')this.record=this.goals.write(this.id,{...this.record,state:'active',revision:this.record.revision+1},this.record.revision);if(p)this.journey.resume(p);}

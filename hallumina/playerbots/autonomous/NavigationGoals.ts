@@ -12,10 +12,12 @@ export function validateNavigationGoal(v:unknown):NavigationGoal{
  const d=row.destination as WorldTile;assert(d&&typeof d==='object'&&Object.keys(d).length===3&&Object.keys(d).every(k=>['x','z','level'].includes(k))&&[d.x,d.z,d.level].every(Number.isSafeInteger)&&d.x>=0&&d.x<16384&&d.z>=0&&d.z<16384&&d.level>=0&&d.level<=3,'invalid_navigation_destination');
  return {schemaVersion:1,revision:row.revision as number,destination:{...d},state:row.state as NavigationGoal['state']};
 }
+let configured:boolean|undefined;
 export function navigationEnabled(){
- if(!populationEnabled())return false;const file='data/config/playerbot-navigation.json';if(!fs.existsSync(file))return false;assertAncestry(path.resolve(file));
+ if(configured!==undefined)return configured;
+ if(!populationEnabled())return configured=false;const file='data/config/playerbot-navigation.json';if(!fs.existsSync(file))return configured=false;assertAncestry(path.resolve(file));
  const stat=fs.lstatSync(file);assert(stat.isFile()&&stat.nlink===1&&stat.size<=256&&(stat.mode&0o077)===0&&stat.uid===process.getuid?.(),'unsafe_navigation_configuration');
- const value=JSON.parse(fs.readFileSync(file,'utf8'));assert(value&&Object.keys(value).length===1&&typeof value.enabled==='boolean','invalid_navigation_configuration');return value.enabled;
+ const value=JSON.parse(fs.readFileSync(file,'utf8'));assert(value&&Object.keys(value).length===1&&typeof value.enabled==='boolean','invalid_navigation_configuration');return configured=value.enabled;
 }
 /** Durable destination intent only. Character coordinates, items, XP and
  * intermediate routes are never saved here. Native saves remain authoritative. */

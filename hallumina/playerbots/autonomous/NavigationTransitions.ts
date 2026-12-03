@@ -14,10 +14,12 @@ type Result='waiting'|'complete'|NavigationFailure;
 export class NavigationInteraction {
  private deadline=0;private issued=false;private prepared=false;
  private receipt=false;private aborted=false;private expectedOp=0;
+ private approved=false;
  private origin?:WorldTile;private source='';private preparing=false;
  readonly receipts:{script:string;source:string;aborted:boolean}[]=[];
  inputs=0;
  constructor(readonly edge:NavigationEdge,private budget:()=>boolean){}
+ approveRelocation(from:WorldTile,to:WorldTile,tick:number){const t=this.edge.transition;if(this.approved||!this.issued||this.preparing||!this.receipt||this.aborted||tick>this.deadline||t?.kind!=='level'||!this.origin||!sameTile(from,this.origin)||!sameTile(to,t.destination))return false;this.approved=true;return true;}
  nativeScript(name:string,aborted:boolean,source?:string){
   if(!this.issued||!source||source.split('/').at(-1)!==this.source||!name.startsWith(`[oploc${this.expectedOp},`))return;
   this.receipt||=!aborted;this.aborted||=aborted;if(this.receipts.length<4)this.receipts.push({script:name,source,aborted});

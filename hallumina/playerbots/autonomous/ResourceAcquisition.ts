@@ -6,7 +6,7 @@ import {ownedResource,type ResourceCount} from './ResourceInventory.js';
 import {planResource,type AcquisitionPlan,type Candidate} from './ResourcePlanner.js';
 import {foodMetadata} from './CombatSupplies.js';
 import type {Circuit} from './GatheringTravel.js';
-export type ResourceContext={id:string;record:GoalRecord;store:ResourceGoals;secondaryLoot:'none'|'goals'|'bones'};
+export type ResourceContext={id:string;record:GoalRecord;store:ResourceGoals;secondaryLoot:'none'|'goals'|'bones';navigationDiscover?:()=>boolean};
 export class ResourceAcquisition {
  private record:GoalRecord;
  private signature='';
@@ -36,7 +36,7 @@ export class ResourceAcquisition {
    goal.state='pending';
    if(this.goal){this.decisions.set(goal.id,{reason:'WAITING_FOR_HIGHER_PRIORITY_GOAL',candidateCount:0});continue;}
    if(count.itemId<0){goal.state='blocked';this.decisions.set(goal.id,{reason:'UNKNOWN_NATIVE_ITEM',candidateCount:0});this.waitingReason='UNKNOWN_NATIVE_ITEM';continue;}
-   const result=planResource(p,count,circuit,minimumFood,this.context.secondaryLoot==='goals'?this.record.goals.filter((g,i)=>!['paused','cancelled'].includes(g.state)&&this.counts[i].remaining>0).map(g=>g.item):[]);
+   const result=planResource(p,count,circuit,minimumFood,this.context.secondaryLoot==='goals'?this.record.goals.filter((g,i)=>!['paused','cancelled'].includes(g.state)&&this.counts[i].remaining>0).map(g=>g.item):[],this.context.navigationDiscover);
    this.decisions.set(goal.id,{reason:result.waitingReason,candidateCount:result.candidateCount,rejections:[...new Set(result.candidates.filter(c=>!c.eligible).flatMap(c=>c.reasons))].slice(0,12)});
    if(!result.plan){goal.state='blocked';if(!this.candidates.length){this.candidates=result.candidates;this.candidateCount=result.candidateCount;this.waitingReason=result.waitingReason;}continue;}
    this.goal=goal;this.plan=result.plan;goal.state='active';this.candidates=result.candidates;this.candidateCount=result.candidateCount;this.waitingReason=null;
