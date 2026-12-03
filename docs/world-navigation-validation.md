@@ -323,3 +323,20 @@ browser snapshots for diagnosis. Current private logs are
 `/tmp/hallumina-navigation-human-continuation.log` and matching `-server.log`;
 results are timestamped `/workspace/hallumina-navigation-auth-combat-human-*`.
 The original result remains FAIL; only completed continuation checks may pass.
+
+Human continuation PASS is retained in `native-human-compatibility.json`, together
+with its prior food-phase evidence and failed attempt. It verifies genuine human
+Chicken combat/XP, private pickups, bot refusal of an eligible contested NPC,
+private and already-picked object refusal, ordinary gate use, native bank deposit
+and logout. Both human accounts and the bot drained to zero; shutdown exited 0
+and SQL login owners returned to zero. All human supplies/progression remain saved.
+
+For acceptance H's exact original-source wording, the additional-source evidence
+identifies native `man` in component 2839 and Draynor's selected safe booth.
+`world-navigation-bank-return.mjs ACQUISITION_RESULT` derives its original spawn
+from the same pinned index and verifies exact bank -> original-spawn journeys,
+with real logout/save/restart between durable goals. It does not author routes
+or alter native coordinates. The private `/workspace/hallumina-navigation-auth`
+world is stopped; this two-step check holds `bank-return.lock` and each child
+uses the usual navigation-campaign lock. Inspect its timestamped `-bank-return-`
+result, PIDs and logs before any resumption.
