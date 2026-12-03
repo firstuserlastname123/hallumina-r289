@@ -46,3 +46,20 @@ protected native collision accessor. Those were corrected to use the public
 native NORMAL strategy. Guarded overlay installation correctly refused an
 unrecognized intermediate staged support hash; explicitly recorded development
 hashes allow upgrading only the known implementation. No save was changed.
+
+## First authenticated campaign checkpoint
+
+Runtime: `/workspace/hallumina-navigation-auth`; 25 native identities were
+provisioned through the existing resumable CLI. Initial provisioning caught the
+import-order cycle described above before any character entered the world.
+After restoring the original import evaluation order, the native model passed
+and provisioning resumed without resetting the world or its database.
+
+Next supervisor: `scripts/world-navigation-campaign.mjs`. It creates exactly one
+`navigation-campaign.lock` with its PID and writes external
+`/workspace/hallumina-navigation-auth-navigation-TIMESTAMP.json` plus matching
+`-server.log`. Inspect those paths and the lock before resuming. The source
+hashes in each result freeze the staged implementation. Planned acceptance:
+real authenticated surface walking, individual pause/resume, native Morgan's
+stairs, exact destination, native logout/save, unchanged items/XP and clean
+shutdown. No PASS is claimed before that result exists.
