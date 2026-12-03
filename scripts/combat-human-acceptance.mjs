@@ -12,7 +12,7 @@ const runtime=externalPath(process.env.HALLUMINA_RUNTIME_DIR),info=runtimeInfo()
 assert.equal(JSON.parse(fs.readFileSync(path.join(runtime,'playerbot-acceptance-marker.json'))).purpose,'fresh-playerbot-acceptance');
 const dir=runtime+'-combat-human-'+Date.now();fs.mkdirSync(dir,{mode:0o700});
 const evidence={result:'RUNNING',phases:[]};let browser;
-async function control(command,target){return new Promise((resolve,reject)=>{const s=net.createConnection(path.join(runtime,'playerbot-control.sock'));let t='';s.setTimeout(5000,()=>s.destroy(new Error('Control timeout')));s.on('error',reject);s.on('connect',()=>s.write(JSON.stringify({command,...(target===undefined?{}:{target})})+'\n'));s.on('data',c=>t+=c);s.on('end',()=>{try{resolve(JSON.parse(t));}catch(e){reject(e);}});});}
+async function control(command,target){return new Promise((resolve,reject)=>{const s=net.createConnection(path.join(runtime,'playerbot-control.sock'));let t='';s.setTimeout(5000,()=>s.destroy(new Error('Control timeout')));s.on('error',reject);s.on('connect',()=>s.write(JSON.stringify({command,...(target===undefined?{}:typeof target==='string'?{id:target}:{target})})+'\n'));s.on('data',c=>t+=c);s.on('end',()=>{try{resolve(JSON.parse(t));}catch(e){reject(e);}});});}
 async function poll(fn,ms=60000){const until=Date.now()+ms;while(Date.now()<until){const v=await fn();if(v)return v;await delay(200);}throw new Error('Human gameplay timeout');}
 async function walk(page,points){for(const t of points){await page.waitForFunction(()=>rs2b0t.client.ingame&&rs2b0t.client.sceneState===2,undefined,{timeout:30000});const p=await page.evaluate(()=>rs2b0t.reader.worldTile());if(p.x===t.x&&p.z===t.z)continue;let next=0;await poll(async()=>{const p=await page.evaluate(()=>rs2b0t.reader.worldTile());if(p.x===t.x&&p.z===t.z)return true;if(Date.now()>=next){assert(await page.evaluate(t=>{const c=rs2b0t.client;return rs2b0t.actions.walkTo(t.x-c.mapBuildBaseX,t.z-c.mapBuildBaseZ);},t));next=Date.now()+5000;}return false;},90000);}}
 async function capture(page,name){const b=await page.locator('canvas#canvas').boundingBox();assert(b);await page.screenshot({path:path.join(dir,name),clip:{x:b.x,y:b.y,width:512,height:334}});}
@@ -22,7 +22,7 @@ async function logout(p){await p.evaluate(async()=>{rs2b0t.setAutoLogin(false);r
 try{
  await poll(async()=>{try{const s=await control('status');return s.ready&&s.eligible>0;}catch{return false;}},90000);
  const {chromium}=createRequire(path.join(root,'rs2b0t/package.json'))('playwright-core');browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--disable-dev-shm-usage','--disable-background-timer-throttling','--disable-renderer-backgrounding']});
- assert((await control('target',1)).ok);
+ assert((await control(process.env.HALLUMINA_HUMAN_RESOURCE_ID?'activate':'target',process.env.HALLUMINA_HUMAN_RESOURCE_ID??1)).ok);
  const [observer,competitor]=await Promise.all([login('observer'),login('competitor')]);
  const meal=(async()=>{
   await walk(competitor,[{x:3223,z:3237},{x:3240,z:3225},{x:3253,z:3225},{x:3253,z:3243},{x:3252,z:3266}]);await gate(competitor,3253,3266);await walk(competitor,[{x:3255,z:3266}]);

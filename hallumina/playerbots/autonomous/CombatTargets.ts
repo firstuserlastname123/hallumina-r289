@@ -24,11 +24,11 @@ export function unclaimed(p:Player,n:Npc){
         && !(playerVar(p,'lastcombat')+8>World.currentTick&&playerVar(p,'aggressive_npc')!==-1&&playerVar(p,'aggressive_npc')!==n.uid);
 }
 export function liveMonster(p:Player,t:Monster,circuit:Circuit){const n=t.entity;return World.getNpc(n.nid)===n&&n.uid===t.uid&&n.type===t.type&&n.isActive&&n.level===p.level&&within(circuit.area,n)&&n.levels[3]>0&&NpcType.get(n.type).op?.[1]?.toLowerCase()==='attack';}
-export function monsters(p:Player,circuit:Circuit,allowed:string[]):Npc[]{
+export function monsters(p:Player,circuit:Circuit,allowed:string[],maximumLevel=2):Npc[]{
     const found:Npc[]=[];
     for(let x=circuit.area.minX&~7;x<=circuit.area.maxX;x+=8)for(let z=circuit.area.minZ&~7;z<=circuit.area.maxZ;z+=8)for(const n of World.gameMap.getZone(x,z,p.level).getAllNpcsSafe()){
         const type=NpcType.get(n.type);
-        if(within(circuit.area,n)&&n.isActive&&!n.delayed&&n.levels[3]>0&&allowed.includes(type.debugname??'')&&type.vislevel<=Math.min(2,p.getCombatLevel())&&distance(p,n)<=15&&type.op?.[1]?.toLowerCase()==='attack'&&unclaimed(p,n))found.push(n);
+        if(within(circuit.area,n)&&n.isActive&&!n.delayed&&n.levels[3]>0&&allowed.includes(type.debugname??'')&&type.vislevel<=Math.min(maximumLevel,p.getCombatLevel())&&distance(p,n)<=15&&type.op?.[1]?.toLowerCase()==='attack'&&unclaimed(p,n))found.push(n);
     }
     return found.sort((a,b)=>distance(p,a)-distance(p,b)||a.nid-b.nid);
 }

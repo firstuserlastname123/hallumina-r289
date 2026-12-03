@@ -1,0 +1,96 @@
+{
+  "mode": "acquire",
+  "result": "FAIL",
+  "started": "2026-12-02T19:33:46.783Z",
+  "transport": "authenticated",
+  "sources": {
+    "Combat.ts": "6449e45fe55f155dc64984d398cddcfe82f7bf8694683e46f9151b7047eb872a",
+    "ResourceAcquisition.ts": "e8b6ee1814a85479d556694410bb2ae165cbf93f2bbed7b3885793bf980534ac",
+    "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+    "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+    "ResourcePlanner.ts": "b67c169155d727aa64d59811b2f3e16667459891a5d1d130ebcee200e9d34c8c",
+    "ResourceSources.ts": "bfbcb63f6d1ba0d70ceba3db2d3e26165f520d34210bfd1517e2a2ff6d0981c8",
+    "Looting.ts": "a789e807402d78e2413e94a69082ea514aed1df0d5d76168567b153f1e1254ab",
+    "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+    "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341"
+  },
+  "samples": [],
+  "movement": [],
+  "error": "The expression evaluated to a falsy value:\n\n  assert((await control('activate',{id})).ok)\n",
+  "drain": {
+    "tick": 7,
+    "active": 0,
+    "unresolvedSessions": 0,
+    "metrics": {
+      "successfulActivations": 0,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 0,
+      "movementFailures": 0,
+      "completedMoves": 0,
+      "completedLogouts": 0,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 0,
+      "maxControllerMs": 0,
+      "maxWorldTickMs": 50,
+      "stateTicks": {
+        "DEACTIVATING": 2
+      }
+    },
+    "performance": {
+      "tick": {
+        "count": 7,
+        "mean": 25.285714285714285,
+        "p95": 50,
+        "p99": 50,
+        "max": 50,
+        "window": 7
+      },
+      "tickWindow": {
+        "first": 0,
+        "count": 7,
+        "values": [
+          50,
+          32,
+          17,
+          22,
+          24,
+          19,
+          13
+        ]
+      },
+      "authentication": {
+        "count": 0,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "window": 0
+      },
+      "logout": {
+        "count": 0,
+        "mean": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "window": 0
+      },
+      "overruns": 0,
+      "tickIntervalMs": 600,
+      "cpuPercent": 27.444070647603027,
+      "memory": {
+        "rss": 946470912,
+        "heapTotal": 443240448,
+        "heapUsed": 333512792,
+        "external": 81249153,
+        "arrayBuffers": 59772724
+      },
+      "saveQueueAgeMs": 0,
+      "nativeLoginQueue": 0,
+      "nativeSaveQueue": 0
+    },
+    "sessions": []
+  }
+}

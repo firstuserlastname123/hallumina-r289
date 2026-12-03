@@ -1,0 +1,11 @@
+{
+  "artifactBytes": 9854412,
+  "loadMs": 198.265715,
+  "retainedHeapBytes": 11734048,
+  "rssDeltaBytes": 30867456,
+  "itemKeys": 410,
+  "sourceDigest": "d68865c6506ae10a282a8494874eb0f8a0223c96565bb90a6edee5b96a3de0eb",
+  "artifactSha256": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+  "method": "separate process, explicit GC before and after load; no population running",
+  "concurrentWork": "A separate Content build/startup smoke was launched concurrently; load time is an observation, not an isolated CPU benchmark."
+}

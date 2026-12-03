@@ -1,0 +1,143 @@
+{
+  "result": "PASS",
+  "checkedAt": "2026-12-03T13:29:54.600313+00:00",
+  "frozenImplementationCommit": "d942ab728db76d78fcfb82d2ccc56fa8d04ccda4",
+  "implementationUnchangedAfterCampaign": true,
+  "indexReproduction": {
+    "result": "PASS",
+    "attempts": [
+      {
+        "command": "node scripts/build-npc-drop-index.mjs --check",
+        "exitCode": 134,
+        "result": "FAIL",
+        "reason": "Node default heap exhausted; native campaign was already stopped."
+      },
+      {
+        "command": "node --max-old-space-size=4096 scripts/build-npc-drop-index.mjs --check",
+        "exitCode": 0,
+        "result": "PASS",
+        "sourceAndArtifactUnmodified": true
+      }
+    ],
+    "coverage": {
+      "npcDefinitions": 1596,
+      "npcFiles": 145,
+      "scriptFiles": 1542,
+      "deathEntryPoints": 234,
+      "npcsWithIndexedDrops": 1486,
+      "entries": 15035,
+      "classifications": {
+        "GUARANTEED": 1381,
+        "EXACT_PROBABILITY": 3338,
+        "CONDITIONAL": 8455,
+        "POSSIBLE_UNKNOWN_PROBABILITY": 1861,
+        "UNRESOLVED": 0
+      },
+      "unresolvedDefinitions": 268,
+      "parseFailures": 13,
+      "missingMappings": 0
+    },
+    "artifactSha256": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1"
+  },
+  "independentIndexTests": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0
+  },
+  "fastParentAndMovementTests": {
+    "pass": 27,
+    "fail": 0,
+    "skip": 0
+  },
+  "resourceModel": {
+    "synthetic": true,
+    "quantityExample": {
+      "inventory": 15,
+      "bank": 40,
+      "deficit": 45
+    },
+    "privatePersistence": true,
+    "schema": true,
+    "revisionConflict": true,
+    "symlinkAndHardlink": true,
+    "reservations": true,
+    "identityIsolation": true,
+    "sourceSelection": true,
+    "unsupportedHerbs": true,
+    "sharedBankGate": true,
+    "nativeLossRecount": true,
+    "fullInventory": true,
+    "fullStackAcquisition": true,
+    "equipmentCounts": true,
+    "reservedEventReceipt": true,
+    "unrelatedMutationRejected": true,
+    "deathInvalidatesCompletion": true,
+    "index": {
+      "bytes": 9854412,
+      "indexMs": 219.98289300000033,
+      "heapDelta": 21777088
+    },
+    "planner": {
+      "samples": 100,
+      "p95Ms": 2.4339820000004693,
+      "maxMs": 109.8250480000006
+    }
+  },
+  "committedLootRegression": {
+    "result": "PASS",
+    "synthetic": true,
+    "committedPolicyRetained": true,
+    "insufficientFoodStillBlocksNewFight": true,
+    "privateDropStillEligible": true
+  },
+  "suspendedGatheringRegression": {
+    "result": "PASS",
+    "synthetic": true,
+    "pendingProtectedResultRetained": true,
+    "invalidTargetCancelledAfterResult": true,
+    "unexplainedGainStillRefused": true
+  },
+  "typechecks": {
+    "stockEngine": "PASS earlier this session; pinned source unchanged",
+    "stagedEngine": "PASS after campaign",
+    "rs2b0t": "PASS earlier this session; pinned source unchanged"
+  },
+  "nativeContentBuildAndProtocolSmoke": {
+    "result": "PASS",
+    "scope": "current corrected source in fresh isolated runtime, ordinary native web/cache/config and r289 handshake, graceful exit 0",
+    "buildSeconds": 13.376
+  },
+  "overlay": "PASS: exact current source",
+  "nativeSaveAudit": {
+    "ok": true,
+    "accounts": 26,
+    "playerbots": 26,
+    "ready": 26,
+    "nativeSavesChecked": 26,
+    "unregisteredAccounts": 0,
+    "quarantinedFiles": 0,
+    "issues": []
+  },
+  "upstreamPins": "PASS: all unchanged",
+  "preservedWanderRegression": {
+    "result": "PASS",
+    "completePhases": 11,
+    "loads": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "rerun": false,
+    "reason": "The modified Gathering and opted-in resource loot policy are not executed by this default-off Wander campaign."
+  },
+  "pinnedClientSuite": {
+    "priorPass": 12450,
+    "priorSkip": 355,
+    "priorFail": 0,
+    "rerun": false,
+    "reason": "No rs2b0t/client API or native protocol changes; upstream skips remain skips."
+  }
+}

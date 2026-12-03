@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "quantityExample": {
+    "inventory": 15,
+    "bank": 40,
+    "deficit": 45
+  },
+  "privatePersistence": true,
+  "schema": true,
+  "revisionConflict": true,
+  "symlinkAndHardlink": true,
+  "reservations": true,
+  "identityIsolation": true,
+  "sourceSelection": true,
+  "unsupportedHerbs": true,
+  "sharedBankGate": true,
+  "nativeLossRecount": true,
+  "fullInventory": true,
+  "fullStackAcquisition": true,
+  "equipmentCounts": true,
+  "reservedEventReceipt": true,
+  "unrelatedMutationRejected": true,
+  "deathInvalidatesCompletion": true,
+  "index": {
+    "bytes": 9854412,
+    "indexMs": 255.60698000000002,
+    "heapDelta": 21656440
+  },
+  "planner": {
+    "samples": 100,
+    "p95Ms": 4.801068999999643,
+    "maxMs": 37.34710700000005
+  }
+}

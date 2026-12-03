@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "enabled": false,
+  "goals": [
+    {"id":"feathers","item":"feather","targetQuantity":100,"priority":1,"countEquipment":false,"state":"pending"},
+    {"id":"hides","item":"cow_hide","targetQuantity":25,"priority":2,"countEquipment":false,"state":"pending"},
+    {"id":"herbs","item":"unidentified_guam","targetQuantity":40,"priority":3,"countEquipment":false,"state":"pending"}
+  ],
+  "reservations": []
+}

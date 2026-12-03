@@ -1,0 +1,88 @@
+{
+  "result": "PASS",
+  "scope": "Synthetic regression and final-source offline checks; mixed endurance still pending",
+  "sourceHashes": {
+    "hallumina/playerbots/autonomous/Gathering.ts": "f80569fa19324acf007b359248b0080dd7392e45b41b749d35b1bd052630d7f2",
+    "scripts/fixtures/gathering-suspended-regression.mjs": "bce0af133bc519eb87bfa0994a2fca7ccda96e493468503a22882fafb458b12c",
+    "scripts/fixtures/playerbot-resource-entry.mjs": "7376fb81c759a624980851175c4ec5cb40c0e42ca80e45bdd8b524649e7188cb",
+    "scripts/resource-mixed-campaign.mjs": "db1d5cb3f24a516f491f9586fb96c3f2c271ee68f47a21b8629305b05901673a"
+  },
+  "regression": {
+    "oldSourceResult": "FAIL",
+    "oldFailure": "Pending protected action lost its attribution context",
+    "corrected": {
+      "result": "PASS",
+      "synthetic": true,
+      "pendingProtectedResultRetained": true,
+      "invalidTargetCancelledAfterResult": true,
+      "unexplainedGainStillRefused": true
+    }
+  },
+  "gatheringFixture": {
+    "type": "synthetic-native-progression-and-failure-fixture",
+    "pickaxeRequirements": true,
+    "ironXpTenths": 350,
+    "anchovies": true,
+    "hiddenNpcOperationsRejected": true,
+    "relocationCancelled": true,
+    "missingNetWait": true,
+    "unsupportedLocationPreserved": true,
+    "baselineGemProtected": true
+  },
+  "resourceModel": {
+    "synthetic": true,
+    "quantityExample": {
+      "inventory": 15,
+      "bank": 40,
+      "deficit": 45
+    },
+    "privatePersistence": true,
+    "schema": true,
+    "revisionConflict": true,
+    "symlinkAndHardlink": true,
+    "reservations": true,
+    "identityIsolation": true,
+    "sourceSelection": true,
+    "unsupportedHerbs": true,
+    "sharedBankGate": true,
+    "nativeLossRecount": true,
+    "fullInventory": true,
+    "fullStackAcquisition": true,
+    "equipmentCounts": true,
+    "reservedEventReceipt": true,
+    "unrelatedMutationRejected": true,
+    "deathInvalidatesCompletion": true,
+    "index": {
+      "bytes": 9854412,
+      "indexMs": 180.05014299999948,
+      "heapDelta": 21727800
+    },
+    "planner": {
+      "samples": 100,
+      "p95Ms": 4.4458370000002105,
+      "maxMs": 37.21030100000007
+    }
+  },
+  "checks": {
+    "fastParent": {
+      "pass": 23,
+      "fail": 0,
+      "skipped": 0
+    },
+    "dropIndexCheck": "PASS",
+    "independentDropTests": {
+      "pass": 5,
+      "fail": 0,
+      "skipped": 0
+    },
+    "stockEngineTypecheck": "PASS",
+    "stagedEngineTypecheck": "PASS",
+    "rs2b0tTypecheck": "PASS",
+    "nativeContentBuild": "PASS"
+  },
+  "retainedFixtureFailure": {
+    "result": "FAIL",
+    "cause": "Existing broad gathering fixture assumes a fresh inventory; initial attempt used the progressed mixed character and correctly reached INVENTORY_BLOCKED during synthetic skill setup.",
+    "resolution": "Reran in a NEW disposable native model world; all fixture cases passed. No earned save was modified."
+  }
+}
