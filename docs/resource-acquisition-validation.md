@@ -432,3 +432,19 @@ then freeze and run the full mixed campaign again. Earlier long Wander/legacy/
 human/death/restart cases do not execute the changed resource-policy snapshot;
 retain those results. The focused regression and new native mixed cohort cover
 the changed behavior. The final status remains draft until that cohort passes.
+
+### Final cohort active on `d942ab7`
+
+The final supervisor started at `2026-12-03T13:07:23.730Z` on pushed frozen source
+`d942ab728db76d78fcfb82d2ccc56fa8d04ccda4`; all 25 authenticated. The guarded
+overlay update verified protected state, and a fresh isolated current-source
+Content build and startup/protocol smoke passed with graceful exit 0.
+
+**Exact next action:** inspect the latest external
+`/workspace/hallumina-resource-mixed-20261203-campaign-*/result.json`; do not launch
+a duplicate or change source while RUNNING. Verify all three Combat characters
+have positive **new `itemsCollected`**, native kills and deposits; earlier owned
+deposits alone cannot pass. Require the complete 900,000-ms hold, native autosave,
+receipt/save integrity, all 25 acknowledgements and clean shutdown. Then preserve
+anonymous final performance/evidence, complete final-source checks, update PR #11
+and mark it ready only if the supported criteria all pass. Do not merge.
