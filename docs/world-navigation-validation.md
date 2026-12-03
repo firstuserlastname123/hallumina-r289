@@ -145,3 +145,20 @@ pinned submodules and copied frozen dependencies. The NEW runtime is
 `/tmp/hallumina-navigation-wander100-frozen.log` before any resumption. This
 keeps ongoing navigation-only edits from affecting the unmodified legacy
 supervisor's subsequent restart guards.
+
+### Native resource acquisition checkpoint
+
+Next single-owner command on `/workspace/hallumina-navigation-auth`:
+`HALLUMINA_NAVIGATION_EQUIP=1 node scripts/world-navigation-acceptance.mjs acquire`.
+The private selected identity is character ordinal 3, with an ordinary revisioned
+one-bone resource goal. It owns its original starter bronze sword and wooden
+shield; test preparation may wield those through native inventory actions and
+verify the actual inventory-to-equipment transfer before normal Combat resumes.
+No item, HP, XP, position, collision or save injection is permitted.
+
+Output pattern:
+`/workspace/hallumina-navigation-auth-navigation-acquire-TIMESTAMP.json`, matching
+server logs and the exclusive runtime `navigation-campaign.lock`. The result
+must show a native kill, private drop collection, native deposit, completed goal,
+exact receipt-backed inventory/XP deltas, acknowledged save and clean shutdown.
+Do not launch another supervisor against this runtime while its lock/PIDs live.

@@ -7,10 +7,12 @@ assert.equal(JSON.parse(fs.readFileSync('../playerbot-acceptance-marker.json')).
 const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
 const {default:runtime}=await at('hallumina/PlayerbotRuntime'),{default:Inv}=await at('cache/config/InvType'),{default:Obj}=await at('cache/config/ObjType');
 const {default:Scripts}=await at('engine/script/ScriptProvider'),{default:Runner}=await at('engine/script/ScriptRunner'),{playerVar}=await at('hallumina/CombatTargets');
+const {heldAction}=await at('hallumina/NativeActions');
 const selected=JSON.parse(fs.readFileSync('../resource-test-identities.json')),frames=new WeakMap();
 const observation={entries:[],saved:[],receipts:{},ticks:0,routeHistogram:{},discoveryHistogram:{},controlledEvent:null};
 const items=p=>{const counts={};for(const type of [Inv.INV,Inv.WORN,Inv.getId('bank')])for(const item of p.getInventory(type)?.items??[])if(item){const name=Obj.get(item.id).debugname;counts[name]=(counts[name]??0)+item.count;}return counts;};
-const snapshot=p=>({items:items(p),xpTenths:[...p.stats],location:{x:p.x,z:p.z,level:p.level}});
+const inventories=p=>Object.fromEntries([['inventory',Inv.INV],['equipment',Inv.WORN],['bank',Inv.getId('bank')]].map(([name,type])=>[name,p.getInventory(type)?.items.flatMap(item=>item?[{item:Obj.get(item.id).debugname,count:item.count}]:[])??[]]));
+const snapshot=p=>({items:items(p),inventories:inventories(p),xpTenths:[...p.stats],location:{x:p.x,z:p.z,level:p.level}});
 const character=p=>{const s=runtime.players.get(p);return s?selected.indexOf(s.id)+1:0;};
 const persist=()=>fs.writeFileSync('../navigation-native-observation.json',JSON.stringify(observation)+'\n',{mode:0o600});persist();
 const entered=runtime.entered.bind(runtime);runtime.entered=p=>{entered(p);const ordinal=character(p);if(ordinal){observation.entries.push({character:ordinal,...snapshot(p)});assert(observation.entries.length<=100);persist();}};
@@ -24,7 +26,9 @@ const script=runtime.nativeScript.bind(runtime);runtime.nativeScript=(p,name,abo
  const to={x:p.x,z:p.z,level:p.level};if(to.level!==initial.location.level||Math.max(Math.abs(to.x-initial.location.x),Math.abs(to.z-initial.location.z))>2){assert(result.teleports.length<64);result.teleports.push({tick:runtime.world.currentTick,from:initial.location,to,script:name,source,aborted});persist();}
 };
 const event=process.env.HALLUMINA_NAVIGATION_EVENT??'none';assert(['none','genie'].includes(event));let triggered=false;
+const gearIdentity=JSON.parse(fs.readFileSync('../navigation-test-identity.json')),gear=['bronze_sword','wooden_shield'];let gearIndex=0,gearPending=false,gearAttempts=0;
 const tick=runtime.tick.bind(runtime);runtime.tick=world=>{
+ if(process.env.HALLUMINA_NAVIGATION_EQUIP==='1'&&gearIndex<gear.length){const s=runtime.sessions.get(gearIdentity),p=s?.player;if(p?.isActive&&s.desired&&p.canAccess()&&!p.activeScript&&!p.delayed&&!p.protect){assert.equal(runtime.sessions.size,1,'Owned-equipment preparation requires one isolated character');const obj=Obj.getId(gear[gearIndex]);if(p.invTotal(Inv.WORN,obj)===1){if(gearPending){assert.equal(p.invTotal(Inv.INV,obj),0);s.controller.resume(world.currentTick,p);s.events.capture(p);}gearIndex++;gearPending=false;gearAttempts=0;}else{assert.equal(p.invTotal(Inv.INV,obj),1,'Only an existing owned starter item may be wielded');assert(++gearAttempts<=3,'native_wield_retry_limit');const slot=p.getInventory(Inv.INV).items.findIndex(i=>i?.id===obj);assert(heldAction(p,slot,obj,2));gearPending=true;}return;}}
  if(event==='genie'&&!triggered)for(const s of runtime.sessions.values()){
   const p=s.player;if(!p?.isActive||!s.desired||p.loggingOut||!p.canAccess()||p.activeScript||p.delayed||p.protect)continue;
   const journey=s.controller?.snapshot?.(p)?.navigation;if(!journey||journey.metrics.routeAttempts<4||s.events.snapshot(world.currentTick).kind||playerVar(p,'macro_event')>0)continue;

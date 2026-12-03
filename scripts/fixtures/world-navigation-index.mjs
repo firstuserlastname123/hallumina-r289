@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+const processStarted=performance.now();
 const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
 const {default:World}=await at('engine/World'),{default:LocType}=await at('cache/config/LocType'),{default:NpcType}=await at('cache/config/NpcType'),{default:CategoryType}=await at('cache/config/CategoryType');
 const {default:HuntType}=await at('cache/config/HuntType');
 const {canTravel,isMapBlocked,isZoneAllocated,findPathToLoc,reachedLoc}=await at('engine/GameMap'),{CollisionType}=await at('engine/routefinder/index'),{CoordGrid}=await at('engine/CoordGrid');
+const {default:ScriptProvider}=await at('engine/script/ScriptProvider');
 World.reload();World.gameMap.init();
 const started=performance.now(),before=process.memoryUsage().heapUsed,key=p=>`${p.level}:${p.x}:${p.z}`,tile=(x,z,level=0)=>({x,z,level});
 const files=fs.readdirSync('../content/maps').filter(f=>/^m\d+_\d+\.jm2$/.test(f)).sort();
@@ -42,6 +44,7 @@ const options=[];
 for(const l of locations){const type=LocType.get(l.type),name=type.debugname??'',category=CategoryType.get(type.category)?.debugname,loc=nativeLoc(l);if(!loc)continue;
  if(type.op?.some(op=>op&&!['Examine','hidden'].includes(op)))options.push({name,category});
  if(l.shape===0&&['door_closed','gate_main_closed','gate_outer_closed'].includes(category)&&type.op?.[0]==='Open'){
+  const override=ScriptProvider.getByName(`[oploc1,${name}]`);if(override){gaps.push({name,reason:'UNVERIFIED_NATIVE_HANDLER_OVERRIDE',source:override.fileName});continue;}
   const [dx,dz]=[[-1,0],[0,1],[1,0],[0,-1]][l.angle],a=tile(l.x,l.z,l.level),b=tile(l.x+dx,l.z+dz,l.level);
   for(const [from,to]of [[a,b],[b,a]])if(membership.has(key(from))&&membership.has(key(to)))edge(from,to,{kind:'open',loc:{...l,name},op:1,option:'Open',source:category==='door_closed'?'scripts/doors/scripts/doors.rs2':'scripts/general_use/scripts/gates.rs2',destination:from});
  }
@@ -61,5 +64,7 @@ for(const l of locations){const type=LocType.get(l.type),name=type.debugname,loc
 }
 const banks=[];for(const l of locations){if(LocType.get(l.type).debugname!=='bankbooth')continue;const loc=nativeLoc(l);if(!loc)continue;const routes=[];for(let dx=-1;dx<=loc.width;dx++)for(let dz=-1;dz<=loc.length;dz++){const p=tile(l.x+dx,l.z+dz,l.level);if(membership.has(key(p))&&reachedLoc(p.level,p.x,p.z,l.x,l.z,loc.width,loc.length,1,l.angle,l.shape,LocType.get(l.type).forceapproach))routes.push(p);}routes.sort((a,b)=>hazardAt(a)-hazardAt(b)||a.x-b.x||a.z-b.z);const anchor=routes[0];if(anchor)banks.push({id:'bank-'+key(l).replaceAll(':','-'),loc:{x:l.x,z:l.z,level:l.level,type:l.type},anchor,area:{minX:l.x,maxX:l.x,minZ:l.z,maxZ:l.z},source:l.source+':'+l.line});}
 for(const file of ['scripts/general_use/scripts/gates.rs2','scripts/doors/scripts/doors.rs2','scripts/general_use/scripts/trapdoors.rs2','scripts/ladders+stairs/scripts/ladders.rs2'])sources.update(fs.readFileSync('../content/'+file));
-const result={schemaVersion:1,content:'a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe',engine:'ddd01b3f32f0a04a18f05a468da962f57d0a1708',sourceHash:sources.digest('hex'),nodes,edges,spawns,banks,gaps,report:{mapsInspected:mapCount,worldMapsIndexed:files.length,regions:nodes.length,walkingEdges:edges.filter(e=>!e.transition).length,interactionEdges:edges.filter(e=>e.transition).length,levelEdges:edges.filter(e=>e.transition?.kind==='level').length,npcSpawns:spawns.length,loadedNpcSpawns:spawns.filter(s=>s.loaded).length,banks:banks.length,conditionalGaps:gaps.length}};
-fs.writeFileSync(process.argv[2],JSON.stringify(result)+'\n');const measurement={buildMs:performance.now()-started,observedHeapDelta:process.memoryUsage().heapUsed-before,...result.report};fs.writeFileSync(process.argv[2]+'.performance.json',JSON.stringify(measurement)+'\n');console.log(JSON.stringify(measurement));process.exit(0);
+const outgoing=new Map();for(const e of edges){const rows=outgoing.get(e.from)??[];rows.push(e);outgoing.set(e.from,rows);}
+function connected(combat){const start=membership.get('0:3222:3222'),seen=new Set([start]),queue=[start];for(let i=0;i<queue.length;i++)for(const e of outgoing.get(queue[i])??[])if(!seen.has(e.to)&&nodes[e.to].hazard<combat){seen.add(e.to);queue.push(e.to);}return seen.size;}
+const result={schemaVersion:1,content:'a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe',engine:'ddd01b3f32f0a04a18f05a468da962f57d0a1708',sourceHash:sources.digest('hex'),nodes,edges,spawns,banks,gaps,report:{mapsInspected:mapCount,worldMapsIndexed:files.length,regions:nodes.length,walkingEdges:edges.filter(e=>!e.transition).length,interactionEdges:edges.filter(e=>e.transition).length,levelEdges:edges.filter(e=>e.transition?.kind==='level').length,npcSpawns:spawns.length,loadedNpcSpawns:spawns.filter(s=>s.loaded).length,banks:banks.length,conditionalGaps:gaps.length,connectedRegions:connected(Infinity),safeLevel3ConnectedRegions:connected(3),doorsIdentified:options.filter(o=>o.category?.includes('door')).length,gatesIdentified:options.filter(o=>o.category?.includes('gate')).length,dungeonEdges:edges.filter(e=>e.transition?.kind==='level'&&(e.exit.z>=6400||e.entry.z>=6400)).length}};
+fs.writeFileSync(process.argv[2],JSON.stringify(result)+'\n');const measurement={generationMs:performance.now()-processStarted,buildMs:performance.now()-started,observedHeapDelta:process.memoryUsage().heapUsed-before,...result.report};fs.writeFileSync(process.argv[2]+'.performance.json',JSON.stringify(measurement)+'\n');console.log(JSON.stringify(measurement));process.exit(0);

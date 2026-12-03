@@ -6,7 +6,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {root,verify} from './verify-upstreams.mjs';
 import {runtimeInfo,assertStopped} from './runtime-lib.mjs';
-verify();const {runtime,engine,config}=runtimeInfo();await assertStopped(config);
+verify();const {runtime,engine,config}=runtimeInfo();await assertStopped(config);assert.equal(config.node.members,true,'navigation_index_requires_member_world');
 const output=path.join(runtime,'world-navigation-generated.json');
 const result=spawnSync(process.execPath,['--import','tsx',path.join(root,'scripts/fixtures/world-navigation-index.mjs'),output],{cwd:engine,env:process.env,encoding:'utf8',maxBuffer:4*1024*1024});
 if(result.status!==0){process.stderr.write(result.stderr);throw Error('navigation_index_generation_failed');}

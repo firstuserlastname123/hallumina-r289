@@ -19,6 +19,7 @@ export class NavigationExecutor {
  approvedNavigationTransition(from:WorldTile,to:WorldTile,tick:number){return this.interaction?.approveRelocation(from,to,tick)??false;}
  nativeScript(name:string,aborted:boolean,source?:string){this.interaction?.nativeScript(name,aborted,source);}
  snapshot(){return {receipts:this.interaction?.receipts??[],state:this.state,reason:this.reason,destination:this.destination,edge:this.currentEdge?.id??null,leg:this.edgeIndex,legs:this.plan?.edges.length??0,excludedEdges:[...this.excluded],metrics:{...this.metrics}};}
+ fail(p:Player,reason:NavigationFailure){this.block(p,reason,true);}
  cancel(p:Player){cancelAction(p);this.plan=undefined;this.interaction=undefined;this.movementTarget=undefined;this.state='ROUTE_BLOCKED';this.reason='CANCELLED';}
  suspend(p:Player){cancelAction(p);this.plan=undefined;this.interaction=undefined;this.movementTarget=undefined;this.state='SUSPENDED_BY_EVENT';this.last=undefined;}
  resume(p:Player){cancelAction(p);this.plan=undefined;this.interaction=undefined;this.movementTarget=undefined;this.last={x:p.x,z:p.z,level:p.level};this.state='REPLANNING';this.reason=null;this.next=0;}

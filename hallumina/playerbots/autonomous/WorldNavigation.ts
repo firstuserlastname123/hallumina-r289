@@ -20,6 +20,7 @@ export class WorldNavigation implements BehaviorController {
  approvedNavigationTransition(from:WorldTile,to:WorldTile,tick:number){return this.journey.approvedNavigationTransition(from,to,tick);}
  nativeScript(name:string,aborted:boolean,source?:string){this.journey.nativeScript(name,aborted,source);}
  stop(p:Player){this.journey.suspend(p);}
+ pause(){this.paused=true;if(this.record.state==='active')this.record=this.goals.write(this.id,{...this.record,state:'paused',revision:this.record.revision+1},this.record.revision);}
  resume(_tick:number,p?:Player){this.paused=false;if(this.record.state==='paused')this.record=this.goals.write(this.id,{...this.record,state:'active',revision:this.record.revision+1},this.record.revision);if(p)this.journey.resume(p);}
  tick(p:Player,tick:number){
   if(this.halted){this.state='MANUAL_INTERVENTION_REQUIRED';return;}
@@ -27,7 +28,7 @@ export class WorldNavigation implements BehaviorController {
   if(this.paused&&!navigationAttacker(p)&&!this.escape){if(this.record.state!=='paused')this.record=this.goals.write(this.id,{...this.record,state:'paused',revision:this.record.revision+1},this.record.revision);this.journey.suspend(p);this.state='ACTIVITY_WAITING';return;}
   const attacker=navigationAttacker(p);
   if(attacker&&!this.escape){this.journey.suspend(p);this.escape=new EventEscape(p,attacker,tick,this.budget,navigationAccess(worldGraph(),p).tile);}
-  if(this.escape){this.state='EVADING_THREAT';const result=this.escape.tick(p,tick);if(result==='arrived'){this.escape=undefined;this.journey.resume(p);}else if(result==='failed'){this.escape=undefined;this.journey.cancel(p);this.halted=true;this.state='MANUAL_INTERVENTION_REQUIRED';}return;}
+  if(this.escape){this.state='EVADING_THREAT';const result=this.escape.tick(p,tick);if(result==='arrived'){this.escape=undefined;this.journey.resume(p);}else if(result==='failed'){this.escape=undefined;this.journey.fail(p,'UNSAFE_ROUTE');this.halted=true;this.state='MANUAL_INTERVENTION_REQUIRED';}return;}
   this.state=this.journey.tick(p,tick);
  }
 }

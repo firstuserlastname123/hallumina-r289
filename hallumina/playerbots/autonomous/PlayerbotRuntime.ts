@@ -128,7 +128,7 @@ export class PlayerbotRuntime {
         if (request.command === 'activity-pause' || request.command === 'activity-resume') {
             const controller = this.sessions.get(request.id ?? '')?.controller;
             assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat || controller instanceof WorldNavigation, 'skiller_not_active');
-            if (request.command === 'activity-pause') controller.paused = true;
+            if (request.command === 'activity-pause') {if(controller instanceof WorldNavigation)controller.pause();else controller.paused=true;}
             else controller.resume(world.currentTick,this.sessions.get(request.id ?? '')?.player);
             return { ok: true, ...this.status() };
         }

@@ -1,0 +1,20 @@
+{
+  "generationMs": 9610.088918,
+  "buildMs": 6002.567729,
+  "observedHeapDelta": 99050016,
+  "mapsInspected": 31,
+  "worldMapsIndexed": 534,
+  "regions": 4054,
+  "walkingEdges": 10584,
+  "interactionEdges": 370,
+  "levelEdges": 4,
+  "npcSpawns": 8141,
+  "loadedNpcSpawns": 8141,
+  "banks": 27,
+  "conditionalGaps": 12,
+  "connectedRegions": 3353,
+  "safeLevel3ConnectedRegions": 2601,
+  "doorsIdentified": 239,
+  "gatesIdentified": 50,
+  "dungeonEdges": 2
+}

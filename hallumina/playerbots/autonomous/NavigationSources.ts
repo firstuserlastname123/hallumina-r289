@@ -1,6 +1,7 @@
 import NpcType from '#/cache/config/NpcType.js';
 import type Player from '#/engine/entity/Player.js';
 import World from '#/engine/World.js';
+import {EntityLifeCycle} from '#/engine/entity/EntityLifeCycle.js';
 import {worldGraph,type WorldTile,type SpawnLocation,type BankDestination,tileDistance} from './WorldGraph.js';
 import {planNavigation} from './NavigationPlanner.js';
 import {navigationAccess} from './NavigationSafety.js';
@@ -19,15 +20,16 @@ const stable=new WeakMap<Player,Map<string,NpcSource>>();
 const cached=new WeakMap<Player,Map<string,{until:number;combat:number;source?:NpcSource}>>();
 function present(spawn:SpawnLocation,p:Player){
  // Only the bounded source neighborhood, never a per-query world NPC scan.
- for(let x=(spawn.x-8)&~7;x<=spawn.x+8;x+=8)for(let z=(spawn.z-8)&~7;z<=spawn.z+8;z+=8)for(const npc of World.gameMap.getZone(x,z,spawn.level).getAllNpcsSafe())if(npc.isActive&&npc.type===spawn.npc&&npc.startX===spawn.x&&npc.startZ===spawn.z&&npc.startLevel===spawn.level&&npc.levels[3]>0&&!npc.delayed&&unclaimed(p,npc))return true;
+ for(let x=(spawn.x-8)&~7;x<=spawn.x+8;x+=8)for(let z=(spawn.z-8)&~7;z<=spawn.z+8;z+=8)for(const npc of World.gameMap.getZone(x,z,spawn.level).getAllNpcsSafe())if(npc.lifecycle===EntityLifeCycle.RESPAWN&&npc.isActive&&npc.type===spawn.npc&&npc.startX===spawn.x&&npc.startZ===spawn.z&&npc.startLevel===spawn.level&&npc.levels[3]>0&&!npc.delayed&&unclaimed(p,npc))return true;
  return false;
 }
 export function reachableBank(p:Player,origin:WorldTile,returnTo:WorldTile){
  const graph=worldGraph(),access=navigationAccess(graph,p);
  // Distance orders candidates; independent directed paths establish eligibility.
- const options=graph.index.banks.filter(b=>b.loc.level===origin.level&&access.tile(b.anchor)&&World.getLoc(b.loc.x,b.loc.z,b.loc.level,b.loc.type)?.isValid()).sort((a,b)=>tileDistance(origin,a.anchor)-tileDistance(origin,b.anchor)).slice(0,3);
- for(const bank of options){const outward=planNavigation(graph,origin,bank.anchor,access,new Set(),2048);if(!outward.plan)continue;const back=planNavigation(graph,bank.anchor,returnTo,access,new Set(),2048);if(back.plan)return {bank,bankCost:outward.plan.cost,returnCost:back.plan.cost};}
- return undefined;
+ const distance=(a:WorldTile,b:WorldTile)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.z-b.z));
+ const options=graph.index.banks.filter(b=>access.tile(b.anchor)&&World.getLoc(b.loc.x,b.loc.z,b.loc.level,b.loc.type)?.isValid()).sort((a,b)=>distance(origin,a.anchor)-distance(origin,b.anchor)).slice(0,3);
+ const eligible=[];for(const bank of options){const outward=planNavigation(graph,origin,bank.anchor,access,new Set(),2048);if(!outward.plan)continue;const back=planNavigation(graph,bank.anchor,returnTo,access,new Set(),2048);if(back.plan)eligible.push({bank,bankCost:outward.plan.cost,returnCost:back.plan.cost});}
+ return eligible.sort((a,b)=>a.bankCost+a.returnCost-b.bankCost-b.returnCost||a.bank.id.localeCompare(b.bank.id))[0];
 }
 export function navigationSourceFor(p:Player,npc:string,discover:()=>boolean):NpcSource|undefined{
  if(!navigationEnabled())return;const type=NpcType.getByName(npc);
