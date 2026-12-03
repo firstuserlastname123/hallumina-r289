@@ -1,11 +1,10 @@
 # World navigation validation and recovery
 
-PR #12 is a draft pending the final mixed-population retry and human gameplay
-checks. Authenticated cross-region travel, native stairs/door return, Genie
-interruption, restart, additional-source acquisition/banking, locked-route
-refusal and dynamic-door recovery have passed. Native progression is preserved
-in every attempt; all upstream pins remain unchanged. The dated checkpoints
-below retain earlier pending states and failed evidence for recovery.
+The default-off implementation has completed the applicable authenticated
+acceptance and regression checks below. Edgeville's unsafe level-3 landing is an
+explicit source-backed capability gap. Every attempt preserves real native
+outcomes; all three upstream pins remain unchanged. Historical checkpoints below
+retain earlier pending states and failures for recovery.
 
 ## Acceptance matrix
 
@@ -18,18 +17,18 @@ below retain earlier pending states and failed evidence for recovery.
 | E. Level transition | PASS | Native Morgan stairs, exact descent and safe return |
 | F. Edgeville | Explicit gap | Source-backed entrance/interior/exit; level-3 landing fails spider risk policy |
 | G. Additional NPC source | PASS | Native Man kill, private bone pickup, native Draynor deposit |
-| H. Bank and original source | RUNNING | Derived original Man spawn; native bank and return journeys |
+| H. Bank and original source | PASS | Derived original Man spawn; native bank and return journeys |
 | I. Dynamic obstacle | PASS | Native Close after Open; one replan and stable safe stop |
 | J. Random event | PASS | Native Genie interruption, suspension and fresh safe route |
 | K. Lost supplies / unsafe interruption | PASS | Genuine food exhaustion, retreat, preserved items/XP and pending goal |
 | L. Restart | PASS | Exact native position/containers/XP/equipment and fresh destination plan |
 | M. Human compatibility | PASS | Cow combat/food, chicken/private loot, competition, gate, bank and logout |
-| N. Mixed 25 | RUNNING | Same saved cohort retry; continuous 900000 ms and all native autosaves required |
+| N. Mixed 25 | PASS | Same saved cohort retry; continuous 900000 ms and all native autosaves required |
 | O. 100 Wander | PASS by preserved campaign + continuation | Ten unchanged frozen phases plus full final browser phase; original FAIL retained |
-| P. Performance | Pending final mixed summary | Offline construction/query evidence plus full-duration native tick/budget observations |
+| P. Performance | PASS for measured workload | Offline construction/query evidence plus full-duration native tick/budget observations |
 
 Build/guard checks: exact upstream pins; stock and strict staged Engine typechecks;
-pinned Engine/Content build; rs2b0t typecheck (0 errors, existing warnings);
+pinned Engine/Content build; rs2b0t typecheck (0 errors);
 20 focused graph/runtime/activity/movement checks; 16 other parent checks; and
 16 fresh registry integration cases all pass. An initial registry invocation
 without an external runtime failed its setup guard before touching persistence;
@@ -369,3 +368,47 @@ or alter native coordinates. The private `/workspace/hallumina-navigation-auth`
 world is stopped; this two-step check holds `bank-return.lock` and each child
 uses the usual navigation-campaign lock. Inspect its timestamped `-bank-return-`
 result, PIDs and logs before any resumption.
+
+### Final mixed and original-source return PASS
+
+`native-mixed25.json` records a continuous **900077 ms** at exactly 25 active
+characters: 3 Woodcutting, 3 Fishing, 3 Mining, 3 Combat and 13 Wander. Every
+activity progressed and banked; Wander moved during the final 100 ticks. All
+25 native autosave requests were verified against the bytes written by the
+native login service. All 25 final item/XP deltas match script receipts, native
+save round trips are exact, no save acknowledgements failed, no sessions were
+unresolved, SQL ownership returned to zero and shutdown exited 0. The same
+cohort's earlier earned resources, equipment, food and XP were retained.
+
+`native-original-source-return.json` independently derives the accepted Man
+spawn at **3223,3240,0** from `maps/m50_50.jm2:9687`, reaches the selected
+Draynor booth approach exactly, then returns to that exact original spawn.
+Both journeys pause/resume, use ordinary walking and native save/restart,
+conserve items/XP and release native ownership. This supplements the resource
+controller's acquisition -> bank -> suitable source -> further kill sequence.
+
+`native-mixed-performance.json` contains every recorded native tick, graph/query
+measurements, CPU/RSS samples, all navigator journeys, per-character attempts,
+replans/stuck/oscillation counts and route/discovery utilization. Across 1530
+observed ticks, processing mean/p95/p99/max was **29.88/60/157/508 ms**, with
+**zero** ticks exceeding 600 ms. The workload made 375 graph queries at mean/
+p95/p99/max **1.95/5.86/9.48/14.42 ms**. All 375 fit the bounded timing window.
+Process CPU samples averaged 7.90%, maximum 70.68%; peak RSS was 1073659904
+bytes (about 1024 MiB), including native Engine and the acceptance observer.
+The 33 navigator plans made 520 native route attempts with zero replans, failed
+legs, stuck detections or oscillations in this passing run. Six native
+interactions were verified. The shared budgets remained 4 route requests and 2
+discoveries per tick.
+These are observations for 25 mixed characters; the 100-Wander regression does
+not imply 100 simultaneous world navigators have been measured.
+
+Final validation commands include pinned regeneration `--check`, stock/staged
+Engine typechecks, the pinned Engine/Content build, isolated native startup/
+handshake/clean shutdown smoke and the focused graph/runtime/activity/movement
+checks. The earlier rs2b0t invocation printed Bun usage rather than checking
+code; the corrected `bun run typecheck` in the pinned rs2b0t directory completed
+`tsc --noEmit` successfully. Both command outputs remain in the workspace.
+
+All acceptance servers are stopped after acknowledged native drains. Preserve
+external worlds and their private keys/databases/saves; no production deployment,
+upstream pin update or automatic merge is part of this work.
