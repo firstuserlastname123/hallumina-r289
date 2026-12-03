@@ -448,3 +448,46 @@ deposits alone cannot pass. Require the complete 900,000-ms hold, native autosav
 receipt/save integrity, all 25 acknowledgements and clean shutdown. Then preserve
 anonymous final performance/evidence, complete final-source checks, update PR #11
 and mark it ready only if the supported criteria all pass. Do not merge.
+
+### Final native mixed campaign: PASS — source `d942ab7`
+
+`mixed25-final-summary.json` and `mixed25-final.json` preserve the complete anonymous
+PASS. Exactly 3 Combat, 3 Woodcutting, 3 Fishing, 3 Mining and 13 Wander characters
+authenticated and remained active for **900,145 ms**. The three Combat characters
+made 2/1/3 native kills, collected **15 new feathers / 1 new cowhide / 3 new raw
+chicken**, and deposited those actual resources. All three goals completed and
+remained quiescent. Every gatherer earned fresh native XP and deposited resources;
+all 13 Wander characters still moved during the final 100 ticks.
+
+Natural Genie, Mysterious Old Man and Strange Plant events resolved and resumed
+ordinary activity. Goal definitions and immutable assignments stayed unchanged.
+Native autosave at tick **1503** passed all 25 checksum/byte-exact save inspections
+while all authenticated owners remained held. All 25 logout saves acknowledged;
+native item/XP deltas exactly matched observed script receipts for all characters,
+equipment stayed unchanged, failed saves/controller errors/unresolved sessions/SQL
+owners were zero, and the server exited cleanly. The control socket and operation
+lock were removed. The disabled exhausted actor's native save hash is still exact.
+All 26 retained saves passed the subsequent native audit with zero issues.
+
+Full-population processing: **1,499** observed world ticks, mean **20.773 ms**,
+p95 **30 ms**, p99 **46 ms**, maximum **459 ms**; native interval **600 ms**, zero
+overruns. Main-process full-population CPU samples: mean **4.443%**, p95 **6.420%**,
+maximum **10.201%** (one core = 100%). Peak sampled RSS: **1,065,279,488 bytes**.
+Controller dispatch total **1,847.899 ms**, maximum **9.122 ms**. All three planners
+used **23.818 ms** total, maximum individual replan **4.486 ms**. Native authentication
+mean/p95/max **603.76/610/660 ms**; native logout **506/510/510 ms**. Full admission
+from observer start (including readiness) **30,193 ms**; complete drain **3,033 ms**.
+Persisted budget histograms cover **1,459** full-population observations, with
+route usage at most **4** and discovery at most **2**; per-turn guards never failed.
+Two genuinely expired, uncollected bones were observed. These measurements include
+acceptance instrumentation; they are not uninstrumented production benchmarks.
+
+**Final offline checkpoint:** post-run resource model, committed-loot and suspended
+gathering regressions, staged strict typecheck, exact overlay verification and all
+26 native saves PASS. The first post-run index reproduction exhausted Node's
+default heap (exit 134); it is rerunning unchanged with
+`node --max-old-space-size=4096 scripts/build-npc-drop-index.mjs --check`, followed
+by five independent index tests and 27 fast checks. No source or artifact changed.
+Next: inspect those command results, preserve the actual default-heap failure and
+rerun outcome, make the current final status authoritative, push all evidence,
+update the existing PR description and mark it ready if checks pass. Do not merge.

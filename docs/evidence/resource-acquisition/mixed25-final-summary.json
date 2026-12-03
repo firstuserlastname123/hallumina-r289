@@ -1,0 +1,3036 @@
+{
+  "result": "PASS",
+  "frozenCommit": "d942ab728db76d78fcfb82d2ccc56fa8d04ccda4",
+  "started": "2026-12-03T13:07:23.730Z",
+  "finished": "2026-12-03T13:23:00.007Z",
+  "fullPopulationDurationMs": 900145,
+  "population": {
+    "authenticated": 25,
+    "combat": 3,
+    "woodcutting": 3,
+    "fishing": 3,
+    "mining": 3,
+    "wander": 13,
+    "continuous": true
+  },
+  "actors": [
+    {
+      "character": 1,
+      "activity": "combat",
+      "newNativeXpTenths": [
+        240,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "attacksInitiated": 2,
+        "nativeHitsObserved": 6,
+        "damageDealt": 6,
+        "damageReceived": 0,
+        "kills": 2,
+        "xpTenthsEarned": {
+          "attack": 240,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 78,
+          "prayer": 0
+        },
+        "levelsGained": {
+          "attack": 1,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 94.43920100033756,
+        "maxControllerMs": 4.1931750000221655,
+        "dropsObserved": 1,
+        "pickupAttempts": 1,
+        "successfulPickups": 1,
+        "itemsCollected": {
+          "feather": 15
+        },
+        "lootDisappeared": 0,
+        "bonesBuried": 0,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "itemsDeposited": 15,
+        "itemsBanked": {
+          "feather": 15
+        },
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      },
+      "finalNativeSave": {
+        "character": 1,
+        "sha256": "75049a51bad96bd09c39764d8ca729461f5c58b7bca1344114225827ed1b4a82",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3092,
+          "z": 3245,
+          "level": 0
+        },
+        "xpTenths": [
+          920,
+          0,
+          0,
+          11839,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "feather",
+              "count": 55
+            }
+          ]
+        }
+      },
+      "goals": [
+        {
+          "id": "mixed_feather",
+          "item": "feather",
+          "targetQuantity": 50,
+          "priority": 1,
+          "countEquipment": false,
+          "state": "complete",
+          "itemId": 314,
+          "inventory": 0,
+          "bank": 55,
+          "equipment": 0,
+          "reserved": 0,
+          "ownedQuantity": 55,
+          "remaining": 0,
+          "decision": {
+            "reason": "OWNED_QUANTITY_SATISFIED",
+            "candidateCount": 0
+          }
+        }
+      ],
+      "completedGoalQuiescenceTicks": 1167
+    },
+    {
+      "character": 2,
+      "activity": "combat",
+      "newNativeXpTenths": [
+        320,
+        0,
+        0,
+        104,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "attacksInitiated": 1,
+        "nativeHitsObserved": 8,
+        "damageDealt": 8,
+        "damageReceived": 1,
+        "kills": 1,
+        "xpTenthsEarned": {
+          "attack": 320,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 104,
+          "prayer": 0
+        },
+        "levelsGained": {
+          "attack": 0,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 0,
+        "failedInteractions": 0,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 61.98839499897804,
+        "maxControllerMs": 2.546586999989813,
+        "dropsObserved": 1,
+        "pickupAttempts": 1,
+        "successfulPickups": 1,
+        "itemsCollected": {
+          "cow_hide": 1
+        },
+        "lootDisappeared": 0,
+        "bonesBuried": 0,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "itemsDeposited": 1,
+        "itemsBanked": {
+          "cow_hide": 1
+        },
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      },
+      "finalNativeSave": {
+        "character": 2,
+        "sha256": "27b6c39616b28915c0073c26526c22319ee618f8dfcf9937e657a757e5b2a0c9",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3092,
+          "z": 3245,
+          "level": 0
+        },
+        "xpTenths": [
+          320,
+          0,
+          0,
+          11644,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "cow_hide",
+              "count": 1
+            }
+          ]
+        }
+      },
+      "goals": [
+        {
+          "id": "mixed_cow_hide",
+          "item": "cow_hide",
+          "targetQuantity": 1,
+          "priority": 1,
+          "countEquipment": false,
+          "state": "complete",
+          "itemId": 1739,
+          "inventory": 0,
+          "bank": 1,
+          "equipment": 0,
+          "reserved": 0,
+          "ownedQuantity": 1,
+          "remaining": 0,
+          "decision": {
+            "reason": "OWNED_QUANTITY_SATISFIED",
+            "candidateCount": 0
+          }
+        }
+      ],
+      "completedGoalQuiescenceTicks": 1047
+    },
+    {
+      "character": 3,
+      "activity": "combat",
+      "newNativeXpTenths": [
+        400,
+        0,
+        0,
+        130,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "attacksInitiated": 3,
+        "nativeHitsObserved": 10,
+        "damageDealt": 10,
+        "damageReceived": 0,
+        "kills": 3,
+        "xpTenthsEarned": {
+          "attack": 400,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 130,
+          "prayer": 0
+        },
+        "levelsGained": {
+          "attack": 0,
+          "defence": 0,
+          "strength": 0,
+          "hitpoints": 0,
+          "prayer": 0
+        },
+        "interruptions": 1,
+        "failedInteractions": 1,
+        "retreats": 0,
+        "deaths": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 70.39415499909956,
+        "maxControllerMs": 3.1980949999997392,
+        "dropsObserved": 3,
+        "pickupAttempts": 3,
+        "successfulPickups": 3,
+        "itemsCollected": {
+          "raw_chicken": 3
+        },
+        "lootDisappeared": 0,
+        "bonesBuried": 0,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "itemsDeposited": 3,
+        "itemsBanked": {
+          "raw_chicken": 3
+        },
+        "foodWithdrawn": 0,
+        "foodWithdrawnByItem": {},
+        "completedCombatLoops": 0,
+        "foodEvents": []
+      },
+      "finalNativeSave": {
+        "character": 3,
+        "sha256": "534b6cddeb9c9407358aa71fd918e9c8841363d1b195b5e2ae283d66c737b14a",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3092,
+          "z": 3245,
+          "level": 0
+        },
+        "xpTenths": [
+          1640,
+          0,
+          0,
+          12073,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "raw_chicken",
+              "count": 12
+            }
+          ]
+        }
+      },
+      "goals": [
+        {
+          "id": "mixed_raw_chicken",
+          "item": "raw_chicken",
+          "targetQuantity": 12,
+          "priority": 1,
+          "countEquipment": false,
+          "state": "complete",
+          "itemId": 2138,
+          "inventory": 0,
+          "bank": 12,
+          "equipment": 0,
+          "reserved": 0,
+          "ownedQuantity": 12,
+          "remaining": 0,
+          "decision": {
+            "reason": "OWNED_QUANTITY_SATISFIED",
+            "candidateCount": 0
+          }
+        }
+      ],
+      "completedGoalQuiescenceTicks": 1107
+    },
+    {
+      "character": 4,
+      "activity": "woodcutting",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3750,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "treesSelected": 16,
+        "successfulInteractions": 16,
+        "failedInteractions": 0,
+        "logsCollected": 15,
+        "xpTenthsEarned": 3750,
+        "levelsGained": 1,
+        "bankTrips": 2,
+        "completedBankTrips": 1,
+        "successfulDeposits": 1,
+        "logsDeposited": 10,
+        "interruptions": 15,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 98.34666999819274,
+        "maxControllerMs": 5.658866000012495,
+        "stateTicks": {
+          "FIND_RESOURCE": 40,
+          "TRAVEL_TO_RESOURCE": 168,
+          "WAIT_FOR_NATIVE_ACTION": 210,
+          "TRAVEL_TO_BANK": 47,
+          "DEPOSIT_ITEMS": 2,
+          "RETURN_TO_TRAINING": 11,
+          "ACTIVITY_WAITING": 1057
+        }
+      },
+      "finalNativeSave": {
+        "character": 4,
+        "sha256": "854ec4acc2a4034bad312bc7b2863d69b5f1c0c8c7fc399c9483ecdfa74a52a9",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3080,
+          "z": 3295,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          22500,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "logs",
+              "count": 80
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 5,
+      "activity": "woodcutting",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6125,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "treesSelected": 22,
+        "successfulInteractions": 22,
+        "failedInteractions": 0,
+        "logsCollected": 23,
+        "xpTenthsEarned": 6125,
+        "levelsGained": 2,
+        "bankTrips": 3,
+        "completedBankTrips": 2,
+        "successfulDeposits": 2,
+        "logsDeposited": 20,
+        "interruptions": 20,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 49.228715002140234,
+        "maxControllerMs": 1.7127040000050329,
+        "stateTicks": {
+          "FIND_RESOURCE": 69,
+          "TRAVEL_TO_RESOURCE": 204,
+          "WAIT_FOR_NATIVE_ACTION": 282,
+          "TRAVEL_TO_BANK": 84,
+          "DEPOSIT_ITEMS": 4,
+          "RETURN_TO_TRAINING": 22,
+          "ACTIVITY_WAITING": 869
+        }
+      },
+      "finalNativeSave": {
+        "character": 5,
+        "sha256": "ede56f7e92a6d51ec410ff3e55af6381c23e13f3d1f1fa747532badde2533511",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3083,
+          "z": 3290,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          25375,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "oak_logs",
+              "count": 1
+            },
+            {
+              "item": "oak_logs",
+              "count": 1
+            },
+            {
+              "item": "oak_logs",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "logs",
+              "count": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 6,
+      "activity": "woodcutting",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5375,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "treesSelected": 19,
+        "successfulInteractions": 19,
+        "failedInteractions": 0,
+        "logsCollected": 20,
+        "xpTenthsEarned": 5375,
+        "levelsGained": 2,
+        "bankTrips": 2,
+        "completedBankTrips": 1,
+        "successfulDeposits": 1,
+        "logsDeposited": 10,
+        "interruptions": 18,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 46.05959399905623,
+        "maxControllerMs": 3.872622999999294,
+        "stateTicks": {
+          "FIND_RESOURCE": 56,
+          "TRAVEL_TO_RESOURCE": 214,
+          "WAIT_FOR_NATIVE_ACTION": 327,
+          "TRAVEL_TO_BANK": 52,
+          "DEPOSIT_ITEMS": 2,
+          "RETURN_TO_TRAINING": 11,
+          "ACTIVITY_WAITING": 871
+        }
+      },
+      "finalNativeSave": {
+        "character": 6,
+        "sha256": "4e16d16853c7af22c99c91f1f5638f30c8c99b10d75049c016a267bee382c78e",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3096,
+          "z": 3286,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          25375,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "logs",
+              "count": 1
+            },
+            {
+              "item": "oak_logs",
+              "count": 1
+            },
+            {
+              "item": "oak_logs",
+              "count": 1
+            },
+            {
+              "item": "oak_logs",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "logs",
+              "count": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 7,
+      "activity": "fishing",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "targetsSelected": 7,
+        "successfulInteractions": 7,
+        "failedInteractions": 4,
+        "itemsCollected": {
+          "raw_shrimp": 25
+        },
+        "itemsDeposited": 30,
+        "xpTenthsEarned": 2500,
+        "levelsGained": 2,
+        "bankTrips": 3,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "interruptions": 4,
+        "relocations": 0,
+        "depletions": 0,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 62.696024998838766,
+        "maxControllerMs": 4.159336999990046,
+        "stateTicks": {
+          "FIND_RESOURCE": 4,
+          "TRAVEL_TO_RESOURCE": 30,
+          "WAIT_FOR_NATIVE_ACTION": 974,
+          "TRAVEL_TO_BANK": 207,
+          "DEPOSIT_ITEMS": 6,
+          "RETURN_TO_TRAINING": 174,
+          "ACTIVITY_WAITING": 136
+        }
+      },
+      "finalNativeSave": {
+        "character": 7,
+        "sha256": "04542f0a952c2de732143a0520d4cb6974dc73ba8d7e50a4b990090954359dfc",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3087,
+          "z": 3227,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 60
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 8,
+      "activity": "fishing",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3400,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "targetsSelected": 7,
+        "successfulInteractions": 7,
+        "failedInteractions": 4,
+        "itemsCollected": {
+          "raw_shrimp": 34
+        },
+        "itemsDeposited": 30,
+        "xpTenthsEarned": 3400,
+        "levelsGained": 3,
+        "bankTrips": 3,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "interruptions": 4,
+        "relocations": 0,
+        "depletions": 0,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 47.32144199962022,
+        "maxControllerMs": 2.0874210000038147,
+        "stateTicks": {
+          "FIND_RESOURCE": 10,
+          "TRAVEL_TO_RESOURCE": 30,
+          "WAIT_FOR_NATIVE_ACTION": 963,
+          "TRAVEL_TO_BANK": 206,
+          "DEPOSIT_ITEMS": 7,
+          "RETURN_TO_TRAINING": 175,
+          "ACTIVITY_WAITING": 136
+        }
+      },
+      "finalNativeSave": {
+        "character": 8,
+        "sha256": "6fb0b09ecb754ec0a375a4763457826163942cef4725883d8dd78180c1952676",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3087,
+          "z": 3227,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          6900,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 60
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 9,
+      "activity": "fishing",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2900,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "targetsSelected": 7,
+        "successfulInteractions": 7,
+        "failedInteractions": 4,
+        "itemsCollected": {
+          "raw_shrimp": 29
+        },
+        "itemsDeposited": 30,
+        "xpTenthsEarned": 2900,
+        "levelsGained": 3,
+        "bankTrips": 3,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "interruptions": 4,
+        "relocations": 0,
+        "depletions": 0,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 33.86795699749928,
+        "maxControllerMs": 0.7163510000100359,
+        "stateTicks": {
+          "FIND_RESOURCE": 7,
+          "TRAVEL_TO_RESOURCE": 30,
+          "WAIT_FOR_NATIVE_ACTION": 965,
+          "TRAVEL_TO_BANK": 207,
+          "DEPOSIT_ITEMS": 6,
+          "RETURN_TO_TRAINING": 174,
+          "ACTIVITY_WAITING": 136
+        }
+      },
+      "finalNativeSave": {
+        "character": 9,
+        "sha256": "aef5479a7e074ccedb895007f8b715000695bd82bf8dc17f3ae435f8ea5e41ff",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3087,
+          "z": 3227,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5400,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "raw_shrimp",
+              "count": 50
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 10,
+      "activity": "mining",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5250,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "targetsSelected": 32,
+        "successfulInteractions": 32,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "copper_ore": 30
+        },
+        "itemsDeposited": 30,
+        "xpTenthsEarned": 5250,
+        "levelsGained": 3,
+        "bankTrips": 4,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "interruptions": 32,
+        "relocations": 0,
+        "depletions": 32,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 67.69827199996871,
+        "maxControllerMs": 2.2362020000000484,
+        "stateTicks": {
+          "FIND_RESOURCE": 82,
+          "TRAVEL_TO_BANK": 468,
+          "DEPOSIT_ITEMS": 6,
+          "RETURN_TO_TRAINING": 465,
+          "TRAVEL_TO_RESOURCE": 51,
+          "WAIT_FOR_NATIVE_ACTION": 451
+        }
+      },
+      "finalNativeSave": {
+        "character": 10,
+        "sha256": "0112395a11f1872e8619f0d9b65386d92231a84de76b51f2d70a099a03d816c0",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3035,
+          "z": 3255,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "copper_ore",
+              "count": 70
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 11,
+      "activity": "mining",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        5250,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "targetsSelected": 33,
+        "successfulInteractions": 33,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "copper_ore": 30
+        },
+        "itemsDeposited": 30,
+        "xpTenthsEarned": 5250,
+        "levelsGained": 3,
+        "bankTrips": 4,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "interruptions": 33,
+        "relocations": 0,
+        "depletions": 33,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 58.9959449997732,
+        "maxControllerMs": 1.7142260000109673,
+        "stateTicks": {
+          "FIND_RESOURCE": 88,
+          "TRAVEL_TO_BANK": 504,
+          "DEPOSIT_ITEMS": 7,
+          "RETURN_TO_TRAINING": 467,
+          "TRAVEL_TO_RESOURCE": 52,
+          "WAIT_FOR_NATIVE_ACTION": 402
+        }
+      },
+      "finalNativeSave": {
+        "character": 11,
+        "sha256": "d2068c564fb1a1c01125146f5d099ed1bd929fca601f57270bebecb2fee17755",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3048,
+          "z": 3260,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "copper_ore",
+              "count": 70
+            }
+          ]
+        }
+      }
+    },
+    {
+      "character": 12,
+      "activity": "mining",
+      "newNativeXpTenths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4725,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "nativeCounters": {
+        "targetsSelected": 29,
+        "successfulInteractions": 29,
+        "failedInteractions": 0,
+        "itemsCollected": {
+          "copper_ore": 27
+        },
+        "itemsDeposited": 27,
+        "xpTenthsEarned": 4725,
+        "levelsGained": 2,
+        "bankTrips": 4,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "interruptions": 29,
+        "relocations": 0,
+        "depletions": 29,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "controllerMs": 61.40326400176491,
+        "maxControllerMs": 4.77940899999885,
+        "stateTicks": {
+          "FIND_RESOURCE": 83,
+          "TRAVEL_TO_BANK": 473,
+          "DEPOSIT_ITEMS": 6,
+          "RETURN_TO_TRAINING": 465,
+          "TRAVEL_TO_RESOURCE": 52,
+          "WAIT_FOR_NATIVE_ACTION": 440
+        }
+      },
+      "finalNativeSave": {
+        "character": 12,
+        "sha256": "537ab1b1b3dc9f278652ce5fc1c5728853c70b676006e6bba73177c8d3540e2d",
+        "exactNativeRoundTrip": true,
+        "location": {
+          "x": 3047,
+          "z": 3260,
+          "level": 0
+        },
+        "xpTenths": [
+          0,
+          0,
+          0,
+          11540,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          13300,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "inventories": {
+          "inventory": [
+            {
+              "item": "bronze_axe",
+              "count": 1
+            },
+            {
+              "item": "tinderbox",
+              "count": 1
+            },
+            {
+              "item": "net",
+              "count": 1
+            },
+            {
+              "item": "shrimp",
+              "count": 1
+            },
+            {
+              "item": "bucket_empty",
+              "count": 1
+            },
+            {
+              "item": "pot_empty",
+              "count": 1
+            },
+            {
+              "item": "bread",
+              "count": 1
+            },
+            {
+              "item": "bronze_pickaxe",
+              "count": 1
+            },
+            {
+              "item": "bronze_dagger",
+              "count": 1
+            },
+            {
+              "item": "bronze_sword",
+              "count": 1
+            },
+            {
+              "item": "wooden_shield",
+              "count": 1
+            },
+            {
+              "item": "shortbow",
+              "count": 1
+            },
+            {
+              "item": "bronze_arrow",
+              "count": 25
+            },
+            {
+              "item": "airrune",
+              "count": 25
+            },
+            {
+              "item": "mindrune",
+              "count": 15
+            },
+            {
+              "item": "waterrune",
+              "count": 6
+            },
+            {
+              "item": "earthrune",
+              "count": 4
+            },
+            {
+              "item": "bodyrune",
+              "count": 2
+            },
+            {
+              "item": "macro_genilamp",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            },
+            {
+              "item": "copper_ore",
+              "count": 1
+            }
+          ],
+          "equipment": [],
+          "bank": [
+            {
+              "item": "coins",
+              "count": 25
+            },
+            {
+              "item": "copper_ore",
+              "count": 67
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "wanderMovement": [
+    {
+      "character": 13,
+      "distinctLocationsInLast100Ticks": 10
+    },
+    {
+      "character": 14,
+      "distinctLocationsInLast100Ticks": 8
+    },
+    {
+      "character": 15,
+      "distinctLocationsInLast100Ticks": 7
+    },
+    {
+      "character": 16,
+      "distinctLocationsInLast100Ticks": 7
+    },
+    {
+      "character": 17,
+      "distinctLocationsInLast100Ticks": 8
+    },
+    {
+      "character": 18,
+      "distinctLocationsInLast100Ticks": 8
+    },
+    {
+      "character": 19,
+      "distinctLocationsInLast100Ticks": 9
+    },
+    {
+      "character": 20,
+      "distinctLocationsInLast100Ticks": 10
+    },
+    {
+      "character": 21,
+      "distinctLocationsInLast100Ticks": 10
+    },
+    {
+      "character": 22,
+      "distinctLocationsInLast100Ticks": 9
+    },
+    {
+      "character": 23,
+      "distinctLocationsInLast100Ticks": 9
+    },
+    {
+      "character": 24,
+      "distinctLocationsInLast100Ticks": 10
+    },
+    {
+      "character": 25,
+      "distinctLocationsInLast100Ticks": 8
+    }
+  ],
+  "randomEvents": {
+    "enabled": true,
+    "events": [
+      {
+        "character": 13,
+        "kind": "genie",
+        "outcome": "NATIVE_RESOLUTION",
+        "activityResumed": true
+      },
+      {
+        "character": 23,
+        "kind": "old_man",
+        "outcome": "NATIVE_RESOLUTION",
+        "activityResumed": true
+      },
+      {
+        "character": 24,
+        "kind": "plant",
+        "outcome": "NATIVE_RESOLUTION",
+        "activityResumed": true
+      }
+    ],
+    "failed": 0,
+    "interventions": 0
+  },
+  "nativeAutosave": {
+    "tick": 1503,
+    "authenticatedOwners": 25,
+    "nativeRoundTripSaves": 25,
+    "accelerated": false
+  },
+  "nativeSaves": {
+    "acknowledgedLogouts": 25,
+    "failedSaves": 0,
+    "controllerErrors": 0,
+    "unresolvedSessions": 0,
+    "sqlOwners": 0,
+    "cleanExit": true,
+    "all25ItemAndXpDeltasMatchNativeScriptReceipts": true,
+    "all25EquipmentPreserved": true,
+    "controlSocketRemoved": true,
+    "operationLockReleased": true
+  },
+  "sourceUnchanged": true,
+  "goalsAndAssignmentsPreserved": true,
+  "retiredCharacter": {
+    "preservedDisabled": true,
+    "nativeSaveSha256Unchanged": true,
+    "registered": 26,
+    "enabled": 25
+  },
+  "performance": {
+    "worldTickMs": {
+      "count": 1499,
+      "mean": 20.773182121414276,
+      "p95": 30,
+      "p99": 46,
+      "max": 459
+    },
+    "tickIntervalMs": 600,
+    "overruns": 0,
+    "cpuPercent": {
+      "count": 154,
+      "mean": 4.721606907971559,
+      "p95": 6.8427860696517415,
+      "p99": 14.364422277639235,
+      "max": 19.751355661881977
+    },
+    "rssBytes": {
+      "count": 154,
+      "mean": 879478730.8051949,
+      "p95": 1060823040,
+      "p99": 1064099840,
+      "max": 1065279488
+    },
+    "heapUsedBytes": {
+      "count": 154,
+      "mean": 364802229.6103896,
+      "p95": 397731344,
+      "p99": 405616320,
+      "max": 405754400
+    },
+    "controllers": {
+      "successfulActivations": 25,
+      "failedActivations": 0,
+      "failedLogins": 0,
+      "admissionDeferrals": 0,
+      "movementAttempts": 1375,
+      "movementFailures": 488,
+      "completedMoves": 880,
+      "completedLogouts": 0,
+      "failedSaves": 0,
+      "controllerErrors": 0,
+      "controllerMs": 1847.8991300030539,
+      "maxControllerMs": 9.121540000080131,
+      "maxWorldTickMs": 459,
+      "stateTicks": {
+        "ACTIVATING": 50,
+        "IDLE": 9683,
+        "FIND_RESOURCE": 439,
+        "TRAVEL_TO_RESOURCE": 831,
+        "WAIT_FOR_NATIVE_ACTION": 5014,
+        "SELECT_MONSTER": 51,
+        "TRAVEL_TO_MONSTER": 398,
+        "WANDERING": 9862,
+        "TRAVEL_TO_BANK": 2789,
+        "DEPOSIT_ITEMS": 75,
+        "RETURN_TO_TRAINING": 1964,
+        "INITIATE_COMBAT": 7,
+        "FIGHTING": 160,
+        "FIND_LOOT": 23,
+        "PICKUP_LOOT": 19,
+        "ACTIVITY_WAITING": 6532,
+        "WAITING_FOR_NATIVE_ACTION": 7,
+        "EVENT_DETECTED": 49,
+        "RESUMING_ACTIVITY": 3
+      }
+    },
+    "planners": [
+      {
+        "character": 1,
+        "reconciliations": 1531,
+        "replans": 52,
+        "plannerMs": 7.373492000211627,
+        "maxPlannerMs": 2.9768029999995633,
+        "completedGoals": 1,
+        "failedPlans": 0
+      },
+      {
+        "character": 3,
+        "reconciliations": 1523,
+        "replans": 55,
+        "plannerMs": 7.952524000033009,
+        "maxPlannerMs": 2.40462800000023,
+        "completedGoals": 1,
+        "failedPlans": 0
+      },
+      {
+        "character": 2,
+        "reconciliations": 1519,
+        "replans": 54,
+        "plannerMs": 8.492338999920321,
+        "maxPlannerMs": 4.48603699999876,
+        "completedGoals": 1,
+        "failedPlans": 0
+      }
+    ],
+    "authentication": {
+      "count": 25,
+      "mean": 603.76,
+      "p95": 610,
+      "p99": 660,
+      "max": 660,
+      "window": 25
+    },
+    "logout": {
+      "count": 25,
+      "mean": 506,
+      "p95": 510,
+      "p99": 510,
+      "max": 510,
+      "window": 25
+    },
+    "admissionMs": 30193,
+    "logoutDrainMs": 3033,
+    "nativeBudgets": {
+      "ticks": 1459,
+      "fullPopulationTicks": 1459,
+      "routeHistogram": {
+        "0": 513,
+        "1": 432,
+        "2": 236,
+        "3": 132,
+        "4": 146
+      },
+      "discoveryHistogram": {
+        "0": 565,
+        "1": 546,
+        "2": 348
+      },
+      "expiredUncollectedBones": 2
+    },
+    "index": {
+      "bytes": 9854412,
+      "sha256": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+      "sourceDigest": "d68865c6506ae10a282a8494874eb0f8a0223c96565bb90a6edee5b96a3de0eb"
+    }
+  },
+  "fullPopulationCpuPercent": {
+    "count": 150,
+    "mean": 4.443307565071515,
+    "p95": 6.41975,
+    "p99": 7.900243309002433,
+    "max": 10.200919732441472
+  },
+  "fullPopulationRssBytes": {
+    "count": 150,
+    "mean": 875545285.9733334,
+    "p95": 1060823040,
+    "p99": 1064099840,
+    "max": 1065279488
+  },
+  "measurementLimits": [
+    "World tick statistics use 1499 distinct full-population processing samples, not the 600-ms scheduling interval.",
+    "Main-process CPU percent uses one core as 100%; periodic CPU/RSS samples are observations with acceptance instrumentation enabled.",
+    "Route/discovery histograms contain 1459 persisted full-population observations; budget assertions execute every monitored turn.",
+    "Index retained heap is measured separately with explicit GC; load timing is not an isolated CPU benchmark."
+  ],
+  "sources": {
+    "repository": {
+      "hallumina/.env.example": "b3992215cbc57b1b628ea69de3d8a778f7f8c577ff35512601f64e1a0b88957b",
+      "hallumina/README.md": "69ad9af7e5791bf89a1144d530da9e0ee62a4882d09652839bfe453fd0ada6b5",
+      "hallumina/compatibility.json": "d41fc637bc2798f034209fa97fc3b6f305898d0d7b3ae80a65218522bf6d1c99",
+      "hallumina/compile-scripts.mjs": "2ea92352c94df17eaed0acbe7b39c6f5875cd09cefd6660181b03ba56c4b005e",
+      "hallumina/config/playerbot-activities.example.json": "f24bb9076d514acdb94780b77c7a70874b0438000b1ec13da2606d710353983d",
+      "hallumina/config/playerbot-population.example.json": "57f4812fa8af781ab8a7f124c3b426a0ab0fd3bcd6d3f45d392e3231d852154b",
+      "hallumina/config/resource-goals.example.json": "72319632823d68d0217f3e0874d2bb3c141e0db969bbd47a272dfb66d4170cfa",
+      "hallumina/config/world.example.json": "83fa869b0e1f533943ff07e86c9b398baa90e9612c19eaa4c77c691ecc648cff",
+      "hallumina/gameplay-entry.mjs": "fbbd0a59fb4878650352e4709ed97b6a37ff0a15fbd16e02e00f122bf825b4a8",
+      "hallumina/inspect-save.mjs": "bb7c0f30db8fae32f2d33495956e457f05aa2bc053d242555c01a3dab01dd55e",
+      "hallumina/loopback.mjs": "c0a083d1a46c55888c24ee0366608081dbfb2bf4b2bc2d146211699cb7d44df9",
+      "hallumina/playerbot-overlay-pr10-development.json": "04b0e157167d7a6c6277b1a03a526b86ddda16bf45e7c2e37ddf6792b0f3e267",
+      "hallumina/playerbot-overlay-pr10.json": "093b0f5b28813dfc4acaa3ce858af2f1d84482bbc271c23d32f0cb54a93ff860",
+      "hallumina/playerbot-overlay-pr11-development.json": "9e25cfad07a94361b11355ecf55bbfd43aa4261f526592f8185e4eb9073b45c7",
+      "hallumina/playerbot-overlay-pr5.json": "2360f5d4ea35535f2d84b7b4f38247de11e1f8421d1d1df253814e4e902836fc",
+      "hallumina/playerbot-overlay-pr6.json": "38457de5daf5e4bf748229aec3095a6b168092dec3d20565100ebf69bd02e1a2",
+      "hallumina/playerbot-overlay-pr7.json": "f9adcc1386011cdc284938b6dadcff609952a7648b82fe72ab91a24ddbc21c53",
+      "hallumina/playerbot-overlay-pr8-v1.json": "c87fd3e940a69e26d84aece9423b4a09979ef35bca1ed05342ef27264cd00fd5",
+      "hallumina/playerbot-overlay-pr8.json": "9673784ab35e9ac0ebf65ba8776dc5cd2d77b1aad045505a6158166fe66e9099",
+      "hallumina/playerbot-overlay-pr9-development.json": "2497883a9ff0fbef54a801534b32acd972b734a0a4204efcb63681b30bcab4ea",
+      "hallumina/playerbot-overlay-pr9-health-initial.json": "a4b806d0960fcbb3ea7d4aa54eb9adb7f2d5c3e2f722506e00a33530f4f77c6d",
+      "hallumina/playerbot-overlay-pr9-initial.json": "ab1c49e5d6b455ad9fb70dc174eb2c061493c050898c5657dec47d35edca58ba",
+      "hallumina/playerbot-overlay-pr9-loot-initial.json": "d89156da54107eecd037ce76290fe56396a757c4417cd63c182a8800cf4b7e84",
+      "hallumina/playerbot-overlay-pr9-phase2.json": "a823c0422d2874364e375c05939c5e7fa6392077bdbb915340e0640ae67c1601",
+      "hallumina/playerbot-overlay-pr9-phase3.json": "36d473f5e2d9d9e378d143ff02d1f34009acbc1d3e384e2c1beba9909a824dee",
+      "hallumina/playerbot-overlay-pr9-phase4.json": "90f942c29e111a6b45abf2dd5ddb3571d7f8466f7d94b3a58779ae54fe4c4a84",
+      "hallumina/playerbot-overlay-pr9-phase5.json": "dc4572a63a5707efbd3a40fc9d0980fce8f616f01a4e3c849797579551737a18",
+      "hallumina/playerbot-overlay-pr9-phase6.json": "5e805935c69f8175fb98778eb65d7ae5266349f2be46a366c8f24de3e79be8d4",
+      "hallumina/playerbot-overlay-pr9.json": "3db3e71f888bae17e244ba159667854799141438a6501e403ec01d322170fac4",
+      "hallumina/playerbot-overlay-v1.json": "a06028ea8967ba16663026a6dff35e791a7f80bdf5bfceefd358047f08e4922e",
+      "hallumina/playerbot-overlay.mjs": "2e66984f230fd6064a5aa9116d2441e7ca923bd084ef604aa2edee10aade7301",
+      "hallumina/playerbots/autonomous/Accounts.ts": "6bcac3717daa189e0557be2bf7212ed21f72643b3182d789d7b732699659621d",
+      "hallumina/playerbots/autonomous/ActivityAssignments.ts": "8ae01f38f8524725a6ad6bbd88d33029cbf956a325fb5a2d706edf2f26298ac8",
+      "hallumina/playerbots/autonomous/ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+      "hallumina/playerbots/autonomous/Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+      "hallumina/playerbots/autonomous/Behavior.ts": "20b5af6525dd2ca6ebd864cd5d3d4ee0368de28af1d188723b172725c1747509",
+      "hallumina/playerbots/autonomous/Combat.ts": "a3541eeaacd18c776e6a31e409aa1c2f5096a680f963ad954d5acd4b235ee769",
+      "hallumina/playerbots/autonomous/CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+      "hallumina/playerbots/autonomous/CombatSupplies.ts": "30248406cceda511e1ba7d0022b7a8eb1a92b2d803eb0a290e60e029fc175767",
+      "hallumina/playerbots/autonomous/CombatTargets.ts": "0227cb0350deaadd8e294bd518299e5e33c6051d653499abb69139ea01fd01bd",
+      "hallumina/playerbots/autonomous/CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+      "hallumina/playerbots/autonomous/Fishing.ts": "16e95d15be0869ba54cd280942b88f2f78aa0f5df8c43291f09f74fe8e490486",
+      "hallumina/playerbots/autonomous/Gathering.ts": "f80569fa19324acf007b359248b0080dd7392e45b41b749d35b1bd052630d7f2",
+      "hallumina/playerbots/autonomous/GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+      "hallumina/playerbots/autonomous/LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+      "hallumina/playerbots/autonomous/LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+      "hallumina/playerbots/autonomous/Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+      "hallumina/playerbots/autonomous/Mining.ts": "7744d157c83d5aae8bb284f5074093a0e81c4ab67d63c4ba02ccf78a32da23a5",
+      "hallumina/playerbots/autonomous/MiningResources.ts": "f2ced67d431bf8766e9ec915be35ae42c5aac8d87b7a25f6028f55c5c9db7c0a",
+      "hallumina/playerbots/autonomous/NativeActions.ts": "f43dc98294bbc0c4faa3aafc4a52e76cd79c8c262b45abcd7f5c8034c51df757",
+      "hallumina/playerbots/autonomous/NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+      "hallumina/playerbots/autonomous/NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+      "hallumina/playerbots/autonomous/NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+      "hallumina/playerbots/autonomous/NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+      "hallumina/playerbots/autonomous/PlayerbotRuntime.ts": "8910e602f8a596d280dce7158a2d3aea160167d5db440ebf9f3dce7c407a5e41",
+      "hallumina/playerbots/autonomous/Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+      "hallumina/playerbots/autonomous/RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+      "hallumina/playerbots/autonomous/RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+      "hallumina/playerbots/autonomous/RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+      "hallumina/playerbots/autonomous/RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+      "hallumina/playerbots/autonomous/RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+      "hallumina/playerbots/autonomous/Regions.ts": "b16e947f74ff2044ce1a6b2bb0f21b0dac544d83180e7c25dbe2c6bd18bbaf70",
+      "hallumina/playerbots/autonomous/ResourceAcquisition.ts": "d3b65fcfe1871f35c7861cccaefbffd0d320a680e16904d7ef71a9bd57683ddb",
+      "hallumina/playerbots/autonomous/ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+      "hallumina/playerbots/autonomous/ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+      "hallumina/playerbots/autonomous/ResourcePlanner.ts": "b0f89b98b357b33ab5cd010e45dd10c8b32aaa1402192fcfa93b22c644191747",
+      "hallumina/playerbots/autonomous/ResourceSources.ts": "64b288b847bc35189d7d252cc23ba89adfa69f95c94dcfda5b136eb6c42a5fd8",
+      "hallumina/playerbots/autonomous/Resources.ts": "192c1d179393039fb5fb512d13dd1ac8216b789824a529923ab99765b1029939",
+      "hallumina/playerbots/autonomous/Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+      "hallumina/playerbots/autonomous/Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+      "hallumina/playerbots/autonomous/Woodcutting.ts": "737bb8f0981ef9c8f341d83d76e3fa72e88767793e94032985593c43e6078463",
+      "hallumina/playerbots/autonomous/npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+      "hallumina/playerbots/catalog.json": "15613e1e8b4a8d186051252eedda4142a8a492fa7e59ec7a0728e9b4777f8374",
+      "hallumina/playerbots/catalog.mjs": "2e9842da5ac81b6bd085b7ba91df0130ffc5dac3d85f56ce704a2dbbccdbe5c0",
+      "hallumina/playerbots/native.mjs": "dd8ab1d4f8745ad2929f2ff47b613ea7fbb5d9da0a9296bb85f5b35e62d81b20",
+      "hallumina/playerbots/paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+      "hallumina/playerbots/schema.sql": "e97925774929547e94bb75964be95bdc762e57f1af104966fa7b3fb094b33770",
+      "hallumina/playerbots/store.mjs": "de64af1ceb13b56d5af75a7356397a0eedf02bae8e9228d43afa7e799629943f",
+      "hallumina/tutorial-skip.mjs": "5e5b69a8bdf21ff717792278b65b04ed561a4c1da177f323cdbb09218d94846a",
+      "scripts/accounts.mjs": "0a9fb05e07436b312b78b5f6fe806d023214664d03ab10c8ce35140ef87bcfa5",
+      "scripts/activity-config.test.mjs": "9532ecdab658b13a86471c9ef9bd8e338e453d1ab34a78e8fa6ba422bcf17783",
+      "scripts/autonomous-playerbot-acceptance.mjs": "5ca112c95c2f44a4533baa15a6a9b9ab525a978a8c95d458980a04ebc325fe69",
+      "scripts/browser-acceptance.mjs": "7f251383bfcbfcb2766d925de8294085ceb9cffd28fb06e628daffb1432bfc39",
+      "scripts/browser-smoke.mjs": "45365e39134462adc45cf427773710f5311bd25a9e8067ad884be1d9b3176a3e",
+      "scripts/build-npc-drop-index.mjs": "0539ad6684b3e94ce046276352c97cfcf9bd6b5a407c940fd2621d39d4e17d40",
+      "scripts/combat-controller-acceptance.mjs": "80967f9cef6335c697e90862390349b64fadb1f5ee9987b073638b1ae2111e6c",
+      "scripts/combat-death-observer.mjs": "2e4f4a66b81410be97ab9977258ab8a2b84d58a8a2b09368a3436e3ff7cceca5",
+      "scripts/combat-fixture-start.mjs": "ca335cb954f61401a076d26709a421e96aab90b5afee2749ca1bad8971784a05",
+      "scripts/combat-human-acceptance.mjs": "fd9b6c127a01141fdfda4f629d0c77dc7709560f18f138b45b9a50e8abdd2c7e",
+      "scripts/combat-native-observer.mjs": "8fb12e885b55c900f568d84382c59e65c2fe7d17032ad7a28b64baa856d41cbf",
+      "scripts/combat-restart-acceptance.mjs": "415b472bb6de8186df27edc56afafdf9246c8a6bed5cad8c1f2f718a2007a84f",
+      "scripts/combat-world-prepare.mjs": "3cd52d5f48a7ce215435a69db8645a3979cca9e849f1b25c25133cb9c06f7707",
+      "scripts/compare-persistence.mjs": "0b87f92e7273b857f53fd8c7afb4337c7e98b2650892eb65f9d961b6f18095fd",
+      "scripts/deploy-rs2b0t.mjs": "80cadd80a7492c4c62a2606948439081467d88cb5a69c5da0893017684f1da44",
+      "scripts/fishing-mining-acceptance.mjs": "5588863b818301989979c2182c6f1f800999b2b1a5436ceb0b0d985e87b676b0",
+      "scripts/fixtures/gathering-suspended-regression.mjs": "bce0af133bc519eb87bfa0994a2fca7ccda96e493468503a22882fafb458b12c",
+      "scripts/fixtures/playerbot-admission-review.mjs": "05be78c1fbd2d139694442ea8eb34a8050c6492b26742f01bf4a54cd701e8dac",
+      "scripts/fixtures/playerbot-bank-resume.mjs": "6078195348616a6400a5e520b9b3eaa540bef1f29a1aff7f2cba5cd75942d84c",
+      "scripts/fixtures/playerbot-combat-competition-entry.mjs": "95fdee2c78ffc83417b40b564ccfa018a398904af0939423f3dae5b8e2bb584c",
+      "scripts/fixtures/playerbot-combat-death-entry.mjs": "77781474ce7a20faa31a9ff2627daf506dab04f888165f635445d34ebe3bc6ca",
+      "scripts/fixtures/playerbot-combat-injury-entry.mjs": "7b6d192f0a0811b27dd76ba339a336c32f4a8f1719fa59afe8b23b54906838e8",
+      "scripts/fixtures/playerbot-combat-supplies-entry.mjs": "a63e136ceac16fb382bcfef8de50a0417784c632e3c95d32da0c2773aa2c98e4",
+      "scripts/fixtures/playerbot-combat-survey.mjs": "43c90e05f4c18b550034be0641ee8f73c690b11278e5e9f6c8f24ce5161d7290",
+      "scripts/fixtures/playerbot-combat.mjs": "269d15689422dd24ca30ea2bb7f0eee0fba0b1da3f2d5ee1d38079c45f4067ad",
+      "scripts/fixtures/playerbot-event-reservations.mjs": "f98f87c0b4da86f463ff537864e3cde787cad2015cb5c18da7a10f4568c9002e",
+      "scripts/fixtures/playerbot-event-review.mjs": "5a8764ca172c706dcfd3995daa2226e6c7c03f7c9f23f9a8c23bc09471aaa971",
+      "scripts/fixtures/playerbot-event-save.mjs": "8f708269bc3abe852b06245e3642181371c437df9589c4ccb1533db7ece268f8",
+      "scripts/fixtures/playerbot-event-saves.mjs": "9a9aa38ca76bd046fa7352ee9b1676c47cdf8dbb080dcd86e79873acd11bd314",
+      "scripts/fixtures/playerbot-gathering-failures.mjs": "88cc11960deb28509a874c8949610d394970a2ba4f9dac4630caa31eff9e3f63",
+      "scripts/fixtures/playerbot-gathering.mjs": "0ca357695956774f5241824d35113c19f634b6ed85f8da67721b22fd20e9ad0a",
+      "scripts/fixtures/playerbot-login-observer.mjs": "6e552f842c1586f1a21d8d526786a486a30b5125274d9e884c007126ef343bfb",
+      "scripts/fixtures/playerbot-native-combat-entry.mjs": "3ee6925f29e0d4d2050d5a1816b443781d912db3c4d5ea9f61e75189afb80732",
+      "scripts/fixtures/playerbot-native-gathering-entry.mjs": "614aacf6753e26ba1e21a8873f4c89c2f018a2beb814f6771c98e803347834a7",
+      "scripts/fixtures/playerbot-native-gathering.mjs": "ec0634a9d3be7b419290803e1ed0082d8f1de978e2853a7b03a6ffbf4a570b73",
+      "scripts/fixtures/playerbot-native-woodcut.mjs": "4366f7f012c8e710f5913841c8418b074fb00901a6d866f5054089debd180a6e",
+      "scripts/fixtures/playerbot-network-world.mjs": "9a5ebcf9f47218512cfee902e193c7b6b338b3ad024c337c8cf4d1397e0180d2",
+      "scripts/fixtures/playerbot-population-sessions.mjs": "feecb22ad9859746dbe051917c0c80b7d2dde748cf53d14fb613d5dfd6b6da80",
+      "scripts/fixtures/playerbot-population.mjs": "bbbd3a294cc30436f80c180396bbb3de4bf7505abbda14f0adfb08e6df891d07",
+      "scripts/fixtures/playerbot-progress.mjs": "9caa6b70679ba2036c3bc3ca92b3e1325adaac55a48804ca7f6ffc6c7c2dd03e",
+      "scripts/fixtures/playerbot-random-event-model.mjs": "971d41f53c31b0ae45be435f63499e17154d0f483e245bb27d5d2af501f218b1",
+      "scripts/fixtures/playerbot-random-events-entry.mjs": "eb27c70e606df917861b7837690f2c34970fc15067b804f62ab6c1d617589a41",
+      "scripts/fixtures/playerbot-random-events.mjs": "cb75f7c7b7d805beb076ee1b59bd3213065913631edcf1bd3e539e797a3b148d",
+      "scripts/fixtures/playerbot-regions.mjs": "2e847829137f1776a889ea452ac6030c09a777312ed74e559c0e3b866a8ae5a2",
+      "scripts/fixtures/playerbot-resource-competition-entry.mjs": "0de30e92d404280ac06c8c9dd1543cc2fafe7d25df93438bddd5f368092a76c2",
+      "scripts/fixtures/playerbot-resource-entry.mjs": "8c23e9851fde2d54121f1064c5595be20f8fc4c054a0030b1e3075cac5e7ab5d",
+      "scripts/fixtures/playerbot-runtime-errors.mjs": "2877652e0ae7290d4bf9db96acc69107a404c4384b27ba09c47f987e08f83440",
+      "scripts/fixtures/playerbot-safety.mjs": "a7f4648d121521dd270a0edf4584f50913c8805d2a0603b0e280fd42c7008140",
+      "scripts/fixtures/playerbot-session-safety.mjs": "22c20cf83a4d8bcedb3d0fd70865a3f96408ac51ddac79949c751fa3f1939d56",
+      "scripts/fixtures/playerbot-travel-survey.mjs": "e7943041e297d250528c4ed49ab7b2526df3fe858e9be010ee117280d09fcf73",
+      "scripts/fixtures/playerbot-woodcutting-failures.mjs": "e3b779d29db925bf47bfcaa428dadbe522ec533c567b59104d3f8bc6fd0e3bca",
+      "scripts/fixtures/playerbot-woodcutting.mjs": "d1db69c41c0da21917f3f97ce5cb27b700e88029e8554ab7b0e44feb5b76ac67",
+      "scripts/fixtures/resource-committed-loot-regression.mjs": "2a8ef86c37af30d18275caeaff9c759f8a6dc7561e4fe040c9db484e435faee2",
+      "scripts/fixtures/resource-planner-model.mjs": "fc1841f26473085530ba7dc1205171e2f81cdabf0ef1c8a16ba93605e7c11a8e",
+      "scripts/fixtures/resource-population-saves.mjs": "68c0954005b340b9819dacfa0f2d640a7e390cb3bdee034c304b665242595493",
+      "scripts/fixtures/resource-query-performance.mjs": "468a20595c577506f28317256eaa85f3d3f1cd6a331eb67a838d581f6801b151",
+      "scripts/fixtures/tutorial-state.mjs": "c9a1c19e455b0c59921d710287269e6fb32a8de9d7fc9cf7d632533f74411219",
+      "scripts/gathering-browser-acceptance.mjs": "53e6ee19993e1cda1059a51ec2a6e7e51636d33e83b8fdacb97ce85f01c4bfa0",
+      "scripts/gathering-endurance-acceptance.mjs": "54db94c0107b18df9dcd68f6cd60ace9abed8e93e0ade12c5e41f879a975c89a",
+      "scripts/gathering-final-mixed-acceptance.mjs": "fafb3d3c947f5ac3385e50c02f08ea211b178781a3e0bef0839473d3c15d9003",
+      "scripts/gathering-interrupted-restart-acceptance.mjs": "d9fc0bc2262c24acb30bb6abe3a8240dfec1177a73ca0865f1fd4c0a06ebf92c",
+      "scripts/gathering-mixed-acceptance.mjs": "ab695ba7b4c4e1d05eed199c6503b47b465ed20cb0008855c63dba3e369e27e1",
+      "scripts/gathering-restart-acceptance.mjs": "5e9ff7dd14b104faf1ec288e3c86586eb0a3f92279678d53b770a09819f7db5f",
+      "scripts/generate-playerbot-catalog.mjs": "918153d5f1024a0ddc93cc150086d0bb0f728b8757088bed01d222cbbc6521a2",
+      "scripts/guards.test.mjs": "a8ccffa825414adc13ae715ae8ca655465c74574c304e8a52ba81dfa032ad6d2",
+      "scripts/install.sh": "7bfb8593b6e31a5f0b09ae60509939512b451d402a80cda9bba8d36427867b4b",
+      "scripts/lib/npc-drop-analysis.mjs": "2ec8b9b44b21f115ddfeb398dd6b6289da2d8412a613f54d9543f78abee52026",
+      "scripts/lib/resource-movement.mjs": "c4a3ed34b480e712b7573eada033b4584390169cee5b30b2d8d3135fe164ff22",
+      "scripts/native-rsa.mjs": "284010278dabecd3393afb36a9dca6658bd643e52630fd41953c746700f5da61",
+      "scripts/npc-drop-index.mjs": "2967abe8c5ce9542a7b0c93c422f7f0d480bcb47f8141eedc6b03d762717c876",
+      "scripts/npc-drop-index.test.mjs": "89574e8956770ad95444d062b31653e0b2fa9e629608e5415ee710285c33e4df",
+      "scripts/persistence-lib.mjs": "febc1ee93e0231affff4ba7e06ba260e6465132717ffddeb814f4a2088d18006",
+      "scripts/persistence.mjs": "883f8ffe145bc04cd5c163a7bd1fa528483e9f60e525524424123b4f118a8008",
+      "scripts/playerbot-acceptance.mjs": "e5845acf0711947a5a8509a3519c7337dce7b75bb9b91f79906dc95dc539e986",
+      "scripts/playerbot-network-acceptance.mjs": "736fa64c25f99e8a4c62ece089971c1a104b23c335748ce56f2065658099a8f7",
+      "scripts/playerbot-overlay-recovery-acceptance.mjs": "ec83f751f193f9f154892ecddcbd8cf6ec38254b9cff56e405a9f23e65acaa64",
+      "scripts/playerbot-overlay.mjs": "c502fca8fbe538c517aae3fab926dfccdba4ef8dde72f34678660e8f4c3428da",
+      "scripts/playerbot-population-acceptance.mjs": "733cd1e1c558da6b34c6874c54c222537a9f8f49450537b9f061648721a83581",
+      "scripts/playerbot-review-acceptance.mjs": "9cf01844d8b1d93d9e4ee7aafcf968a5bcdcd80085ed60ffa4a755597d657e8a",
+      "scripts/playerbot-review-population-acceptance.mjs": "e3d1f302999251b7d3df7ce19866a6eeff0f8f0cc0c24c4ed3b2d10f0fd852b0",
+      "scripts/playerbot-runtime.mjs": "d6bdc20d540a9b71bd773892638a8856839a219eb7aa6e4ece410dfeb63dd02a",
+      "scripts/playerbot-runtime.test.mjs": "77de658671ef6117490ac37a1663d6b4f8e229cd73da4257c82543e88285ec1b",
+      "scripts/playerbots.integration.test.mjs": "a6dd92eb8e861713d33e4be514d8fa96b44a4c1745be613744530e8123d41b58",
+      "scripts/playerbots.mjs": "60f31dc6a0a860ead69373087feb7ba9ef9e85f16632c9e774224cde23fda6ea",
+      "scripts/playerbots.test.mjs": "d8eeb820c0a59489e4a9f5d2a8b55ee2089064385a10c593b6ed47918f7afbab",
+      "scripts/random-event-audit.mjs": "e07ea8a925a1992c5346e30a95df55bb8066e3b8642e74ebebb17c37f2aee0a6",
+      "scripts/random-event-campaign.mjs": "329cfc86a0a1f2de37dfc8829947777c4dd7789f6e066d9f59821d80820cef43",
+      "scripts/random-event-human-acceptance.mjs": "d95566d4fd58c28d5359b9a4136d80605d4044a799c90d78ce6c5c58f66e4ee2",
+      "scripts/random-event-interruption.mjs": "2228ccf248b13267fccaeaba10488a3331ff13c109356b0957ddb5badf78fcb6",
+      "scripts/resource-acquisition-acceptance.mjs": "24c2ccf5094d32742d911456a9e7931cd2c10cfd99549ad20439820678169f1b",
+      "scripts/resource-goals.mjs": "8b92be0ed8cdb4e9d46c069f6646e81bfb7bba62010b771c2703363d42e0ae5a",
+      "scripts/resource-mixed-campaign.mjs": "db1d5cb3f24a516f491f9586fb96c3f2c271ee68f47a21b8629305b05901673a",
+      "scripts/resource-movement.test.mjs": "c269a42f108c9a2d5a9a839778ce2f9f6f4dc96b55f201d76ffeaa3df8462454",
+      "scripts/restore.mjs": "15662c9de3a5b67540f9a9e77733c9b1f3792bc4cffe32107efb9e08955eb488",
+      "scripts/runtime-lib.mjs": "63386940157a88c2061e3b9390e5ed5ae5792c590837dfb1d4aa026c790af0e1",
+      "scripts/runtime.mjs": "395ae318a37b9484b0f589e07000c448136f838e5d387a9f7c17764cc6c981a5",
+      "scripts/script-acceptance.mjs": "7f62d9b592810023d0f56ad1782041740cdd754444a54142c79ab6c974bbeea9",
+      "scripts/smoke.mjs": "b955886d405277f551a23aba7be342bd5e8d7ad53cdcc47129853f1adce7811c",
+      "scripts/sqlite-migration.mjs": "ceacbb0f5a2d2fdfd1c15beb6c3a6a525c1a0e553141b63fd3dddf1c221c4f7c",
+      "scripts/summarize-gathering-evidence.mjs": "22eadf64d3905d18cfbb249da16d6339e2687a97f39dc076286dccdb3a4eb976",
+      "scripts/sync-native-rsa.mjs": "945e7fd01dfc596a4245de31568c19c7d45060476748b09a1266c4be052b0ebd",
+      "scripts/tutorial-acceptance.mjs": "1ccccfe12b4673aed8a930d7b00df6f9a1dfcec0364b275c99d00479c459cbd6",
+      "scripts/tutorial-skip.mjs": "9c3d1d815c6e8d069fb5eee6f8050afbeb54ec2c677d7ca0fbb645266c6576ee",
+      "scripts/tutorial-skip.test.mjs": "e6248595c8f9f283024586aec1110b3a096306bc76d52023de899003cdf46fbd",
+      "scripts/verify-deployment.mjs": "c6c85943b68a87dca85cae419e06c1ba523b410736eb7827b0e3b0d85baba7cc",
+      "scripts/verify-upstreams.mjs": "01475380e480d667ff70832e89b96cc1ebca3a8e99508d4744bd5a776f20cd80",
+      "scripts/woodcutting-acceptance.mjs": "c71cb43053c550f0bddaf99c00ab3ccd137f4f828ba2226c149d470f566108e6",
+      "scripts/woodcutting-autosave-acceptance.mjs": "1c24b55ab90a4e58171ab224c1d6cca5d065221beb7053bf920799fd02173d3f",
+      "scripts/woodcutting-observer-acceptance.mjs": "6c9cd9b28d6d2ecaf557bf22e489d308fe63e84f6fe0ba96cc3c430169d920b4"
+    },
+    "staged": {
+      "Accounts.ts": "6bcac3717daa189e0557be2bf7212ed21f72643b3182d789d7b732699659621d",
+      "ActivityAssignments.ts": "8ae01f38f8524725a6ad6bbd88d33029cbf956a325fb5a2d706edf2f26298ac8",
+      "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+      "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+      "Behavior.ts": "20b5af6525dd2ca6ebd864cd5d3d4ee0368de28af1d188723b172725c1747509",
+      "Combat.ts": "a3541eeaacd18c776e6a31e409aa1c2f5096a680f963ad954d5acd4b235ee769",
+      "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+      "CombatSupplies.ts": "30248406cceda511e1ba7d0022b7a8eb1a92b2d803eb0a290e60e029fc175767",
+      "CombatTargets.ts": "0227cb0350deaadd8e294bd518299e5e33c6051d653499abb69139ea01fd01bd",
+      "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+      "Fishing.ts": "16e95d15be0869ba54cd280942b88f2f78aa0f5df8c43291f09f74fe8e490486",
+      "Gathering.ts": "f80569fa19324acf007b359248b0080dd7392e45b41b749d35b1bd052630d7f2",
+      "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+      "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+      "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+      "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+      "Mining.ts": "7744d157c83d5aae8bb284f5074093a0e81c4ab67d63c4ba02ccf78a32da23a5",
+      "MiningResources.ts": "f2ced67d431bf8766e9ec915be35ae42c5aac8d87b7a25f6028f55c5c9db7c0a",
+      "NativeActions.ts": "f43dc98294bbc0c4faa3aafc4a52e76cd79c8c262b45abcd7f5c8034c51df757",
+      "NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+      "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+      "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+      "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+      "PlayerbotRuntime.ts": "8910e602f8a596d280dce7158a2d3aea160167d5db440ebf9f3dce7c407a5e41",
+      "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+      "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+      "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+      "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+      "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+      "RandomEvents.ts": "4daa3bf57777ae49b938a2bde0373f7ccdf3c29acb3a9f22bc0ecc3ff1177341",
+      "Regions.ts": "b16e947f74ff2044ce1a6b2bb0f21b0dac544d83180e7c25dbe2c6bd18bbaf70",
+      "ResourceAcquisition.ts": "d3b65fcfe1871f35c7861cccaefbffd0d320a680e16904d7ef71a9bd57683ddb",
+      "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+      "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+      "ResourcePlanner.ts": "b0f89b98b357b33ab5cd010e45dd10c8b32aaa1402192fcfa93b22c644191747",
+      "ResourceSources.ts": "64b288b847bc35189d7d252cc23ba89adfa69f95c94dcfda5b136eb6c42a5fd8",
+      "Resources.ts": "192c1d179393039fb5fb512d13dd1ac8216b789824a529923ab99765b1029939",
+      "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+      "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+      "Woodcutting.ts": "737bb8f0981ef9c8f341d83d76e3fa72e88767793e94032985593c43e6078463",
+      "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1"
+    }
+  }
+}
