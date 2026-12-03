@@ -129,3 +129,19 @@ server log is retained there. This is separate from the navigation runtime and
 uses the legacy default ports. Check those results and running processes before
 resuming; never recreate an existing runtime. Its six sustained loads remain
 1/5/10/25/50/100 and all original human/client/restart phases remain enabled.
+
+### Frozen legacy rerun after source-drift refusal
+
+The first full legacy campaign passed sustained loads 1/5/10/25/50/100 and the
+ordinary two-browser phase, then its later restart correctly refused a changed
+parent support module. Its final result remains FAIL; see
+`wander100-attempt1-source-drift.json`. No save was reset.
+
+Rerun from immutable detached checkout
+`/workspace/hallumina-navigation-frozen-65f62da` at `65f62da`, with its own exact
+pinned submodules and copied frozen dependencies. The NEW runtime is
+`/workspace/hallumina-navigation-wander100-frozen`; inspect
+`/workspace/hallumina-navigation-wander100-frozen-evidence/result.json` and
+`/tmp/hallumina-navigation-wander100-frozen.log` before any resumption. This
+keeps ongoing navigation-only edits from affecting the unmodified legacy
+supervisor's subsequent restart guards.
