@@ -9,9 +9,14 @@ import { Banking } from './Banking.js';
 import type { ActivityConfig } from './ActivityConfig.js';
 import type { BehaviorController, BehaviorState } from './Behavior.js';
 import { acknowledgeWoodcuttingLevel, cancelAction, locationAction } from './NativeActions.js';
-import { axes, nearbyLocations, protectedItems, resourceCount, treeKey, treeMetadata, usableAxe } from './Resources.js';
+import { axes, nearbyLocations, protectedItems, resourceCount, resourceIds, treeKey, treeMetadata, usableAxe } from './Resources.js';
 import { nativeAttacker, safeTile } from './Safety.js';
 import { approach, distance, inTraining, permittedTravel, refuge, routePermitted, training, trainingAnchor, Travel, type Tile } from './Travel.js';
+import {navigationEnabled} from './NavigationGoals.js';
+import {NavigationExecutor} from './NavigationExecutor.js';
+import {reachableBank} from './NavigationSources.js';
+import {worldGraph} from './WorldGraph.js';
+import {navigationAccess} from './NavigationSafety.js';
 
 export class Woodcutting implements BehaviorController {
     readonly activity='woodcutting';
@@ -27,6 +32,8 @@ export class Woodcutting implements BehaviorController {
     private travel: Travel;
     private route?: Tile[];
     private bank?: Banking;
+    private navigator?: NavigationExecutor;
+    private worldNavigation=navigationEnabled();
     private previousXp: number;
     private previousLevel: number;
     private previousLogs: number;
@@ -41,17 +48,20 @@ export class Woodcutting implements BehaviorController {
         this.previousXp=player.stats[8]; this.previousLevel=player.baseLevels[8]; this.previousLogs=resourceCount(player); this.lastGain=tick;
         this.protectedItems=protectedItems(player);
     }
-    locationSupported(p:Tile){return permittedTravel(p);}
-    reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const signature=protectedItems(p);if(!permittedTravel(p)||!reconcileSignature(this.protectedItems,signature,changes))return false;this.stop(p);this.target=undefined;this.bank=undefined;this.route=undefined;const paused=this.paused;this.resume(tick);this.paused=paused;this.protectedItems=signature;return true;}
+    locationSupported(p:Tile){return permittedTravel(p)||!!this.navigator&&!!worldGraph().at(p);}
+    reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const signature=protectedItems(p);if(!permittedTravel(p)||!reconcileSignature(this.protectedItems,signature,changes))return false;this.stop(p);this.target=undefined;this.bank=undefined;this.navigator=undefined;this.route=undefined;const paused=this.paused;this.resume(tick);this.paused=paused;this.protectedItems=signature;return true;}
     snapshot(player: Player) {
-        return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,xpTenths:player.stats[8],level:player.baseLevels[8],hitpoints:player.levels[3],freeSlots:player.invFreeSpace(InvType.INV),logs:resourceCount(player),tool:usableAxe(player)??null,bankResources:Object.fromEntries([...new Set([...treeMetadata().values()].map(t=>t.product))].map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};
+        return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,navigation:this.navigator?.snapshot()??null,xpTenths:player.stats[8],level:player.baseLevels[8],hitpoints:player.levels[3],freeSlots:player.invFreeSpace(InvType.INV),logs:resourceCount(player),tool:usableAxe(player)??null,bankResources:Object.fromEntries([...new Set([...treeMetadata().values()].map(t=>t.product))].map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};
     }
-    nativeScript(name: string,aborted: boolean) {
+    nativeScript(name: string,aborted: boolean,source?:string) {
+        this.navigator?.nativeScript(name,aborted,source);
         if (aborted) { this.metrics.nativeScriptErrors++; this.reason='NATIVE_SCRIPT_ERROR'; }
         // Record the first execution of each native entry point, not every chop tick.
         if ((name.includes('_tree]') || name.includes('bank') || aborted) && !this.scriptNames.has(name)) { this.scriptNames.add(name); this.event('native_script_executed',{script:name,aborted}); }
     }
-    stop(player: Player) { cancelAction(player); this.travel.cancel(); }
+    suspendNavigation(player:Player){this.navigator?.suspend(player);}
+    approvedNavigationTransition(from:Tile,to:Tile,tick:number){return this.navigator?.approvedNavigationTransition(from,to,tick)??false;}
+    stop(player: Player) { this.navigator?.suspend(player);cancelAction(player); this.travel.cancel(); }
     tick(player: Player,tick: number) {
         const started=performance.now();
         try { this.update(player,tick); }
@@ -64,7 +74,7 @@ export class Woodcutting implements BehaviorController {
         this.previousXp=xp; this.previousLogs=logs; this.previousLevel=level;
         if (this.paused) { if (this.state!=='ACTIVITY_WAITING' || this.reason!=='PAUSED') this.wait(player,tick,'PAUSED',true); return; }
         if (this.reason==='NATIVE_SCRIPT_ERROR') { if(this.state!=='ACTIVITY_WAITING')this.wait(player,tick,this.reason,true); return; }
-        if (!permittedTravel(player)) { if (this.reason!=='UNSUPPORTED_LOCATION') this.wait(player,tick,'UNSUPPORTED_LOCATION',true); return; }
+        if (!permittedTravel(player)&&!(this.navigator&&navigationAccess(worldGraph(),player).tile(player))) { if (this.reason!=='UNSUPPORTED_LOCATION') this.wait(player,tick,'UNSUPPORTED_LOCATION',true); return; }
         if (!this.bank && this.protectedItems!==protectedItems(player)) { if(this.reason!=='INVENTORY_CHANGED')this.wait(player,tick,'INVENTORY_CHANGED',true);return; }
         const attacker=nativeAttacker(player);
         if (!this.escaping && this.reason!=='NATIVE_THREAT' && this.reason!=='REFUGE_UNREACHABLE' && (attacker || !safeTile(player,player))) {
@@ -88,6 +98,12 @@ export class Woodcutting implements BehaviorController {
         if (player.protect || player.activeScript) return;
         if (this.state==='ACTIVITY_WAITING') { this.state='FIND_RESOURCE'; this.reason=null; }
         const axe=usableAxe(player);
+        if(this.navigator){
+            const result=this.navigator.tick(player,tick);this.state='TRAVEL_TO_BANK';
+            if(result==='ARRIVED')this.navigator=undefined;
+            else if(result==='ROUTE_BLOCKED'||result==='MANUAL_INTERVENTION_REQUIRED')this.wait(player,tick,this.navigator.reason??'BANK_UNREACHABLE',true);
+            return;
+        }
         if (this.bank) {
             const before=this.bank.deposited;
             const result=this.bank.tick(player,tick,axe===undefined);
@@ -116,7 +132,14 @@ export class Woodcutting implements BehaviorController {
         if (player.invFreeSpace(InvType.INV)===0 || axe===undefined) {
             if (!this.config.bankWhenFull || (logs===0 && player.invFreeSpace(InvType.INV)===0)) { this.wait(player,tick,'INVENTORY_BLOCKED',true); return; }
             cancelAction(player); this.target=undefined;
-            this.bank=new Banking(this.budget,this.discover,this.event); this.metrics.bankTrips++; this.state='TRAVEL_TO_BANK'; return;
+            if(this.worldNavigation){
+                if(!this.discover())return;
+                const selected=reachableBank(player,player,trainingAnchor,training);
+                if(!selected){this.wait(player,tick,'BANK_UNREACHABLE',true);return;}
+                this.bank=new Banking(this.budget,this.discover,this.event,{resources:resourceIds(),tools:axes,area:selected.bank.area,permitted:navigationAccess(worldGraph(),player).tile});
+                this.navigator=new NavigationExecutor(selected.bank.anchor,worldGraph(),this.budget,this.discover,this.event);
+            }else this.bank=new Banking(this.budget,this.discover,this.event);
+            this.metrics.bankTrips++; this.state='TRAVEL_TO_BANK'; return;
         }
         if (this.target) {
             const {loc,type,key}=this.target;
@@ -156,10 +179,10 @@ export class Woodcutting implements BehaviorController {
         this.metrics.failedInteractions++; this.failures++; this.wait(player,tick,reason);
     }
     private wait(player: Player,tick: number,reason: string,permanent=false) {
-        this.stop(player); this.target=undefined; this.bank=undefined; this.route=undefined; this.deposited=0;
+        this.stop(player); this.target=undefined; this.bank=undefined; this.navigator=undefined;this.route=undefined; this.deposited=0;
         this.state='ACTIVITY_WAITING'; this.reason=reason; this.metrics.interruptions++;
         this.next=permanent ? Number.POSITIVE_INFINITY : tick+Math.min(200,30+this.failures*20);
         this.event('activity_waiting',{reason,retryTick:Number.isFinite(this.next)?this.next:null});
     }
-    resume(tick: number,player?: Player) { this.paused=false; this.escaping=false; this.reason=null; this.next=tick+1; this.state='FIND_RESOURCE'; if(player)this.protectedItems=protectedItems(player); }
+    resume(tick: number,player?: Player) { this.paused=false; this.escaping=false; this.reason=null; this.next=tick+1; this.state='FIND_RESOURCE'; if(player){this.navigator?.resume(player);this.protectedItems=protectedItems(player);} }
 }

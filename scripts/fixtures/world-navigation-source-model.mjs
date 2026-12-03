@@ -12,4 +12,14 @@ const rat=navigationSourceFor(p,'rat',discover);assert(rat?.navigation,'safe rat
 assert.equal(navigationSourceFor(p,'chaos_druid',discover),undefined,'navigation must retain the native combat ceiling');
 const goal={id:'bones',item:'bones',targetQuantity:2,priority:1,countEquipment:false,state:'pending'},result=planResource(p,ownedResource(p,goal,[]),chickenCircuit,1,[],discover);assert(result.plan?.source.navigation,'resource planner must select a source with an independently checked bank return');
 assert(reachableBank(p,rat.navigation.destination,rat.navigation.destination));
+// Regression for the observed north-Draynor gathering bank shortcut: keep
+// Banking's native safety rejection, but find a separate safe graph approach.
+p.x=3084;p.z=3289;
+const {findPathToLoc}=await at('engine/GameMap'),{routePermitted,training,trainingAnchor}=await at('hallumina/Travel');
+const bank=reachableBank(p,p,trainingAnchor,training);assert(bank,'registered gathering bank needs both directed graph paths');
+const booth=World.getLoc(bank.bank.loc.x,bank.bank.loc.z,0,bank.bank.loc.type);assert(booth);
+const direct=findPathToLoc(0,p.x,p.z,booth.x,booth.z,p.width,booth.width,booth.length,booth.angle,booth.shape,0);
+assert(!routePermitted(p,direct),'unsafe native shortcut must remain rejected');
+assert(bank.bankCost>0&&bank.returnCost>0);
+
 console.log('HALLUMINA_NAVIGATION_SOURCE_MODEL='+JSON.stringify({synthetic:true,spawnProvenance:true,navigationAndCombatEligibility:true,independentBankReturn:true,selectedNpc:result.plan.source.npc,rat:rat.navigation,discoveries}));process.exit(0);

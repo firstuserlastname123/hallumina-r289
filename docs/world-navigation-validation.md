@@ -1,7 +1,11 @@
 # World navigation validation and recovery
 
-PR #12 is a draft. No authenticated world-navigation acceptance is claimed yet.
-All native saves and upstream pins remain unchanged.
+PR #12 is a draft pending the final mixed-population retry and human gameplay
+checks. Authenticated cross-region travel, native stairs/door return, Genie
+interruption, restart, additional-source acquisition/banking, locked-route
+refusal and dynamic-door recovery have passed. Native progression is preserved
+in every attempt; all upstream pins remain unchanged. The dated checkpoints
+below retain earlier pending states and failed evidence for recovery.
 
 ## Completed checkpoints
 
@@ -269,3 +273,34 @@ its existing shared budget; the native script alone changes collision. The
 fixture records the native Close receipt and closed location, then requires
 bounded replanning and stable arrival or a safe blocked state. There is no
 collision/location injection, coordinate change or controller-state rewrite.
+
+### Mixed attempt 1 and registered gathering-bank integration
+
+The first mixed campaign was deliberately cancelled after a Woodcutting banking
+failure; it remains FAIL. All 25 native outcomes, every item/XP delta, exact save
+round trips, acknowledged drain and exit 0 are independently verified in
+`mixed-attempt1-gather-bank.json`. Its first combatant earned two kills with a
+native bank deposit and a return to a suitable chicken source; the others each
+killed and deposited once. No character, food, earned resource or XP was reset.
+
+At 3084,3289 the unchanged native direct bank route crosses a forbidden tile.
+The existing guard correctly rejects it. With navigation opted in, Woodcutting
+now independently plans a safe graph approach and return to a booth inside its
+already-registered Draynor bank area before reusing unchanged Banking transfers.
+Default gathering circuits and default-off behavior remain intact. The offline
+native regression explicitly requires the old unsafe shortcut to stay rejected.
+Strict staged typecheck, source model, 20 focused/graph checks and isolated
+native startup/shutdown smoke pass for this integration.
+
+Retry the SAME `/workspace/hallumina-navigation-mixed25-r1` after guarded stopped
+overlay upgrade. Ordinary revisioned resource goals extend each combatant's owned
+quantity by one; all real saves/banks/equipment/XP remain authoritative. Require
+a fresh continuous 900000 ms hold and all original autosave/progress/deposit,
+budget, conservation, save acknowledgement and shutdown assertions. Do not
+launch duplicate supervisors; inspect the lock and timestamped result first.
+
+Dynamic native closure is PASS in `native-dynamic-door-recovery.json`: the
+navigator's Open was followed by the character's visible Close, with an exact
+native `[oploc1,_door_opened]` receipt and closed location. One replan and one
+bounded failed leg ended at NO_SUPPORTED_PATH; there were zero oscillations,
+no extra movement/transition bypass, and native accounting/save checks passed.
