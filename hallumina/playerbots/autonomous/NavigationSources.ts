@@ -6,6 +6,7 @@ import {worldGraph,type WorldTile,type SpawnLocation,type BankDestination,tileDi
 import {planNavigation} from './NavigationPlanner.js';
 import {navigationAccess} from './NavigationSafety.js';
 import {navigationEnabled} from './NavigationGoals.js';
+import {safeTile} from './Safety.js';
 import {unclaimed} from './CombatTargets.js';
 import type {NpcSource} from './ResourceSources.js';
 
@@ -27,7 +28,7 @@ export function reachableBank(p:Player,origin:WorldTile,returnTo:WorldTile){
  const graph=worldGraph(),access=navigationAccess(graph,p);
  // Distance orders candidates; independent directed paths establish eligibility.
  const distance=(a:WorldTile,b:WorldTile)=>Math.max(Math.abs(a.x-b.x),Math.abs(a.z-b.z));
- const options=graph.index.banks.filter(b=>access.tile(b.anchor)&&World.getLoc(b.loc.x,b.loc.z,b.loc.level,b.loc.type)?.isValid()).sort((a,b)=>distance(origin,a.anchor)-distance(origin,b.anchor)).slice(0,3);
+ const options=graph.index.banks.filter(b=>safeTile(b.loc,p)&&access.tile(b.anchor)&&World.getLoc(b.loc.x,b.loc.z,b.loc.level,b.loc.type)?.isValid()).sort((a,b)=>distance(origin,a.anchor)-distance(origin,b.anchor)).slice(0,3);
  const eligible=[];for(const bank of options){const outward=planNavigation(graph,origin,bank.anchor,access,new Set(),2048);if(!outward.plan)continue;const back=planNavigation(graph,bank.anchor,returnTo,access,new Set(),2048);if(back.plan)eligible.push({bank,bankCost:outward.plan.cost,returnCost:back.plan.cost});}
  return eligible.sort((a,b)=>a.bankCost+a.returnCost-b.bankCost-b.returnCost||a.bank.id.localeCompare(b.bank.id))[0];
 }

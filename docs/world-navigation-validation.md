@@ -162,3 +162,22 @@ server logs and the exclusive runtime `navigation-campaign.lock`. The result
 must show a native kill, private drop collection, native deposit, completed goal,
 exact receipt-backed inventory/XP deltas, acknowledged save and clean shutdown.
 Do not launch another supervisor against this runtime while its lock/PIDs live.
+
+### Acquisition attempt 1: native kill/drop PASS; banking integration FAIL
+
+A genuine authenticated Man kill granted native Attack/Hitpoints XP and a private
+bone drop. The character collected that bone and walked to Draynor with its
+owned equipment and both starter foods intact. Banking returned BANK_UNREACHABLE:
+the chosen approach was safe, but its booth failed the unchanged Banking safety
+predicate. The safe booth's initially selected anchor was behind an inaccessible
+counter. Both mismatches are retained in
+`acquire-attempt1-bank-policy-failure.json`, including native mutation receipts,
+actual saved progression and the acknowledged safe drain. No earned item was
+reset or injected.
+
+Selection now applies Banking's existing booth-safety predicate and prefers a
+source-connected public interaction anchor. Both directed journeys are still
+independently checked. Banking itself and its transfer/protection rules are
+unchanged. The same character's goal is extended to two owned bones, preserving
+its first earned bone, XP and equipment. The retry must bank that earned item,
+complete another native acquisition and deposit it through the normal interface.
