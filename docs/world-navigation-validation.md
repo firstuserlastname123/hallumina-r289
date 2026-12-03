@@ -119,3 +119,13 @@ The `acquire` and `mixed` modes use the same single-owner guard and private
 ordinary controls. The full mixed hold defaults to 900,000 ms, with all 25
 authenticated characters continuously active, native accounting and clean drain.
 Inspect the lock, result and recorded PIDs before any resumption.
+
+### Full legacy population regression checkpoint
+
+Run the unmodified `scripts/playerbot-population-acceptance.mjs` only against
+NEW `/workspace/hallumina-navigation-wander100`. Results live in
+`/workspace/hallumina-navigation-wander100-evidence/result.json`; each phase and
+server log is retained there. This is separate from the navigation runtime and
+uses the legacy default ports. Check those results and running processes before
+resuming; never recreate an existing runtime. Its six sustained loads remain
+1/5/10/25/50/100 and all original human/client/restart phases remain enabled.
