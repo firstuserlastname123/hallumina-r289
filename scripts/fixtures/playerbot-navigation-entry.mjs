@@ -1,0 +1,40 @@
+// Test-only native observations in a marked authenticated disposable world.
+// No item, XP, HP, position, collision, save or timer writes.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+assert.equal(JSON.parse(fs.readFileSync('../playerbot-acceptance-marker.json')).purpose,'fresh-playerbot-acceptance');
+const at=f=>import(pathToFileURL(`${process.cwd()}/src/${f}.ts`));
+const {default:runtime}=await at('hallumina/PlayerbotRuntime'),{default:Inv}=await at('cache/config/InvType'),{default:Obj}=await at('cache/config/ObjType');
+const {default:Scripts}=await at('engine/script/ScriptProvider'),{default:Runner}=await at('engine/script/ScriptRunner'),{playerVar}=await at('hallumina/CombatTargets');
+const selected=JSON.parse(fs.readFileSync('../resource-test-identities.json')),frames=new WeakMap();
+const observation={entries:[],saved:[],receipts:{},ticks:0,routeHistogram:{},discoveryHistogram:{},controlledEvent:null};
+const items=p=>{const counts={};for(const type of [Inv.INV,Inv.WORN,Inv.getId('bank')])for(const item of p.getInventory(type)?.items??[])if(item){const name=Obj.get(item.id).debugname;counts[name]=(counts[name]??0)+item.count;}return counts;};
+const snapshot=p=>({items:items(p),xpTenths:[...p.stats],location:{x:p.x,z:p.z,level:p.level}});
+const character=p=>{const s=runtime.players.get(p);return s?selected.indexOf(s.id)+1:0;};
+const persist=()=>fs.writeFileSync('../navigation-native-observation.json',JSON.stringify(observation)+'\n',{mode:0o600});persist();
+const entered=runtime.entered.bind(runtime);runtime.entered=p=>{entered(p);const ordinal=character(p);if(ordinal){observation.entries.push({character:ordinal,...snapshot(p)});assert(observation.entries.length<=100);persist();}};
+const save=runtime.saveSubmitted.bind(runtime);runtime.saveSubmitted=p=>{const ordinal=character(p);if(ordinal){observation.saved.push({character:ordinal,...snapshot(p)});assert(observation.saved.length<=100);persist();}save(p);};
+const before=runtime.beforeScript.bind(runtime);runtime.beforeScript=p=>{before(p);if(character(p)){const stack=frames.get(p)??[];stack.push(snapshot(p));frames.set(p,stack);}};
+const script=runtime.nativeScript.bind(runtime);runtime.nativeScript=(p,name,aborted,source)=>{
+ script(p,name,aborted,source);const ordinal=character(p);if(!ordinal)return;const stack=frames.get(p),initial=stack?.pop();if(!initial||stack.length)return;
+ const result=observation.receipts[ordinal]??={items:{},xpTenths:Array(p.stats.length).fill(0),scripts:0,aborted:0,teleports:[]};result.scripts++;if(aborted)result.aborted++;
+ const after=items(p);for(const item of new Set([...Object.keys(initial.items),...Object.keys(after)]))result.items[item]=(result.items[item]??0)+(after[item]??0)-(initial.items[item]??0);
+ for(let i=0;i<p.stats.length;i++)result.xpTenths[i]+=p.stats[i]-initial.xpTenths[i];
+ const to={x:p.x,z:p.z,level:p.level};if(to.level!==initial.location.level||Math.max(Math.abs(to.x-initial.location.x),Math.abs(to.z-initial.location.z))>2){assert(result.teleports.length<64);result.teleports.push({tick:runtime.world.currentTick,from:initial.location,to,script:name,source,aborted});persist();}
+};
+const event=process.env.HALLUMINA_NAVIGATION_EVENT??'none';assert(['none','genie'].includes(event));let triggered=false;
+const tick=runtime.tick.bind(runtime);runtime.tick=world=>{
+ if(event==='genie'&&!triggered)for(const s of runtime.sessions.values()){
+  const p=s.player;if(!p?.isActive||!s.desired||p.loggingOut||!p.canAccess()||p.activeScript||p.delayed||p.protect)continue;
+  const journey=s.controller?.snapshot?.(p)?.navigation;if(!journey||journey.metrics.routeAttempts<4||s.events.snapshot(world.currentTick).kind||playerVar(p,'macro_event')>0)continue;
+  const native=Scripts.getByName('[proc,macro_event_general_spawn]');assert(native);p.executeScript(Runner.init(native,p,null,[2]),true);triggered=true;observation.controlledEvent={kind:'genie',tick:world.currentTick,character:character(p),destination:journey.destination};persist();break;
+ }
+ tick(world);
+};
+const scene=runtime.nativeScene.bind(runtime);runtime.nativeScene=world=>{
+ scene(world);if(!runtime.sessions.size)return;
+ const route=runtime.config.routeBudgetPerTick-runtime.routesLeft,discovery=runtime.activities.discoveryBudgetPerTick-runtime.discoveriesLeft;assert(route>=0&&route<=runtime.config.routeBudgetPerTick);assert(discovery>=0&&discovery<=runtime.activities.discoveryBudgetPerTick);
+ observation.ticks++;observation.routeHistogram[route]=(observation.routeHistogram[route]??0)+1;observation.discoveryHistogram[discovery]=(observation.discoveryHistogram[discovery]??0)+1;if(world.currentTick%50===0)persist();
+};
+await import('../../hallumina/gameplay-entry.mjs');

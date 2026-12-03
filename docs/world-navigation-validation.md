@@ -93,3 +93,29 @@ safe source/bank/return paths. It retains the level-2 native melee ceiling,
 live target ownership, food, private banking and item-conservation guards.
 Offline source-model selection passes, including a source-backed rat capability
 and rejection of Chaos Druids; this is not an authenticated acquisition PASS.
+
+### Native return through stairs and a door: PASS
+
+Source `5444dfe` loaded the retained upstairs save, descended using the separate
+native stairstop handler, opened the native door, paused/resumed and reached
+the exact Draynor bank-area destination at tick 78. Both native interactions
+were verified; no unknown event, failed leg, oscillation or replan occurred.
+Inventory and XP were unchanged. Logout acknowledged, SQL owners returned to
+zero, and native shutdown exited 0. Complete anonymous observations and native
+save comparisons are in `native-stairs-return.json` under the evidence directory.
+
+### Next frozen acceptance checkpoint
+
+`scripts/world-navigation-acceptance.mjs journey` uses the same external runtime,
+its exclusive `navigation-campaign.lock`, and a source-backed Varrock bank tile
+outside legacy travel permissions. With `HALLUMINA_NAVIGATION_RESTART=1` and
+`HALLUMINA_NAVIGATION_EVENT=genie`, it natively logs out during the journey,
+restarts from the saved position, verifies fresh planning and handles a native
+Genie interruption. Each process has separate native mutation receipts and
+conservation checks. No completion is claimed until the external
+`hallumina-navigation-auth-navigation-journey-TIMESTAMP.json` reports PASS.
+
+The `acquire` and `mixed` modes use the same single-owner guard and private
+ordinary controls. The full mixed hold defaults to 900,000 ms, with all 25
+authenticated characters continuously active, native accounting and clean drain.
+Inspect the lock, result and recorded PIDs before any resumption.

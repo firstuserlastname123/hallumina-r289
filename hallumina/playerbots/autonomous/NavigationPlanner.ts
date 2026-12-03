@@ -3,6 +3,11 @@ export type NavigationFailure='NO_SUPPORTED_PATH'|'LOCKED_TRANSITION'|'MISSING_Q
 export type NavigationPlan={origin:WorldTile;destination:WorldTile;edges:readonly NavigationEdge[];cost:number;expanded:number;planningMs:number};
 export type PlanningResult={plan:NavigationPlan;reason?:never}|{plan?:never;reason:NavigationFailure};
 export type NavigationAccess={node:(n:NavigationNode)=>boolean;tile:(t:WorldTile)=>boolean};
+const timings:number[]=[];let queryCount=0,totalMs=0,maximumMs=0,firstQueryAt=0;
+export function navigationPlanningMetrics(){
+ const sorted=[...timings].sort((a,b)=>a-b),percentile=(p:number)=>sorted[Math.max(0,Math.ceil(sorted.length*p)-1)]??0;
+ return {queries:queryCount,queriesPerSecond:queryCount?queryCount/Math.max(.001,(performance.now()-firstQueryAt)/1000):0,totalMs,meanMs:totalMs/Math.max(1,queryCount),p95Ms:percentile(.95),p99Ms:percentile(.99),maxMs:maximumMs,window:timings.length};
+}
 // Binary heap keeps search work bounded without O(frontier^2) sorting.
 class Frontier {
  private rows:{id:number;cost:number}[]=[];
@@ -11,6 +16,8 @@ class Frontier {
  get length(){return this.rows.length;}
 }
 export function planNavigation(graph:WorldGraph,origin:WorldTile,destination:WorldTile,access:NavigationAccess,excluded:ReadonlySet<number>=new Set(),limit=4096):PlanningResult{
+ const begun=performance.now();if(!queryCount)firstQueryAt=begun;
+ try{
  const at=performance.now(),start=graph.at(origin),end=graph.at(destination);
  if(!start||!end)return {reason:'UNSUPPORTED_DESTINATION'};
  if(!access.tile(origin)||!access.tile(destination)||!access.node(start)||!access.node(end))return {reason:'UNSAFE_ROUTE'};
@@ -22,4 +29,5 @@ export function planNavigation(graph:WorldGraph,origin:WorldTile,destination:Wor
   for(const edge of graph.outgoing.get(current.id)??[]){if(excluded.has(edge.id)||!['confirmed','interaction'].includes(edge.status)||!access.node(graph.nodes[edge.to])||!access.tile(edge.exit)||!access.tile(edge.entry))continue;const next=current.cost+edge.cost;if(next>=(cost.get(edge.to)??Infinity))continue;cost.set(edge.to,next);previous.set(edge.to,edge);queue.push({id:edge.to,cost:next});}
  }
  return {reason:'NO_SUPPORTED_PATH'};
+ }finally{const elapsed=performance.now()-begun;timings[queryCount%1024]=elapsed;queryCount++;totalMs+=elapsed;maximumMs=Math.max(maximumMs,elapsed);}
 }

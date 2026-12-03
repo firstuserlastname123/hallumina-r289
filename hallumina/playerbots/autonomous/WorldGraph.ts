@@ -15,17 +15,22 @@ const cellKey=(p:WorldTile)=>`${p.level}:${p.x>>3}:${p.z>>3}`;
 /** Shared regional components with compact 64-bit tile membership, never a
  * permanent tile-object graph. Construction happens once per process. */
 export class WorldGraph {
+ readonly measurements:{loadMs:number;observedHeapDelta:number;artifactBytes:number;nodes:number;edges:number};
  readonly nodes:readonly NavigationNode[];
  readonly edges:readonly NavigationEdge[];
  readonly outgoing=new Map<number,readonly NavigationEdge[]>();
  private cells=new Map<string,{node:NavigationNode;mask:bigint}[]>();
- constructor(readonly index:WorldNavigationIndex){
+ constructor(readonly index:WorldNavigationIndex,started=performance.now(),heapBefore=process.memoryUsage().heapUsed,artifactBytes=0){
   if(index.schemaVersion!==1||index.content!=='a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe'||index.engine!=='ddd01b3f32f0a04a18f05a468da962f57d0a1708'||index.nodes.length>20000||index.edges.length>100000)throw Error('unsupported_navigation_index');
   this.nodes=index.nodes;this.edges=index.edges;
   for(const node of this.nodes){const key=cellKey(node),rows=this.cells.get(key)??[];rows.push({node,mask:BigInt('0x'+node.mask)});this.cells.set(key,rows);}
   for(const edge of this.edges){if(!this.nodes[edge.from]||!this.nodes[edge.to]||this.at(edge.exit)?.id!==edge.from||this.at(edge.entry)?.id!==edge.to)throw Error('invalid_navigation_edge');const rows=this.outgoing.get(edge.from)??[];this.outgoing.set(edge.from,[...rows,edge]);}
+  this.measurements={loadMs:performance.now()-started,observedHeapDelta:process.memoryUsage().heapUsed-heapBefore,artifactBytes,nodes:this.nodes.length,edges:this.edges.length};
  }
  at(p:WorldTile){const bit=1n<<BigInt((p.x&7)+8*(p.z&7));return this.cells.get(cellKey(p))?.find(row=>(row.mask&bit)!==0n)?.node;}
 }
 let shared:WorldGraph|undefined;
-export function worldGraph(){return shared??=new WorldGraph(JSON.parse(fs.readFileSync(new URL('./world-navigation-index.json',import.meta.url),'utf8')));}
+export function worldGraph(){
+ if(shared)return shared;const started=performance.now(),heapBefore=process.memoryUsage().heapUsed,bytes=fs.readFileSync(new URL('./world-navigation-index.json',import.meta.url));
+ return shared=new WorldGraph(JSON.parse(bytes.toString('utf8')),started,heapBefore,bytes.length);
+}
