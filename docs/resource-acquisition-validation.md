@@ -200,3 +200,30 @@ index/model/fast/build/typecheck/overlay/protocol checks as appropriate, update
 this checkpoint and the existing PR description, and push each completed
 milestone. The complete 100-Wander and earlier lengthy native campaigns already
 passed; repeat only if source changes invalidate them. PR #11 remains draft.
+
+### Mixed instrumentation freeze
+
+Inspection found a harness defect before admission: Woodcutting exposes
+`logsDeposited`, whereas Fishing/Mining expose `itemsDeposited`. The old mixed
+predicate read `itemsDeposited` for all nine, so it could not recognize successful
+Woodcutting banking. The predicate now uses the existing native metric for each
+role. The harness additionally requires continuous full population after admission,
+stable per-character roles, three distinct resource objectives, native ownership
+and autosave, all Wander movement, no controller/inventory errors and exactly 25
+acknowledged logout saves. Native event teleports are identified by the existing
+event controller's teleport counter when checking movement.
+
+`resource-mixed-campaign.mjs` supervises this existing harness on an explicitly
+marked, stopped disposable world. It records source hashes before/after, anonymous
+native save round trips, goal/assignment invariance, native item/equipment
+conservation, actual performance and clean server shutdown. The read-only batch
+save inspector never publishes credentials or native save payloads. No gameplay
+implementation changed, so prior frozen-source gameplay and 100-Wander evidence
+remain applicable. Required hold remains 900,000 ms. New native provisioning used
+3 Combat, 9 skiller and 13 ordinary identities with explicit immutable activity
+assignments; goals are feathers (10), cowhide (1) and raw chicken (3).
+
+Next: commit/push this instrumentation, then run
+`HALLUMINA_RUNTIME_DIR=/workspace/hallumina-resource-mixed-20261203 node scripts/resource-mixed-campaign.mjs`.
+Private logs, database and earned saves stay in that external runtime; the
+supervisor writes its durable result to the adjacent `-campaign/result.json`.
