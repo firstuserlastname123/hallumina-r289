@@ -1,0 +1,445 @@
+{
+  "testedSourceCommit": "5e5bee4",
+  "upstreams": {
+    "engine": {
+      "url": "https://github.com/LostCityRS/Engine-TS.git",
+      "branch": "289",
+      "commit": "ddd01b3f32f0a04a18f05a468da962f57d0a1708"
+    },
+    "content": {
+      "url": "https://github.com/LostCityRS/Content.git",
+      "branch": "289",
+      "commit": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe"
+    },
+    "rs2b0t": {
+      "url": "https://github.com/rs2b2t/rs2b0t.git",
+      "branch": "main",
+      "commit": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+    }
+  },
+  "result": "PASS",
+  "sourceHashes": {
+    "PlayerbotRuntime.ts": "eb730aca0f95fe3b647753500e9f22e55552d0bb8b2b0b347da20c89826764c1",
+    "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+    "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+    "ActivityAssignments.ts": "63019206df8132da57450aeaf5e959b33d2ec5cb904a96bde89024eab92b0dc8"
+  },
+  "seed": "r289-mixed-100",
+  "population": 100,
+  "preset": "hallumina/config/playerbot-diverse-disposable.example.json",
+  "policy": {
+    "activityCaps": 25,
+    "routeBudgetPerTick": 8,
+    "discoveryBudgetPerTick": 4,
+    "localDensityLimit": 35,
+    "tickIntervalMs": 600
+  },
+  "assignmentChangesDuringFirstDrain": [
+    {
+      "previous": "combat",
+      "activity": "fishing",
+      "state": "RETURN_TO_TRAINING",
+      "tick": 654
+    }
+  ],
+  "firstRestartAssignmentsRetained": 100,
+  "phases": [
+    {
+      "phase": "diverse100",
+      "boundedHoldSeconds": 360,
+      "measuredTotalPhaseMs": 407833,
+      "endingTick": 645,
+      "active": 100,
+      "controllers": {
+        "woodcutting": 19,
+        "fishing": 19,
+        "wander": 12,
+        "mining": 13,
+        "navigation": 32,
+        "combat": 5
+      },
+      "assignedActivities": {
+        "woodcutting": 25,
+        "fishing": 25,
+        "wander": 12,
+        "mining": 25,
+        "combat": 13
+      },
+      "wanderReasons": {
+        "PREFERENCE_WANDER": 4,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 3,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 5
+      },
+      "configurationBlockedAssignments": [],
+      "waitingCharacters": [
+        {
+          "username": "heyitsme2005",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "sirquestal7",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "moonblade94",
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "wander",
+          "reason": "NATIVE_DEATH_RESPAWN"
+        },
+        {
+          "username": "d3fender7",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "barrowsbro93",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        }
+      ],
+      "nativeApproachHandoffsThroughEndingTick": 13,
+      "nativeDepositActionsThroughEndingTick": 14,
+      "nativeDepositedItemsThroughEndingTick": 119,
+      "navigationFailures": 0,
+      "navigationRecoveryAttempts": 0,
+      "abandonedGoals": 0,
+      "bankCycles": 8,
+      "resupplyWithdrawals": 0,
+      "deaths": 1,
+      "respawns": 1,
+      "controllerErrors": 0,
+      "tickMs": {
+        "count": 645,
+        "mean": 33.52403100775194,
+        "p95": 59,
+        "p99": 90,
+        "max": 220,
+        "window": 512
+      },
+      "controllerMs": 2980.181874992766,
+      "maxControllerMs": 80.68273299999419,
+      "acknowledgedLogouts": 100,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "noXpProgressWhileWaiting": [],
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    },
+    {
+      "phase": "restart100",
+      "boundedHoldSeconds": 30,
+      "measuredTotalPhaseMs": 77347,
+      "endingTick": 96,
+      "active": 100,
+      "controllers": {
+        "woodcutting": 19,
+        "fishing": 22,
+        "mining": 13,
+        "navigation": 27,
+        "combat": 7,
+        "wander": 12
+      },
+      "assignedActivities": {
+        "woodcutting": 25,
+        "fishing": 26,
+        "mining": 25,
+        "combat": 12,
+        "wander": 12
+      },
+      "wanderReasons": {
+        "pending-review": 12
+      },
+      "configurationBlockedAssignments": [
+        {
+          "username": "duel_addict",
+          "reason": "ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY",
+          "goalStatus": null
+        }
+      ],
+      "waitingCharacters": [
+        {
+          "username": "heyitsme2005",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "sirquestal7",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "d3fender7",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "slash_happy",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "barrowsbro93",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "duel_addict",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "fishing",
+          "reason": "PAUSED"
+        },
+        {
+          "username": "moonblade94",
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "wander",
+          "reason": "UNSUPPORTED_EVENT_DESTINATION"
+        }
+      ],
+      "nativeApproachHandoffsThroughEndingTick": 0,
+      "nativeDepositActionsThroughEndingTick": 0,
+      "nativeDepositedItemsThroughEndingTick": 0,
+      "navigationFailures": 0,
+      "navigationRecoveryAttempts": 2,
+      "abandonedGoals": 0,
+      "bankCycles": 0,
+      "resupplyWithdrawals": 0,
+      "deaths": 0,
+      "respawns": 0,
+      "controllerErrors": 0,
+      "tickMs": {
+        "count": 96,
+        "mean": 27.552083333333332,
+        "p95": 44,
+        "p99": 70,
+        "max": 70,
+        "window": 96
+      },
+      "controllerMs": 338.0284879998635,
+      "maxControllerMs": 7.616745000001174,
+      "acknowledgedLogouts": 100,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "noXpProgressWhileWaiting": [
+        {
+          "username": "heyitsme2005",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "sirquestal7",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "d3fender7",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "slash_happy",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "barrowsbro93",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "duel_addict",
+          "activity": "fishing",
+          "reason": "PAUSED"
+        }
+      ],
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    },
+    {
+      "phase": "restart100",
+      "boundedHoldSeconds": 90,
+      "measuredTotalPhaseMs": 138716,
+      "endingTick": 196,
+      "active": 100,
+      "controllers": {
+        "woodcutting": 25,
+        "fishing": 24,
+        "mining": 25,
+        "combat": 13,
+        "navigation": 1,
+        "wander": 12
+      },
+      "assignedActivities": {
+        "woodcutting": 25,
+        "fishing": 24,
+        "mining": 25,
+        "combat": 14,
+        "wander": 12
+      },
+      "wanderReasons": {
+        "PREFERENCE_WANDER": 3,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 3,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 5,
+        "pending-review": 1
+      },
+      "configurationBlockedAssignments": [],
+      "waitingCharacters": [
+        {
+          "username": "heyitsme2005",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "wild_quest",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "NO_SUITABLE_RESOURCE"
+        },
+        {
+          "username": "pwnage_time",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "NO_SUITABLE_RESOURCE"
+        },
+        {
+          "username": "sirquestal7",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "d_scim_dude",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "NO_SUITABLE_RESOURCE"
+        },
+        {
+          "username": "d3fender7",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "slash_happy",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "sir_arthur",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "barrowsbro93",
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "moonblade94",
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "wander",
+          "reason": "UNSUPPORTED_EVENT_DESTINATION"
+        }
+      ],
+      "nativeApproachHandoffsThroughEndingTick": 27,
+      "nativeDepositActionsThroughEndingTick": 13,
+      "nativeDepositedItemsThroughEndingTick": 175,
+      "navigationFailures": 0,
+      "navigationRecoveryAttempts": 6,
+      "abandonedGoals": 0,
+      "bankCycles": 11,
+      "resupplyWithdrawals": 0,
+      "deaths": 0,
+      "respawns": 0,
+      "controllerErrors": 0,
+      "tickMs": {
+        "count": 196,
+        "mean": 28.494897959183675,
+        "p95": 53,
+        "p99": 78,
+        "max": 79,
+        "window": 196
+      },
+      "controllerMs": 796.9644260004843,
+      "maxControllerMs": 11.441854999999123,
+      "acknowledgedLogouts": 100,
+      "failedSaves": 0,
+      "unresolvedSessions": 0,
+      "noXpProgressWhileWaiting": [
+        {
+          "username": "heyitsme2005",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "sirquestal7",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "d3fender7",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "slash_happy",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        },
+        {
+          "username": "barrowsbro93",
+          "activity": "woodcutting",
+          "reason": "RESOURCE_INTERRUPTED"
+        }
+      ],
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    }
+  ],
+  "limitations": [
+    "Graph approval establishes an approach, while native resource and bank execution retain controller-specific checks.",
+    "Remaining approach journeys were bounded by the observation window.",
+    "One native death/respawn required manual event recovery.",
+    "Transient resource interruptions and timeouts remain controlled by the existing activities.",
+    "Resupply withdrawals were not observed.",
+    "Native receipt aggregates include events through the ending tick, which can straddle a status read at a cycle boundary."
+  ]
+}

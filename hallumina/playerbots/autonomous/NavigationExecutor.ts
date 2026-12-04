@@ -27,7 +27,7 @@ export class NavigationExecutor {
  private retry(p:Player,tick:number,reason:NavigationFailure){
   cancelAction(p);this.movementTarget=undefined;this.metrics.failedLegs++;if(this.currentEdge)this.excluded.add(this.currentEdge.id);
   if(this.metrics.replans>=3||this.excluded.size>=4){this.block(p,reason);return;}
-  this.metrics.replans++;this.plan=undefined;this.state='REPLANNING';this.next=tick+5;this.crossed=false;
+  this.metrics.replans++;this.event('navigation_retry',{reason});this.plan=undefined;this.state='REPLANNING';this.next=tick+5;this.crossed=false;
  }
  tick(p:Player,tick:number){const at=performance.now();try{this.update(p,tick);}finally{const ms=performance.now()-at;this.metrics.executorMs+=ms;this.metrics.maxExecutorMs=Math.max(this.metrics.maxExecutorMs,ms);}return this.state;}
  private update(p:Player,tick:number){

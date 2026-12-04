@@ -10,8 +10,10 @@ import { nativeClientWithRsa } from './native-rsa.mjs';
 import { applyTutorialOverlay } from '../hallumina/tutorial-skip.mjs';
 import { applyPlayerbotOverlay, inspectPlayerbotOverlay, verifyPlayerbotOverlay } from '../hallumina/playerbot-overlay.mjs';
 
-const command = process.argv[2];
-assert(['prepare', 'build', 'start', 'smoke'].includes(command), 'Usage: node scripts/runtime.mjs prepare|build|start|smoke');
+const [, , command, ...args] = process.argv;
+const disposablePlayerbots = command === 'prepare' && args.length === 1 && args[0] === '--disposable-playerbots';
+assert(['prepare', 'build', 'start', 'smoke'].includes(command) && (!args.length || disposablePlayerbots),
+    'Usage: node scripts/runtime.mjs prepare [--disposable-playerbots] | build | start | smoke');
 verify();
 const requested = process.env.HALLUMINA_RUNTIME_DIR;
 assert(requested && path.isAbsolute(requested), 'Set HALLUMINA_RUNTIME_DIR to an absolute NEW directory outside the checkout.');
@@ -74,6 +76,7 @@ if (command === 'prepare') {
     const client = nativeClientWithRsa(fs.readFileSync(clientPath, 'utf8'), { e: oldKey.e.toString(10), n: oldKey.n.toString(10) }, { e: newKey.e.toString(10), n: newKey.n.toString(10) });
     fs.writeFileSync(clientPath, client);
     fs.writeFileSync(marker, JSON.stringify(provenance, null, 2) + '\n', { mode: 0o600 });
+    if (disposablePlayerbots) fs.writeFileSync(path.join(runtime, 'playerbot-disposable.json'), '{"schemaVersion":1}\n', { mode: 0o600, flag: 'wx' });
     console.log(`Prepared ${runtime}; fresh development RSA keys and staged native client. No persistence was copied.`);
 } else {
     runtimeInfo();
