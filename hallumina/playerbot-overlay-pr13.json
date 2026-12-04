@@ -1,0 +1,8 @@
+{
+  "support": {
+    "PlayerbotRuntime.ts": "44ead7b34a66795eabf0ad6bff30ddc75c8f80295e242614d0c3950b9963d5b5",
+    "WorldNavigation.ts": "cd33f7d202633074d21d8151218f490f18c4c5524b53be63fe2b7bcafcac2bd6",
+    "ActivityAssignments.ts": "be20e39af5e443c26968cc65381d12a0356fecae22160d1fcf4d5df1a1ebf568",
+    "NavigationSafety.ts": "c54de03802468ce2189d0f11b08026c896823983a8b9caff6a47e3c22257417f"
+  }
+}

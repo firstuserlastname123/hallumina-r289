@@ -18,7 +18,7 @@ import { Fishing, usableNet, fishingTools } from './Fishing.js';
 import { Mining } from './Mining.js';
 import { Gathering } from './Gathering.js';
 import { Combat } from './Combat.js';
-import {ActivityAssignments} from './ActivityAssignments.js';
+import {ActivityAssignments,type Assignment} from './ActivityAssignments.js';
 import {updateNativeScene} from './NativeScene.js';
 import { RandomEvents } from './RandomEvents.js';
 import { combatCircuit } from './CombatTravel.js';
@@ -29,7 +29,7 @@ import { usablePickaxe, pickaxes } from './MiningResources.js';
 import { usableAxe, axes } from './Resources.js';
 import InvType from '#/cache/config/InvType.js';
 import { fishingCircuit, miningCircuit } from './GatheringTravel.js';
-import { permittedTravel } from './Travel.js';
+import { permittedTravel, refuge } from './Travel.js';
 import { observeWith,observeDamageWith,observeMessagesWith,observeBeforeWith } from './NativeObservation.js';
 import { configuration, populationEnabled, Pressure, Samples } from './Population.js';
 import { inside, pilotRegion, regionAt, regions, seededRandom, type Region } from './Regions.js';
@@ -37,17 +37,55 @@ import { inside, pilotRegion, regionAt, regions, seededRandom, type Region } fro
 import {WorldNavigation} from './WorldNavigation.js';
 import {NavigationGoals,navigationEnabled} from './NavigationGoals.js';
 import {worldGraph} from './WorldGraph.js';
-import {navigationPlanningMetrics} from './NavigationPlanner.js';
+import {navigationAccess, navigationCondition} from './NavigationSafety.js';
+import {planNavigation,navigationPlanningMetrics} from './NavigationPlanner.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Activity = 'woodcutting' | 'fishing' | 'mining' | 'combat';
 const activityNames = ['woodcutting', 'fishing', 'mining', 'combat'] as const;
 const goalReviewInterval = 100;
-const goalFailureCooldown = 1000;
+const goalFailureCooldownMs = 600_000;
+const assignmentBlocked = 'ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY';
+type ActivityChoice = {activity?: Activity; approach?: boolean; reason: string};
 const exhaustionReasons = new Set(['MISSING_TOOL', 'NO_FOOD', 'NO_SUPPORTED_PATH', 'ROUTE_UNREACHABLE',
+    'STUCK', 'TARGET_NOT_REACHABLE', 'PATH_BUDGET_EXHAUSTED', 'NATIVE_TRANSITION_FAILED',
     'BANK_UNREACHABLE', 'UNSUPPORTED_LOCATION', 'UNSUPPORTED_DESTINATION', 'NO_ELIGIBLE_SOURCE', 'RESOURCE_GOALS_COMPLETE']);
 type Phase = 'ACTIVATING' | BehaviorState | 'DEACTIVATING';
-type Session = { preferences?: string[]; nextGoalReview?: number; goalSwitchAfter?: number; goalCooldown?: Map<Activity, number>; reviewAfterBank?: boolean; wasDead?: boolean; id: string; token: string; username: string; phase: Phase; player?: Player; controller?: BehaviorController; events?: RandomEvents; reservedActivity?: 'woodcutting'|'fishing'|'mining'|'combat'; desired: boolean; leaseTick: number; requestedAt: number; abortAt: number; aborting: boolean; progressTick: number; lastPosition: string; loginReceived: boolean; abortAttempts: number; retryAt: number; recovery: string | null; region?: Region; activity?: 'woodcutting'|'fishing'|'mining'|'combat'; enteredAt?: number; saveAt?: number; };
+type Session = {
+    routeRetryAfter?: number;
+    approach?: boolean;
+    operatorPaused?: boolean;
+    goalStatus?: string;
+    preferences?: string[];
+    nextGoalReview?: number;
+    goalSwitchAfter?: number;
+    goalCooldown?: Map<Activity, number>;
+    reviewAfterBank?: boolean;
+    wasDead?: boolean;
+    id: string;
+    token: string;
+    username: string;
+    phase: Phase;
+    player?: Player;
+    controller?: BehaviorController;
+    events?: RandomEvents;
+    reservedActivity?: 'woodcutting'|'fishing'|'mining'|'combat';
+    desired: boolean;
+    leaseTick: number;
+    requestedAt: number;
+    abortAt: number;
+    aborting: boolean;
+    progressTick: number;
+    lastPosition: string;
+    loginReceived: boolean;
+    abortAttempts: number;
+    retryAt: number;
+    recovery: string | null;
+    region?: Region;
+    activity?: 'woodcutting'|'fishing'|'mining'|'combat';
+    enteredAt?: number;
+    saveAt?: number;
+};
 type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: RosterIdentity[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
 
 export class PlayerbotRuntime {
@@ -138,10 +176,15 @@ export class PlayerbotRuntime {
         assert(Object.keys(request).every(key => ['command', 'id', 'target', 'seconds'].includes(key)), 'invalid_control_fields');
         if(request.command==='event-retry'){const session=this.sessions.get(request.id??'');assert(session?.player?.isActive&&session.events,'event_character_not_active');session.events.retry(world.currentTick);return {ok:true,...this.status()};}
         if (request.command === 'activity-pause' || request.command === 'activity-resume') {
-            const controller = this.sessions.get(request.id ?? '')?.controller;
+            const session = this.sessions.get(request.id ?? '');
+            const controller = session?.controller;
             assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat || controller instanceof WorldNavigation, 'skiller_not_active');
+            if (session) session.operatorPaused = request.command === 'activity-pause';
             if (request.command === 'activity-pause') {if(controller instanceof WorldNavigation)controller.pause();else controller.paused=true;}
-            else controller.resume(world.currentTick,this.sessions.get(request.id ?? '')?.player);
+            else if (session?.preferences && session.recovery === assignmentBlocked) {
+                session.goalSwitchAfter = world.currentTick;
+                session.nextGoalReview = world.currentTick;
+            } else controller.resume(world.currentTick,session?.player);
             return { ok: true, ...this.status() };
         }
         if (request.command === 'status' || request.command === 'failures') return { ok: true, ...this.status() };
@@ -223,7 +266,7 @@ export class PlayerbotRuntime {
             cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics,
             desiredPopulation: this.target, stored: this.stored, enabledIdentities: this.enabledIdentities,
             eligible: this.inventory.length, ineligible: this.ineligible, queuedActivations: Math.max(0, Math.min(this.target, this.inventory.length) - this.sessions.size),
-            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, activity: current.controller?.snapshot?.(current.player!) ?? null, randomEvent:current.events?.snapshot(this.world?.currentTick??0)??null })),
+            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, goalStatus: current.goalStatus ?? null, assignedActivity: current.activity ?? 'wander', approach: current.approach ?? false, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, activity: current.controller?.snapshot?.(current.player!) ?? null, randomEvent:current.events?.snapshot(this.world?.currentTick??0)??null })),
             failures: Array.from(this.failures, ([id, failure]) => ({ id, ...failure })),
             paused: this.paused, pressure: this.pressure.reason, shuttingDown: this.shuttingDown,
             humans: this.world ? Array.from(this.world.playerLoop.all()).filter(player => !this.manages(player)).length : 0,
@@ -272,7 +315,7 @@ export class PlayerbotRuntime {
                         const prior = s.controller!.state;
                         s.controller!.tick(player, world.currentTick);
                         s.phase = s.controller!.state;
-                        if (s.phase === 'ARRIVED' && prior !== 'ARRIVED' && s.controller instanceof WorldNavigation) this.simulation.completedGoals++;
+                        if (!s.approach && s.phase === 'ARRIVED' && prior !== 'ARRIVED' && s.controller instanceof WorldNavigation) this.simulation.completedGoals++;
                         s.events?.capture(player);
                     }
                 }
@@ -336,21 +379,25 @@ export class PlayerbotRuntime {
         // Scheduler-only reservations are not native characters and own no goals.
         if (s.loginReceived && (s.activity || this.activities.enabled || s.preferences)) {
             if (s.activity) this.savedActivities.set(s.id, s.activity);
-            this.assignments.remember(s.id, this.assignment(s));
+            if (s.preferences && this.assignments.read(s.id)) this.assignments.replace(s.id, this.assignment(s));
+            else this.assignments.remember(s.id, this.assignment(s));
         }
         s.nextGoalReview = this.world!.currentTick + goalReviewInterval;
         s.goalSwitchAfter = s.nextGoalReview;
         this.metrics.successfulActivations++; this.event('world_entered', { slot: player.slot, x: player.x, z: player.z, level: player.level }, s);
     }
 
-    private assignment(s: Session) {
-        return { activity: s.activity ?? 'wander' as const, ...(s.region ? { region: s.region.id } : {}) };
+    private assignment(s: Session): Assignment {
+        const cooldowns = Object.fromEntries([...(s.goalCooldown ?? [])].filter(([, until]) => until > this.now()));
+        return { activity: s.activity ?? 'wander', ...(s.region ? { region: s.region.id } : {}),
+            ...(s.approach ? { approach: true } : {}),
+            ...((s.routeRetryAfter ?? 0) > this.now() ? { routeRetryAfter: s.routeRetryAfter } : {}), ...(Object.keys(cooldowns).length ? { cooldowns } : {}) };
     }
 
     private controllerEvent(s: Session, name: string, extra?: Record<string, unknown>) {
         if (name === 'navigation_blocked') {
             this.simulation.navigationFailures++;
-            if (s.controller instanceof WorldNavigation) this.simulation.abandonedGoals++;
+            if (s.controller instanceof WorldNavigation && !s.approach) this.simulation.abandonedGoals++;
         }
         if (name === 'navigation_retry') {
             this.simulation.navigationRecoveryAttempts++;
@@ -399,11 +446,15 @@ export class PlayerbotRuntime {
                 if (name === 'movement_completed') this.metrics.completedMoves++;
                 if (!populationEnabled()) this.event(name, extra, s);
             }, random, s.region ?? pilotRegion, budget, tick);
-        if (s.recovery === 'ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY' && (s.controller instanceof Woodcutting || s.controller instanceof Gathering || s.controller instanceof Combat)) s.controller.paused = true;
+        if (s.approach && navigationEnabled()) {
+            s.controller = new WorldNavigation(s.id, { schemaVersion: 1, revision: 0, state: 'active', destination: refuge }, undefined, budget, discover, event);
+        }
+        if (s.recovery === assignmentBlocked && (s.controller instanceof Woodcutting || s.controller instanceof Gathering || s.controller instanceof Combat || s.controller instanceof WorldNavigation)) s.controller.paused = true;
         if (entering && s.loginReceived && navigationEnabled()) {
             const goals = new NavigationGoals(), goal = goals.read(s.id);
             if (goal) {
                 s.controller.stop?.(player);
+                s.approach = false;
                 s.controller = new WorldNavigation(s.id, goal, goals, budget, discover, event);
             }
         }
@@ -411,10 +462,10 @@ export class PlayerbotRuntime {
         else if (s.loginReceived) s.events = new RandomEvents(player, s.controller, budget, discover, event);
     }
 
-    private activityCandidates(s: Session, player: Player, archetype?: string) {
+    private activityCandidates(s: Session, player: Player, archetype?: string, regional = false) {
         return activityNames.map(activity => {
             const policy = this.activities[activity];
-            const active = Array.from(this.sessions.values()).filter(other => other !== s && (other.activity ?? other.reservedActivity) === activity).length;
+            const active = Array.from(this.sessions.values()).filter(other => other !== s && other.desired && other.recovery !== assignmentBlocked && (other.activity ?? other.reservedActivity) === activity).length;
             const permitted = activity === 'woodcutting' ? permittedTravel : activity === 'fishing' ? fishingCircuit.permitted
                 : activity === 'combat' ? combatCircuit(this.activities.combat.targets).permitted : miningCircuit.permitted;
             const tool = activity === 'woodcutting' ? usableAxe(player) : activity === 'fishing' ? usableNet(player)
@@ -422,55 +473,104 @@ export class PlayerbotRuntime {
             const tools = activity === 'woodcutting' ? axes() : activity === 'fishing' ? fishingTools()
                 : activity === 'combat' ? [] : pickaxes(player);
             return { activity, policy, active, eligible: permitted(player), hasTool: tool !== undefined || tools.some(id => player.invTotal(InvType.getId('bank'), id) > 0) };
-        }).filter(({ policy, active, eligible }) => policy.enabled && active < policy.maxActive && eligible &&
+        }).filter(({ policy, active, eligible }) => policy.enabled && active < policy.maxActive && (eligible || regional) &&
             (!policy.archetypes.length || policy.archetypes.includes(archetype ?? '')));
     }
 
-    private preferredActivity(s: Session, player: Player, tick: number, excluded?: Activity): Activity | undefined {
+    private preferredActivity(s: Session, player: Player, excluded?: Activity): ActivityChoice {
         const identity = this.inventory.find(item => item.id === s.id);
-        const available = this.activityCandidates(s, player, identity?.archetype).filter(candidate => candidate.hasTool);
+        const regional = navigationEnabled();
+        const available = this.activityCandidates(s, player, identity?.archetype, regional);
+        let reason = 'NO_ENABLED_ACTIVITY_OR_CAPACITY';
         for (const preference of s.preferences ?? []) {
-            if (preference === 'wander') {
-                if (regionAt(player.x, player.z, player.level)) return undefined;
-                continue;
-            }
-            const activity = available.find(candidate => candidate.activity === preference)?.activity;
-            if (activity && activity !== excluded && (s.goalCooldown?.get(activity) ?? 0) <= tick) return activity;
+            if (preference === 'wander') return { reason: s.preferences?.[0] === 'wander' ? 'PREFERENCE_WANDER' : 'FALLBACK_' + reason };
+            const candidate = available.find(value => value.activity === preference);
+            if (!candidate) continue;
+            const { activity, eligible, hasTool } = candidate;
+            if (activity === excluded || (s.goalCooldown?.get(activity) ?? 0) > this.now()) { reason = 'ACTIVITY_COOLDOWN'; continue; }
+            if (!hasTool) { reason = 'MISSING_SUPPLIES'; continue; }
+            if (eligible) return { activity, reason: 'LOCAL_ACTIVITY' };
+            if ((s.routeRetryAfter ?? 0) > this.now()) { reason = 'ACTIVITY_ROUTE_COOLDOWN'; continue; }
+            // All existing circuits accept this measured entry point. The activity
+            // controller retains its own resource, banking and native action checks.
+            if (this.discoveriesLeft <= 0) return { reason: 'WAITING_FOR_DISCOVERY_BUDGET' };
+            this.discoveriesLeft--;
+            this.routeAfter = s.id;
+            if (navigationCondition(player) || nativeAttacker(player)) return { reason: 'UNSAFE_ACTIVITY_ROUTE' };
+            const graph = worldGraph();
+            const result = planNavigation(graph, player, refuge, navigationAccess(graph, player));
+            if (result.plan) return { activity, approach: true, reason: 'TRAVEL_TO_ACTIVITY' };
+            // Every remote candidate uses the same entry, so a second query cannot help.
+            s.routeRetryAfter = this.now() + goalFailureCooldownMs;
+            return { reason: 'NO_SUPPORTED_ACTIVITY_ROUTE' };
         }
+        return { reason };
     }
 
     private reviewGoal(s: Session, player: Player, tick: number) {
-        if (!s.preferences || !this.activities.enabled || !s.loginReceived || !s.controller || s.controller instanceof WorldNavigation ||
-            s.controller.paused || s.recovery || tick < (s.goalSwitchAfter ?? Infinity)) return;
+        const automaticBlock = s.recovery === assignmentBlocked;
+        if (!s.preferences || !s.loginReceived || !s.controller || s.operatorPaused ||
+            s.controller instanceof WorldNavigation && !s.approach ||
+            s.controller.paused && !automaticBlock || s.recovery && !automaticBlock ||
+            tick < (s.goalSwitchAfter ?? Infinity)) return;
+        if (s.goalStatus === 'WAITING_FOR_DISCOVERY_BUDGET' && this.discoveriesLeft <= 0) return;
+        const arrived = s.approach && s.controller.state === 'ARRIVED';
         const completed = s.reviewAfterBank && s.controller.state === 'RETURN_TO_TRAINING';
-        if (!completed && tick < (s.nextGoalReview ?? Infinity)) return;
+        if (!arrived && !completed && tick < (s.nextGoalReview ?? Infinity)) return;
+        // Wait for the native action/event to settle without consuming the bank milestone.
+        if (s.events?.snapshot(tick).kind || player.delayed || player.activeScript ||
+            !arrived && !completed && player.hasWaypoints() || !player.canAccess() ||
+            navigationCondition(player) || nativeAttacker(player) || !safeTile(player, player) || this.resourceContext(s.id)) return;
         s.nextGoalReview = tick + goalReviewInterval;
-        s.reviewAfterBank = false;
-        if (player.delayed || player.activeScript || player.hasWaypoints() || !player.canAccess() ||
-            nativeAttacker(player) || !safeTile(player, player) || this.resourceContext(s.id)) return;
         const prior = s.activity;
-        const waiting = prior && s.controller.state === 'ACTIVITY_WAITING';
-        const snapshot = waiting ? s.controller.snapshot?.(player) as { reason?: string } | undefined : undefined;
-        const failed = waiting && exhaustionReasons.has(snapshot?.reason ?? '');
-        if (prior && !failed && !completed) return;
-        const next = this.preferredActivity(s, player, tick, prior);
-        const region = regionAt(player.x, player.z, player.level);
-        if (next === prior || (!next && (!failed || !region))) return;
-        if (failed) {
-            (s.goalCooldown ??= new Map()).set(prior, tick + goalFailureCooldown);
+        const snapshot = s.controller.snapshot?.(player) as { reason?: string; navigation?: { reason?: string } } | undefined;
+        const routeFailed = s.approach && s.controller.state === 'ROUTE_BLOCKED';
+        // Native safety failures, manual intervention, inventory discrepancies and
+        // script errors remain owned by the existing controller/event recovery.
+        const failureReason = routeFailed ? snapshot?.navigation?.reason : snapshot?.reason;
+        const failed = prior && (routeFailed || s.controller.state === 'ACTIVITY_WAITING') && exhaustionReasons.has(failureReason ?? '');
+        if (s.approach && !arrived && !failed && !automaticBlock) return;
+        if (prior && !failed && !completed && !arrived && !automaticBlock) return;
+        if (failed && (s.goalCooldown?.get(prior) ?? 0) <= this.now()) {
+            (s.goalCooldown ??= new Map()).set(prior, this.now() + goalFailureCooldownMs);
             this.simulation.abandonedGoals++;
+            if (routeFailed) s.routeRetryAfter = this.now() + goalFailureCooldownMs;
+            this.assignments.replace(s.id, this.assignment(s));
         }
+        const choice = !this.activities.enabled ? { reason: 'ACTIVITIES_DISABLED' } :
+            arrived && prior && this.activityCandidates(s, player).some(c => c.activity === prior && c.hasTool)
+                ? { activity: prior, reason: 'LOCAL_ACTIVITY' } : this.preferredActivity(s, player, failed || completed ? prior : undefined);
+        s.goalStatus = choice.reason;
+        if (choice.reason === 'NO_SUPPORTED_ACTIVITY_ROUTE') this.assignments.replace(s.id, this.assignment(s));
+        if (choice.reason === 'WAITING_FOR_DISCOVERY_BUDGET') { s.nextGoalReview = tick + 1; return; }
+        const region = regionAt(player.x, player.z, player.level);
+        if (!choice.activity && !region) { s.goalStatus = 'NO_ELIGIBLE_ACTIVITY_OUTSIDE_REGION'; return; }
+        if (!prior && !choice.activity && !s.approach) return;
+        // A successful bank cycle can keep its current goal when every alternative
+        // is unavailable. Consume the milestone only after making this decision.
+        s.reviewAfterBank = false;
+        if (completed && !choice.activity) return;
         const nextRegion = region ?? s.region;
-        this.assignments.replace(s.id, { activity: next ?? 'wander', ...(nextRegion ? { region: nextRegion.id } : {}) });
+        const nextAssignment: Assignment = { ...this.assignment(s), activity: choice.activity ?? 'wander',
+            ...(nextRegion ? { region: nextRegion.id } : {}) };
+        delete nextAssignment.approach;
+        if (choice.approach) nextAssignment.approach = true;
+        // Stop the old controller before publishing a replacement or constructing
+        // its inventory signature. The same RandomEvents instance keeps its receipts.
         s.controller.stop?.(player);
+        this.assignments.replace(s.id, nextAssignment);
         s.region = nextRegion;
-        s.activity = next;
+        s.activity = choice.activity;
+        s.approach = choice.approach;
+        s.recovery = null;
+        s.reservedActivity = undefined;
         s.goalSwitchAfter = tick + goalReviewInterval;
         s.progressTick = tick;
-        if (next) this.savedActivities.set(s.id, next);
+        if (s.activity) this.savedActivities.set(s.id, s.activity);
         else this.savedActivities.delete(s.id);
         this.installController(s, player);
-        this.event('activity_reassigned', { previous: prior ?? 'wander', activity: next ?? 'wander', failed: Boolean(failed) }, s);
+        this.event('activity_reassigned', { previous: prior ?? 'wander', activity: s.activity ?? 'wander',
+            approach: Boolean(s.approach), failed: Boolean(failed) }, s);
     }
 
     admissionError(world: NativeWorld, player: Player) {
@@ -537,21 +637,33 @@ export class PlayerbotRuntime {
             this.lastLocations.set(s.id, { x: player.x, z: player.z, level: player.level });
             s.region = populationEnabled() ? regionAt(player.x, player.z, player.level) : pilotRegion;
             const assignment=this.assignments.read(s.id);
+            s.approach = assignment?.approach;
+            s.routeRetryAfter = assignment?.routeRetryAfter;
+            s.goalCooldown = new Map(Object.entries(assignment?.cooldowns ?? {}) as [Activity, number][]);
             if(this.activities.resourceGoals.enabled){const goals=this.resourceGoals.read(s.id);assert(!goals||goals.reservations.every(r=>ObjType.getId(r.item)>=0),'unknown_resource_reservation_item');}
             if(assignment?.region)s.region=regions.find(r=>r.id===assignment.region)??s.region;
-            if(assignment&&assignment.activity!=='wander'){s.activity=assignment.activity;if(!this.activities.enabled||!this.activities[s.activity].enabled)s.recovery='ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY';}
+            if(assignment&&assignment.activity!=='wander'){s.activity=assignment.activity;if(!this.activities.enabled||!this.activities[s.activity].enabled)s.recovery=assignmentBlocked;}
             const identity = this.inventory.find(item => item.id === s.id);
             s.preferences = identity?.preferences;
             if (populationEnabled() && this.activities.enabled) {
                 if (!assignment) {
-                    if (s.preferences) s.activity = this.preferredActivity(s, player, world.currentTick);
+                    if (s.preferences) {
+                        // Regional queries share the runtime discovery budget with controllers.
+                        const choice = this.preferredActivity(s, player);
+                        s.activity = choice.activity; s.approach = choice.approach; s.goalStatus = choice.reason;
+                    }
                     else {
                         const candidates = this.activityCandidates(s, player, identity?.archetype);
                         candidates.sort((a, b) => Number(b.hasTool) - Number(a.hasTool) || a.active / Math.max(1, a.policy.maxActive) - b.active / Math.max(1, b.policy.maxActive));
                         s.activity = candidates[0]?.activity;
                     }
                 }
-                if(s.activity&&(!this.activities[s.activity].enabled||Array.from(this.sessions.values()).filter(other=>other!==s&&other.activity===s.activity).length>=this.activities[s.activity].maxActive))s.recovery='ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY';
+                if (s.activity && !this.activityCandidates(s, player, identity?.archetype, Boolean(s.preferences)).some(c => c.activity === s.activity)) s.recovery = assignmentBlocked;
+            }
+            if (s.preferences && s.activity && !s.recovery) {
+                const local = this.activityCandidates(s, player, identity?.archetype).some(candidate => candidate.activity === s.activity && candidate.hasTool);
+                if (!local && !s.approach) s.recovery = assignmentBlocked;
+                if (s.approach && (!navigationEnabled() || (s.routeRetryAfter ?? 0) > this.now()) || (s.goalCooldown?.get(s.activity) ?? 0) > this.now()) s.recovery = assignmentBlocked;
             }
             assert(s.activity || assignment || (s.region && inside(s.region, player.x, player.z, player.level)) || player.level===0&&((player.x>>6)===31&&(player.z>>6)===74||(player.x>>6)===45&&(player.z>>6)===71), 'saved_location_outside_operating_regions');
             if (populationEnabled()) {
