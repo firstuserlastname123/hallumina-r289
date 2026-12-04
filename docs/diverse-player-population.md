@@ -121,12 +121,25 @@ summary expose aggregates.
 Node 24.22.3 with the pinned r289 Engine, Content and rs2b0t. The profile,
 provisioning CLI and overlay unit suites passed 18 checks. The graph suite
 passed four checks with the repository's TSX loader. The fresh SQLite/native
-integration suite passed all 17 checks, including the original level-3 path,
+integration suites passed all 17 checks, including the original level-3 path,
 collision protection, crash recovery, native XP thresholds, exact seeded
 appearance and saves, and all six spawn regions across all five tiers. Native
 save audits passed after the authenticated runs. A separate free-to-play
 disposable runtime created, resumed and audited six characters, one per region.
-The disposable preset was refused in a regular runtime.
+The disposable preset was refused in a regular runtime. The stock and staged
+Engine typechecks, rs2b0t typecheck, and native startup/protocol smoke passed.
+
+The focused suites can be run from the checkout:
+
+```sh
+node --test scripts/playerbot-profiles.test.mjs scripts/playerbots.test.mjs scripts/playerbot-runtime.test.mjs
+node --import ./engine/node_modules/tsx/dist/loader.mjs --test scripts/world-navigation.test.mjs
+```
+
+For the profile integration suite, prepare a new `--disposable-playerbots`
+runtime, build it, and run `accounts.mjs init --offline-sql`. Then run
+`node --test scripts/playerbot-profiles.integration.test.mjs` before provisioning
+any other accounts in that runtime.
 
 Authenticated bounded simulations used private runtimes at the default 600 ms
 tick interval. Admission used 20 per batch, five concurrent activations, a
@@ -134,8 +147,7 @@ density cap of 35, eight route requests per tick and four activity discoveries
 per tick in mixed runs. Mixed controllers each had a cap of 25. The 25- and
 100-character runs overlapped other validation processes on the same machine.
 Tick summaries cover the process up to the ending snapshot, including admission.
-Controller CPU timings below are elapsed processing measurements reported by the
-runtime.
+Controller timings are cumulative elapsed measurements around per-bot updates.
 
 | Run | Active at end | Hold | Tick samples | Tick mean / p95 / max (ms) | Total controller time (ms) |
 | --- | ---: | ---: | ---: | --- | ---: |
@@ -143,6 +155,7 @@ runtime.
 | Diverse 25 | 25 | 75 s | 142 | 48.13 / 108 / 170 | 298.91 |
 | Diverse 100 | 100 | 45 s | 136 | 75.61 / 189 / 326 | 1183.74 |
 | Same diverse 25 after restart | 25 | 18 s | 54 | 99.43 / 284 / 402 | 189.42 |
+| Diverse 25 with extended navigation | 25 | 180 s | 327 | 62.12 / 167 / 385 | 762.37 |
 
 The 100-character cohort contained 22, 25, 34, 14 and 5 characters in ascending
 combat-tier order. It had 56 Wander, 15 Fishing, 13 Woodcutting, 11 Mining and 5
@@ -153,6 +166,15 @@ with zero failed saves or unresolved sessions. The first mixed run ended with
 restart restored that mix. Its Varrock journey continued toward Draynor from
 the native saved position, starting at (3208, 3432) in the initial run and
 replanning from (3119, 3417) after restart.
+
+The separate extended run with the same seed made 65 native route attempts
+across 33 of 42 legs and ended at (3088, 3323). Its five Fishing and four
+Woodcutting controllers produced 37 native resource-gain receipts. After
+draining and restarting, the navigation character loaded at (3088, 3323),
+replanned nine remaining legs, and reached the exact Draynor destination
+(3098, 3266, level 0) at tick 90 of the continuation. Both navigation phases
+had zero failed legs or recovery attempts. The final native save audit
+validated all 25 characters.
 
 The existing interrupted Mining bank fixture used synthetic setup for two
 starting positions and full inventories. Native movement and banking deposited
