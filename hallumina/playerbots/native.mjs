@@ -4,13 +4,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { randomInt } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { loadout, profileLevels, seededRandom, spawnBounds, tiers } from './profiles.mjs';
+import { worldGraph } from './autonomous/WorldGraph.ts';
 
 const at = relative => import(pathToFileURL(`${process.cwd()}/src/${relative}.ts`));
 const { default: Environment } = await at('util/Environment');
 const { default: World } = await at('engine/World');
 const { default: Packet } = await at('io/Packet');
 const { PlayerLoading } = await at('engine/entity/PlayerLoading');
-const { default: Player } = await at('engine/entity/Player');
+const { default: Player, getLevelByExp } = await at('engine/entity/Player');
 const { default: IdkType } = await at('cache/config/IdkType');
 const { default: VarPlayerType } = await at('cache/config/VarPlayerType');
 const { default: InvType } = await at('cache/config/InvType');
@@ -19,19 +21,75 @@ const { default: ScriptProvider } = await at('engine/script/ScriptProvider');
 const { default: ScriptRunner } = await at('engine/script/ScriptRunner');
 const { default: ScriptState } = await at('engine/script/ScriptState');
 const { default: FontType } = await at('cache/config/FontType');
+const { canTravel } = await at('engine/GameMap');
+const { CollisionType } = await at('engine/routefinder/index');
 const { default: IdkSaveDesign } = await at('network/game/client/model/IdkSaveDesign');
 const { default: IdkSaveDesignHandler } = await at('network/game/client/handler/IdkSaveDesignHandler');
 
-function appearance() {
-    const gender = randomInt(2);
+function appearance(random = randomInt) {
+    const gender = random(2);
     const body = Array.from({ length: 7 }, (_, part) => {
         if (gender === 1 && part === 1) return -1;
         const choices = Array.from({ length: IdkType.count }, (_, id) => IdkType.get(id)).filter(kit => !kit.disable && kit.type === part + gender * 7);
         assert(choices.length, 'Missing native identity kits');
-        return choices[randomInt(choices.length)].id;
+        return choices[random(choices.length)].id;
     });
-    const colors = Player.DESIGN_BODY_COLORS.map(palette => randomInt(palette.length));
+    const colors = Player.DESIGN_BODY_COLORS.map(palette => random(palette.length));
     return { gender, body, colors };
+}
+
+const combatAt = levels => Player.prototype.getCombatLevel.call({ baseLevels: levels });
+
+function initializeProfile(player, profile) {
+    const random = seededRandom(profile.seed + ':spawn');
+    const levels = profileLevels(profile, combatAt);
+    levels.forEach((level, stat) => {
+        if (level > 1) player.setLevel(stat, level);
+        assert.equal(getLevelByExp(player.stats[stat]), level);
+    });
+    const [minimum, maximum] = tiers[profile.tier];
+    assert(player.getCombatLevel() >= minimum && player.getCombatLevel() <= maximum);
+
+    const graph = worldGraph();
+    const [minX, maxX, minZ, maxZ] = spawnBounds[profile.region];
+    const destinations = [];
+    for (let x = minX; x <= maxX; x++) {
+        for (let z = minZ; z <= maxZ; z++) {
+            const node = graph.at({ x, z, level: 0 });
+            if (!node || node.hazard !== -1 || !World.gameMap.isFreeToPlay(x, z)) continue;
+            if (!graph.outgoing.get(node.id)?.some(edge => edge.status === 'confirmed')) continue;
+            const exits = [[0, 1], [1, 0], [0, -1], [-1, 0]];
+            if (exits.some(([dx, dz]) => graph.at({ x: x + dx, z: z + dz, level: 0 })?.hazard === -1 &&
+                canTravel(0, x, z, dx, dz, player.width, player.blockWalkFlag(), CollisionType.NORMAL) &&
+                canTravel(0, x + dx, z + dz, -dx, -dz, player.width, player.blockWalkFlag(), CollisionType.NORMAL))) {
+                destinations.push({ x, z });
+            }
+        }
+    }
+    assert(destinations.length, 'No safe native spawn in ' + profile.region);
+    const { x, z } = destinations[random(destinations.length)];
+    player.teleport(x, z, 0);
+    assert.deepEqual([player.x, player.z, player.level], [x, z, 0]);
+
+    const { equipment, supplies } = loadout(profile.archetype, levels);
+    const item = name => {
+        const id = ObjType.getId(name);
+        assert(id >= 0, 'Unknown native item: ' + name);
+        const object = ObjType.get(id);
+        assert(player.members || !object.members, 'Members-only loadout item: ' + name);
+        return object;
+    };
+    const inventory = InvType.getId('inv'), worn = InvType.getId('worn');
+    assert(inventory >= 0 && worn >= 0);
+    player.invClear(inventory);
+    for (const [name, count] of supplies) assert.equal(player.invAdd(inventory, item(name).id, count), count);
+    for (const [name, count] of equipment) {
+        const equipped = item(name);
+        assert(equipped.wearpos >= 0, 'Invalid native wield slot');
+        player.invSet(worn, equipped.id, count, equipped.wearpos);
+    }
+    assert.equal(player.invAdd(InvType.getId('bank'), item('shrimp').id, 12), 12);
+    player.buildAppearance(worn);
 }
 
 function checkDesign(player, design) {
@@ -67,7 +125,7 @@ function snapshot(player) {
     return {
         appearance: { gender: player.gender, body: [...player.body], colors: [...player.colors] },
         location: { x: player.x, z: player.z, level: player.level },
-        xpTenths: [...player.stats], levels: [...player.levels],
+        xpTenths: [...player.stats], levels: [...player.levels], combatLevel: player.getCombatLevel(),
         tutorial: player.vars[VarPlayerType.getId('tutorial')],
         permanentVars: Object.fromEntries([...player.vars.entries()].filter(([id]) => VarPlayerType.get(id)?.scope === VarPlayerType.SCOPE_PERM).map(([id, value]) => [VarPlayerType.get(id).debugname ?? id, value])),
         inventories: Object.fromEntries([...player.invs].map(([id, inv]) => [InvType.get(id).debugname, inv.items.map(item => item && { ...item })]))
@@ -97,7 +155,7 @@ try {
             assert.equal(request.operation, 'generate');
             const player = PlayerLoading.load(item.username, new Packet(new Uint8Array()), null);
             player.members = Environment.node.members;
-            const design = item.appearance ?? appearance();
+            const design = item.appearance ?? appearance(item.profile ? seededRandom(item.profile.seed + ':appearance') : randomInt);
             checkDesign(player, design);
             const script = ScriptProvider.getByName('[label,tutorial_complete]');
             assert(script, 'Pinned tutorial completion script missing');
@@ -108,6 +166,7 @@ try {
             assert.deepEqual([player.x, player.z, player.level], [3222, 3222, 0]);
             assert.equal(player.levels[3], 10);
             assert(player.levels.every((value, index) => value === (index === 3 ? 10 : 1)));
+            if (item.profile) initializeProfile(player, item.profile);
             const raw = player.save();
             assert.deepEqual(snapshot(load(item.username, raw)), snapshot(player), 'Native serializer/loader round trip differs');
             results.push({ username: item.username, appearance: design, save: Buffer.from(raw).toString('base64') });

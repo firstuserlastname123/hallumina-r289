@@ -21,6 +21,13 @@ export class ActivityAssignments {
     }
     remember(id:string,assignment:Assignment){
         const previous=this.read(id);if(previous){assert.deepEqual(previous,assignment,'activity_assignment_conflict');return;}
+        this.write(id, assignment);
+    }
+    replace(id: string, assignment: Assignment) {
+        assert(this.read(id), 'missing_activity_assignment');
+        this.write(id, assignment);
+    }
+    private write(id: string, assignment: Assignment) {
         assertAncestry(this.directory);fs.mkdirSync(this.directory,{recursive:true,mode:0o700});
         const file=path.join(this.directory,id+'.json'),temporary=path.join(this.directory,randomUUID()+'.tmp');
         try{fs.writeFileSync(temporary,JSON.stringify(assignment)+'\n',{flag:'wx',mode:0o600});fs.renameSync(temporary,file);}finally{if(fs.existsSync(temporary))fs.unlinkSync(temporary);}

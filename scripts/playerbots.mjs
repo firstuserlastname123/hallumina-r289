@@ -1,17 +1,19 @@
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { runtimeInfo, lock, assertStopped, requireBuild } from './runtime-lib.mjs';
 import { openStore, preview, provision, list, audit, disable, enable, assertAncestry } from '../hallumina/playerbots/store.mjs';
 
-const usage = 'Usage: playerbots.mjs preview --count N [--seed S] [--archetype TYPE] | create --batch ID --count N [--seed S] [--archetype TYPE] | resume --batch ID | list [--archetype TYPE] [--status enabled|disabled|pending|ready] | audit | disable|enable --id UUID';
+const usage = 'Usage: playerbots.mjs preview --count N [--seed S] [--archetype TYPE] [--profiles FILE] | create --batch ID --count N [--seed S] [--archetype TYPE] [--profiles FILE] | resume --batch ID | list [--archetype TYPE] [--status enabled|disabled|pending|ready] | audit | disable|enable --id UUID';
 let release, store;
 try {
-    const { values, positionals } = parseArgs({ allowPositionals: true, options: Object.fromEntries(['count', 'seed', 'archetype', 'status', 'batch', 'id'].map(name => [name, { type: 'string' }])) });
+    const { values, positionals } = parseArgs({ allowPositionals: true, options: Object.fromEntries(['count', 'seed', 'archetype', 'status', 'batch', 'id', 'profiles'].map(name => [name, { type: 'string' }])) });
     const [command] = positionals;
-    const allowed = { preview: ['count', 'seed', 'archetype'], create: ['count', 'batch', 'seed', 'archetype'], resume: ['batch'], list: ['archetype', 'status'], audit: [], disable: ['id'], enable: ['id'] };
+    const allowed = { preview: ['count', 'seed', 'archetype', 'profiles'], create: ['count', 'batch', 'seed', 'archetype', 'profiles'], resume: ['batch'], list: ['archetype', 'status'], audit: [], disable: ['id'], enable: ['id'] };
     assert(positionals.length === 1 && Object.hasOwn(allowed, command), usage);
     assert(Object.keys(values).every(name => allowed[command].includes(name)), usage);
-    const options = { ...values };
+    const { profiles, ...options } = values;
+    if (profiles !== undefined) options.diverse = JSON.parse(fs.readFileSync(profiles, 'utf8'));
     if (options.count !== undefined) { assert(/^[1-9][0-9]{0,3}$/.test(options.count), 'Count must be an integer from 1 to 1000.'); options.count = Number(options.count); assert(options.count <= 1000); }
     if (command === 'create') assert(options.count && options.batch, usage);
     if (command === 'resume') assert(options.batch, usage);

@@ -15,6 +15,8 @@ tree discovery, native chopping/XP, log banking and persistent progression on a
 limited Lumbridge–Draynor circuit. See its [source analysis](docs/woodcutting-design.md)
 and [acceptance evidence](docs/woodcutting-validation.md).
 
+The [diverse population presets](docs/diverse-player-population.md) add opt-in seeded provisioning for persistent regional characters.
+
 The [autonomous population runtime](docs/playerbot-population.md) adds default-off
 multi-character sessions, gradual admission, independent native walking and
 acknowledged group logout through validated staged Engine hooks. The existing
