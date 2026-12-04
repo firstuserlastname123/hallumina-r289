@@ -94,15 +94,24 @@ registry. Quest and membership gates still apply to subsequent movement and
 gameplay.
 
 Activity assignment uses native tool, food, combat-style, location and controller
-capacity checks. Wander is the safe local default when the current area offers
-no eligible controller. Distant regional spawns therefore spend more time
-wandering than characters on the Lumbridge and Draynor circuits. A generated
-character rechecks waiting goals at 100-tick intervals and can also reconsider
-at a bank milestone. Assignments last at least 100 ticks before a switch. A failed activity can be excluded for up to 1,000 ticks after a
-switch. The current assignment and registered region are durable. Native
-items, XP and saved position carry the character's progress. Circuit waypoints,
-retry timers and transient targets are rebuilt from the saved state. PR #12's
-durable navigation and resource goals retain precedence.
+capacity checks. With PR #12 navigation enabled, a diverse character can plan a
+safe journey
+from its region to the measured (3100, 3264, level 0) circuit entry, then hand
+control to its selected existing activity. The graph must approve the journey.
+Native route execution, doors, resource discovery, tools, supplies and bank
+access remain subject to the existing controllers. Characters can still choose
+Wander through their preferences or fall back to it inside a registered
+operating region when no activity is eligible. A generated character rechecks waiting goals at 100-tick intervals and can also reconsider
+at a bank milestone. Assignments last at least 100 ticks before a switch. Failed activities have a
+ten-minute cooldown measured in wall-clock time.
+A failed approach also cools down the shared circuit-entry destination so an
+alternative activity cannot immediately repeat that journey. These deadlines,
+the selected activity, the approach intent and the registered region survive
+restart. Shared-budget deferrals retry when budget becomes available without
+resetting a full review interval. Native items, XP and saved position carry the
+character's progress. Circuit waypoints, local controller retry timers and
+transient targets are rebuilt from the saved state. PR #12's durable navigation
+and resource goals retain precedence.
 
 `status` reports active players by actual combat tier, operating region and
 current controller under `simulation.population`. Additional counters cover
@@ -114,7 +123,21 @@ operations. Unreachable counts can include individual Wander path attempts.
 `metrics.controllerMs` totals timed bot processing and
 `metrics.maxControllerMs` reports the longest timed bot update. Counters cover
 one world process and restart from zero. Status reads and the existing periodic
-summary expose aggregates.
+summary expose aggregates. Session
+fields `assignedActivity`, `approach` and `goalStatus` distinguish journeys to an
+activity, explicit `PREFERENCE_WANDER`, fallback, discovery-budget waits and a
+missing supported route. An activity approach uses the existing
+`WorldNavigation` controller. An explicit navigation goal keeps its existing
+arrival-and-hold behavior.
+
+A diverse character whose saved assignment is disabled or at capacity can
+select another enabled activity or fall back to local Wander. Legacy fixed
+populations retain their existing assignment behavior. Operator pauses,
+unresolved ownership, explicit resource goals, random events, native script
+errors, unexpected inventory changes and dangerous states retain their existing
+recovery requirements. Reassignment waits for native scripts and event handling
+to settle. At a completed bank milestone it cancels the old controller's pending
+movement before replacing the controller and updating the existing event handler.
 
 ## Verification
 
@@ -183,3 +206,97 @@ return. This checks bank recovery under the pinned mechanics. The short
 authenticated cohort windows recorded zero completed bank cycles and zero
 deaths or respawns, so they do not measure banking throughput or death recovery
 under load.
+
+
+## Correction pass before merge
+
+The original saved-assignment block both set a recovery reason and paused the
+controller. The goal reviewer rejected both states, so a blocked assignment
+could never seek an alternative. Diverse characters now treat that specific
+assignment block as recoverable. Other ownership and safety recovery reasons,
+operator pauses and explicit navigation/resource goals keep their existing
+behavior. A full activity capacity produces a local fallback and can be
+reconsidered when a slot becomes available.
+
+The original regional selection tested the activity circuits' local boundaries.
+It therefore assigned Wander to distant characters even when the graph offered
+a safe connection. Regional approaches now use the existing WorldNavigation
+controller and PR #12 collision, hazard, membership and transition checks.
+Arrival hands control to the chosen existing controller. Resource availability
+and native interactions are evaluated there. The registry of supported
+activities and the six spawn regions are unchanged.
+
+The native recovery fixture covers ten scenarios, including disabled assignment
+recovery, exhausted caps, fallback, operator/event/safety exclusions, saved
+cooldowns, bank milestone cancellation, legacy assignment behavior, regional
+approaches and destination cooldowns after route failure. The milestone test
+supplies a synthetic completion notification. It verifies transition handling.
+Run this suite while a built, authenticated disposable runtime with provisioned
+characters and navigation enabled is stopped:
+
+```sh
+node --test scripts/playerbot-activity-recovery.test.mjs
+```
+
+The profile, catalog/CLI and overlay suites passed 19 tests, including upgrading
+the previous PR13 support files through their recorded hashes. The graph suite
+passed four tests. Stock/staged Engine and rs2b0t typechecks passed. The existing
+native fixed-population fixture passed all 13 checks, including five independent
+native characters, logout ownership, capacity and movement-budget behavior.
+Native startup/protocol smoke passed.
+
+The correction was measured on source commit `5e5bee4` with a fresh deterministic
+100-character batch using seed `r289-mixed-100`. The existing example weights
+and the same activity caps of 25, route budget of eight, discovery budget of
+four and density limit of 35 were used. The first observation held all 100
+characters for 360 seconds after admission. The same native saves and private
+assignment files were then restarted for 30- and 90-second observations. The
+longer restart allowed the 100-tick assignment-review interval to elapse. Exact
+ending snapshots, source hashes, waiting reasons and audit counts are in the
+[measured evidence](evidence/diverse-population/refinement.json).
+
+| Observation | Woodcutting | Fishing | Mining | Combat | Approach | Wander | Native tick mean / p95 / max (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Fresh diverse 100, 360-second hold | 19 | 19 | 13 | 5 | 32 | 12 | 33.52 / 59 / 220 |
+| First restart, 30-second hold | 19 | 22 | 13 | 7 | 27 | 12 | 27.55 / 44 / 70 |
+| Extended restart, 90-second hold | 25 | 24 | 25 | 13 | 1 | 12 | 28.49 / 53 / 79 |
+
+These tick distributions include admission. The first p95 uses the runtime's
+512-tick rolling window. Measured total phase durations including startup,
+admission, hold, drain and audit were 407.833, 77.347 and 138.716 seconds.
+The final approach was still in progress at the bounded stopping point.
+Controller counts include activities held by manual event recovery.
+All three phases drained with 100 acknowledged logouts, zero failed saves,
+zero unresolved sessions and passing native audits of all 100 saves.
+
+All 100 first-restart assignments matched the assignments at shutdown. One
+Combat-to-Fishing transition occurred at a completed bank milestone during the
+initial bounded drain, after its ending observation. The native log records
+that transition. The extended restart began with two capacity-blocked saved
+assignments and ended with zero. All phases recorded zero controller errors,
+zero terminal navigation failures and zero abandoned goals. Navigation recovery
+attempt counters were zero, two and six respectively. The graph continued to
+refuse unavailable routes and preserved the destination cooldowns across
+restart.
+
+The original 56 Wander controllers included characters beyond the local
+activity circuits. The corrected fresh run had 12. At its ending observation,
+four were explicit preference choices, five had no preferred activity slot and
+three were cooling down an unavailable approach. At the final restart snapshot,
+three reported explicit Wander preference, five capacity fallback, three route
+cooldown and one retained manual event recovery. These session reasons describe the assignment choices. Native controllers
+continue to decide whether their actual resource targets can be used.
+
+The ending bank-cycle counters were eight, zero and eleven. Native deposit
+receipts accompanied the completed cycles. A Combat-to-Fishing handoff after a
+bank milestone was observed. Supply withdrawals were zero, so resupply remains
+unmeasured. One death and one native respawn occurred in the first phase.
+The character remained in `NATIVE_DEATH_RESPAWN` intervention and, after restart,
+`UNSUPPORTED_EVENT_DESTINATION`. Resumption of its activity after death remains unverified.
+
+At the final snapshot, six Woodcutting characters reported
+`RESOURCE_INTERRUPTED` and three reported `NO_SUITABLE_RESOURCE`. Five of the
+interrupted characters earned no XP during that 90-second observation. The
+existing resource retry and contention behavior remains a limitation under this
+load. One character retained manual death/relocation recovery, and one activity
+approach remained in transit. Configuration-blocked assignments were zero.
