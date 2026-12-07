@@ -19,6 +19,12 @@ runite (85). `mining.rs2` owns rolls, depletion, gems and respawns;
 Presence in this table is insufficient: each enabled product needs a live rock,
 accepted native Mine action, ore/XP, banking and independently validated return.
 
+Pinned pickaxe `levelrequire` values are bronze/iron **0**, steel **6**, mithril
+**21**, adamant **31**, rune **41**. These differ from later game assumptions.
+The native checker tests current Mining, then worn right-hand or inventory
+ownership, in rune-to-bronze precedence. Resource requirements still apply
+independently; possessing a rune pickaxe never makes a low-level miner eligible.
+
 Fishing's `fishing.npc`, `fishing_equipment.struct`, `fishing.struct`,
 `fishing.rs2` and `fishing_spots/{saltfish,freshfish,rarefish,memberfish}.rs2`
 define public actions. Saltfish Net uses `net` at 1 (anchovies at 15); saltfish

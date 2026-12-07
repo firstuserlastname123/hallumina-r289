@@ -30,6 +30,31 @@ keys and private runtime logs are excluded from Git.
 
 ## Initial authenticated measurements
 
+Completed checks: original pin/source verification; stock and staged Engine
+typechecks; rs2b0t typecheck; native Engine/Content build; private startup,
+handshake and graceful shutdown smoke; 23 planner/navigation model tests;
+20 parent profile/catalog/CLI/overlay tests; all seven native Woodcutting sites;
+native banked axe dependency; 14 regional planner scenarios and 16 blocked
+restart cases; planning-disabled contention/recover/blocked/safety fixtures.
+The unchanged full rs2b0t suite passed 12,450 tests with 355 upstream skips.
+Engine lint has zero errors and 13 existing warnings; client lint passed.
+
+The expanded native suite initially passed 13 of 14 cases. The remaining
+Fishing-5 case caught/banked a native sardine and returned, but its initial site
+observation was empty because the native spot had moved outside the discovery
+bounds. The fixture now reobserves live presence at bounded intervals and still
+requires an actual positive observation, native product/XP, bank and return.
+That corrected targeted case passed. No production eligibility rule was relaxed.
+Earlier harness attempts omitted native NPC spawn-event processing, producing
+kills without combat XP. Spawn queues now run and combat fixtures require XP;
+those earlier attempts are not treated as successful combat-training proof.
+
+Two upstream tests exceeded the default 5-second deadline while native fixtures
+were sharing the machine. The full, unmodified suite passed with a 30-second
+runner timeout (118.11 s total); no assertion or test was removed. The startup
+smoke requires its own unauthenticated bootstrap world, so it was run in a fresh
+world rather than disabling login in a provisioned cohort.
+
 | Cohort | Hold after admission | Native XP | Productive sites | Mean / p95 / p99 / maximum tick ms | Overruns |
 | --- | ---: | ---: | ---: | --- | ---: |
 | Regional 25 | 180.712 s | 2,179.2 | 7 | 55.36 / 160 / 263 / 469 | 0 |

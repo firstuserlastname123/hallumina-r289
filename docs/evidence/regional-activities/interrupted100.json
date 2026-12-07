@@ -1,0 +1,333 @@
+{
+  "result": "FAIL",
+  "reason": "control_timeout",
+  "sourceCommit": "3e53af7fcafb1c940280367f5ad0cab3f9ed2f5d",
+  "sourceDirty": false,
+  "sourceHashes": {
+    "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+    "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+    "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+    "AutonomousPlans.ts": "4cec5429bb0ce87ab5215a5d60316ccfcd20c454650327c79acaac9d10884c11",
+    "Banking.ts": "b711b47eaab7a252e06994b9fa6a41fd73247b96a9cddde4d9c9cbd0514a5a2c",
+    "Behavior.ts": "cb2610bcb4ff3f7dcfc3067e751fe0a8b92fb0eb654842e32c67edd77f451701",
+    "Combat.ts": "b354ce7d71d7c7366dda23171dc5b7359c715b90d436620964f371bb0d3178a9",
+    "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+    "CombatSuitability.ts": "28cdfba860d50714c909cb9305645228e3cf80bfeca6d7dd21e825f2fb6aea35",
+    "CombatSupplies.ts": "30248406cceda511e1ba7d0022b7a8eb1a92b2d803eb0a290e60e029fc175767",
+    "CombatTargets.ts": "3b35d0a9409c300d83a969d87ce6dbbdd1e3f1237029498040c51e1b040fc820",
+    "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+    "Cooperation.ts": "86f920251d24a826125359d05d8c2454b3689f16e844fe7762438087ea3f4348",
+    "Fishing.ts": "053b6b81c5f3fdf1ef8b38f097540b2a98d4d883f46b1ff90eb27cea97764565",
+    "FishingResources.ts": "73fa57afa1bdd3c1c944009d97a14689d542fba69c3baa224efe86b8c7831eb9",
+    "Gathering.ts": "c05e6dfa8ec1a5a8e65a93c16995e6e31f757117510d9763e325f61a4be6f3f7",
+    "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+    "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+    "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+    "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+    "Mining.ts": "bb5ad48c052be6f3e1255f935e262062f1478c81673707921a35ce1214ccb1f9",
+    "MiningResources.ts": "002b6d37f7e393f4fdb86aa3268d9ca75e61c011a5e5ad66c5590074866f522e",
+    "NativeActions.ts": "5fd5a0cb0a6130cce67288aa485c10c3d67f0c849c0ad38da48ef9672a7bda66",
+    "NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+    "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+    "NavigationPlanner.ts": "8d97c9e2e814d86253fd0f6a1b30553bb625974e78baea9ade4a261ab1b5568f",
+    "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+    "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+    "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+    "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+    "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+    "PlanObservation.ts": "b32f2ad5d499969adf0fd9004fdc67c64d720f8a0b46eb1bcc4a6c2768805666",
+    "PlayerbotRuntime.ts": "8224321a2223515243361c98fd43882bd4ff985fc9b4bf68234fd7960f0e083f",
+    "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+    "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+    "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+    "RegionalPolicy.ts": "163ed5d602a1989e1487a3b9ef369ba26c794ccd5e8535dfc64dd444dc60dce8",
+    "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+    "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+    "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+    "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+    "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+    "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+    "Resources.ts": "4a88f4311c5c285d8f91f7a5352f6798d7fed8db0249745fed66a51ccf826a34",
+    "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+    "TrainingSites.ts": "3ec1bc963e7fb8a614f3e345d52d0b18e3be4814998d0114671abaec98fb6521",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "Woodcutting.ts": "cea64c66b09f43c904eef5389357317a62fb96c4e246104c75265a12a5a2e9a1",
+    "WorldGraph.ts": "ae778b35ba279a49788a67b1e1cb78272b82dbf48fbd12503474e4ecbe29d6fa",
+    "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+    "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+    "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+    "world-navigation-index.json": "da6e78fe3660b3b9b76ecfd3cce20638666010067b29ee789476b2475f891d10"
+  },
+  "count": 100,
+  "requestedHoldSeconds": 1800,
+  "lastConfirmedHoldSeconds": 1193.055,
+  "ticksIncludingAdmissionAndDrain": {
+    "samples": 2147,
+    "mean": 48.18630647414998,
+    "p95": 75,
+    "p99": 194,
+    "max": 4430,
+    "overruns": 8
+  },
+  "lastSample": {
+    "productivity": {
+      "windowTicks": 300,
+      "failureGraceTicks": 600,
+      "inactivityTicks": 1200,
+      "progressWithinWindow": 64,
+      "sustainedInactivity": 20,
+      "stalledAssignments": 0,
+      "recoveryAttempts": 2,
+      "activitySwitches": 0,
+      "confirmedProductiveSwitches": 0
+    },
+    "planning": {
+      "enabled": true,
+      "selectedSiteChanges": 10,
+      "successfulSiteChanges": 5,
+      "activityChangesAfterSessions": 0,
+      "crossRegionJourneys": 77,
+      "physicalRegionTransitions": 505,
+      "blockedSelections": 6,
+      "observations": 254,
+      "completedPlans": 22,
+      "failedPlans": 8,
+      "intentionallyIdle": 0,
+      "blocked": 1,
+      "siteContention": {
+        "draynor-trees": {
+          "assigned": 7,
+          "approximateDensity": 20
+        },
+        "lumbridge-trees": {
+          "assigned": 3,
+          "approximateDensity": 12
+        },
+        "varrock-west-trees": {
+          "assigned": 5,
+          "approximateDensity": 12
+        },
+        "varrock-east-trees": {
+          "assigned": 4,
+          "approximateDensity": 12
+        },
+        "falador-trees": {
+          "assigned": 3,
+          "approximateDensity": 12
+        },
+        "edgeville-trees": {
+          "assigned": 3,
+          "approximateDensity": 10
+        },
+        "edgeville-yews": {
+          "assigned": 0,
+          "approximateDensity": 2
+        },
+        "draynor-small-net": {
+          "assigned": 1,
+          "approximateDensity": 3
+        },
+        "rimmington-mine": {
+          "assigned": 4,
+          "approximateDensity": 8
+        },
+        "lumbridge-melee": {
+          "assigned": 17,
+          "approximateDensity": 12
+        },
+        "varrock-west-mine": {
+          "assigned": 8,
+          "approximateDensity": 8
+        },
+        "varrock-east-mine": {
+          "assigned": 7,
+          "approximateDensity": 8
+        },
+        "al-kharid-mine": {
+          "assigned": 6,
+          "approximateDensity": 8
+        },
+        "rimmington-small-net": {
+          "assigned": 15,
+          "approximateDensity": 8
+        },
+        "al-kharid-small-net": {
+          "assigned": 9,
+          "approximateDensity": 8
+        },
+        "lumbridge-fly": {
+          "assigned": 0,
+          "approximateDensity": 8
+        },
+        "barbarian-fly": {
+          "assigned": 0,
+          "approximateDensity": 8
+        },
+        "draynor-bait": {
+          "assigned": 0,
+          "approximateDensity": 8
+        },
+        "lumbridge-goblins": {
+          "assigned": 4,
+          "approximateDensity": 3
+        },
+        "varrock-melee-guards": {
+          "assigned": 2,
+          "approximateDensity": 3
+        },
+        "falador-melee-guards": {
+          "assigned": 2,
+          "approximateDensity": 3
+        }
+      }
+    },
+    "simulation": {
+      "navigationFailures": 0,
+      "navigationRecoveryAttempts": 5,
+      "deaths": 1,
+      "respawns": 1,
+      "completedBankCycles": 59,
+      "resupplyWithdrawals": 0,
+      "completedGoals": 59,
+      "abandonedGoals": 0,
+      "unreachableActivities": 1,
+      "unsupportedActivities": 0,
+      "population": {
+        "combatTiers": {
+          "16\u201340": 26,
+          "41\u201370": 37,
+          "71\u2013100": 17,
+          "101\u2013126": 4,
+          "3\u201315": 16
+        },
+        "regions": {
+          "lumbridge": 25,
+          "al-kharid": 9,
+          "draynor": 20,
+          "edgeville": 13,
+          "varrock": 20,
+          "falador": 13
+        },
+        "physicalRegions": {
+          "varrock": 17,
+          "journey-or-unregistered": 21,
+          "rimmington": 11,
+          "lumbridge": 24,
+          "draynor": 14,
+          "edgeville": 3,
+          "falador": 4,
+          "al-kharid": 4,
+          "other-level": 2
+        },
+        "trainingSites": {
+          "varrock-west-trees": 5,
+          "al-kharid-small-net": 9,
+          "rimmington-mine": 4,
+          "lumbridge-melee": 17,
+          "rimmington-small-net": 15,
+          "varrock-east-mine": 7,
+          "draynor-trees": 7,
+          "lumbridge-goblins": 4,
+          "varrock-melee-guards": 2,
+          "edgeville-trees": 3,
+          "al-kharid-mine": 6,
+          "varrock-east-trees": 4,
+          "varrock-west-mine": 8,
+          "lumbridge-trees": 3,
+          "falador-trees": 3,
+          "draynor-small-net": 1,
+          "falador-melee-guards": 2
+        },
+        "physicalOperatingRegions": {
+          "outside-operating-regions": 89,
+          "draynor": 7,
+          "lumbridge": 3,
+          "edgeville": 1
+        },
+        "activities": {
+          "woodcutting": 25,
+          "fishing": 24,
+          "mining": 25,
+          "combat": 21,
+          "navigation": 5
+        }
+      }
+    }
+  },
+  "productiveSites": [
+    "al-kharid-mine",
+    "al-kharid-small-net",
+    "draynor-trees",
+    "edgeville-trees",
+    "falador-melee-guards",
+    "falador-trees",
+    "lumbridge-goblins",
+    "lumbridge-melee",
+    "lumbridge-trees",
+    "rimmington-mine",
+    "rimmington-small-net",
+    "varrock-east-mine",
+    "varrock-east-trees",
+    "varrock-melee-guards",
+    "varrock-west-mine",
+    "varrock-west-trees"
+  ],
+  "killsByType": {
+    "guard1": 60,
+    "goblin": 54,
+    "chicken": 95
+  },
+  "bankCycles": 63,
+  "negativeEvents": [
+    {
+      "tick": 1087,
+      "state": "EVADING_EVENT_THREAT",
+      "kind": "swarm",
+      "reason": "EVENT_REFUGE_UNREACHABLE"
+    },
+    {
+      "tick": 1165,
+      "state": "WAITING_FOR_NATIVE_ACTION",
+      "kind": "genie",
+      "reason": "UNSUPPORTED_EVENT_DESTINATION"
+    },
+    {
+      "tick": 1634,
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "kind": "swarm",
+      "reason": "NATIVE_EVENT_DEATH"
+    },
+    {
+      "tick": 1649,
+      "state": "WAITING_FOR_NATIVE_ACTION",
+      "kind": "genie",
+      "reason": "UNSUPPORTED_EVENT_DESTINATION"
+    }
+  ],
+  "acknowledgedLogouts": 100,
+  "failedSaves": 0,
+  "controllerErrors": 0,
+  "unresolved": 0,
+  "serverExit": 0,
+  "independentNativeSaveAudit": {
+    "characters": 100,
+    "exactRoundTrips": 100
+  },
+  "xpTenthsGainedThroughDrain": 510218,
+  "privateIntentAudit": {
+    "result": "PASS",
+    "characters": 100,
+    "validatedActivityAssignments": 100,
+    "validatedPrivatePlans": 100,
+    "goals": 100,
+    "blocked": 1,
+    "dependencies": 0,
+    "noWrites": true
+  }
+}
