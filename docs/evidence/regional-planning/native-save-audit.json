@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "accounts": 100,
+  "playerbots": 100,
+  "ready": 100,
+  "nativeSavesChecked": 100,
+  "unregisteredAccounts": 0,
+  "quarantinedFiles": 0,
+  "issues": []
+}

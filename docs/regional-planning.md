@@ -51,7 +51,8 @@ Sessions use seeded short (10–25), normal (25–60) and long (60–120 minute)
 The default minimum commitment is ten minutes. A bank cycle during that window
 continues the same goal. At a safe settled checkpoint after a goal/window ends,
 the planner considers another eligible activity. It can extend a productive
-session by five minutes when alternatives lack a verified route. Elapsed time
+session by five minutes when alternatives lack a verified route. Window metadata
+stays bounded to four hours even if productive native play continues beyond it. Elapsed time
 is accumulated from native game ticks while the intent is active; offline,
 operator-paused, blocked and active random-event time is excluded. Pending
 native actions, loot, bank operations and event receipts are not discarded to
@@ -62,7 +63,8 @@ uses PR #13's real XP/transfer observations and recovery-attempt budget. It
 first considers another verified site for the same long-term activity, then
 another available activity, and finally a blocked hold. Walking, target
 selection and connection time do not count as productivity. Failed routes do
-not become retry loops through a different activity name.
+not become retry loops through a different activity name. Inherited PR #13
+shared-entry cooldowns also remain active for that same destination.
 
 Dependencies specify the native action, completion condition, attempts, failure
 and fallback. A banked usable tool or prepared food can be requested through

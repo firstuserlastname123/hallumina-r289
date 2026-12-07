@@ -1,0 +1,3836 @@
+{
+  "result": "PASS",
+  "sourceCommit": "6c5d2fd1333af8ff7aea65d33539baee02a34108",
+  "sourceHashes": {
+    "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+    "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+    "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+    "AutonomousPlans.ts": "413ec8ef78fc3ede5504b276ce180d90dfc07002c05e868da04ced7cd62bb02b",
+    "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+    "Behavior.ts": "cb2610bcb4ff3f7dcfc3067e751fe0a8b92fb0eb654842e32c67edd77f451701",
+    "Combat.ts": "17acd8628a0d46421c1e38573b10e7349d355902a14ecfbc97d5639410408db2",
+    "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+    "CombatSupplies.ts": "30248406cceda511e1ba7d0022b7a8eb1a92b2d803eb0a290e60e029fc175767",
+    "CombatTargets.ts": "0227cb0350deaadd8e294bd518299e5e33c6051d653499abb69139ea01fd01bd",
+    "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+    "Cooperation.ts": "86f920251d24a826125359d05d8c2454b3689f16e844fe7762438087ea3f4348",
+    "Fishing.ts": "16e95d15be0869ba54cd280942b88f2f78aa0f5df8c43291f09f74fe8e490486",
+    "Gathering.ts": "ac9594e5d846f38e9f56815b22afa58609b45622b57855a7fcb75012c6c9fc0d",
+    "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+    "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+    "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+    "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+    "Mining.ts": "7744d157c83d5aae8bb284f5074093a0e81c4ab67d63c4ba02ccf78a32da23a5",
+    "MiningResources.ts": "f2ced67d431bf8766e9ec915be35ae42c5aac8d87b7a25f6028f55c5c9db7c0a",
+    "NativeActions.ts": "5fd5a0cb0a6130cce67288aa485c10c3d67f0c849c0ad38da48ef9672a7bda66",
+    "NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+    "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+    "NavigationPlanner.ts": "6bb877fc11a66a3babeda735566d2d6be8c768000ba9d933d45187d37173cf7e",
+    "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+    "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+    "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+    "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+    "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+    "PlanObservation.ts": "a2e0e75d90bc770d81695d0e8e14b6dd0a71ae965d9db014fd905d975652d6a9",
+    "PlayerbotRuntime.ts": "0aa0be382aeb63de18716012261390059a69440224b8a77989339d2f4eaadaa5",
+    "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+    "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+    "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+    "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+    "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+    "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+    "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+    "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+    "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+    "Resources.ts": "4a88f4311c5c285d8f91f7a5352f6798d7fed8db0249745fed66a51ccf826a34",
+    "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+    "TrainingSites.ts": "a2b9d52ab102c06f74fccdf8fd810eb0a1d78eac817c834ffcd398cc14f39664",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "Woodcutting.ts": "cea64c66b09f43c904eef5389357317a62fb96c4e246104c75265a12a5a2e9a1",
+    "WorldGraph.ts": "30b339e8470d59b3fc3370155e7cdb5e2426a46a8e4e2231c9e9f0fdb34879f8",
+    "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+    "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+    "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+    "world-navigation-index.json": "f5ea93b07bed7d675d0b727869738b63ca14fea99e51d261ce5ec0190388dd6d"
+  },
+  "count": 100,
+  "holdSeconds": 1800.053,
+  "xpTenthsGained": 786879,
+  "nativeSaveIntegrity": true,
+  "acknowledgedLogouts": 100,
+  "unresolved": 0,
+  "unreleasedOwners": 0,
+  "failedSaves": 0,
+  "serverExit": 0,
+  "tick": {
+    "samples": 3105,
+    "mean": 31.533977455716585,
+    "p95": 53,
+    "p99": 72,
+    "max": 127,
+    "lifetime": {
+      "count": 3105,
+      "mean": 31.533977455716585,
+      "p95": 59,
+      "p99": 77,
+      "max": 127,
+      "window": 512
+    },
+    "overruns": 0
+  },
+  "performance": {
+    "sampledCpuPercentMax": 30.360316139767054,
+    "sampledRssBytesMax": 1084661760,
+    "cpuPercent": 5.785237698081735,
+    "memory": {
+      "rss": 974848000,
+      "heapTotal": 513830912,
+      "heapUsed": 369031976,
+      "external": 66193918,
+      "arrayBuffers": 44724313
+    },
+    "controllerMs": 20940.04421098778,
+    "maxControllerMs": 57.62593399999969
+  },
+  "navigation": {
+    "graph": {
+      "loadMs": 73.79640799999925,
+      "observedHeapDelta": 14538216,
+      "artifactBytes": 2919760,
+      "nodes": 4054,
+      "edges": 10954
+    },
+    "planning": {
+      "queries": 2217,
+      "queriesPerSecond": 1.1926003205294364,
+      "totalMs": 2881.8672050016103,
+      "meanMs": 1.2998949954901264,
+      "p95Ms": 4.715689999982715,
+      "p99Ms": 7.237194000044838,
+      "maxMs": 49.470978000001196,
+      "window": 1024
+    }
+  },
+  "planning": {
+    "enabled": true,
+    "selectedSiteChanges": 17,
+    "successfulSiteChanges": 13,
+    "activityChangesAfterSessions": 16,
+    "crossRegionJourneys": 54,
+    "physicalRegionTransitions": 466,
+    "blockedSelections": 161,
+    "observations": 318,
+    "completedPlans": 42,
+    "failedPlans": 5,
+    "intentionallyIdle": 0,
+    "blocked": 9,
+    "siteContention": {
+      "draynor-trees": {
+        "assigned": 4,
+        "approximateDensity": 20
+      },
+      "lumbridge-trees": {
+        "assigned": 4,
+        "approximateDensity": 12
+      },
+      "varrock-west-trees": {
+        "assigned": 5,
+        "approximateDensity": 12
+      },
+      "varrock-east-trees": {
+        "assigned": 5,
+        "approximateDensity": 12
+      },
+      "falador-trees": {
+        "assigned": 4,
+        "approximateDensity": 12
+      },
+      "edgeville-trees": {
+        "assigned": 2,
+        "approximateDensity": 10
+      },
+      "edgeville-yews": {
+        "assigned": 1,
+        "approximateDensity": 2
+      },
+      "draynor-small-net": {
+        "assigned": 20,
+        "approximateDensity": 3
+      },
+      "rimmington-mine": {
+        "assigned": 25,
+        "approximateDensity": 8
+      },
+      "lumbridge-melee": {
+        "assigned": 25,
+        "approximateDensity": 12
+      }
+    }
+  },
+  "productivity": {
+    "windowTicks": 300,
+    "failureGraceTicks": 600,
+    "inactivityTicks": 1200,
+    "progressWithinWindow": 75,
+    "sustainedInactivity": 20,
+    "stalledAssignments": 4,
+    "recoveryAttempts": 15,
+    "activitySwitches": 0,
+    "confirmedProductiveSwitches": 0
+  },
+  "simulation": {
+    "navigationFailures": 0,
+    "navigationRecoveryAttempts": 14,
+    "deaths": 3,
+    "respawns": 3,
+    "completedBankCycles": 160,
+    "resupplyWithdrawals": 0,
+    "completedGoals": 160,
+    "abandonedGoals": 0,
+    "unreachableActivities": 0,
+    "unsupportedActivities": 0,
+    "population": {
+      "combatTiers": {
+        "16–40": 26,
+        "41–70": 37,
+        "3–15": 16,
+        "101–126": 4,
+        "71–100": 17
+      },
+      "regions": {
+        "draynor": 20,
+        "varrock": 20,
+        "falador": 13,
+        "lumbridge": 25,
+        "edgeville": 13,
+        "al-kharid": 9
+      },
+      "physicalRegions": {
+        "rimmington": 17,
+        "edgeville": 3,
+        "draynor": 31,
+        "falador": 3,
+        "lumbridge": 23,
+        "varrock": 14,
+        "journey-or-unregistered": 9
+      },
+      "trainingSites": {
+        "rimmington-mine": 25,
+        "edgeville-trees": 2,
+        "draynor-trees": 4,
+        "falador-trees": 4,
+        "lumbridge-trees": 4,
+        "edgeville-yews": 1,
+        "varrock-west-trees": 5,
+        "lumbridge-melee": 25,
+        "varrock-east-trees": 5,
+        "draynor-small-net": 20,
+        "legacy-or-wander": 5
+      },
+      "physicalOperatingRegions": {
+        "outside-operating-regions": 75,
+        "edgeville": 2,
+        "lumbridge": 4,
+        "draynor": 14,
+        "varrock": 5
+      },
+      "activities": {
+        "mining": 24,
+        "woodcutting": 23,
+        "combat": 25,
+        "fishing": 20,
+        "navigation": 3,
+        "idle": 5
+      }
+    }
+  },
+  "productiveSites": [
+    "draynor-small-net",
+    "draynor-trees",
+    "edgeville-trees",
+    "edgeville-yews",
+    "falador-trees",
+    "lumbridge-melee",
+    "lumbridge-trees",
+    "rimmington-mine",
+    "varrock-east-trees",
+    "varrock-west-trees"
+  ],
+  "productiveRegions": [
+    "draynor",
+    "edgeville",
+    "falador",
+    "lumbridge",
+    "rimmington",
+    "varrock"
+  ],
+  "siteSelections": {
+    "rimmington-mine": 39,
+    "edgeville-trees": 2,
+    "draynor-trees": 9,
+    "falador-trees": 5,
+    "draynor-small-net": 26,
+    "lumbridge-trees": 6,
+    "edgeville-yews": 1,
+    "varrock-west-trees": 8,
+    "lumbridge-melee": 32,
+    "varrock-east-trees": 10
+  },
+  "netResourceChanges": {
+    "bronze_pickaxe": -2,
+    "net": -1,
+    "shrimp": -20,
+    "bronze_arrow": -60,
+    "copper_ore": 491,
+    "logs": 662,
+    "willow_logs": 83,
+    "oak_logs": 407,
+    "macro_genilamp": 3,
+    "raw_shrimp": 639,
+    "clay": 60,
+    "tin_ore": 38,
+    "yew_logs": 20,
+    "feather": 1190,
+    "raw_chicken": 193,
+    "mindrune": -40,
+    "macro_triffidfruit": 2,
+    "casket": 4,
+    "raw_anchovies": 203,
+    "uncut_sapphire": 2,
+    "iron_ore": 249,
+    "kebab": 5,
+    "beer": 4,
+    "bones": 1,
+    "keyhalf1": 1,
+    "uncut_emerald": 2
+  },
+  "bankedByNativeItemId": {
+    "314": 480,
+    "317": 499,
+    "321": 173,
+    "434": 51,
+    "436": 367,
+    "438": 35,
+    "440": 183,
+    "1511": 516,
+    "1515": 15,
+    "1519": 83,
+    "1521": 341,
+    "2138": 87
+  },
+  "withdrawnByNativeItemId": {},
+  "planReselections": 43,
+  "characters": [
+    {
+      "character": 1,
+      "location": {
+        "x": 2977,
+        "z": 3246,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 16,
+        "baseline": 18540
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 5471978,
+        "elapsedMs": 314400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 2,
+      "location": {
+        "x": 3092,
+        "z": 3486,
+        "level": 0
+      },
+      "region": "edgeville",
+      "assigned": "woodcutting",
+      "site": "edgeville-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 99,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 6473498,
+        "elapsedMs": 1857600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 3,
+      "location": {
+        "x": 3077,
+        "z": 3271,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "woodcutting",
+      "site": "draynor-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 78,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2777235,
+        "elapsedMs": 1857000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 4,
+      "location": {
+        "x": 2950,
+        "z": 3402,
+        "level": 0
+      },
+      "region": "falador",
+      "assigned": "woodcutting",
+      "site": "falador-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 82,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 1870719,
+        "elapsedMs": 1856400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 5,
+      "location": {
+        "x": 2977,
+        "z": 3246,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 15,
+        "baseline": 13580
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 4212091,
+        "elapsedMs": 1023600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 6,
+      "location": {
+        "x": 3223,
+        "z": 3242,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "woodcutting",
+      "site": "lumbridge-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 57,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 3644819,
+        "elapsedMs": 1855200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 7,
+      "location": {
+        "x": 2985,
+        "z": 3239,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 5,
+        "baseline": 2325
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 1889901,
+        "elapsedMs": 297000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 8,
+      "location": {
+        "x": 3094,
+        "z": 3489,
+        "level": 0
+      },
+      "region": "edgeville",
+      "assigned": "woodcutting",
+      "site": "edgeville-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 31,
+        "baseline": 120310
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 2788706,
+        "elapsedMs": 1854000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 9,
+      "location": {
+        "x": 2978,
+        "z": 3245,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 35,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2776699,
+        "elapsedMs": 150600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 10,
+      "location": {
+        "x": 2981,
+        "z": 3252,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 9,
+        "baseline": 6500
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 1770865,
+        "elapsedMs": 1245000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 11,
+      "location": {
+        "x": 3088,
+        "z": 3470,
+        "level": 0
+      },
+      "region": "edgeville",
+      "assigned": "woodcutting",
+      "site": "edgeville-yews",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 82,
+        "baseline": 21928180
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 3431866,
+        "elapsedMs": 1852200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 12,
+      "location": {
+        "x": 3160,
+        "z": 3413,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-west-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 58,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2981110,
+        "elapsedMs": 1851600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 13,
+      "location": {
+        "x": 3173,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 30,
+        "baseline": 120310
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 640317,
+        "elapsedMs": 1851000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 14,
+      "location": {
+        "x": 3184,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 67,
+        "baseline": 4496080
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 2711611,
+        "elapsedMs": 55800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 15,
+      "location": {
+        "x": 2933,
+        "z": 4597,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "woodcutting",
+      "site": "varrock-east-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 42,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 1509350,
+        "elapsedMs": 900000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "maze",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 16,
+      "location": {
+        "x": 2976,
+        "z": 3246,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 11,
+        "baseline": 6500
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 3121761,
+        "elapsedMs": 1083600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 17,
+      "location": {
+        "x": 3279,
+        "z": 3419,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-east-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 14,
+        "baseline": 17760
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 2444455,
+        "elapsedMs": 47400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 18,
+      "location": {
+        "x": 3106,
+        "z": 3258,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 14,
+        "baseline": 12820
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1990281,
+        "elapsedMs": 47400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 19,
+      "location": {
+        "x": 2933,
+        "z": 4555,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "woodcutting",
+      "site": "lumbridge-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 9,
+        "baseline": 4580
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 962017,
+        "elapsedMs": 483600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "maze",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 20,
+      "location": {
+        "x": 3168,
+        "z": 3404,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-west-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 9,
+        "baseline": 4750
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 2138886,
+        "elapsedMs": 936000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 21,
+      "location": {
+        "x": 3163,
+        "z": 3419,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-west-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 21,
+        "baseline": 43960
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 3463884,
+        "elapsedMs": 744600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 22,
+      "location": {
+        "x": 3185,
+        "z": 3276,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 27,
+        "baseline": 70280
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1004538,
+        "elapsedMs": 1845000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 23,
+      "location": {
+        "x": 3275,
+        "z": 3427,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-east-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 89,
+        "baseline": 43857760
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 3656739,
+        "elapsedMs": 1816800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 24,
+      "location": {
+        "x": 3189,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 15,
+        "baseline": 15840
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 6941981,
+        "elapsedMs": 1843800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 25,
+      "location": {
+        "x": 3080,
+        "z": 3264,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "woodcutting",
+      "site": "draynor-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 24,
+        "baseline": 46480
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 2787935,
+        "elapsedMs": 803400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 26,
+      "location": {
+        "x": 3172,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 12,
+        "baseline": 9690
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 607557,
+        "elapsedMs": 1842000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 27,
+      "location": {
+        "x": 3279,
+        "z": 3434,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-east-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 15,
+        "baseline": 14490
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 6574436,
+        "elapsedMs": 25800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 28,
+      "location": {
+        "x": 3220,
+        "z": 3219,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 52,
+        "baseline": 1013330
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 788777,
+        "elapsedMs": 897600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "NATIVE_EVENT_DEATH",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "shade",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 29,
+      "location": {
+        "x": 3164,
+        "z": 3414,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-west-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 103,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2884163,
+        "elapsedMs": 1840200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 30,
+      "location": {
+        "x": 3227,
+        "z": 3229,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "woodcutting",
+      "site": "lumbridge-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 62,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2530443,
+        "elapsedMs": 1835400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 31,
+      "location": {
+        "x": 3100,
+        "z": 3253,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "woodcutting",
+      "site": "draynor-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 71,
+        "baseline": 6680510
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 2186382,
+        "elapsedMs": 1810200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 32,
+      "location": {
+        "x": 2978,
+        "z": 3247,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 13,
+        "baseline": 12560
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 4492878,
+        "elapsedMs": 965400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 33,
+      "location": {
+        "x": 3100,
+        "z": 3253,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "woodcutting",
+      "site": "draynor-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 58,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 6692435,
+        "elapsedMs": 1837800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 34,
+      "location": {
+        "x": 3095,
+        "z": 3250,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 9,
+        "baseline": 5120
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 1702313,
+        "elapsedMs": 1021800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 35,
+      "location": {
+        "x": 2958,
+        "z": 3405,
+        "level": 0
+      },
+      "region": "falador",
+      "assigned": "woodcutting",
+      "site": "falador-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 29,
+        "baseline": 87400
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 5172813,
+        "elapsedMs": 1824600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 36,
+      "location": {
+        "x": 3284,
+        "z": 3420,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-east-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 14,
+        "baseline": 18690
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1194735,
+        "elapsedMs": 20400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 37,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "resources",
+        "target": 167,
+        "baseline": 75
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2212927,
+        "elapsedMs": 570000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 38,
+      "location": {
+        "x": 2977,
+        "z": 3246,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 12,
+        "baseline": 10700
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 1144936,
+        "elapsedMs": 825600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 39,
+      "location": {
+        "x": 3095,
+        "z": 3250,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 11,
+        "baseline": 8010
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1985110,
+        "elapsedMs": 513000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 40,
+      "location": {
+        "x": 3095,
+        "z": 3240,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 25,
+        "baseline": 56830
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 1270039,
+        "elapsedMs": 279000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 41,
+      "location": {
+        "x": 3087,
+        "z": 3228,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 11,
+        "baseline": 11540
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1656879,
+        "elapsedMs": 571200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "big_fish",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 42,
+      "location": {
+        "x": 2969,
+        "z": 3241,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 104,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2973855,
+        "elapsedMs": 1831800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 43,
+      "location": {
+        "x": 3187,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 51,
+        "baseline": 1013330
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 2119788,
+        "elapsedMs": 1830000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "PICKUP_LOOT",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 44,
+      "location": {
+        "x": 2981,
+        "z": 3234,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 46,
+        "baseline": 567690
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 6442656,
+        "elapsedMs": 885000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 45,
+      "location": {
+        "x": 3148,
+        "z": 3259,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 22,
+        "baseline": 44700
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 3521209,
+        "elapsedMs": 1829400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_MONSTER",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 46,
+      "location": {
+        "x": 3185,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 38,
+        "baseline": 224060
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 5660353,
+        "elapsedMs": 1826400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "PICKUP_LOOT",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 47,
+      "location": {
+        "x": 3092,
+        "z": 3247,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 46,
+        "baseline": 503390
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 6554732,
+        "elapsedMs": 1824600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_MONSTER",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 48,
+      "location": {
+        "x": 3218,
+        "z": 3321,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "woodcutting",
+      "site": "lumbridge-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 9,
+        "baseline": 6250
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 1561762,
+        "elapsedMs": 102000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "EVENT_REFUGE_UNREACHABLE",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "swarm",
+      "intervention": true,
+      "progress": true
+    },
+    {
+      "character": 49,
+      "location": {
+        "x": 3189,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 45,
+        "baseline": 455290
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 6854684,
+        "elapsedMs": 1826400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "NO_LEGAL_TARGET",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 50,
+      "location": {
+        "x": 3190,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 8,
+        "baseline": 3880
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2725323,
+        "elapsedMs": 927600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "STALLED_RECOVERY_LIMIT",
+      "failedPlans": 1,
+      "recoveryHistory": [
+        {
+          "at": 1796648813964,
+          "reason": "UNPRODUCTIVE_SITE",
+          "site": "lumbridge-melee"
+        }
+      ],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": "PAUSED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 51,
+      "location": {
+        "x": 3190,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 68,
+        "baseline": 4962540
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2157327,
+        "elapsedMs": 1819200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_LOOT",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 52,
+      "location": {
+        "x": 3071,
+        "z": 3267,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 50,
+        "baseline": 751270
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 4371572,
+        "elapsedMs": 1823400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 53,
+      "location": {
+        "x": 3187,
+        "z": 3279,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 41,
+        "baseline": 274730
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2738138,
+        "elapsedMs": 1054200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 54,
+      "location": {
+        "x": 3087,
+        "z": 3228,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 10,
+        "baseline": 9690
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 5342976,
+        "elapsedMs": 559800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "big_fish",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 55,
+      "location": {
+        "x": 3187,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 34,
+        "baseline": 164560
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1962433,
+        "elapsedMs": 1822800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 56,
+      "location": {
+        "x": 3168,
+        "z": 3408,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "varrock-west-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 11,
+        "baseline": 9690
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 6867316,
+        "elapsedMs": 149400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 57,
+      "location": {
+        "x": 2978,
+        "z": 3247,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 15,
+        "baseline": 15840
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 2487094,
+        "elapsedMs": 1819800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 58,
+      "location": {
+        "x": 3210,
+        "z": 3433,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "wander",
+      "site": null,
+      "goal": null,
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 0,
+        "elapsedMs": 0,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "NO_VERIFIED_SITE",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 59,
+      "location": {
+        "x": 2980,
+        "z": 3245,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 11,
+        "baseline": 8905
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 2230399,
+        "elapsedMs": 94200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 60,
+      "location": {
+        "x": 3090,
+        "z": 3225,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 4,
+        "baseline": 830
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 4019026,
+        "elapsedMs": 514800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 61,
+      "location": {
+        "x": 2968,
+        "z": 3240,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 74,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2288794,
+        "elapsedMs": 1817400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 62,
+      "location": {
+        "x": 3095,
+        "z": 3250,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 69,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 1898273,
+        "elapsedMs": 1816800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 63,
+      "location": {
+        "x": 3174,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 15,
+        "baseline": 21070
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 2547463,
+        "elapsedMs": 1811400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_MONSTER",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 64,
+      "location": {
+        "x": 3212,
+        "z": 3435,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "wander",
+      "site": null,
+      "goal": null,
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 0,
+        "elapsedMs": 0,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 65,
+      "location": {
+        "x": 3189,
+        "z": 3279,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 4,
+        "baseline": 0
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 7055823,
+        "elapsedMs": 1815600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 66,
+      "location": {
+        "x": 3095,
+        "z": 3242,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 12,
+        "baseline": 12190
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 3758513,
+        "elapsedMs": 671400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 67,
+      "location": {
+        "x": 3084,
+        "z": 3252,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 10,
+        "baseline": 6855
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 3560251,
+        "elapsedMs": 861000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 68,
+      "location": {
+        "x": 3130,
+        "z": 3292,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 101,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2640256,
+        "elapsedMs": 55200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "EVENT_DETECTED",
+      "eventReason": null,
+      "state": "EVENT_DETECTED",
+      "reason": null,
+      "event": "plant",
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 69,
+      "location": {
+        "x": 3186,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 44,
+        "baseline": 412070
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 2839583,
+        "elapsedMs": 492600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIGHTING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 70,
+      "location": {
+        "x": 2978,
+        "z": 3247,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 109,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2543929,
+        "elapsedMs": 1804800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 71,
+      "location": {
+        "x": 3015,
+        "z": 3255,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 34,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2237636,
+        "elapsedMs": 1809000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 72,
+      "location": {
+        "x": 3092,
+        "z": 3225,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 22,
+        "baseline": 44700
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 5021710,
+        "elapsedMs": 192600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 73,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "resources",
+        "target": 58,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 3379434,
+        "elapsedMs": 1807200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 74,
+      "location": {
+        "x": 3186,
+        "z": 3278,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 3,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2294206,
+        "elapsedMs": 976800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "STALLED_RECOVERY_LIMIT",
+      "failedPlans": 1,
+      "recoveryHistory": [
+        {
+          "at": 1796648883567,
+          "reason": "UNPRODUCTIVE_SITE",
+          "site": "lumbridge-melee"
+        }
+      ],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": "PAUSED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 75,
+      "location": {
+        "x": 3187,
+        "z": 3279,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 45,
+        "baseline": 411710
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 1710936,
+        "elapsedMs": 1803600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "TARGET_INTERRUPTED",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 76,
+      "location": {
+        "x": 3087,
+        "z": 3228,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "resources",
+        "target": 60,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 851412,
+        "elapsedMs": 540600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "big_fish",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 77,
+      "location": {
+        "x": 3186,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 96,
+        "baseline": 87715580
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 3216504,
+        "elapsedMs": 1172400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "ALTERNATE_SITE_SAME_GOAL",
+      "failedPlans": 1,
+      "recoveryHistory": [
+        {
+          "at": 1796649064168,
+          "reason": "UNPRODUCTIVE_SITE",
+          "site": "lumbridge-melee"
+        }
+      ],
+      "eventState": null,
+      "eventReason": null,
+      "state": "SELECT_MONSTER",
+      "reason": "NO_LEGAL_TARGET",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 78,
+      "location": {
+        "x": 3184,
+        "z": 3279,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 81,
+        "baseline": 14755810
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 1045338,
+        "elapsedMs": 177600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "PICKUP_LOOT",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 79,
+      "location": {
+        "x": 3192,
+        "z": 3276,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 3,
+        "baseline": 240
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 4463317,
+        "elapsedMs": 402000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "PICKUP_LOOT",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 80,
+      "location": {
+        "x": 3188,
+        "z": 3277,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "combat",
+      "site": "lumbridge-melee",
+      "goal": {
+        "activity": "combat",
+        "kind": "skill",
+        "target": 12,
+        "baseline": 13580
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 1068213,
+        "elapsedMs": 1620000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "STALLED_RECOVERY_LIMIT",
+      "failedPlans": 1,
+      "recoveryHistory": [
+        {
+          "at": 1796649541166,
+          "reason": "UNPRODUCTIVE_SITE",
+          "site": "lumbridge-melee"
+        }
+      ],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": "PAUSED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 81,
+      "location": {
+        "x": 3090,
+        "z": 3225,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 5,
+        "baseline": 1740
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 6537441,
+        "elapsedMs": 1119600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "STALLED_RECOVERY_LIMIT",
+      "failedPlans": 1,
+      "recoveryHistory": [
+        {
+          "at": 1796649048563,
+          "reason": "UNPRODUCTIVE_SITE",
+          "site": "draynor-small-net"
+        }
+      ],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": "PAUSED",
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 82,
+      "location": {
+        "x": 3219,
+        "z": 3219,
+        "level": 0
+      },
+      "region": "lumbridge",
+      "assigned": "wander",
+      "site": null,
+      "goal": null,
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 0,
+        "elapsedMs": 0,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "NATIVE_EVENT_DEATH",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "plant",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 83,
+      "location": {
+        "x": 3095,
+        "z": 3231,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 22,
+        "baseline": 44700
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 1903481,
+        "elapsedMs": 1783200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 84,
+      "location": {
+        "x": 3202,
+        "z": 3430,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "woodcutting",
+      "site": "falador-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 12,
+        "baseline": 11540
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 4598202,
+        "elapsedMs": 6000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "travel",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 85,
+      "location": {
+        "x": 3087,
+        "z": 3228,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 9,
+        "baseline": 6500
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 1522698,
+        "elapsedMs": 510600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "big_fish",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 86,
+      "location": {
+        "x": 2933,
+        "z": 4597,
+        "level": 0
+      },
+      "region": "journey-or-unregistered",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 56,
+        "baseline": 1365940
+      },
+      "archetype": "dedicated-skiller",
+      "session": {
+        "durationMs": 3148851,
+        "elapsedMs": 858600,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": "MANUAL_INTERVENTION_REQUIRED",
+      "eventReason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": null,
+      "event": "maze",
+      "intervention": true,
+      "progress": false
+    },
+    {
+      "character": 87,
+      "location": {
+        "x": 3095,
+        "z": 3240,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "resources",
+        "target": 110,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 3147230,
+        "elapsedMs": 1763400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 88,
+      "location": {
+        "x": 3210,
+        "z": 3435,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "wander",
+      "site": null,
+      "goal": null,
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 0,
+        "elapsedMs": 0,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "NO_VERIFIED_SITE",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 89,
+      "location": {
+        "x": 3095,
+        "z": 3242,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 43,
+        "baseline": 336480
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 2994255,
+        "elapsedMs": 1752000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 90,
+      "location": {
+        "x": 3008,
+        "z": 3248,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 12,
+        "baseline": 8010
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 3055677,
+        "elapsedMs": 1728000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 91,
+      "location": {
+        "x": 3098,
+        "z": 3240,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "resources",
+        "target": 110,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 1802003,
+        "elapsedMs": 1746000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 92,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 13,
+        "baseline": 9690
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 5568670,
+        "elapsedMs": 1741800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 93,
+      "location": {
+        "x": 2978,
+        "z": 3247,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 13,
+        "baseline": 11750
+      },
+      "archetype": "melee-adventurer",
+      "session": {
+        "durationMs": 1045332,
+        "elapsedMs": 164400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 94,
+      "location": {
+        "x": 3211,
+        "z": 3433,
+        "level": 0
+      },
+      "region": "varrock",
+      "assigned": "wander",
+      "site": null,
+      "goal": null,
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 0,
+        "elapsedMs": 0,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "blocked",
+      "planReason": "NO_VERIFIED_SITE",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "ACTIVITY_WAITING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 95,
+      "location": {
+        "x": 2979,
+        "z": 3247,
+        "level": 0
+      },
+      "region": "rimmington",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 105,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2547622,
+        "elapsedMs": 1735200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 96,
+      "location": {
+        "x": 3090,
+        "z": 3225,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 23,
+        "baseline": 50180
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 4937005,
+        "elapsedMs": 163800,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 97,
+      "location": {
+        "x": 3081,
+        "z": 3255,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "mining",
+      "site": "rimmington-mine",
+      "goal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 28,
+        "baseline": 87400
+      },
+      "archetype": "balanced-adventurer",
+      "session": {
+        "durationMs": 3196597,
+        "elapsedMs": 955200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "TRAVEL_TO_BANK",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 98,
+      "location": {
+        "x": 2953,
+        "z": 3408,
+        "level": 0
+      },
+      "region": "falador",
+      "assigned": "woodcutting",
+      "site": "falador-trees",
+      "goal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 42,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 2230260,
+        "elapsedMs": 1235400,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 99,
+      "location": {
+        "x": 3098,
+        "z": 3245,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "resources",
+        "target": 41,
+        "baseline": 0
+      },
+      "archetype": "resource-collector",
+      "session": {
+        "durationMs": 3006136,
+        "elapsedMs": 1723200,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "RETURN_TO_TRAINING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 100,
+      "location": {
+        "x": 3087,
+        "z": 3227,
+        "level": 0
+      },
+      "region": "draynor",
+      "assigned": "fishing",
+      "site": "draynor-small-net",
+      "goal": {
+        "activity": "fishing",
+        "kind": "skill",
+        "target": 7,
+        "baseline": 1740
+      },
+      "archetype": "explorer",
+      "session": {
+        "durationMs": 5073040,
+        "elapsedMs": 1713000,
+        "minimumMs": 600000
+      },
+      "dependency": [],
+      "planStage": "train",
+      "planReason": "SELECTED_SESSION",
+      "failedPlans": 0,
+      "recoveryHistory": [],
+      "eventState": null,
+      "eventReason": null,
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    }
+  ]
+}

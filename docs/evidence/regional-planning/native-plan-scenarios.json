@@ -12,6 +12,7 @@
     "script excludes automatic reassignment",
     "inventory excludes automatic reassignment",
     "ownership excludes automatic reassignment",
+    "a persisted PR13 shared-entry failure cooldown cannot be bypassed by choosing combat",
     "revalidation preserves an unfinished goal and remaining commitment",
     "an unexplained inventory change cannot acquire a new protected baseline",
     "missing supplies yields blocked intent without manufacturing resources",

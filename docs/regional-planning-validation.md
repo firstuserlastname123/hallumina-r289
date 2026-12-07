@@ -17,12 +17,12 @@ submodule was modified.
 | rs2b0t typecheck | Passed |
 | Unmodified rs2b0t suite | 12,450 passed, 355 upstream skips, zero failures, 853 files, 87.78 s |
 | Parent profile/catalog/CLI/overlay tests | 19 passed |
-| Planner + existing navigation unit tests | 19 passed (15 planning/cooperation, four graph) |
+| Planner + existing navigation unit tests | 20 passed (16 planning/cooperation, four graph) |
 | Existing PR #13 recovery fixture | All ten scenarios passed |
 | Fixed native SQLite provisioning/crash-recovery suite | 16 passed in 117.3 s, including default level-3 saves and account/save collision protection |
 | Native site fixture | Seven sites earned native XP/products; graph/access and reciprocal bank paths measured |
 | Native bank dependency fixture | Native Varrock withdrawal of one banked bronze axe, navigation and oak chopping, +375 XP tenths |
-| Captured-transport native planner fixture | 13 scenarios passed; original native save bytes unchanged |
+| Captured-transport native planner fixture | 14 scenarios passed; original native save bytes unchanged |
 | Native startup/protocol smoke | Passed cache/scripts, World ready, web/assets, r289 config, TCP handshake, graceful exit 0 |
 | Authenticated population/restart | Measured below; native login service, ordinary Player objects, native scripts and saves |
 
@@ -53,8 +53,8 @@ configuration. No game tick acceleration is used.
 | --- | --- | ---: | ---: | ---: | --- | ---: |
 | PR #13 baseline, 25 | `4d7ace8` | 180.960 s | 2,129.7 | 3 | 25.33 / 40 / 60 / 106 | 0 |
 | Regional 25 | `39da239` | 180.482 s | 1,870.6 | 6 | 37.80 / 105 / 196 / 606 | 1 |
-| Same regional 25 after restart | `39da239` | 60.546 s | 1,741.7 | See JSON | See JSON | See JSON |
-| Regional 100 | `6c5d2fd` | Running; final evidence pending | Pending | Pending | Pending | Pending |
+| Same regional 25 after restart | `39da239` | 60.546 s | 1,741.7 | 7 | 33.08 / 59 / 132 / 136 | 0 |
+| Regional 100 | `6c5d2fd` | 1,800.053 s | 78,687.9 | 10 | 31.53 / 53 / 72 / 127 | 0 |
 
 Tick distributions include admission. The evidence summarizer reconstructs the
 observed full sequence from overlapping bounded tick windows; it does not call
@@ -90,6 +90,79 @@ blocked plan becomes eligible; its native regression passed. `6c5d2fd` adds clay
 to the catalog of resources already supported by the unchanged Mining controller.
 The long 100-character run freezes those final gameplay sources. Per-run support
 hashes identify the exact modules measured.
+
+## Thirty-minute 100-character result
+
+All 100 characters remained active through the requested real-time hold. Native
+resource/kill receipts confirmed productive activity at all ten enabled sites in
+six geographic regions: Draynor, Lumbridge, Varrock, Falador, Edgeville and
+Rimmington. Edgeville yews produced 20 net yew logs. Two actual level-6
+Woodcutters trained at different productive sites: Draynor (19 logs, +475 XP)
+and Falador (18 logs, +450 XP), captured at native tick 898.
+
+The run ended with 75 characters showing native progress in the recent
+300-tick window, 42 completed plans, 16 activity changes after sessions, 17
+selected site changes and 13 site changes confirmed by subsequent native
+progress. It completed 160 native bank cycles and deposited 2,830 items through
+native bank interfaces. Net saved material gains included 1,172 logs across
+normal/oak/willow/yew products, 838 mining materials including clay, and 842 raw
+fish. These are net container changes across inventory, bank and equipment;
+native deaths, consumption and random-event rewards can also change holdings.
+XP totals include legitimate native activity and random-event progress. No
+supply withdrawals occurred in this cohort; native tool withdrawal is separately
+proved by the Varrock dependency fixture.
+
+Negative observations are retained. Five plans recorded `UNPRODUCTIVE_SITE`:
+four melee plans and one Fishing plan. Four characters ended at PR #13's
+stalled recovery limit; one failed melee plan had retried its same goal. Nine
+plans were blocked at the ending snapshot. Ten characters retained manual
+random-event intervention states (Maze, Shade, Big Fish, Swarm or Plant).
+Three native deaths and three respawns occurred. Twenty characters met the
+sustained-inactivity observation threshold, which can include long native bank
+journeys and event holds. These categories overlap; they must not be summed.
+No intervention, death state or missing supply was force-cleared to improve
+productivity. Higher-level melee destinations and additional native supply
+acquisition remain important follow-up work.
+
+All 100 logouts were acknowledged, with zero failed saves, unresolved sessions,
+unreleased login owners or controller errors. Native save checksum and exact
+save/load byte round trips passed for all 100. The independent account/save audit
+reported 100 accounts, 100 ready bots, 100 checked saves, zero quarantined files,
+zero unregistered accounts and no issues. Read-only private metadata checks
+validated all 100 ActivityAssignments and all 100 autonomous plan records. Server
+shutdown exited 0. No native script-error/save-corruption patterns were found in
+the authenticated server log.
+
+Performance covers 3,105 native ticks including admission. The full observed
+sequence measured mean 31.53 ms, p95 53 ms, p99 72 ms and max 127 ms, with zero
+overruns against 600 ms. Timed controller processing totalled 20.94 seconds;
+maximum individual update was 57.63 ms. Sampled world-process CPU peaked at
+30.36%; the ending sample was 5.79%. Sampled RSS peaked at 1,034.4 MiB and ended
+at 929.7 MiB. These are sampled CPU/memory extrema, not continuous profiler
+peaks or a claim about other worker processes.
+
+The unchanged navigation graph had 4,054 nodes and 10,954 edges. Graph planning
+made 2,217 queries over the process (1.19 queries/s), totalling 2.88 seconds;
+mean query time was 1.30 ms, rolling p95 4.72 ms, p99 7.24 ms and max 49.47 ms.
+The index artifact was 2.92 MB and loaded in 73.8 ms. Existing native route and
+discovery budgets stayed eight and four per tick. No competing Engine build or
+upstream suite ran during this long observation.
+
+Published commit metadata uses the account's GitHub noreply address after GitHub
+rejected the original unpublished email metadata. The original and published
+commits have identical trees; [commit provenance](evidence/regional-planning/commit-provenance.json)
+maps the exact measured SHAs. In particular `6c5d2fd` maps to `e9b1f06` and
+`39da239` to `1c60e5b`. Original evidence was retained rather than relabelled.
+
+Final commit `4f421e2` adds two narrow guards after the frozen long-run sources:
+productive session extensions remain valid beyond the four-hour metadata-window
+limit, and inherited PR #13 shared-entry cooldowns gate the same destination
+across activities. The fresh 30-minute cohort exercises neither condition.
+The final 20 planner/navigation unit checks, all 14 captured-native planner
+scenarios, seven productive native sites, native banked-tool dependency, all ten
+legacy recovery scenarios and staged typecheck passed after these changes.
+The four-hour case is a deterministic metadata regression, not a four-hour
+real-time endurance claim.
 
 ## Reproduce
 
@@ -134,8 +207,12 @@ See [baseline25](evidence/regional-planning/pr13-baseline25.json),
 [restart25](evidence/regional-planning/restart25.json),
 [restart comparison](evidence/regional-planning/restart-comparison.json),
 [native sites](evidence/regional-planning/native-sites.json),
-[native bank dependency](evidence/regional-planning/native-bank-dependency.json)
-and [native plan scenarios](evidence/regional-planning/native-plan-scenarios.json).
+[native bank dependency](evidence/regional-planning/native-bank-dependency.json),
+[native plan scenarios](evidence/regional-planning/native-plan-scenarios.json),
+[regional100](evidence/regional-planning/regional100.json),
+[comparable characters](evidence/regional-planning/comparable-characters.json),
+[private intent integrity](evidence/regional-planning/intent-integrity.json) and
+[native save audit](evidence/regional-planning/native-save-audit.json).
 Raw private world data, credentials, databases, RSA keys and native saves are
 excluded from Git. Anonymous evidence reports actual observations, not planner
 mock outcomes.
