@@ -11,7 +11,8 @@ const builtInRegions: Region[] = [
     { id: 'draynor', minX: 3080, maxX: 3105, minZ: 3235, maxZ: 3255, level: 0, activities: ['wander'] },
     { id: 'varrock', minX: 3200, maxX: 3235, minZ: 3420, maxZ: 3440, level: 0, activities: ['wander'] },
     { id: 'falador', minX: 2940, maxX: 2965, minZ: 3370, maxZ: 3390, level: 0, activities: ['wander'] },
-    { id: 'al-kharid', minX: 3290, maxX: 3310, minZ: 3180, maxZ: 3200, level: 0, activities: ['wander'] }
+    { id: 'al-kharid', minX: 3290, maxX: 3310, minZ: 3180, maxZ: 3208, level: 0, activities: ['wander'] },
+    { id: 'edgeville', minX: 3085, maxX: 3102, minZ: 3483, maxZ: 3500, level: 0, activities: ['wander'] }
 ];
 export function validateRegions(value: unknown): Region[] {
     assert(Array.isArray(value) && value.length > 0 && value.length <= 256, 'invalid_regions');

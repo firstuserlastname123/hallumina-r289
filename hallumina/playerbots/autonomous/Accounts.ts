@@ -9,6 +9,7 @@ import { populationEnabled } from './Population.js';
 
 export const pilotEnabled = () => process.env.HALLUMINA_PLAYERBOT_PILOT === '1' || populationEnabled();
 export const uuid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+export type RosterIdentity = { id: string; username: string; archetype?: string; preferences?: string[] };
 export type Identity = { id: string; username: string; account_id: number; account_fingerprint: string; credential_sealed: string; save_ref: string };
 
 export function requirePilot() {
@@ -116,7 +117,7 @@ export function populationInventory() {
         assert.equal(registry.prepare('PRAGMA user_version').get()!.user_version, 1, 'registry_version');
         const stored = Number(registry.prepare('SELECT count(*) AS n FROM playerbot').get()!.n);
         const enabled = Number(registry.prepare('SELECT count(*) AS n FROM playerbot WHERE enabled=1').get()!.n);
-        const identities: { id: string; username: string; archetype?: string }[] = [], ineligible: { id: string; reason: string }[] = [];
+        const identities: RosterIdentity[] = [], ineligible: { id: string; reason: string }[] = [];
         const accountQuery = accounts.prepare('SELECT id,username,password,staffmodlevel,banned_until FROM account WHERE id=?');
         for (const row of registry.prepare("SELECT * FROM playerbot WHERE enabled=1 AND provisioning_state='ready' ORDER BY id").all()) {
             let reason = '';
@@ -131,7 +132,18 @@ export function populationInventory() {
                 if (!stat?.isFile() || stat.nlink !== 1) reason = 'existing_native_save_required';
             }
             if (reason) ineligible.push({ id: String(row.id), reason });
-            else identities.push({ id: String(row.id), username: String(row.username), archetype: String(row.archetype) });
+            else {
+                const identity: RosterIdentity = { id: String(row.id), username: String(row.username), archetype: String(row.archetype) };
+                if (row.personality_id === 'diverse-v1') {
+                    const preferences: unknown = JSON.parse(String(row.activities_json));
+                    if (!Array.isArray(preferences) || !preferences.every(activity => ['woodcutting', 'fishing', 'mining', 'combat', 'wander'].includes(activity))) {
+                        ineligible.push({ id: identity.id, reason: 'invalid_activity_preferences' });
+                        continue;
+                    }
+                    identity.preferences = preferences;
+                }
+                identities.push(identity);
+            }
         }
         paths.validate(); return { stored, enabled, identities, ineligible };
     } finally { registry?.close(); accounts?.close(); paths.close(); }

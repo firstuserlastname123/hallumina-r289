@@ -1,0 +1,11 @@
+{
+  "support": {
+    "PlayerbotRuntime.ts": "eb730aca0f95fe3b647753500e9f22e55552d0bb8b2b0b347da20c89826764c1",
+    "Woodcutting.ts": "7facd383d1e492a638bfda5a7188b844ad8983ca1ff3a4f4e3575332cdb645bc",
+    "NativeActions.ts": "f43dc98294bbc0c4faa3aafc4a52e76cd79c8c262b45abcd7f5c8034c51df757",
+    "ActivityAssignments.ts": "63019206df8132da57450aeaf5e959b33d2ec5cb904a96bde89024eab92b0dc8",
+    "Behavior.ts": "f07f7be7b0c0552d9202343421f36e0c2806dd9818cab79266952940c82d8844",
+    "Gathering.ts": "f80569fa19324acf007b359248b0080dd7392e45b41b749d35b1bd052630d7f2",
+    "Combat.ts": "5f840be49e3a35746656799b7d5be37bab40962222255754924b62b273641d88"
+  }
+}

@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { root } from '../../scripts/verify-upstreams.mjs';
 import { loadCatalog, distribution, toSafeName } from './catalog.mjs';
 import { RuntimePaths, assertAncestry } from './paths.mjs';
+import { populationProfiles, profileConfig } from './profiles.mjs';
 export { assertAncestry };
 
 export const digest = data => createHash('sha256').update(data).digest('hex');
@@ -111,7 +112,17 @@ function occupied(store) {
     return names;
 }
 
-export function preview(store, { count = 25, archetype, seed = randomBytes(16).toString('hex') } = {}) {
+function checkedProfileConfig(store, input) {
+    const config = profileConfig(input);
+    if (config.mode === 'disposable') {
+        const file = path.join(store.runtime, 'playerbot-disposable.json');
+        assert(store.paths.stat(file)?.isFile(), 'Prepare a fresh runtime with --disposable-playerbots for this configuration.');
+        assert.deepEqual(JSON.parse(store.paths.read(file).toString('utf8')), { schemaVersion: 1 }, 'Invalid disposable runtime marker.');
+    }
+    return config;
+}
+
+export function preview(store, { count = 25, archetype, diverse, seed = randomBytes(16).toString('hex') } = {}) {
     assert(Number.isInteger(count) && count >= 1 && count <= 1000, 'Count must be 1–1000.');
     assert(!archetype || Object.hasOwn(distribution, archetype), 'Unknown archetype');
     assert(typeof seed === 'string' && seed.length >= 1 && seed.length <= 128, 'Seed must be 1–128 characters.');
@@ -119,7 +130,9 @@ export function preview(store, { count = 25, archetype, seed = randomBytes(16).t
     const available = loadCatalog().filter(row => (!archetype || row.archetype === archetype) && !taken.has(row.username));
     available.sort((a, b) => digest(seed + ':' + a.username).localeCompare(digest(seed + ':' + b.username)));
     assert(available.length >= count, `Only ${available.length} eligible unused identities remain.`);
-    return { seed, count, archetype: archetype ?? null, identities: available.slice(0, count) };
+    const identities = available.slice(0, count);
+    return { seed, count, archetype: archetype ?? null, identities,
+        ...(diverse === undefined ? {} : { profiles: populationProfiles(identities, seed, checkedProfileConfig(store, diverse)) }) };
 }
 
 function keyFor(store, create = false) {
@@ -216,33 +229,51 @@ async function publish(store, row, generated, hooks) {
     if (paths.stat(stage)) paths.unlink(stage);
 }
 
-export async function provision(store, { batch, count, archetype, seed, resume = false, hooks = {}, progress = () => {} }) {
+export async function provision(store, { batch, count, archetype, seed, diverse, resume = false, hooks = {}, progress = () => {} }) {
     assert(store.write && store.hasRegistry, 'Provisioning requires the stopped operation lock and a writable store.');
     assert(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/.test(batch), 'Supply a stable --batch ID (1–64 letters/digits, underscore or hyphen).');
     const key = keyFor(store, true);
     let savedBatch = store.db.prepare('SELECT * FROM bots.batch WHERE id=?').get(batch);
+    const readProfilePlan = () => store.db.prepare("SELECT 1 FROM bots.sqlite_master WHERE name='profile_batch' AND type='table'").get()
+        ? store.db.prepare('SELECT * FROM bots.profile_batch WHERE batch_id=?').get(batch) : undefined;
     if (savedBatch) {
+        if (diverse !== undefined) {
+            const plan = readProfilePlan();
+            assert(plan, 'Existing batch uses fixed profiles.');
+            assert.deepEqual(profileConfig(diverse), profileConfig(JSON.parse(plan.config_json)), 'Existing batch has a different profile configuration.');
+        }
         if (count !== undefined) assert.equal(count, savedBatch.requested_count, 'Existing batch has a different count.');
         if (archetype !== undefined) assert.equal(archetype, savedBatch.archetype, 'Existing batch has a different archetype.');
         if (seed !== undefined) assert.equal(seed, savedBatch.seed, 'Existing batch has a different seed.');
     } else {
         assert(!resume, 'Unknown batch; use create with an explicit count.');
         assert(count !== undefined, 'Supply --count for a new batch.');
-        const plan = preview(store, { count, archetype, seed });
+        const plan = preview(store, { count, archetype, seed, diverse });
         transaction(store, () => {
             store.db.prepare('INSERT INTO bots.batch VALUES (?,?,?,?,?)').run(batch, count, plan.seed, archetype ?? null, now());
             const insert = store.db.prepare('INSERT INTO bots.batch_item (batch_id,username,ordinal) VALUES (?,?,?)');
             plan.identities.forEach((entry, i) => insert.run(batch, entry.username, i));
+            if (plan.profiles) {
+                store.db.exec(`CREATE TABLE IF NOT EXISTS bots.profile_batch (
+                    batch_id TEXT PRIMARY KEY REFERENCES batch(id),
+                    config_json TEXT NOT NULL CHECK(json_valid(config_json)),
+                    profiles_json TEXT NOT NULL CHECK(json_valid(profiles_json))
+                ) STRICT`);
+                store.db.prepare('INSERT INTO bots.profile_batch VALUES (?,?,?)').run(batch, JSON.stringify(profileConfig(diverse)), JSON.stringify(plan.profiles));
+            }
         });
         savedBatch = store.db.prepare('SELECT * FROM bots.batch WHERE id=?').get(batch);
     }
     const items = store.db.prepare('SELECT * FROM bots.batch_item WHERE batch_id=? ORDER BY ordinal').all(batch);
+    const savedPlan = readProfilePlan();
+    if (savedPlan) checkedProfileConfig(store, JSON.parse(savedPlan.config_json));
+    const profiles = savedPlan ? JSON.parse(savedPlan.profiles_json) : [];
     await hooks.afterPlan?.(items);
     const identities = new Map(loadCatalog().map(entry => [entry.username, entry]));
     const rows = new Map(store.db.prepare('SELECT * FROM bots.playerbot WHERE batch_id=?').all(batch).map(row => [row.username, row]));
     const ready = readyCharacters(store, [...rows.values()].filter(row => row.provisioning_state === 'ready'));
     const todo = items.filter(item => item.outcome !== 'skipped' && rows.get(item.username)?.provisioning_state !== 'ready');
-    const generated = new Map(native(store, 'generate', todo.map(item => ({ username: item.username, appearance: rows.has(item.username) ? JSON.parse(rows.get(item.username).appearance_json) : undefined }))).map(row => [row.username, row]));
+    const generated = new Map(native(store, 'generate', todo.map(item => ({ username: item.username, profile: profiles[item.ordinal], appearance: rows.has(item.username) ? JSON.parse(rows.get(item.username).appearance_json) : undefined }))).map(row => [row.username, row]));
     const { hashSync } = await import(pathToFileURL(path.join(root, 'engine/node_modules/bcrypt-ts/dist/node.js')));
     const report = { batch, requested: savedBatch.requested_count, successful: 0, existing: 0, skipped: 0, failed: 0, errors: [] };
     for (const item of items) {
@@ -263,7 +294,7 @@ export async function provision(store, { batch, count, archetype, seed, resume =
             if (!row) {
                 const entry = identities.get(item.username);
                 assert(entry, 'Reserved identity is absent from the catalog.');
-                const id = randomUUID(), data = generated.get(item.username);
+                const id = randomUUID(), data = generated.get(item.username), profile = profiles[item.ordinal];
                 const password = Array.from({ length: 20 }, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[randomInt(36)]).join('');
                 const passwordHash = hashSync(password.toLowerCase(), 10); // pinned ordinary login format/cost
                 const timestamp = now();
@@ -281,9 +312,9 @@ export async function provision(store, { batch, count, archetype, seed, resume =
                     store.db.prepare(`INSERT INTO bots.playerbot
                         (id,account_id,username,display_name,archetype,appearance_json,home_region,activities_json,personality_id,created_at,provisioning_state,save_ref,initial_save_sha256,account_fingerprint,credential_sealed,batch_id)
                         VALUES (?,?,?,?,?,?,?,?,?,?,'pending',?,?,?,?,?)`).run(
-                        id, account.id, entry.username, entry.displayName, entry.archetype, JSON.stringify(data.appearance),
-                        ['lumbridge', 'varrock', 'falador', 'draynor', 'al_kharid'][randomInt(5)], JSON.stringify(preferences[entry.archetype]),
-                        'classic-' + (randomInt(16) + 1).toString().padStart(2, '0'), timestamp,
+                        id, account.id, entry.username, entry.displayName, profile?.archetype ?? entry.archetype, JSON.stringify(data.appearance),
+                        profile?.region ?? ['lumbridge', 'varrock', 'falador', 'draynor', 'al_kharid'][randomInt(5)], JSON.stringify(profile?.activities ?? preferences[entry.archetype]),
+                        profile ? 'diverse-v1' : 'classic-' + (randomInt(16) + 1).toString().padStart(2, '0'), timestamp,
                         `data/players/main/${entry.username}.sav`, digest(Buffer.from(data.save, 'base64')), fingerprint(account), sealed, batch);
                     return store.db.prepare('SELECT * FROM bots.playerbot WHERE id=?').get(id);
                 });
@@ -303,7 +334,7 @@ export async function provision(store, { batch, count, archetype, seed, resume =
 }
 
 export function list(store, { archetype, status } = {}) {
-    assert(!archetype || Object.hasOwn(distribution, archetype), 'Unknown archetype');
+    assert(!archetype || Object.hasOwn(distribution, archetype) || ['warrior', 'ranger', 'mage', 'gatherer', 'hybrid'].includes(archetype), 'Unknown archetype');
     assert(!status || ['enabled', 'disabled', 'pending', 'ready'].includes(status), 'Unknown status');
     if (!store.hasRegistry) return [];
     return store.db.prepare(`SELECT id,account_id,username,display_name,archetype,home_region,activities_json,personality_id,
@@ -347,15 +378,23 @@ export function audit(store) {
     const rows = store.db.prepare('SELECT * FROM bots.playerbot').all();
     const names = new Set();
     const catalog = new Map(loadCatalog().map(entry => [entry.username, entry]));
+    const profilePlans = new Map(store.db.prepare("SELECT 1 FROM bots.sqlite_master WHERE name='profile_batch'").get()
+        ? store.db.prepare('SELECT batch_id,profiles_json FROM bots.profile_batch').all().map(row => [row.batch_id, JSON.parse(row.profiles_json)]) : []);
     for (const row of rows) {
         try {
             ownedAccount(store, row);
             assert.equal(toSafeName(row.username), row.username, 'Noncanonical username');
             const identity = catalog.get(row.username);
-            assert(identity && identity.archetype === row.archetype && identity.displayName === row.display_name, 'Catalog identity metadata differs');
+            const reservation = store.db.prepare('SELECT batch_id,ordinal FROM bots.batch_item WHERE username=?').get(row.username);
+            const profile = profilePlans.get(row.batch_id)?.[reservation?.ordinal];
+            assert(identity && (profile?.archetype ?? identity.archetype) === row.archetype && identity.displayName === row.display_name, 'Catalog identity metadata differs');
+            if (profile) {
+                assert.equal(row.home_region, profile.region);
+                assert.deepEqual(JSON.parse(row.activities_json), profile.activities);
+            }
             assert.equal(accounts.filter(account => toSafeName(account.username) === row.username).length, 1, 'Native canonical account collision');
             assert.equal(row.automation_state, 'dormant', 'Unexpected automation state');
-            assert.equal(store.db.prepare('SELECT batch_id FROM bots.batch_item WHERE username=?').get(row.username)?.batch_id, row.batch_id, 'Batch reservation metadata differs');
+            assert.equal(reservation?.batch_id, row.batch_id, 'Batch reservation metadata differs');
             assert(!names.has(row.username), 'Duplicate canonical identity');
             names.add(row.username);
             loginCredential(store, row); // authenticate encrypted credential, never print it

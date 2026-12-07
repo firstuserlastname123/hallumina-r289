@@ -9,7 +9,7 @@ import OpNpcHandler from '#/network/game/client/handler/OpNpcHandler.js';
 import OpNpc from '#/network/game/client/model/OpNpc.js';
 import Component from '#/cache/config/Component.js';
 import LocType from '#/cache/config/LocType.js';
-import { findPathToLoc } from '#/engine/GameMap.js';
+import { findPathToLoc, reachedLoc } from '#/engine/GameMap.js';
 import OpLocHandler from '#/network/game/client/handler/OpLocHandler.js';
 import OpLoc from '#/network/game/client/model/OpLoc.js';
 import InvButtonHandler from '#/network/game/client/handler/InvButtonHandler.js';
@@ -45,15 +45,20 @@ export function npcAction(player: Player, npc: Npc, op: number): boolean {
     player.queueWaypoints(findPathToEntity(player.level, player.x, player.z, npc.x, npc.z, player.width, npc.width, npc.length));
     return true;
 }
-export function locationAction(player: Player, loc: Loc, op: number): boolean {
+export function locationAction(player: Player, loc: Loc, op: number, requireReachable = false): boolean {
     if (!player.isActive || player.loggingOut || !player.canAccess() || player.activeScript || op < 1 || op > 5) return false;
     // NetworkPlayer updates this scene origin in updateMap(); a headless Player
     // has no scene output. Give the shared visibility guard the same local view.
     player.originX = player.x; player.originZ = player.z;
+    if (!World.getLoc(loc.x, loc.z, player.level, loc.type)) return false;
+    const type = LocType.get(loc.type);
+    if (!type) return false;
+    const route = findPathToLoc(player.level,player.x,player.z,loc.x,loc.z,player.width,loc.width,loc.length,loc.angle,loc.shape,type.forceapproach);
+    const end = route.length ? CoordGrid.unpackCoord(route[route.length - 1]) : player;
+    if (requireReachable && !reachedLoc(player.level,end.x,end.z,loc.x,loc.z,loc.width,loc.length,player.width,loc.angle,loc.shape,type.forceapproach)) return false;
     if (!locations.handle(new OpLoc(op, loc.x, loc.z, loc.type), player)) return false;
     player.run = 0;
-    const type = LocType.get(loc.type);
-    player.queueWaypoints(findPathToLoc(player.level,player.x,player.z,loc.x,loc.z,player.width,loc.width,loc.length,loc.angle,loc.shape,type.forceapproach));
+    player.queueWaypoints(route);
     return true;
 }
 export function inventoryAction(player: Player, component: string, slot: number, obj: number, op: number): boolean {

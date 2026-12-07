@@ -1,0 +1,1410 @@
+{
+  "schemaVersion": 1,
+  "reviewedCommit": "344a4048422e83f559b637e06cb856c1b2ead975",
+  "finalCodeCommit": "cbb44bdefa9a319ba959622dfccc597a42416240",
+  "sourceHashes": {
+    "baseline": {
+      "PlayerbotRuntime.ts": "eb730aca0f95fe3b647753500e9f22e55552d0bb8b2b0b347da20c89826764c1",
+      "Woodcutting.ts": "7facd383d1e492a638bfda5a7188b844ad8983ca1ff3a4f4e3575332cdb645bc",
+      "NativeActions.ts": "f43dc98294bbc0c4faa3aafc4a52e76cd79c8c262b45abcd7f5c8034c51df757",
+      "ActivityAssignments.ts": "63019206df8132da57450aeaf5e959b33d2ec5cb904a96bde89024eab92b0dc8",
+      "Behavior.ts": "f07f7be7b0c0552d9202343421f36e0c2806dd9818cab79266952940c82d8844",
+      "Gathering.ts": "f80569fa19324acf007b359248b0080dd7392e45b41b749d35b1bd052630d7f2",
+      "Combat.ts": "5f840be49e3a35746656799b7d5be37bab40962222255754924b62b273641d88"
+    },
+    "eightMinuteCorrection": {
+      "PlayerbotRuntime.ts": "06ac676eb05a296d5286aff32cb5db3075e7f83b1aaa46d88cbe62b910b56369",
+      "Woodcutting.ts": "36040472f59394dcfb13fcee5520f6a5e05a89a25f1fed0c27195c06d69fa62b",
+      "NativeActions.ts": "166e9c4b1e864d1926c1f1141367b010186c487731ccf806598343316a227cdf",
+      "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+      "Behavior.ts": "bcc0de3b340fc847590cd6b6e3adf76e7afe74943c67b6762e6441a2904094b9",
+      "Gathering.ts": "38a803154456e2dba082b1020c5bf246c45474399c90fd45449eb3fe55571227",
+      "Combat.ts": "1f88aab26f5c3fcb614f76657258119d20e81ef4c15779228331043385ee7555",
+      "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394"
+    },
+    "finalGuardedSource": {
+      "PlayerbotRuntime.ts": "06ac676eb05a296d5286aff32cb5db3075e7f83b1aaa46d88cbe62b910b56369",
+      "Woodcutting.ts": "36040472f59394dcfb13fcee5520f6a5e05a89a25f1fed0c27195c06d69fa62b",
+      "NativeActions.ts": "5fd5a0cb0a6130cce67288aa485c10c3d67f0c849c0ad38da48ef9672a7bda66",
+      "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+      "Behavior.ts": "bcc0de3b340fc847590cd6b6e3adf76e7afe74943c67b6762e6441a2904094b9",
+      "Gathering.ts": "38a803154456e2dba082b1020c5bf246c45474399c90fd45449eb3fe55571227",
+      "Combat.ts": "1f88aab26f5c3fcb614f76657258119d20e81ef4c15779228331043385ee7555",
+      "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394"
+    }
+  },
+  "suppliedEvidence": {
+    "attachments": [
+      {
+        "fileName": "hallumina@hallumina-r289 ~hallumina-r289.txt",
+        "bytes": 2996,
+        "sha256": "0239cd525c9f9d5bc165da0f2970d12bf40edd534cb05c34a71fa8906bf22c56"
+      },
+      {
+        "fileName": "hallumina@hallumina-r289 ~hallumina-r2892.txt",
+        "bytes": 9871,
+        "sha256": "f56003ff4f6ba517ae533cd23ad48120e01f674d538ad64375212902f549a077"
+      }
+    ],
+    "scope": "Terminal status summary and log tail only. Per-character full historical logs were not included. Counts of 15 clustered woodcutters, 782 selections, 657 reported failures and 17 interventions also come from the user request.",
+    "observedStatus": {
+      "active": 100,
+      "ticks": 12456,
+      "tickMeanMs": 22.21700385356455,
+      "tickP95Ms": 31,
+      "tickMaxMs": 386,
+      "bankCycles": 857,
+      "deaths": 9,
+      "respawns": 9,
+      "resupplyWithdrawals": 0,
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "overruns": 0,
+      "recordedDraynorAssociations": 82
+    }
+  },
+  "configuration": {
+    "profileSeed": "r289-mixed-100",
+    "nativeLiveGameplaySeeded": false,
+    "nativeFixtureSeed": 130289,
+    "population": {
+      "initialTarget": 0,
+      "activationBatchSize": 20,
+      "activationIntervalSeconds": 3,
+      "maxConcurrentActivations": 5,
+      "staggerWithinBatch": false,
+      "humanSlotReserve": 50,
+      "drainBatchSize": 10,
+      "maxPendingDeactivations": 15,
+      "drainIntervalSeconds": 1,
+      "routeBudgetPerTick": 8,
+      "maxRetries": 2,
+      "retryCooldownSeconds": 2,
+      "rotationMinutes": 0,
+      "pauseOnPerformancePressure": true,
+      "tickPressureRatio": 0.8,
+      "tickRecoveryRatio": 0.5,
+      "pressureSamples": 10,
+      "recoverySeconds": 30,
+      "maxRssMiB": 0,
+      "maxSaveQueueAgeSeconds": 30,
+      "maxOperationHistory": 100000,
+      "regionCapacity": 200,
+      "localDensityLimit": 35,
+      "localDensityRadius": 4
+    },
+    "activities": {
+      "enabled": true,
+      "woodcutting": {
+        "enabled": true,
+        "maxActive": 25,
+        "bankWhenFull": true,
+        "preferHigherTrees": true,
+        "archetypes": []
+      },
+      "discoveryBudgetPerTick": 4,
+      "fishing": {
+        "enabled": true,
+        "maxActive": 25,
+        "bankWhenFull": true,
+        "archetypes": []
+      },
+      "mining": {
+        "enabled": true,
+        "maxActive": 25,
+        "bankWhenFull": true,
+        "preferHigherRocks": true,
+        "archetypes": []
+      },
+      "combat": {
+        "enabled": true,
+        "maxActive": 25,
+        "archetypes": [],
+        "targets": [
+          "chicken",
+          "cow"
+        ],
+        "lootEnabled": true,
+        "publicLoot": false,
+        "buryBones": true,
+        "bankWhenFull": true,
+        "eatBelowPercent": 55,
+        "retreatBelowPercent": 30,
+        "minimumFoodToFight": 2,
+        "restockFood": 4,
+        "bankAfterKills": 3
+      },
+      "resourceGoals": {
+        "enabled": false,
+        "secondaryLoot": "none"
+      }
+    },
+    "navigation": {
+      "enabled": true
+    }
+  },
+  "methodology": [
+    "Fresh external disposable baseline and correction worlds, stopped/locked for builds and fixture execution. Production untouched.",
+    "Each comparison holds 100 authenticated characters for 480 seconds after admission, then drains and audits all native saves. Correction also has 60-second and final guarded-source 90-second authenticated restart holds.",
+    "Other verification shared the host. Timing and yield differences are observations, not a controlled performance benchmark.",
+    "The 1200-tick contention fixture administratively initializes 15 native Players at two adjacent tiles, seeds JavaRandom and Math.random, and advances unchanged native gameplay without real-time waits. It uses an unrestricted budget callback; production route budget remains eight.",
+    "Controller-local totals describe controllers at the snapshot. They exclude earlier replaced-controller history.",
+    "No multi-hour endurance, supply-withdrawal or automatic death-recovery validation claim. Recorded region associations differ from native coordinates and physical operating-region bounds."
+  ],
+  "authenticatedPhases": [
+    {
+      "label": "baseline100",
+      "holdSeconds": 480,
+      "started": 1796608675511,
+      "finished": 1796609205574,
+      "nativeTicksIncludingAdmission": 847,
+      "active": 100,
+      "population": {
+        "combatTiers": {
+          "41\u201370": 34,
+          "16\u201340": 25,
+          "3\u201315": 22,
+          "71\u2013100": 14,
+          "101\u2013126": 5
+        },
+        "regions": {
+          "falador": 20,
+          "draynor": 18,
+          "al-kharid": 11,
+          "lumbridge": 28,
+          "varrock": 14,
+          "edgeville": 9
+        },
+        "activities": {
+          "woodcutting": 25,
+          "combat": 11,
+          "fishing": 25,
+          "mining": 24,
+          "wander": 14,
+          "navigation": 1
+        }
+      },
+      "productivity": null,
+      "simulation": {
+        "navigationFailures": 0,
+        "navigationRecoveryAttempts": 5,
+        "deaths": 1,
+        "respawns": 1,
+        "completedBankCycles": 12,
+        "resupplyWithdrawals": 0,
+        "completedGoals": 12,
+        "abandonedGoals": 0,
+        "unreachableActivities": 176,
+        "unsupportedActivities": 0
+      },
+      "woodcuttingEndingControllers": {
+        "treesSelected": 141,
+        "successfulInteractions": 141,
+        "failedInteractions": 31,
+        "logsCollected": 148,
+        "xpTenthsEarned": 67625,
+        "levelsGained": 6,
+        "bankTrips": 1,
+        "completedBankTrips": 1,
+        "successfulDeposits": 1,
+        "logsDeposited": 15,
+        "interruptions": 124,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0
+      },
+      "allEndingControllers": {
+        "treesSelected": 141,
+        "successfulInteractions": 447,
+        "failedInteractions": 47,
+        "logsCollected": 148,
+        "xpTenthsEarned": 135250,
+        "levelsGained": 13,
+        "bankTrips": 11,
+        "completedBankTrips": 5,
+        "successfulDeposits": 4,
+        "logsDeposited": 15,
+        "interruptions": 511,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "attacksInitiated": 15,
+        "nativeHitsObserved": 29,
+        "damageDealt": 44,
+        "damageReceived": 0,
+        "kills": 14,
+        "retreats": 0,
+        "deaths": 0,
+        "dropsObserved": 33,
+        "pickupAttempts": 33,
+        "successfulPickups": 33,
+        "lootDisappeared": 0,
+        "bonesBuried": 14,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "itemsDeposited": 55,
+        "foodWithdrawn": 0,
+        "completedCombatLoops": 0,
+        "targetsSelected": 306,
+        "relocations": 0,
+        "depletions": 261
+      },
+      "goalStatus": {
+        "LOCAL_ACTIVITY": 80,
+        "FALLBACK_ACTIVITY_COOLDOWN": 5,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 5,
+        "PREFERENCE_WANDER": 4,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 5,
+        "TRAVEL_TO_ACTIVITY": 1
+      },
+      "wanderReasons": {
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 5,
+        "PREFERENCE_WANDER": 4,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 5
+      },
+      "sustainedInactivityActivities": {},
+      "eventInterventions": [
+        {
+          "kind": "unknown",
+          "state": "MANUAL_INTERVENTION_REQUIRED",
+          "reason": "NATIVE_DEATH_RESPAWN",
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 1,
+            "deaths": 0,
+            "teleports": 1,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          }
+        }
+      ],
+      "performance": {
+        "tick": {
+          "count": 847,
+          "mean": 30.116883116883116,
+          "p95": 57,
+          "p99": 101,
+          "max": 222,
+          "window": 512
+        },
+        "overruns": 0,
+        "controllerMs": 3822.471992994664,
+        "maxControllerMs": 33.37444400000095
+      },
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "drain": {
+        "active": 0,
+        "unresolvedSessions": 0,
+        "acknowledgedSaves": 100,
+        "failedSaves": 0
+      },
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    },
+    {
+      "label": "fixed100",
+      "holdSeconds": 480,
+      "started": 1796609479776,
+      "finished": 1796610020816,
+      "nativeTicksIncludingAdmission": 864,
+      "active": 100,
+      "population": {
+        "combatTiers": {
+          "101\u2013126": 5,
+          "3\u201315": 22,
+          "41\u201370": 34,
+          "16\u201340": 25,
+          "71\u2013100": 14
+        },
+        "regions": {
+          "lumbridge": 23,
+          "draynor": 23,
+          "al-kharid": 11,
+          "varrock": 14,
+          "edgeville": 9,
+          "falador": 20
+        },
+        "physicalOperatingRegions": {
+          "outside-operating-regions": 71,
+          "al-kharid": 8,
+          "draynor": 17,
+          "falador": 1,
+          "lumbridge": 2,
+          "varrock": 1
+        },
+        "activities": {
+          "mining": 25,
+          "fishing": 23,
+          "woodcutting": 24,
+          "wander": 12,
+          "combat": 16
+        }
+      },
+      "productivity": {
+        "windowTicks": 300,
+        "failureGraceTicks": 600,
+        "inactivityTicks": 1200,
+        "progressWithinWindow": 74,
+        "sustainedInactivity": 12,
+        "stalledAssignments": 0,
+        "recoveryAttempts": 0,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "simulation": {
+        "navigationFailures": 0,
+        "navigationRecoveryAttempts": 4,
+        "deaths": 1,
+        "respawns": 1,
+        "completedBankCycles": 27,
+        "resupplyWithdrawals": 0,
+        "completedGoals": 27,
+        "abandonedGoals": 0,
+        "unreachableActivities": 153,
+        "unsupportedActivities": 0
+      },
+      "woodcuttingEndingControllers": {
+        "treesSelected": 228,
+        "successfulInteractions": 163,
+        "failedInteractions": 0,
+        "logsCollected": 194,
+        "xpTenthsEarned": 72100,
+        "levelsGained": 13,
+        "bankTrips": 4,
+        "completedBankTrips": 3,
+        "successfulDeposits": 3,
+        "logsDeposited": 44,
+        "interruptions": 11,
+        "depletions": 147,
+        "completedActions": 95,
+        "resourceInterruptions": 0,
+        "routeRejections": 65,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0
+      },
+      "allEndingControllers": {
+        "targetsSelected": 281,
+        "successfulInteractions": 444,
+        "failedInteractions": 13,
+        "itemsDeposited": 220,
+        "xpTenthsEarned": 172550,
+        "levelsGained": 27,
+        "bankTrips": 29,
+        "completedBankTrips": 17,
+        "successfulDeposits": 23,
+        "interruptions": 259,
+        "relocations": 0,
+        "depletions": 383,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "treesSelected": 228,
+        "logsCollected": 194,
+        "logsDeposited": 44,
+        "completedActions": 95,
+        "resourceInterruptions": 0,
+        "routeRejections": 65,
+        "attacksInitiated": 19,
+        "nativeHitsObserved": 33,
+        "damageDealt": 58,
+        "damageReceived": 0,
+        "kills": 18,
+        "retreats": 0,
+        "deaths": 0,
+        "dropsObserved": 40,
+        "pickupAttempts": 39,
+        "successfulPickups": 39,
+        "lootDisappeared": 0,
+        "bonesBuried": 16,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "foodWithdrawn": 0,
+        "completedCombatLoops": 0
+      },
+      "goalStatus": {
+        "LOCAL_ACTIVITY": 73,
+        "FALLBACK_ACTIVITY_COOLDOWN": 15,
+        "PREFERENCE_WANDER": 4,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 6,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 2
+      },
+      "wanderReasons": {
+        "PREFERENCE_WANDER": 4,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 6,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 2
+      },
+      "sustainedInactivityActivities": {
+        "wander": 12
+      },
+      "eventInterventions": [
+        {
+          "kind": "unknown",
+          "state": "MANUAL_INTERVENTION_REQUIRED",
+          "reason": "NATIVE_DEATH_RESPAWN",
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 1,
+            "deaths": 0,
+            "teleports": 1,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          }
+        }
+      ],
+      "performance": {
+        "tick": {
+          "count": 864,
+          "mean": 56.989583333333336,
+          "p95": 113,
+          "p99": 200,
+          "max": 473,
+          "window": 512
+        },
+        "overruns": 0,
+        "controllerMs": 8134.247265005488,
+        "maxControllerMs": 107.75195299999905
+      },
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "drain": {
+        "active": 0,
+        "unresolvedSessions": 0,
+        "acknowledgedSaves": 100,
+        "failedSaves": 0
+      },
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    },
+    {
+      "label": "restart100",
+      "holdSeconds": 60,
+      "started": 1796610020922,
+      "finished": 1796610129498,
+      "nativeTicksIncludingAdmission": 147,
+      "active": 100,
+      "population": {
+        "combatTiers": {
+          "101\u2013126": 5,
+          "3\u201315": 22,
+          "41\u201370": 34,
+          "16\u201340": 25,
+          "71\u2013100": 14
+        },
+        "regions": {
+          "lumbridge": 19,
+          "draynor": 28,
+          "edgeville": 9,
+          "falador": 20,
+          "varrock": 13,
+          "al-kharid": 11
+        },
+        "physicalOperatingRegions": {
+          "outside-operating-regions": 74,
+          "draynor": 14,
+          "al-kharid": 8,
+          "falador": 1,
+          "lumbridge": 2,
+          "varrock": 1
+        },
+        "activities": {
+          "mining": 25,
+          "fishing": 21,
+          "woodcutting": 25,
+          "combat": 17,
+          "wander": 12
+        }
+      },
+      "productivity": {
+        "windowTicks": 300,
+        "failureGraceTicks": 600,
+        "inactivityTicks": 1200,
+        "progressWithinWindow": 63,
+        "sustainedInactivity": 0,
+        "stalledAssignments": 0,
+        "recoveryAttempts": 0,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "simulation": {
+        "navigationFailures": 0,
+        "navigationRecoveryAttempts": 0,
+        "deaths": 0,
+        "respawns": 0,
+        "completedBankCycles": 9,
+        "resupplyWithdrawals": 0,
+        "completedGoals": 9,
+        "abandonedGoals": 0,
+        "unreachableActivities": 21,
+        "unsupportedActivities": 0
+      },
+      "woodcuttingEndingControllers": {
+        "treesSelected": 57,
+        "successfulInteractions": 41,
+        "failedInteractions": 0,
+        "logsCollected": 52,
+        "xpTenthsEarned": 22250,
+        "levelsGained": 5,
+        "bankTrips": 4,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 6,
+        "depletions": 28,
+        "completedActions": 25,
+        "resourceInterruptions": 0,
+        "routeRejections": 16,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0
+      },
+      "allEndingControllers": {
+        "targetsSelected": 87,
+        "successfulInteractions": 128,
+        "failedInteractions": 4,
+        "itemsDeposited": 102,
+        "xpTenthsEarned": 44400,
+        "levelsGained": 7,
+        "bankTrips": 16,
+        "completedBankTrips": 6,
+        "successfulDeposits": 9,
+        "interruptions": 69,
+        "relocations": 0,
+        "depletions": 87,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "treesSelected": 57,
+        "logsCollected": 52,
+        "logsDeposited": 0,
+        "completedActions": 25,
+        "resourceInterruptions": 0,
+        "routeRejections": 16,
+        "attacksInitiated": 15,
+        "nativeHitsObserved": 14,
+        "damageDealt": 30,
+        "damageReceived": 0,
+        "kills": 8,
+        "retreats": 0,
+        "deaths": 0,
+        "dropsObserved": 17,
+        "pickupAttempts": 17,
+        "successfulPickups": 17,
+        "lootDisappeared": 0,
+        "bonesBuried": 7,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "foodWithdrawn": 0,
+        "completedCombatLoops": 0
+      },
+      "goalStatus": {
+        "UNREVIEWED_SAVED_ASSIGNMENT": 88,
+        "FALLBACK_ACTIVITY_COOLDOWN": 2,
+        "LOCAL_ACTIVITY": 3,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 4,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 2,
+        "PREFERENCE_WANDER": 1
+      },
+      "wanderReasons": {
+        "UNREVIEWED_SAVED_ASSIGNMENT": 5,
+        "FALLBACK_ACTIVITY_ROUTE_COOLDOWN": 4,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 2,
+        "PREFERENCE_WANDER": 1
+      },
+      "sustainedInactivityActivities": {},
+      "eventInterventions": [
+        {
+          "kind": "unknown",
+          "state": "MANUAL_INTERVENTION_REQUIRED",
+          "reason": "UNSUPPORTED_EVENT_DESTINATION",
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 1,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          }
+        }
+      ],
+      "performance": {
+        "tick": {
+          "count": 147,
+          "mean": 29.6734693877551,
+          "p95": 44,
+          "p99": 55,
+          "max": 62,
+          "window": 147
+        },
+        "overruns": 0,
+        "controllerMs": 605.9606729991883,
+        "maxControllerMs": 13.648154999998951
+      },
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "drain": {
+        "active": 0,
+        "unresolvedSessions": 0,
+        "acknowledgedSaves": 100,
+        "failedSaves": 0
+      },
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    },
+    {
+      "label": "final100",
+      "holdSeconds": 90,
+      "started": 1796610455608,
+      "finished": 1796610594258,
+      "nativeTicksIncludingAdmission": 196,
+      "active": 100,
+      "population": {
+        "combatTiers": {
+          "101\u2013126": 5,
+          "3\u201315": 22,
+          "41\u201370": 34,
+          "16\u201340": 25,
+          "71\u2013100": 14
+        },
+        "regions": {
+          "lumbridge": 17,
+          "draynor": 31,
+          "edgeville": 9,
+          "falador": 19,
+          "varrock": 13,
+          "al-kharid": 11
+        },
+        "physicalOperatingRegions": {
+          "outside-operating-regions": 82,
+          "draynor": 8,
+          "al-kharid": 7,
+          "lumbridge": 2,
+          "varrock": 1
+        },
+        "activities": {
+          "mining": 24,
+          "fishing": 22,
+          "woodcutting": 23,
+          "combat": 19,
+          "wander": 10,
+          "navigation": 2
+        }
+      },
+      "productivity": {
+        "windowTicks": 300,
+        "failureGraceTicks": 600,
+        "inactivityTicks": 1200,
+        "progressWithinWindow": 56,
+        "sustainedInactivity": 0,
+        "stalledAssignments": 0,
+        "recoveryAttempts": 0,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "simulation": {
+        "navigationFailures": 0,
+        "navigationRecoveryAttempts": 0,
+        "deaths": 0,
+        "respawns": 0,
+        "completedBankCycles": 8,
+        "resupplyWithdrawals": 0,
+        "completedGoals": 8,
+        "abandonedGoals": 0,
+        "unreachableActivities": 20,
+        "unsupportedActivities": 0
+      },
+      "woodcuttingEndingControllers": {
+        "treesSelected": 51,
+        "successfulInteractions": 41,
+        "failedInteractions": 0,
+        "logsCollected": 45,
+        "xpTenthsEarned": 16575,
+        "levelsGained": 2,
+        "bankTrips": 3,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 2,
+        "depletions": 27,
+        "completedActions": 26,
+        "resourceInterruptions": 0,
+        "routeRejections": 10,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0
+      },
+      "allEndingControllers": {
+        "targetsSelected": 106,
+        "successfulInteractions": 147,
+        "failedInteractions": 4,
+        "itemsDeposited": 43,
+        "xpTenthsEarned": 31275,
+        "levelsGained": 6,
+        "bankTrips": 10,
+        "completedBankTrips": 3,
+        "successfulDeposits": 5,
+        "interruptions": 195,
+        "relocations": 0,
+        "depletions": 123,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0,
+        "treesSelected": 51,
+        "logsCollected": 45,
+        "logsDeposited": 0,
+        "completedActions": 26,
+        "resourceInterruptions": 0,
+        "routeRejections": 10,
+        "attacksInitiated": 20,
+        "nativeHitsObserved": 20,
+        "damageDealt": 45,
+        "damageReceived": 0,
+        "kills": 15,
+        "retreats": 0,
+        "deaths": 0,
+        "dropsObserved": 33,
+        "pickupAttempts": 30,
+        "successfulPickups": 30,
+        "lootDisappeared": 0,
+        "bonesBuried": 14,
+        "foodConsumed": 0,
+        "hitpointsHealed": 0,
+        "foodWithdrawn": 0,
+        "completedCombatLoops": 0
+      },
+      "goalStatus": {
+        "UNREVIEWED_SAVED_ASSIGNMENT": 82,
+        "LOCAL_ACTIVITY": 5,
+        "FALLBACK_ACTIVITY_COOLDOWN": 2,
+        "PREFERENCE_WANDER": 3,
+        "NO_SUPPORTED_ACTIVITY_ROUTE": 5,
+        "TRAVEL_TO_ACTIVITY": 2,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 1
+      },
+      "wanderReasons": {
+        "PREFERENCE_WANDER": 3,
+        "NO_SUPPORTED_ACTIVITY_ROUTE": 5,
+        "UNREVIEWED_SAVED_ASSIGNMENT": 1,
+        "FALLBACK_NO_ENABLED_ACTIVITY_OR_CAPACITY": 1
+      },
+      "sustainedInactivityActivities": {},
+      "eventInterventions": [
+        {
+          "kind": "unknown",
+          "state": "MANUAL_INTERVENTION_REQUIRED",
+          "reason": "UNSUPPORTED_EVENT_DESTINATION",
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 1,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          }
+        },
+        {
+          "kind": "unknown",
+          "state": "MANUAL_INTERVENTION_REQUIRED",
+          "reason": "UNSUPPORTED_EVENT_DESTINATION",
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 1,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          }
+        }
+      ],
+      "performance": {
+        "tick": {
+          "count": 196,
+          "mean": 31.112244897959183,
+          "p95": 52,
+          "p99": 80,
+          "max": 85,
+          "window": 196
+        },
+        "overruns": 0,
+        "controllerMs": 790.2375279998832,
+        "maxControllerMs": 13.364890000000742
+      },
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "drain": {
+        "active": 0,
+        "unresolvedSessions": 0,
+        "acknowledgedSaves": 100,
+        "failedSaves": 0
+      },
+      "nativeSaveAudit": {
+        "ok": true,
+        "accounts": 100,
+        "playerbots": 100,
+        "ready": 100,
+        "nativeSavesChecked": 100,
+        "unregisteredAccounts": 0,
+        "quarantinedFiles": 0,
+        "issues": []
+      }
+    }
+  ],
+  "nativeContention": {
+    "baseline": {
+      "nativeTicks": 1200,
+      "characters": 15,
+      "charactersWithNativeXp": 9,
+      "nativeXpTenthsDelta": 30750,
+      "logsAcquired": 88,
+      "nativeDepletions": 28,
+      "nativeRespawns": 25,
+      "metrics": {
+        "treesSelected": 187,
+        "successfulInteractions": 187,
+        "failedInteractions": 156,
+        "logsCollected": 88,
+        "xpTenthsEarned": 30750,
+        "levelsGained": 4,
+        "bankTrips": 2,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 186,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0
+      },
+      "charactersWithoutXp": [
+        {
+          "state": "ACTIVITY_WAITING",
+          "reason": "RESOURCE_INTERRUPTED",
+          "nativeTreeScriptExecutions": 0
+        },
+        {
+          "state": "ACTIVITY_WAITING",
+          "reason": "RESOURCE_INTERRUPTED",
+          "nativeTreeScriptExecutions": 0
+        },
+        {
+          "state": "ACTIVITY_WAITING",
+          "reason": "RESOURCE_INTERRUPTED",
+          "nativeTreeScriptExecutions": 0
+        },
+        {
+          "state": "ACTIVITY_WAITING",
+          "reason": "RESOURCE_INTERRUPTED",
+          "nativeTreeScriptExecutions": 0
+        },
+        {
+          "state": "ACTIVITY_WAITING",
+          "reason": "RESOURCE_INTERRUPTED",
+          "nativeTreeScriptExecutions": 0
+        },
+        {
+          "state": "ACTIVITY_WAITING",
+          "reason": "RESOURCE_INTERRUPTED",
+          "nativeTreeScriptExecutions": 0
+        }
+      ],
+      "targetClearSamples": [
+        {
+          "tick": 3,
+          "key": "0:3101:3286:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 4,
+          "key": "0:3101:3286:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 4,
+          "key": "0:3105:3290:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 6,
+          "key": "0:3105:3290:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3100,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 7,
+          "key": "0:3101:3286:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3100,
+            3289
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 9,
+          "key": "0:3101:3286:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3100,
+            3289
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 9,
+          "key": "0:3103:3289:1276",
+          "xpDelta": 0,
+          "selectedType": 1276,
+          "nativeScripts": 0,
+          "location": [
+            3100,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 11,
+          "key": "0:3101:3286:1281",
+          "xpDelta": 0,
+          "selectedType": 1281,
+          "nativeScripts": 0,
+          "location": [
+            3100,
+            3289
+          ],
+          "hadNativeTarget": true
+        }
+      ]
+    },
+    "final": {
+      "nativeTicks": 1200,
+      "characters": 15,
+      "charactersWithNativeXp": 14,
+      "nativeXpTenthsDelta": 66750,
+      "logsAcquired": 184,
+      "nativeDepletions": 39,
+      "nativeRespawns": 38,
+      "metrics": {
+        "treesSelected": 1411,
+        "successfulInteractions": 105,
+        "failedInteractions": 0,
+        "logsCollected": 184,
+        "xpTenthsEarned": 66375,
+        "levelsGained": 7,
+        "bankTrips": 0,
+        "completedBankTrips": 0,
+        "successfulDeposits": 0,
+        "logsDeposited": 0,
+        "interruptions": 446,
+        "depletions": 96,
+        "completedActions": 71,
+        "resourceInterruptions": 0,
+        "routeRejections": 1306,
+        "nativeThreats": 0,
+        "nativeScriptErrors": 0
+      },
+      "charactersWithoutXp": [
+        {
+          "state": "TRAVEL_TO_RESOURCE",
+          "reason": null,
+          "nativeTreeScriptExecutions": 17
+        }
+      ],
+      "targetClearSamples": [
+        {
+          "tick": 13,
+          "key": "0:3099:3287:1276",
+          "xpDelta": 250,
+          "selectedType": 1342,
+          "nativeScripts": 4,
+          "location": [
+            3100,
+            3289
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 22,
+          "key": "0:3102:3291:1276",
+          "xpDelta": 250,
+          "selectedType": 1342,
+          "nativeScripts": 16,
+          "location": [
+            3101,
+            3291
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 25,
+          "key": "0:3101:3289:1276",
+          "xpDelta": 250,
+          "selectedType": 1342,
+          "nativeScripts": 20,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 57,
+          "key": "0:3098:3290:1281",
+          "xpDelta": 375,
+          "selectedType": 1355,
+          "nativeScripts": 56,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 181,
+          "key": "0:3101:3289:1276",
+          "xpDelta": 250,
+          "selectedType": 1342,
+          "nativeScripts": 24,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 207,
+          "key": "0:3099:3287:1276",
+          "xpDelta": 250,
+          "selectedType": 1342,
+          "nativeScripts": 16,
+          "location": [
+            3100,
+            3289
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 230,
+          "key": "0:3102:3291:1276",
+          "xpDelta": 250,
+          "selectedType": 1342,
+          "nativeScripts": 8,
+          "location": [
+            3101,
+            3291
+          ],
+          "hadNativeTarget": true
+        },
+        {
+          "tick": 232,
+          "key": "0:3098:3290:1281",
+          "xpDelta": 375,
+          "selectedType": 1355,
+          "nativeScripts": 140,
+          "location": [
+            3101,
+            3290
+          ],
+          "hadNativeTarget": true
+        }
+      ]
+    }
+  },
+  "nativeRecoveryFixtures": [
+    {
+      "mode": "recover",
+      "result": "PASS",
+      "ticks": 794,
+      "activity": "mining",
+      "stalled": false,
+      "xp": {
+        "woodcutting": 0,
+        "mining": 175
+      },
+      "productivity": {
+        "ticksSinceProgress": 0,
+        "lastProgressAt": 1800000476400,
+        "observationTicks": 194,
+        "progressWithinWindow": true,
+        "sustainedInactivity": false,
+        "failuresSinceProgress": 0,
+        "resourceInterruptions": 6,
+        "recovery": {
+          "windowAt": 1800000360000,
+          "attempts": 1,
+          "switches": 1,
+          "confirmed": 1
+        }
+      },
+      "metrics": {
+        "recoveryAttempts": 1,
+        "activitySwitches": 1,
+        "confirmedProductiveSwitches": 1
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "mode": "blocked",
+      "result": "PASS",
+      "ticks": 1000,
+      "activity": "woodcutting",
+      "stalled": true,
+      "xp": {
+        "woodcutting": 0,
+        "mining": 0
+      },
+      "productivity": {
+        "ticksSinceProgress": null,
+        "lastProgressAt": null,
+        "observationTicks": 1000,
+        "progressWithinWindow": false,
+        "sustainedInactivity": true,
+        "failuresSinceProgress": 6,
+        "resourceInterruptions": 6,
+        "recovery": {
+          "windowAt": 1800000360000,
+          "attempts": 1,
+          "switches": 0,
+          "confirmed": 0
+        }
+      },
+      "metrics": {
+        "recoveryAttempts": 1,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "blockedRestart": {
+        "stalled": true,
+        "recoveryAttempts": 1,
+        "requests": 0
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    },
+    {
+      "mode": "safety",
+      "result": "PASS",
+      "ticks": 40,
+      "activity": "woodcutting",
+      "stalled": false,
+      "xp": {
+        "woodcutting": 250,
+        "mining": 0
+      },
+      "productivity": {
+        "ticksSinceProgress": 0,
+        "lastProgressAt": 1800000017400,
+        "observationTicks": 29,
+        "progressWithinWindow": true,
+        "sustainedInactivity": false,
+        "failuresSinceProgress": 0,
+        "resourceInterruptions": 0,
+        "recovery": {
+          "windowAt": 0,
+          "attempts": 0,
+          "switches": 0,
+          "confirmed": 0
+        }
+      },
+      "metrics": {
+        "recoveryAttempts": 0,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "nativeSaveRoundTrip": true,
+      "originalSaveUnchanged": true
+    }
+  ],
+  "nativeProtectedInactivity": [
+    {
+      "scenario": "event_death",
+      "result": "SAFE WAIT",
+      "protectedInactivity": {
+        "ticks": 1300,
+        "event": "NATIVE_EVENT_DEATH",
+        "interventions": 1
+      },
+      "nativeOutcomes": true,
+      "goalPreserved": true,
+      "saveRoundTrip": true
+    },
+    {
+      "scenario": "maze",
+      "result": "SAFE WAIT",
+      "protectedInactivity": {
+        "ticks": 1300,
+        "event": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+        "interventions": 1
+      },
+      "nativeOutcomes": true,
+      "goalPreserved": null,
+      "saveRoundTrip": true
+    },
+    {
+      "scenario": "penalty",
+      "result": "SAFE WAIT",
+      "protectedInactivity": {
+        "ticks": 1300,
+        "event": "UNSUPPORTED_EVENT_DESTINATION",
+        "interventions": 1
+      },
+      "nativeOutcomes": true,
+      "goalPreserved": true,
+      "saveRoundTrip": true
+    }
+  ],
+  "testSuites": [
+    {
+      "log": "focused-tests-final.log",
+      "result": "PASS",
+      "tests": 35,
+      "sha256": "85abe66ba322273b4793a4f515cdc79ceb96e2b1fb1ad60b6e329ac283f390f0"
+    },
+    {
+      "log": "native-integration.log",
+      "result": "PASS",
+      "tests": 16,
+      "sha256": "b1327c3d80a1557968bfdad45a437720ac8f93568e0889b5ba8a3e69e9537857"
+    },
+    {
+      "log": "profile-integration.log",
+      "result": "PASS",
+      "tests": 1,
+      "sha256": "a61baa714412d2338591920d6d9bbb09d366bae6538a77ea042f5ec94ad64f7a"
+    },
+    {
+      "log": "activity-recovery-tests.log",
+      "result": "PASS",
+      "tests": 1,
+      "sha256": "ce0556aac235045221af6c52043892b5741cc50a3a4ed0ae67b0293923df3964"
+    },
+    {
+      "log": "productivity-tests-final.log",
+      "result": "PASS",
+      "tests": 4,
+      "sha256": "1342628f2a48a0a6423fc881a19a5b8a3d8942bbf5da3fdf6428361f9bfd92c0"
+    }
+  ],
+  "existingNativeFixtures": [
+    {
+      "fixtureLog": "playerbot-native-woodcut.log",
+      "result": "PASS",
+      "sha256": "cf9d181e9ef4d49625c30418a1c0ef2485cd9536b7cb0c779bd295a4289cea01"
+    },
+    {
+      "fixtureLog": "playerbot-woodcutting.log",
+      "result": "PASS",
+      "sha256": "a47dad96f4cb1fbb4a32a8e3bb67faaeff59182230ee29cd122ea88660efc654"
+    },
+    {
+      "fixtureLog": "playerbot-woodcutting-failures.log",
+      "result": "PASS",
+      "sha256": "c630d2c4791aef1abd2d07114ec7fa14f1c519233c86e8bcfee24163144a4626"
+    },
+    {
+      "fixtureLog": "gathering-fishing.log",
+      "result": "PASS",
+      "sha256": "347c172692c5f48d7c6dc407588446c6f3ba6bc25ab38172a1d377272f31de23"
+    },
+    {
+      "fixtureLog": "gathering-mining.log",
+      "result": "PASS",
+      "sha256": "406931e9b2e66126c930e9e4ce1e2a778c1a34cc28f6b8fe494f443d95034be3"
+    },
+    {
+      "fixtureLog": "playerbot-gathering-failures.log",
+      "result": "PASS",
+      "sha256": "c44f1d0cc25fa236cce87e70cc7f55536136607b436acd981c9002839fa4b996"
+    },
+    {
+      "fixtureLog": "playerbot-population.log",
+      "result": "PASS",
+      "sha256": "ff2ee2d8dc7d4b8a0d9081ca3000fdc3c70dbbd7d3b509061beca2452133ffaf"
+    },
+    {
+      "fixtureLog": "playerbot-random-events.log",
+      "result": "PASS",
+      "sha256": "862c53d6470b75fa43d6f3e5fb9247b02519fe1831928a8760b4b2d64bf1f388"
+    }
+  ],
+  "toolchain": {
+    "node": "24.22.3",
+    "pinVerification": "PASS",
+    "stockEngineTypecheck": "PASS",
+    "stagedFinalEngineTypecheck": "PASS",
+    "rs2b0tTypecheck": "PASS",
+    "finalNativeBuild": "PASS",
+    "startupProtocolSmoke": "PASS"
+  },
+  "initialFailuresResolved": [
+    "Invalid-booth fixture exposed absent location metadata dereference introduced by reachability preflight. Restored missing-location refusal and reran successfully.",
+    "Fixture invocations missing pilot, skill or navigation setup were rerun with required configuration.",
+    "Expanded blocked-restart fixture initially attempted reactivation before the existing identity admission cooldown. Fixture clock now waits for that cooldown; activity cooldown remains asserted. No production cooldown bypass."
+  ]
+}

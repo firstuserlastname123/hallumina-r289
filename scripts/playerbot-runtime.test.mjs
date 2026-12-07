@@ -129,3 +129,23 @@ test(`recognized released ${revision} installation upgrades safely; unknown edit
     } finally { fs.rmSync(runtime, { recursive: true }); }
 });
 }
+
+test('PR13 installations upgrade through recorded support hashes and retain unknown-edit protection', () => {
+    const runtime = fixture();
+    const previous = JSON.parse(fs.readFileSync(path.join(root, 'hallumina/playerbot-overlay-pr13.json')));
+    try {
+        applyPlayerbotOverlay(runtime);
+        for (const [name, hash] of Object.entries(previous.support)) {
+            const bytes = execFileSync('git', ['show', 'ee969ee7ee1d54139f47a9f3b177fcd8489193a7:hallumina/playerbots/autonomous/' + name], { cwd: root });
+            assert.equal(createHash('sha256').update(bytes).digest('hex'), hash);
+            fs.writeFileSync(path.join(runtime, 'engine/src/hallumina', name), bytes);
+        }
+        const file = path.join(runtime, 'engine/src/hallumina/PlayerbotRuntime.ts');
+        const original = fs.readFileSync(file);
+        fs.appendFileSync(file, '\n// unrecognized edit\n');
+        assert.throws(() => applyPlayerbotOverlay(runtime), /Unexpected staged support/);
+        fs.writeFileSync(file, original);
+        applyPlayerbotOverlay(runtime);
+        verifyPlayerbotOverlay(runtime);
+    } finally { fs.rmSync(runtime, { recursive: true }); }
+});

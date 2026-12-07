@@ -23,7 +23,7 @@ export function navigationAccess(graph:WorldGraph,p:Player):NavigationAccess {
   // Conservative exclusion includes Wilderness warning tiles and underground
   // Wilderness coordinates; no dangerous-route opt-in is supplied in v1.
   if(t.level===0&&(t.z>=3512&&t.z<6400||t.z>=9912))return false;
-  const n=graph.at(t);return !!n&&node(n)&&(Environment.node.members||World.gameMap.isFreeToPlay(t.x,t.z));
+  const n=graph.at(t);return !!n&&node(n)&&(Environment.node.members&&p.members||World.gameMap.isFreeToPlay(t.x,t.z));
  };
  return {node,tile};
 }

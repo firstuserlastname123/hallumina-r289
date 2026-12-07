@@ -1,0 +1,33 @@
+{
+  "tierWeights": [
+    20,
+    30,
+    30,
+    15,
+    5
+  ],
+  "regionWeights": {
+    "lumbridge": 5,
+    "draynor": 4,
+    "varrock": 3,
+    "falador": 3,
+    "al-kharid": 2,
+    "edgeville": 2
+  },
+  "regionCaps": {
+    "lumbridge": 30,
+    "draynor": 25,
+    "varrock": 20,
+    "falador": 20,
+    "al-kharid": 15,
+    "edgeville": 15
+  },
+  "activityWeights": {
+    "combat": 4,
+    "woodcutting": 5,
+    "fishing": 4,
+    "mining": 4,
+    "wander": 1
+  },
+  "mode": "disposable"
+}
