@@ -201,7 +201,9 @@ export class PlayerbotRuntime {
             assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat || controller instanceof WorldNavigation || controller instanceof PlanningWait, 'skiller_not_active');
             if (session) session.operatorPaused = request.command === 'activity-pause';
             if (request.command === 'activity-pause') {if(controller instanceof WorldNavigation)controller.pause();else controller.paused=true;}
-            else if (session?.preferences && (session.recovery === assignmentBlocked || session.stalled)) {
+            else if (session?.plan?.stage === 'blocked') {
+                session.planReviewTick = world.currentTick;
+            } else if (session?.preferences && (session.recovery === assignmentBlocked || session.stalled)) {
                 session.goalSwitchAfter = world.currentTick;
                 session.nextGoalReview = world.currentTick;
             } else controller.resume(world.currentTick,session?.player);
@@ -351,8 +353,26 @@ export class PlayerbotRuntime {
                     } else {
                         if (!dead) this.reviewGoal(s, player, world.currentTick);
                         const prior = s.controller!.state;
-                        s.controller!.tick(player, world.currentTick);
-                        s.phase = s.controller!.state;
+                        // Planning intent is also an execution gate. A freshly
+                        // loaded controller, operator resume or event receipt
+                        // must not bypass a durable blocked plan.
+                        if (s.plan?.stage === 'blocked') {
+                            s.controller!.paused = true;
+                            if (!dead && !player.activeScript && !player.protect && !player.delayed &&
+                                s.controller instanceof WorldNavigation && nativeAttacker(player)) {
+                                // Keep its existing native-threat escape path;
+                                // paused navigation cannot start the activity journey.
+                                s.controller.tick(player, world.currentTick);
+                                s.phase = s.controller.state;
+                            } else {
+                                if (!dead && !player.activeScript && !player.protect && !player.delayed &&
+                                    (player.target || player.hasWaypoints())) s.controller!.stop?.(player);
+                                s.phase = 'ACTIVITY_WAITING';
+                            }
+                        } else {
+                            s.controller!.tick(player, world.currentTick);
+                            s.phase = s.controller!.state;
+                        }
                         if (!s.approach && s.phase === 'ARRIVED' && prior !== 'ARRIVED' && s.controller instanceof WorldNavigation) this.simulation.completedGoals++;
                         s.events?.capture(player);
                     }
@@ -523,6 +543,7 @@ export class PlayerbotRuntime {
                 s.controller = new WorldNavigation(s.id, goal, goals, budget, discover, event);
             }
         }
+        if (s.plan?.stage === 'blocked') s.controller.paused = true;
         if (s.events) s.events.setActivity(s.controller);
         else if (s.loginReceived) s.events = new RandomEvents(player, s.controller, budget, discover, event);
     }
@@ -674,6 +695,7 @@ export class PlayerbotRuntime {
         if(!s.loginReceived||!controller||s.operatorPaused||s.aborting||s.saveAt||
             controller instanceof WorldNavigation&&!s.approach||
             controller.paused&&!automaticBlock&&!s.stalled&&plan.stage!=='blocked'||s.recovery&&!automaticBlock)return;
+        if(plan.stage==='blocked'&&this.now()<plan.cooldownUntil)return;
         const arrived=Boolean(s.approach&&controller.state==='ARRIVED');
         const bankCheckpoint=Boolean(s.reviewAfterBank&&controller.state==='RETURN_TO_TRAINING');
         if(!arrived&&!bankCheckpoint&&tick<(s.planReviewTick??0))return;
@@ -695,7 +717,7 @@ export class PlayerbotRuntime {
         const due=sessionReviewDue(plan,facts);
         if(invalid&&!arrived&&!bankCheckpoint&&!(controller as BehaviorController).canReassign?.(player))return;
         if(reason&&!recoverable&&!exhaustionReasons.has(reason)&&!routeFailed)return;
-        if(s.approach&&!arrived&&!failed&&!automaticBlock)return;
+        if(s.approach&&!arrived&&!failed&&!automaticBlock&&plan.stage!=='blocked')return;
         if(site&&!failed&&!invalid&&!due&&!automaticBlock&&plan.stage!=='blocked'){
             s.reviewAfterBank=false;
             if(arrived){if(s.planJourney)this.planMetrics.crossRegionJourneys++;s.planJourney=false;s.approach=false;plan.stage=plan.dependencies.some(d=>d.state==='pending')?'dependencies':'train';plan.lastMilestone='arrived_at_site';this.installController(s,player);this.assignments.replace(s.id,this.assignment(s));}
@@ -704,12 +726,11 @@ export class PlayerbotRuntime {
             this.plans.write(s.id,plan);return;
         }
         if(due&&!failed&&!invalid&&!arrived&&!bankCheckpoint&&!(controller as BehaviorController).canReassign?.(player))return;
-        if(plan.stage==='blocked'&&this.now()<plan.cooldownUntil)return;
+        if((s.stalled||plan.stage==='blocked')&&s.productivity!.recovery.attempts>=2&&this.now()-s.productivity!.recovery.windowAt<Productivity.recoveryWindowMs){plan.reason='STALLED_RECOVERY_LIMIT';return;}
         if(unproductive){
             if(!s.productivity!.attempt(this.now())){controller.stop?.(player);controller.paused=true;s.stalled=true;plan.stage='blocked';plan.reason='STALLED_RECOVERY_LIMIT';plan.cooldownUntil=this.now()+this.planning.failureCooldownMs;this.plans.write(s.id,plan);this.assignments.replace(s.id,this.assignment(s));return;}
             this.productivityMetrics.recoveryAttempts++;
         }
-        if(s.stalled&&s.productivity!.recovery.attempts>=2&&this.now()-s.productivity!.recovery.windowAt<Productivity.recoveryWindowMs){plan.reason='STALLED_RECOVERY_LIMIT';return;}
         if((failed||invalid)&&site&&plan.stage!=='blocked'){
             failSite(plan,reason??invalid??'UNPRODUCTIVE_SITE',this.now(),this.planning);this.plans.write(s.id,plan);
         }
@@ -833,7 +854,7 @@ export class PlayerbotRuntime {
                 s.plan=this.plans.read(s.id)??createIntent(s.username,s.preferences,this.planning);
                 const site=trainingSite(s.plan.site),facts=characterFacts(player,this.activities.combat.minimumFoodToFight);
                 if(site&&!sharedEntryCooling(s,site,this.now())&&!siteEligibility(site.id,facts)&&dependencyEligible(site.id,s.plan,facts)&&this.activities.enabled&&this.activityCandidates(s,player,this.inventory.find(i=>i.id===s.id)?.archetype,true).some(c=>c.activity===site.activity)){s.activity=site.activity;s.approach=site.navigation==='graph'?!atSite(site,player):!this.activityCandidates(s,player).some(c=>c.activity===site.activity&&c.eligible);s.recovery=null;}
-                else {s.activity=undefined;s.approach=false;s.plan.stage='blocked';s.plan.reason=site?'REVALIDATION_REQUIRED':'INITIAL_PLAN';s.recovery=null;}
+                else {s.activity=undefined;s.approach=false;if(s.plan.stage!=='blocked'){s.plan.stage='blocked';s.plan.reason=site?'REVALIDATION_REQUIRED':'INITIAL_PLAN';}s.recovery=null;}
             }else{
             if (populationEnabled() && this.activities.enabled) {
                 if (!assignment) {
