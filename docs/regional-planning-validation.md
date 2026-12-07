@@ -1,5 +1,10 @@
 # Regional planning validation
 
+For the final reviewed-head blocked-plan restart correction, use the separate
+[restart validation report](blocked-plan-restart-validation.md). It records the
+reproduction, correction and checks against the corrected source. The 30-minute
+measurements below were not rerun for that correction.
+
 Tested against merged PR #13 (`4d7ace8`) and unchanged upstream pins from
 `hallumina/compatibility.json`, using Node 24.22.3 and Bun 1.4.5. All gameplay
 worlds were newly prepared external disposable directories. No existing

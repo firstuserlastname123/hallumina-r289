@@ -1,0 +1,394 @@
+{
+  "result": "PASS",
+  "capturedTransport": true,
+  "syntheticSetup": true,
+  "originalAccountSaveUnchanged": true,
+  "cases": [
+    {
+      "case": "eligible-gathering",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "train",
+      "afterExpiryRequests": {
+        "gathering": 2,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 1
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "fishing",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Fishing",
+      "afterExpiry": "travel",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 29
+      },
+      "recoveryReason": "SELECTED_SESSION",
+      "eventState": null
+    },
+    {
+      "case": "mining",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Mining",
+      "afterExpiry": "train",
+      "afterExpiryRequests": {
+        "gathering": 10,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 7
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "combat",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Combat",
+      "afterExpiry": "travel",
+      "afterExpiryRequests": {
+        "gathering": 1,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 34
+      },
+      "recoveryReason": "SELECTED_SESSION",
+      "eventState": null
+    },
+    {
+      "case": "navigation",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "WorldNavigation",
+      "afterExpiry": "travel",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 30
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "navigation-safety",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": true,
+      "restoredController": "WorldNavigation",
+      "afterExpiry": "travel",
+      "afterExpiryRequests": {
+        "gathering": 1,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 37
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "banking",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "train",
+      "afterExpiryRequests": {
+        "gathering": 2,
+        "combat": 0,
+        "banking": 3,
+        "navigation": 19
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "missing-supplies",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": false,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "PlanningWait",
+      "afterExpiry": "blocked",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "recoveryReason": "NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES",
+      "eventState": null
+    },
+    {
+      "case": "failed-destination",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "travel",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 31
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "recovery-limit",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "blocked",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "recoveryReason": "STALLED_RECOVERY_LIMIT",
+      "eventState": null
+    },
+    {
+      "case": "unresolved-event",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "WorldNavigation",
+      "afterExpiry": "blocked",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "recoveryReason": "NO_VERIFIED_SITE",
+      "eventState": "MANUAL_INTERVENTION_REQUIRED"
+    },
+    {
+      "case": "manual-pause",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "train",
+      "afterExpiryRequests": {
+        "gathering": 3,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 2
+      },
+      "recoveryReason": "ALTERNATE_SITE_SAME_GOAL",
+      "eventState": null
+    },
+    {
+      "case": "inventory-change",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "blocked",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "recoveryReason": "NO_VERIFIED_SITE",
+      "eventState": null
+    },
+    {
+      "case": "death",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "blocked",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "recoveryReason": "NO_VERIFIED_SITE",
+      "eventState": null
+    },
+    {
+      "case": "relocation",
+      "initialNativeXpTenths": 375,
+      "acknowledgedLogout": true,
+      "freshSession": true,
+      "otherwiseEligible": true,
+      "cooldownPreserved": true,
+      "duringCooldownRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "nativeThreatSafetyOnly": false,
+      "restoredController": "Woodcutting",
+      "afterExpiry": "blocked",
+      "afterExpiryRequests": {
+        "gathering": 0,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 0
+      },
+      "recoveryReason": "NO_VERIFIED_SITE",
+      "eventState": "MANUAL_INTERVENTION_REQUIRED"
+    },
+    {
+      "case": "planning-disabled",
+      "planningDisabled": true,
+      "nativeRequests": {
+        "gathering": 1,
+        "combat": 0,
+        "banking": 0,
+        "navigation": 1
+      }
+    }
+  ],
+  "correctedSourceCommit": "ffd1a6780b1d196fbd419b4dffd216c3bfb9439c"
+}
