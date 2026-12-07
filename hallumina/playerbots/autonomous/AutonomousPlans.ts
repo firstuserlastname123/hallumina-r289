@@ -24,9 +24,9 @@ export function planningConfiguration(){
  return validatePlanning(JSON.parse(fs.readFileSync(file,'utf8')));
 }
 export type Dependency={id:string;requires:string[];action:'native_tool_withdrawal'|'native_food_withdrawal';state:'pending'|'complete'|'blocked';attempts:number;completion:string;failure?:string;fallback:'another_verified_plan'};
-export type CharacterFacts={levels:Record<TrainingActivity,number>;xp:Record<TrainingActivity,number>;members:boolean;quests:Record<string,number>;supplies:Record<TrainingActivity,{carried:boolean;banked:boolean}>;resources:Record<TrainingActivity,number>};
+export type CharacterFacts={combatSkill?:'attack'|'strength'|'defence'|'melee';siteSupplies?:Record<string,{carried:boolean;banked:boolean}>;siteQuality?:Record<string,number>;levels:Record<TrainingActivity,number>;xp:Record<TrainingActivity,number>;members:boolean;quests:Record<string,number>;supplies:Record<TrainingActivity,{carried:boolean;banked:boolean}>;resources:Record<TrainingActivity,number>};
 export type SiteObservation={siteId:string;travelCost:number;bankCost:number;resources:number;congestion:number;threat:number};
-export type PlanIntent={schemaVersion:1;revision:number;archetype:string;preferences:Record<TrainingActivity,number>;goal?:{activity:TrainingActivity;kind:'skill'|'resources';target:number;baseline:number};site?:string;pendingSiteChange?:string;stage:'select'|'dependencies'|'travel'|'train'|'blocked';session:{durationMs:number;elapsedMs:number;minimumMs:number};dependencies:Dependency[];failedSites:Record<string,{until:number;attempts:number;reason:string}>;cooldownUntil:number;previousSites:string[];lastMilestone:string;reason:string;history:{at:number;reason:string;site?:string}[];completedPlans:number;failedPlans:number};
+export type PlanIntent={decision?:{score:number;level:number;quality:number;travelCost:number;bankCost:number;resources:number;congestion:number;threat:number};training?:{risk:'cautious'|'balanced'|'adventurous';resource:'xp'|'stockpile';quiet:number;banking:number};schemaVersion:1;revision:number;archetype:string;preferences:Record<TrainingActivity,number>;goal?:{skill?:'attack'|'strength'|'defence'|'melee';activity:TrainingActivity;kind:'skill'|'resources';target:number;baseline:number};site?:string;pendingSiteChange?:string;stage:'select'|'dependencies'|'travel'|'train'|'blocked';session:{durationMs:number;elapsedMs:number;minimumMs:number};dependencies:Dependency[];failedSites:Record<string,{until:number;attempts:number;reason:string}>;cooldownUntil:number;previousSites:string[];lastMilestone:string;reason:string;history:{at:number;reason:string;site?:string}[];completedPlans:number;failedPlans:number};
 const activities=['woodcutting','fishing','mining','combat'] as const;
 export function createIntent(identity:string,ordered:readonly string[],config:PlanConfig):PlanIntent{
  const random=seededRandom(config.seed+':'+identity),names=['dedicated-skiller','melee-adventurer','resource-collector','explorer','balanced-adventurer'];
@@ -35,14 +35,14 @@ export function createIntent(identity:string,ordered:readonly string[],config:Pl
  if(archetype==='dedicated-skiller')for(const a of activities)preferences[a]+=a==='combat'?0:25;
  if(archetype==='melee-adventurer')preferences.combat+=45;
  if(archetype==='resource-collector')for(const a of activities)preferences[a]+=a==='combat'?0:20;
- return {schemaVersion:1,revision:0,archetype,preferences,stage:'select',session:{durationMs:0,elapsedMs:0,minimumMs:config.minimumMinutes*60000},dependencies:[],failedSites:{},cooldownUntil:0,previousSites:[],lastMilestone:'created',reason:'INITIAL_PLAN',history:[],completedPlans:0,failedPlans:0};
+ return {schemaVersion:1,revision:0,archetype,preferences,training:{risk:(['cautious','balanced','adventurous'] as const)[Math.floor(random()*3)],resource:random()<.5?'xp':'stockpile',quiet:Math.round(random()*10),banking:Math.round(random()*10)},stage:'select',session:{durationMs:0,elapsedMs:0,minimumMs:config.minimumMinutes*60000},dependencies:[],failedSites:{},cooldownUntil:0,previousSites:[],lastMilestone:'created',reason:'INITIAL_PLAN',history:[],completedPlans:0,failedPlans:0};
 }
 export function siteEligibility(siteId:string,f:CharacterFacts):string|null{
  const s=trainingSite(siteId);if(!s?.enabled||s.navigation==='unsupported')return 'UNSUPPORTED_SITE';
  if(s.members&&!f.members)return 'MEMBERSHIP_REQUIRED';
  if(Object.entries(s.quests).some(([q,required])=>(f.quests[q]??0)<required))return 'QUEST_REQUIRED';
  if(f.levels[s.activity]<s.minimumLevel)return 'SKILL_REQUIRED';
- const supplies=f.supplies[s.activity];if(!supplies.carried&&!supplies.banked)return s.activity==='combat'?'NO_VERIFIED_PREPARED_FOOD_OR_MELEE':'MISSING_TOOL';
+ const supplies=siteSupplies(siteId,f);if(!supplies.carried&&!supplies.banked)return s.activity==='combat'?'NO_VERIFIED_PREPARED_FOOD_OR_MELEE':'MISSING_TOOL';
  return null;
 }
 export function dependencyOrder(dependencies:readonly Dependency[]):Dependency[]{
@@ -54,10 +54,11 @@ export function dependencyOrder(dependencies:readonly Dependency[]):Dependency[]
 export function scoreSite(o:SiteObservation,state:PlanIntent,f:CharacterFacts,identity:string,config:PlanConfig){
  const s=trainingSite(o.siteId)!;const random=seededRandom(config.seed+':'+identity+':'+s.id)();
  const familiarity=state.previousSites.includes(s.id)?12:0;
- const resourceQuality=Math.min(75,f.levels[s.activity],s.minimumLevel)*0.22;
- return state.preferences[s.activity]+random*30+familiarity+resourceQuality+Math.min(8,o.resources)*2-o.travelCost*(state.archetype==='explorer'?0.015:0.035)-o.bankCost*0.02-o.congestion/Math.max(1,s.density)*45-o.threat*20+(f.supplies[s.activity].carried?8:0);
+ const resourceQuality=Math.max(-20,Math.min(20,f.siteQuality?.[s.id]??Math.min(75,f.levels[s.activity],s.minimumLevel)*0.22));
+ return state.preferences[s.activity]+random*30+familiarity+resourceQuality+Math.min(8,o.resources)*2-o.travelCost*(state.archetype==='explorer'?0.015:0.035)-o.bankCost*(.01+(state.training?.banking??5)*.002)-o.congestion/Math.max(1,s.density)*(25+(state.training?.quiet??5)*4)-o.threat*20+(siteSupplies(s.id,f).carried?8:0);
 }
-export function dependencyEligible(siteId:string,state:PlanIntent,f:CharacterFacts){const activity=trainingSite(siteId)?.activity;return !!activity&&(state.goal?.activity!==activity||f.supplies[activity].carried||!state.dependencies.some(d=>d.state==='blocked'));}
+export const siteSupplies=(siteId:string,f:CharacterFacts)=>f.siteSupplies?.[siteId]??f.supplies[trainingSite(siteId)!.activity];
+export function dependencyEligible(siteId:string,state:PlanIntent,f:CharacterFacts){const activity=trainingSite(siteId)?.activity;return !!activity&&(state.goal?.activity!==activity||siteSupplies(siteId,f).carried||!state.dependencies.some(d=>d.state==='blocked'));}
 export function selectSite(observations:readonly SiteObservation[],state:PlanIntent,f:CharacterFacts,identity:string,config:PlanConfig,now:number,preferActivity?:TrainingActivity){
  const candidates=observations.filter(o=>!siteEligibility(o.siteId,f)&&dependencyEligible(o.siteId,state,f)&&o.resources>0&&Number.isFinite(o.travelCost)&&Number.isFinite(o.bankCost)&&(state.failedSites[o.siteId]?.until??0)<=now);
  // Recover the existing goal at another site before abandoning its activity.
@@ -70,14 +71,14 @@ export function beginPlan(state:PlanIntent,siteId:string,f:CharacterFacts,identi
  const random=seededRandom(config.seed+':'+identity+':'+state.revision),roll=random(),range=roll<0.2?config.shortMinutes:roll<0.8?config.normalMinutes:config.longMinutes;
  if(!preserveGoal||state.goal?.activity!==site.activity){
   const resources=state.archetype==='resource-collector'&&site.activity!=='combat';
-  state.goal={activity:site.activity,kind:resources?'resources':'skill',target:resources?f.resources[site.activity]+28+Math.floor(random()*85):Math.min(99,f.levels[site.activity]+1+Math.floor(random()*4)),baseline:resources?f.resources[site.activity]:f.xp[site.activity]};
+  state.goal={...(site.activity==='combat'?{skill:f.combatSkill??'melee'}:{}),activity:site.activity,kind:resources?'resources':'skill',target:resources?f.resources[site.activity]+28+Math.floor(random()*85):Math.min(99,f.levels[site.activity]+1+Math.floor(random()*4)),baseline:resources?f.resources[site.activity]:f.xp[site.activity]};
   state.session={durationMs:Math.round((range[0]+random()*(range[1]-range[0]))*60000),elapsedMs:0,minimumMs:config.minimumMinutes*60000};
  }
  if(state.site&&state.site!==siteId)state.pendingSiteChange=siteId;
  state.revision++;state.site=siteId;state.stage='travel';state.reason=preserveGoal?'ALTERNATE_SITE_SAME_GOAL':'SELECTED_SESSION';
  state.dependencies=[];
- if(!f.supplies[site.activity].carried){
-  const food=site.activity==='combat';state.dependencies=[{id:food?'prepared-food':'tool',requires:[],action:food?'native_food_withdrawal':'native_tool_withdrawal',state:'pending',attempts:priorDependencies.find(d=>d.action===(food?'native_food_withdrawal':'native_tool_withdrawal'))?.attempts??0,completion:food?'native carried supported food >= configured minimum':'native usable tool in inventory or worn slot',fallback:'another_verified_plan'}];state.stage='dependencies';
+ if(!siteSupplies(siteId,f).carried){
+  const food=site.activity==='combat';state.dependencies=[{id:food?'prepared-food':site.activity==='fishing'?'fishing-kit':'tool',requires:[],action:food?'native_food_withdrawal':'native_tool_withdrawal',state:'pending',attempts:priorDependencies.find(d=>d.action===(food?'native_food_withdrawal':'native_tool_withdrawal'))?.attempts??0,completion:food?'native carried supported food >= configured minimum':site.activity==='fishing'?'native usable fishing tool and required bait carried':'native usable tool in inventory or worn slot',fallback:'another_verified_plan'}];state.stage='dependencies';
  }
  dependencyOrder(state.dependencies);
  state.previousSites=[...state.previousSites.filter(id=>id!==siteId),siteId].slice(-8);
@@ -88,23 +89,26 @@ export function sessionReviewDue(state:PlanIntent,f:CharacterFacts){return state
 export function continueSession(state:PlanIntent){state.session.durationMs=Math.min(14400000,Math.max(state.session.durationMs,state.session.elapsedMs)+300000);state.reason='CONTINUE_PRODUCTIVE_SESSION';}
 export function failSite(state:PlanIntent,reason:string,now:number,config:PlanConfig){
  if(state.site){const old=state.failedSites[state.site];state.failedSites[state.site]={until:now+config.failureCooldownMs,attempts:(old?.attempts??0)+1,reason};}
- state.failedSites=Object.fromEntries(Object.entries(state.failedSites).slice(-16));state.failedPlans++;state.reason=reason;
+ state.failedSites=Object.fromEntries(Object.entries(state.failedSites).slice(-32));state.failedPlans++;state.reason=reason;
  state.history.push({at:now,reason,site:state.site});state.history=state.history.slice(-12);state.stage='blocked';
  for(const d of state.dependencies)if(d.state==='pending'){d.attempts++;if(d.attempts>=config.maxDependencyAttempts){d.state='blocked';d.failure=reason;}}
 }
 export function validateIntent(v:unknown):PlanIntent{
  assert(v&&typeof v==='object'&&!Array.isArray(v),'invalid_plan');const s=v as PlanIntent;
- assert(Object.keys(s).every(k=>['schemaVersion','revision','archetype','preferences','goal','site','pendingSiteChange','stage','session','dependencies','failedSites','cooldownUntil','previousSites','lastMilestone','reason','history','completedPlans','failedPlans'].includes(k)),'unknown_plan_field');
+ assert(Object.keys(s).every(k=>['decision','training','schemaVersion','revision','archetype','preferences','goal','site','pendingSiteChange','stage','session','dependencies','failedSites','cooldownUntil','previousSites','lastMilestone','reason','history','completedPlans','failedPlans'].includes(k)),'unknown_plan_field');
+ assert(!s.decision||Object.keys(s.decision).length===8&&Object.keys(s.decision).every(k=>['score','level','quality','travelCost','bankCost','resources','congestion','threat'].includes(k))&&Object.values(s.decision).every(Number.isFinite),'invalid_site_decision');
+ assert(!s.training||Object.keys(s.training).length===4&&['cautious','balanced','adventurous'].includes(s.training.risk)&&['xp','stockpile'].includes(s.training.resource)&&[s.training.quiet,s.training.banking].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10),'invalid_training_preferences');
  const integer=(n:unknown)=>Number.isSafeInteger(n)&&Number(n)>=0;
  assert(s.schemaVersion===1&&integer(s.revision)&&['dedicated-skiller','melee-adventurer','resource-collector','explorer','balanced-adventurer'].includes(s.archetype)&&['select','dependencies','travel','train','blocked'].includes(s.stage),'invalid_plan_header');
  assert(s.preferences&&Object.keys(s.preferences).length===4&&activities.every(a=>Number.isFinite(s.preferences[a])&&s.preferences[a]>=0&&s.preferences[a]<=200),'invalid_preferences');
  assert(!s.site||trainingSite(s.site),'unknown_training_site');assert(!s.pendingSiteChange||trainingSite(s.pendingSiteChange),'unknown_pending_site');assert(!s.goal||activities.includes(s.goal.activity)&&['skill','resources'].includes(s.goal.kind)&&integer(s.goal.target)&&integer(s.goal.baseline)&&(s.goal.kind!=='skill'||s.goal.target<=99),'invalid_long_term_goal');
+ assert(!s.goal?.skill||s.goal.activity==='combat'&&['attack','strength','defence','melee'].includes(s.goal.skill),'invalid_combat_goal_style');
  assert(s.session&&Object.keys(s.session).every(k=>['durationMs','elapsedMs','minimumMs'].includes(k))&&Object.values(s.session).length===3&&Object.values(s.session).every(integer)&&s.session.durationMs<=14400000&&s.session.minimumMs<=7200000,'invalid_session');
  assert(integer(s.cooldownUntil)&&integer(s.completedPlans)&&integer(s.failedPlans),'invalid_plan_counter');
  const short=(x:unknown)=>typeof x==='string'&&x.length<=120;
  assert(short(s.lastMilestone)&&short(s.reason)&&Array.isArray(s.previousSites)&&s.previousSites.length<=8&&s.previousSites.every(id=>!!trainingSite(id)),'invalid_plan_history');
  assert(Array.isArray(s.history)&&s.history.length<=12&&s.history.every(h=>integer(h.at)&&short(h.reason)&&(!h.site||trainingSite(h.site))),'invalid_recovery_history');
- assert(s.failedSites&&typeof s.failedSites==='object'&&!Array.isArray(s.failedSites)&&Object.entries(s.failedSites).length<=16&&Object.entries(s.failedSites).every(([id,f])=>trainingSite(id)&&integer(f.until)&&integer(f.attempts)&&short(f.reason)),'invalid_failed_sites');
+ assert(s.failedSites&&typeof s.failedSites==='object'&&!Array.isArray(s.failedSites)&&Object.entries(s.failedSites).length<=32&&Object.entries(s.failedSites).every(([id,f])=>trainingSite(id)&&integer(f.until)&&integer(f.attempts)&&short(f.reason)),'invalid_failed_sites');
  assert(Array.isArray(s.dependencies)&&s.dependencies.every(d=>short(d.id)&&Array.isArray(d.requires)&&d.requires.length<=16&&d.requires.every(short)&&['native_tool_withdrawal','native_food_withdrawal'].includes(d.action)&&['pending','complete','blocked'].includes(d.state)&&integer(d.attempts)&&d.attempts<=3&&short(d.completion)&&(!d.failure||short(d.failure))&&d.fallback==='another_verified_plan'),'invalid_dependencies');dependencyOrder(s.dependencies);return s;
 }
 export class AutonomousPlans{

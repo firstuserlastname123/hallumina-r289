@@ -13,7 +13,7 @@ export function rockMetadata() {
     const table=DbTableType.getByName('mining_table');
     if(!table)throw new Error('missing_native_mining_table');
     const column=(name:string)=>{const index=table.columnNames.indexOf(name);if(index<0)throw new Error('missing_native_mining_column');return index;};
-    const supported=new Set(['copper_ore','tin_ore','clay','iron_ore'].map(name=>ObjType.getId(name)));
+    const supported=new Set(['copper_ore','tin_ore','clay','iron_ore','silver_ore','coal','gold_ore','mithril_ore','adamantite_ore'].map(name=>ObjType.getId(name)));
     const result=new Map<number,Rock>();
     for(const row of DbRowType.getInTable(table.id)){
         const product=Number(row.getValue(column('rock_output'),0)[0]);

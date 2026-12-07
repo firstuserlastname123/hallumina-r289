@@ -1,3 +1,4 @@
+import InvType from '#/cache/config/InvType.js';
 import NpcType from '#/cache/config/NpcType.js';
 import VarNpcType from '#/cache/config/VarNpcType.js';
 import VarPlayerType from '#/cache/config/VarPlayerType.js';
@@ -9,6 +10,9 @@ import {reachedEntity} from '#/engine/GameMap.js';
 import {within,type Circuit} from './GatheringTravel.js';
 import {npcAction,cancelAction} from './NativeActions.js';
 import {distance,routePermitted} from './Travel.js';
+import {combatSuitability,type RiskPreference} from './CombatSuitability.js';
+import {foodMetadata} from './CombatSupplies.js';
+export const carriedHealing=(p:Player)=>[...foodMetadata()].reduce((n,[id,hp])=>n+p.invTotal(InvType.INV,id)*hp,0);
 
 export type Monster={entity:Npc;uid:number;type:number;selectedAt:number;heroPoints:number;lastProgress:number};
 export const playerVar=(p:Player,name:string)=>p.vars[VarPlayerType.getId(name)];
@@ -24,13 +28,13 @@ export function unclaimed(p:Player,n:Npc){
         && !(playerVar(p,'lastcombat')+8>World.currentTick&&playerVar(p,'aggressive_npc')!==-1&&playerVar(p,'aggressive_npc')!==n.uid);
 }
 export function liveMonster(p:Player,t:Monster,circuit:Circuit){const n=t.entity;return World.getNpc(n.nid)===n&&n.uid===t.uid&&n.type===t.type&&n.isActive&&n.level===p.level&&within(circuit.area,n)&&n.levels[3]>0&&NpcType.get(n.type).op?.[1]?.toLowerCase()==='attack';}
-export function monsters(p:Player,circuit:Circuit,allowed:string[],maximumLevel=2):Npc[]{
+export function monsters(p:Player,circuit:Circuit,allowed:string[],maximumLevel=2,risk?:RiskPreference):Npc[]{
     const found:Npc[]=[];
     for(let x=circuit.area.minX&~7;x<=circuit.area.maxX;x+=8)for(let z=circuit.area.minZ&~7;z<=circuit.area.maxZ;z+=8)for(const n of World.gameMap.getZone(x,z,p.level).getAllNpcsSafe()){
         const type=NpcType.get(n.type);
-        if(within(circuit.area,n)&&n.isActive&&!n.delayed&&n.levels[3]>0&&allowed.includes(type.debugname??'')&&type.vislevel<=Math.min(maximumLevel,p.getCombatLevel())&&distance(p,n)<=15&&type.op?.[1]?.toLowerCase()==='attack'&&unclaimed(p,n))found.push(n);
+        if(within(circuit.area,n)&&n.isActive&&!n.delayed&&n.levels[3]>0&&allowed.includes(type.debugname??'')&&(risk?combatSuitability(p,n,risk,carriedHealing(p)).eligible:type.vislevel<=Math.min(maximumLevel,p.getCombatLevel()))&&distance(p,n)<=15&&type.op?.[1]?.toLowerCase()==='attack'&&unclaimed(p,n))found.push(n);
     }
-    return found.sort((a,b)=>distance(p,a)-distance(p,b)||a.nid-b.nid);
+    return found.sort((a,b)=>distance(p,a)-distance(p,b)-(risk?combatSuitability(p,a,risk,carriedHealing(p)).score-combatSuitability(p,b,risk,carriedHealing(p)).score:0)||a.nid-b.nid);
 }
 export function attackMonster(p:Player,t:Monster,circuit:Circuit){
     if(!meleeEligible(p)||!liveMonster(p,t,circuit)||!unclaimed(p,t.entity)||!npcAction(p,t.entity,2))return false;

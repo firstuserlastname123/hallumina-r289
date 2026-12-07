@@ -1,0 +1,216 @@
+{
+  "result": "PASS",
+  "syntheticInitialPrerequisites": true,
+  "noRegisteredSaveWrites": true,
+  "cases": [
+    {
+      "case": "banked-fishing-kit",
+      "toolWithdrawals": 1,
+      "baitWithdrawals": 3,
+      "receipts": [
+        {
+          "name": "bank_interaction",
+          "x": 3268,
+          "z": 3167,
+          "type": 2213
+        },
+        {
+          "name": "native_tool_withdrawn",
+          "item": 309
+        },
+        {
+          "name": "native_supply_withdrawn",
+          "item": 314,
+          "count": 1
+        },
+        {
+          "name": "native_supply_withdrawn",
+          "item": 314,
+          "count": 1
+        },
+        {
+          "name": "native_supply_withdrawn",
+          "item": 314,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "case": "native-bait-exhaustion-resupply-return",
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "lumbridge-fly",
+        "site": "lumbridge-fly",
+        "navigation": null,
+        "supplies": {
+          "items": [
+            {
+              "item": "feather",
+              "inventory": 1,
+              "bank": 0
+            }
+          ]
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21564197:3238:3251",
+          "type": 329,
+          "x": 3238,
+          "z": 3251
+        },
+        "xpTenths": 19861680,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 25,
+        "tool": 309,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 1,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 1,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 7,
+          "successfulInteractions": 7,
+          "failedInteractions": 5,
+          "itemsCollected": {
+            "raw_trout": 2
+          },
+          "itemsDeposited": 1,
+          "suppliesConsumed": 2,
+          "suppliesWithdrawn": 2,
+          "xpTenthsEarned": 1000,
+          "levelsGained": 0,
+          "bankTrips": 1,
+          "completedBankTrips": 1,
+          "successfulDeposits": 1,
+          "interruptions": 5,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 310.84250599995175,
+          "maxControllerMs": 49.22393699999884,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 17,
+            "RETURN_TO_TRAINING": 421,
+            "ACTIVITY_WAITING": 400,
+            "WAIT_FOR_NATIVE_ACTION": 19,
+            "TRAVEL_TO_BANK": 403,
+            "DEPOSIT_ITEMS": 6
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "activity_waiting",
+          "activity": "fishing",
+          "reason": "RESOURCE_INTERRUPTED",
+          "retryTick": 69
+        },
+        {
+          "name": "activity_waiting",
+          "activity": "fishing",
+          "reason": "RESOURCE_INTERRUPTED",
+          "retryTick": 139
+        },
+        {
+          "name": "activity_waiting",
+          "activity": "fishing",
+          "reason": "RESOURCE_INTERRUPTED",
+          "retryTick": 229
+        },
+        {
+          "name": "activity_waiting",
+          "activity": "fishing",
+          "reason": "RESOURCE_INTERRUPTED",
+          "retryTick": 339
+        },
+        {
+          "name": "activity_waiting",
+          "activity": "fishing",
+          "reason": "RESOURCE_INTERRUPTED",
+          "retryTick": 469
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "xpTenths": 19861180,
+          "xpTenthsDelta": 500,
+          "items": {
+            "317": 0,
+            "321": 0,
+            "327": 0,
+            "331": 0,
+            "335": 1,
+            "345": 0,
+            "349": 0
+          }
+        },
+        {
+          "name": "native_supply_withdrawn",
+          "item": 314,
+          "count": 1
+        },
+        {
+          "name": "native_supply_withdrawn",
+          "item": 314,
+          "count": 1
+        },
+        {
+          "name": "bank_cycle_completed",
+          "activity": "fishing"
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "xpTenths": 19861680,
+          "xpTenthsDelta": 500,
+          "items": {
+            "317": 0,
+            "321": 0,
+            "327": 0,
+            "331": 0,
+            "335": 1,
+            "345": 0,
+            "349": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "unsafe-enemy-and-level-rejection",
+      "risk": {
+        "eligible": false,
+        "reason": "UNSAFE_ENCOUNTER",
+        "risk": "adventurous",
+        "exposure": 39.663,
+        "limit": 0.9,
+        "expectedTicks": 656.6,
+        "expectedDamage": 192.3,
+        "accuracy": 0.268,
+        "enemyAccuracy": 0.781,
+        "maxHit": 1,
+        "enemyMaxHit": 3,
+        "attackPeriod": 4,
+        "score": -30
+      },
+      "exactInclusiveRolls": true
+    }
+  ]
+}

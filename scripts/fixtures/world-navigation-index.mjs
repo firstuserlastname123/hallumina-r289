@@ -11,7 +11,7 @@ World.reload();World.gameMap.init();
 const started=performance.now(),before=process.memoryUsage().heapUsed,key=p=>`${p.level}:${p.x}:${p.z}`,tile=(x,z,level=0)=>({x,z,level});
 const files=fs.readdirSync('../content/maps').filter(f=>/^m\d+_\d+\.jm2$/.test(f)).sort();
 const sources=createHash('sha256'),spawns=[],locations=[],floors=new Set();let mapCount=0;
-const supported=p=>p.level===0&&p.x>=2944&&p.x<3328&&p.z>=3200&&p.z<3512||p.level===1&&p.x>=3096&&p.x<3104&&p.z>=3264&&p.z<3272||p.level===0&&p.x>=3096&&p.x<3120&&p.z>=9856&&p.z<9880;
+const supported=p=>p.level===0&&p.x>=2944&&p.x<3328&&p.z>=3136&&p.z<3512||p.level===1&&p.x>=3096&&p.x<3104&&p.z>=3264&&p.z<3272||p.level===0&&p.x>=3096&&p.x<3120&&p.z>=9856&&p.z<9880;
 const loaded=new Set([...World.npcs].map(n=>`${n.type}:${n.startLevel}:${n.startX}:${n.startZ}`));
 for(const file of files){const bytes=fs.readFileSync('../content/maps/'+file),[mx,mz]=file.slice(1,-4).split('_').map(Number);sources.update(file).update(bytes);let section='',inspected=false;const lines=bytes.toString().split(/\r?\n/);
  for(let i=0;i<lines.length;i++){const line=lines[i];if(line.startsWith('====')){section=line;continue;}const m=line.match(/^(\d) (\d+) (\d+): (.+)$/);if(!m)continue;const p=tile(mx*64+Number(m[2]),mz*64+Number(m[3]),Number(m[1]));

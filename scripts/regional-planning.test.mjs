@@ -34,3 +34,19 @@ test('dependency retry limits survive an alternate site and gate another attempt
 test('cooperative law contracts remain blocked even when a caller claims provider support',async()=>{const {proposeContract,cancelContract,cooperativeCapabilities}=await import(pathToFileURL(path.join(modules,'Cooperation.ts')));const requires=Object.keys(cooperativeCapabilities),demand={item:'blankrune',quantity:26,destination:{x:2858,z:3381,level:0},requires};const contract=proposeContract(demand,[{participant:'runner',item:'blankrune',quantity:26,capabilities:requires,available:true}]);assert.equal(contract.state,'blocked');assert.equal(contract.missing.length,requires.length);assert.equal(cancelContract(contract,'participant unavailable').state,'cancelled');assert.equal(proposeContract({...demand,requires:[]},[]).state,'blocked');});
 
 test('productive continuation remains persistable beyond four hours',()=>{const s=intent(),f=facts();beginPlan(s,'draynor-trees',f,'one',config);const goal={...s.goal};for(let i=0;i<300;i++){s.session.elapsedMs+=60000;continueSession(s);validateIntent(JSON.parse(JSON.stringify(s)));}assert.equal(s.session.elapsedMs,18000000);assert(s.session.durationMs<=14400000);assert.deepEqual(s.goal,goal);});
+
+test('regional miners vary stable choices and respond to travel and contention',()=>{
+ const f=facts(),rows=['varrock-west-mine','varrock-east-mine','al-kharid-mine'].map(id=>observation(id));
+ const choose=id=>{const s=intent(id);s.preferences.mining=150;return selectSite(rows,s,f,id,config,0).siteId;};
+ assert(new Set(Array.from({length:30},(_,i)=>choose('miner-'+i))).size>=2);assert.equal(choose('stable-miner'),choose('stable-miner'));
+ assert.equal(selectSite([observation('varrock-west-mine'),observation('al-kharid-mine',{travelCost:3000,bankCost:2000,congestion:50})],intent(),f,'one',config,0).siteId,'varrock-west-mine');
+});
+test('site fishing supplies cannot borrow eligibility from owning a net',()=>{
+ const f=facts(),s=intent();f.siteSupplies={'lumbridge-fly':{carried:false,banked:false},'draynor-small-net':{carried:true,banked:false}};
+ assert.equal(siteEligibility('lumbridge-fly',f),'MISSING_TOOL');assert.equal(selectSite([observation('lumbridge-fly'),observation('draynor-small-net')],s,f,'one',config,0).siteId,'draynor-small-net');
+ f.siteSupplies['lumbridge-fly'].banked=true;beginPlan(s,'lumbridge-fly',f,'one',config);assert.equal(s.dependencies[0].id,'fishing-kit');assert.equal(s.stage,'dependencies');
+});
+test('native style goals and risk preferences persist and reject unknown risk modes',()=>{
+ const s=intent('fighter'),f=facts();f.combatSkill='strength';beginPlan(s,'varrock-melee-guards',f,'fighter',config);assert.equal(s.goal.skill,'strength');assert.deepEqual(validateIntent(JSON.parse(JSON.stringify(s))).training,s.training);
+ assert.throws(()=>validateIntent({...s,training:{...s.training,risk:'reckless'}}),/invalid_training/);
+});

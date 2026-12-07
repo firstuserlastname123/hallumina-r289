@@ -33,6 +33,10 @@ try {
     setup.invAdd(Inv.INV,Obj.getId('shrimp'),4);
     const incoming=setup.save();World.gameMap.getZone(setup.x,setup.z,setup.level).leave(setup);setup.cleanup();
     runtime.world=World;runtime.ready=true;runtime.now=()=>clock;
+    // This fixture verifies the PR13 planning-disabled population contract.
+    // Pin that mode explicitly when invoked from a regional acceptance world;
+    // PR14 blocked intents and regional reassignment have separate fixtures.
+    runtime.planning={...runtime.planning,enabled:false};
     runtime.activities=validateActivities({enabled:true,woodcutting:{enabled:true,maxActive:1},mining:{enabled:mode==='recover',maxActive:1}});
     runtime.assignments=new ActivityAssignments(fs.mkdtempSync(path.resolve('../productivity-fixture-')));
     runtime.assignments.remember(bot.id,{activity:'woodcutting',region:'draynor'});

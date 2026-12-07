@@ -1,0 +1,91 @@
+# Regional activity expansion validation
+
+The implementation extends merged PR #14 on the unchanged r289 pins in
+`hallumina/compatibility.json`. New gameplay remains gated by enabled population,
+activities, navigation and regional planning. Existing planning-disabled
+circuits retain their configuration and public private-control commands.
+No production world or upstream submodule is modified.
+
+## Evidence categories
+
+Native fixtures use explicit disposable **in-memory initial prerequisites** for
+levels, tools, food, bait and starting position. They do not authenticate, write
+registered native saves, grant supplies during execution, or establish real-time
+performance. The fixture runner hashes registered saves before/after each case.
+Ordinary public handlers, native scripts, collision, rolls, consumption, NPC
+spawn queues, damage, deaths, drops and XP execute afterward. Combat success
+requires both a native kill and melee XP. A separately labelled supply fixture
+exercises actual bank withdrawals, bait exhaustion, deposit, return and renewed
+native fishing. Inclusive native accuracy is checked against exhaustive small
+integer roll spaces. A fragile character is rejected for guards even with the
+adventurous preference.
+
+Authenticated campaigns use the unchanged PR #13 diverse disposable provisioner
+and equivalent profile seeds/configurations. After provisioning, observers only
+read state and request ordinary activation/drain. They have no item, position,
+stat or quest setters. Each drain waits for native logout/save acknowledgement;
+checksums, exact save/load bytes and released login ownership are audited.
+Restart uses those same acknowledged saves. Raw credentials, accounts, saves,
+keys and private runtime logs are excluded from Git.
+
+## Initial authenticated measurements
+
+| Cohort | Hold after admission | Native XP | Productive sites | Mean / p95 / p99 / maximum tick ms | Overruns |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Regional 25 | 180.712 s | 2,179.2 | 7 | 55.36 / 160 / 263 / 469 | 0 |
+
+The small run overlapped fixture/build work. It is gameplay evidence, not an
+isolated performance comparison. All 25 native saves passed exact round trips;
+failed saves, unreleased owners and controller errors were zero. Its source
+commit field identifies the base checkout; the implementation was still
+uncommitted. Exact frozen support hashes are retained in the evidence, and must
+be used to identify the measured implementation.
+
+The 100-character, 30-minute campaign and restart results will be added after
+the complete observation and acknowledged save audit. No result is inferred
+from the fixture tests or the short campaign.
+
+## Reproduce
+
+Use NEW external runtime paths. Source the prepared toolchain where applicable.
+Never reuse or reset production persistence.
+
+```sh
+source /workspace/.hallumina-env/env.sh
+node scripts/verify-upstreams.mjs
+bash scripts/install.sh
+export HALLUMINA_RUNTIME_DIR=/absolute/new/disposable-world
+node scripts/runtime.mjs prepare --disposable-playerbots
+node scripts/runtime.mjs build
+node scripts/accounts.mjs init --offline-sql
+node scripts/regional-test-setup.mjs
+node scripts/playerbots.mjs create --batch regional100 --count 100 \
+  --seed r289-regional-100 \
+  --profiles hallumina/config/playerbot-diverse-disposable.example.json
+node --test --test-concurrency=1 scripts/regional-planning.integration.test.mjs
+HALLUMINA_EVIDENCE_DIR=/absolute/new/fixture-evidence \
+  node --test scripts/regional-activities.integration.test.mjs
+node --test scripts/playerbot-productivity.test.mjs
+HALLUMINA_TEST_COUNT=100 HALLUMINA_TEST_SECONDS=1800 \
+  HALLUMINA_EVIDENCE_DIR=/absolute/new/population-evidence \
+  node scripts/regional-population-campaign.mjs
+node scripts/summarize-regional-evidence.mjs /absolute/new/population-evidence/campaign.json
+node scripts/playerbots.mjs audit
+# Repeat the observer with a NEW evidence directory and a 60-second hold
+# to inspect the same acknowledged saves after restart.
+```
+
+The PR #13 productivity fixture explicitly pins planning off, even if invoked
+from a regional test world. Its assertions remain unchanged. Regional goals,
+cooldowns, intervention precedence and blocked restart are tested separately.
+Use separate disposable worlds for fixture work and measured population runs;
+do not overlap heavy verification with a capacity/performance observation.
+
+## Remaining work
+
+Verify ordinary equipment/style actions, richer prepared-food bank policies and
+native supply acquisition before adding harder enemies. Audit ship travel and
+membership routes before lobster/harpoon sites. Prove dungeon entrances and
+independent exits before underground mines or giants. Extend event/death
+recovery without weakening persistent blocked intent. Run multi-hour endurance
+on the deployment host before making a long-term capacity claim.
