@@ -738,7 +738,7 @@ export class PlayerbotRuntime {
             if(due&&!failed&&!invalid&&site){plan.session.durationMs=Math.max(plan.session.durationMs,plan.session.elapsedMs)+300000;plan.reason='CONTINUE_PRODUCTIVE_SESSION';s.reviewAfterBank=false;this.plans.write(s.id,plan);return;}
             controller.stop?.(player);controller.paused=true;plan.stage='blocked';plan.reason=evaluated?'NO_VERIFIED_SITE':'NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES';plan.cooldownUntil=this.now()+60000;s.goalStatus=plan.reason;this.planMetrics.blockedSelections++;this.plans.write(s.id,plan);return;
         }
-        const preserve=Boolean(failed&&plan.goal?.activity===trainingSite(selected.siteId)!.activity);
+        const preserve=Boolean((failed||!due)&&plan.goal?.activity===trainingSite(selected.siteId)!.activity);
         if(due&&!failed){plan.completedPlans++;plan.lastMilestone=goalComplete(plan,facts)?'goal_achieved':'session_completed';}
         beginPlan(plan,selected.siteId,facts,s.username,this.planning,preserve);
         const next=trainingSite(selected.siteId)!;
