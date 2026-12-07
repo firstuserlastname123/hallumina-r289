@@ -359,7 +359,7 @@ export class PlayerbotRuntime {
                         if (s.plan?.stage === 'blocked') {
                             s.controller!.paused = true;
                             if (!dead && !player.activeScript && !player.protect && !player.delayed &&
-                                s.controller instanceof WorldNavigation && nativeAttacker(player)) {
+                                s.controller instanceof WorldNavigation && (nativeAttacker(player) || s.controller.state === 'EVADING_THREAT')) {
                                 // Keep its existing native-threat escape path;
                                 // paused navigation cannot start the activity journey.
                                 s.controller.tick(player, world.currentTick);

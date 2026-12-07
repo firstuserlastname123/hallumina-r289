@@ -164,7 +164,13 @@ try{
             rt.control({command:'activity-resume',id:t.id});step(5);assert.equal(total(input),0);
             s.controller.paused=false;step(5);assert.equal(total(input),0,'dispatch_gate_bypassed');
         }
-        if(name==='navigation-safety'){s.player.vars[VarPlayerType.getId('lastcombat')]=-10000;s.player.vars[VarPlayerType.getId('aggressive_npc')]=-1;}
+        if(name==='navigation-safety'){
+            s.player.vars[VarPlayerType.getId('lastcombat')]=-10000;s.player.vars[VarPlayerType.getId('aggressive_npc')]=-1;
+            // An already-running native escape must still receive its completion
+            // tick even when the original attacker no longer resolves.
+            s.controller.state='EVADING_THREAT';const before=safetyTicks;step(1);
+            assert.equal(safetyTicks,before+1,'native_escape_completion_suppressed');
+        }
         now=persisted.cooldownUntil+1;
         step(160);
         if(['missing-supplies','recovery-limit','unresolved-event','manual-pause','inventory-change','death','relocation'].includes(name)){
