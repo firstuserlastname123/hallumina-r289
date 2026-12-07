@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "capturedTransport": true,
+  "syntheticFixturePrerequisites": true,
+  "nativeSaveUnchanged": true,
+  "scenarios": [
+    "productive bank checkpoint retains long session, goal and controller",
+    "safe completed session changes to another eligible native activity",
+    "sustained resource inactivity changes site while preserving long-term goal",
+    "operator excludes automatic reassignment",
+    "event excludes automatic reassignment",
+    "script excludes automatic reassignment",
+    "inventory excludes automatic reassignment",
+    "ownership excludes automatic reassignment",
+    "a persisted PR13 shared-entry failure cooldown cannot be bypassed by choosing combat",
+    "revalidation preserves an unfinished goal and remaining commitment",
+    "an unexplained inventory change cannot acquire a new protected baseline",
+    "missing supplies yields blocked intent without manufacturing resources",
+    "banked axe creates a native withdrawal dependency and restart retains it",
+    "exhausted PR13 recovery budget cannot be cleared by a regional plan"
+  ]
+}

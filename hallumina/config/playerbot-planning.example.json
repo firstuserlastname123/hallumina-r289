@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "seed": "r289-regional",
+  "minimumMinutes": 10,
+  "shortMinutes": [10, 25],
+  "normalMinutes": [25, 60],
+  "longMinutes": [60, 120],
+  "reviewTicks": 100,
+  "failureCooldownMs": 600000,
+  "maxDependencyAttempts": 2
+}

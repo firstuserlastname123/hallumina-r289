@@ -149,3 +149,18 @@ test('PR13 installations upgrade through recorded support hashes and retain unkn
         verifyPlayerbotOverlay(runtime);
     } finally { fs.rmSync(runtime, { recursive: true }); }
 });
+
+test('reviewed PR14 installation upgrades without changing private persistence',()=>{
+    const runtime=fixture();
+    try{
+        applyPlayerbotOverlay(runtime);
+        const file=path.join(runtime,'engine/src/hallumina/PlayerbotRuntime.ts');
+        const old=execFileSync('git',['show','9fc2a379beeafddeeae1f5a83d4c087f38a610ca:hallumina/playerbots/autonomous/PlayerbotRuntime.ts'],{cwd:root});
+        fs.writeFileSync(file,old);
+        const protectedFile=path.join(runtime,'playerbots/autonomous-plans/protected.json');
+        fs.mkdirSync(path.dirname(protectedFile),{recursive:true});fs.writeFileSync(protectedFile,'private fixture intent');
+        applyPlayerbotOverlay(runtime);verifyPlayerbotOverlay(runtime);
+        assert.equal(fs.readFileSync(protectedFile,'utf8'),'private fixture intent');
+        assert(!fs.readFileSync(file).equals(old));
+    }finally{fs.rmSync(runtime,{recursive:true});}
+});

@@ -92,3 +92,9 @@ Review the [complete event inventory and coverage](docs/random-event-inventory.m
 [event/restart/endurance validation](docs/random-event-validation.md) before enabling
 a cohort. Maze, unsupported repair routes and inaccessible tool recovery require
 explicit waiting and ordinary player intervention.
+
+Opt-in [regional training and persistent goals](docs/regional-planning.md) extend
+the PR #13 controllers with verified site choice and longer sessions. Review the
+[r289 capability audit](docs/regional-capability-audit.md),
+[regional validation](docs/regional-planning-validation.md) and
+[cooperative activity blockers](docs/cooperative-playerbot-feasibility.md).

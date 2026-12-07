@@ -1,0 +1,18 @@
+{
+  "reviewedHead": "9fc2a379beeafddeeae1f5a83d4c087f38a610ca",
+  "capturedAuthentication": true,
+  "acknowledgedNativeLogout": true,
+  "freshSessionToken": true,
+  "otherwiseEligible": true,
+  "initialXpTenthsGained": 375,
+  "restoredController": "Woodcutting",
+  "blockedStage": "blocked",
+  "cooldownPreserved": true,
+  "cooldownStillFuture": true,
+  "nativeInteractionRequests": 1,
+  "nativeInteractionEntries": 80,
+  "nativeMovementRequests": 0,
+  "xpTenthsGainedDuringCooldown": 2250,
+  "originalSaveUnchanged": true,
+  "persistedSaveSha256": "cbe3080ff236ca810ba576df82b4556d9836323245de2cf114286596f845e260"
+}

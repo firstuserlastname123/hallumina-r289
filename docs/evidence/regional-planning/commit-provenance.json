@@ -1,0 +1,25 @@
+{
+  "reason": "GitHub GH007 email privacy rejection; only unpublished commit metadata changed to the account noreply address",
+  "mapping": [
+    {
+      "original": "39da23993e89ade4582e1598e5b182c70e89704f",
+      "published": "1c60e5b3b7dfc4f91b64f81869d8ce4e20074423",
+      "identicalTree": true
+    },
+    {
+      "original": "43628660b02a7e64735c32d067561510491673ea",
+      "published": "f9e141193d75e971de89c05df79cb3c430388b9e",
+      "identicalTree": true
+    },
+    {
+      "original": "6c5d2fd1333af8ff7aea65d33539baee02a34108",
+      "published": "e9b1f06ea0c7cbdf5bb2dcce57561daba5169f7d",
+      "identicalTree": true
+    },
+    {
+      "original": "0686e12d91de022dc9fd1729fcc0d97c7c700ed0",
+      "published": "4a937d9a344cbfd7879874c8f2a84427fd8b9ed9",
+      "identicalTree": true
+    }
+  ]
+}

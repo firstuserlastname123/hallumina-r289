@@ -1,0 +1,20 @@
+{
+  "type": "authenticated live controller observations",
+  "tick": 898,
+  "comparableWoodcuttersAtDifferentProductiveSites": [
+    {
+      "character": 3,
+      "level": 6,
+      "site": "draynor-trees",
+      "xpTenthsGained": 4750,
+      "logs": 19
+    },
+    {
+      "character": 7,
+      "level": 6,
+      "site": "falador-trees",
+      "xpTenthsGained": 4500,
+      "logs": 18
+    }
+  ]
+}
