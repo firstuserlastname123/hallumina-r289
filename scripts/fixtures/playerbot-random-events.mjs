@@ -24,10 +24,23 @@ const original=fs.readFileSync(bot.save_ref),traffic=[];
 Font.load('data/pack');World.reload();World.gameMap.init();World.loginThread.postMessage=m=>traffic.push(m);
 // Captured fixture context selects the tested profession in memory. It never
 // writes/reassigns the character's durable goal or changes its saved position.
-runtime.assignments={read:()=>({activity:skill,region:'lumbridge'}),remember:()=>{}};runtime.world=World;runtime.ready=true;runtime.inventory=[{...bot,archetype:'skiller'}];runtime.target=1;runtime.activities=validateActivities({enabled:true,...(skill==='wander'?{}:{[skill]:{enabled:true,maxActive:1}})});
+runtime.assignments={read:()=>({activity:skill,region:'lumbridge'}),remember:()=>{},replace:()=>{}};runtime.world=World;runtime.ready=true;runtime.inventory=[{...bot,archetype:'skiller',...(process.env.HALLUMINA_EVENT_DIVERSE==='1'?{preferences:[skill]}:{})}];runtime.target=1;runtime.activities=validateActivities({enabled:true,...(skill==='wander'?{}:{[skill]:{enabled:true,maxActive:1}})});
 runtime.control({command:'activate',id:bot.id});const s=runtime.sessions.get(bot.id);
 runtime.onMessage(World,{type:'headless_login',token:s.token,username:bot.username,reply:0,save:original,staffmodlevel:0,members:true});World.processLogins();const p=s.player;assert(p?.isActive);
 function tick(controller=true){World.currentTick++;p.resetEntity(false);World.processWorld();World.processNpcEventQueue();World.processNpcs();if(controller)runtime.tick(World);World.processPlayers();World.processZones();World.processInfo();runtime.nativeScene(World);World.processCleanup();}
+function holdProtected(){
+ const ticks=Number(process.env.HALLUMINA_EVENT_INACTIVE_TICKS??0);
+ for(let i=0;i<ticks;i++)tick();
+ if(ticks){
+  assert.equal(runtime.productivityMetrics.recoveryAttempts,0);
+  assert.equal(s.events.metrics.resumptions,0);
+  assert.equal(s.controller.activity??'wander',skill);
+  const raw=p.save(),restored=PlayerLoading.load(bot.username,new Packet(raw),null);
+  assert(Buffer.from(restored.save()).equals(Buffer.from(raw)));
+  assert(fs.readFileSync(bot.save_ref).equals(original));
+ }
+ return {ticks,event:s.events.snapshot(World.currentTick).reason,interventions:s.events.metrics.interventions};
+}
 function native(name,args=[],target=null){const script=Scripts.getByName(name);assert(script,name);Random.setSeed(289);p.executeScript(Runner.init(script,p,target,args),true);}
 for(let i=0;i<12;i++)tick(false);
 if(requested.endsWith('_worn')){
@@ -60,7 +73,8 @@ else if(scenario==='event_death'){
  for(let i=0;i<400;i++){tick();if(s.events.metrics.deaths>0&&p.levels[3]>0&&p.vars[Var.getId('death')]===0){for(let n=0;n<8;n++)tick();respawned=true;break;}}
  assert(respawned);const event=s.events.snapshot(World.currentTick);assert.equal(event.metrics.deaths,1);assert(event.metrics.failed>0);assert.equal(event.reason,'NATIVE_EVENT_DEATH');assert(event.damageReceived>0);assert(event.metrics.itemChanges>0);assert(event.items.some(c=>c.count<0));assert.equal(event.metrics.resumptions,0);assert.equal(s.controller.activity,skill);
  const save=Buffer.from(p.save()),loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert(PlayerLoading.verify(new Packet(save)));assert(Buffer.from(loaded.save()).equals(save));assert.deepEqual(eventItems(loaded),eventItems(p));assert(fs.readFileSync(bot.save_ref).equals(original));
- console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario,result:'SAFE WAIT',transport:'captured',sources:sources(),controlledInitialHitpoints:1,inputsWithheld:true,nativeOutcomes:true,controller:event,nativeLethalDamage:true,goalPreserved:true,saveRoundTrip:true,position:{x:p.x,z:p.z,level:p.level},items:itemChanges(savedBefore,eventItems(p)).map(c=>({item:Obj.get(c.id).debugname,count:c.count}))}));process.exit(0);
+ const protectedInactivity=holdProtected();
+ console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario,protectedInactivity,result:'SAFE WAIT',transport:'captured',sources:sources(),controlledInitialHitpoints:1,inputsWithheld:true,nativeOutcomes:true,controller:event,nativeLethalDamage:true,goalPreserved:true,saveRoundTrip:true,position:{x:p.x,z:p.z,level:p.level},items:itemChanges(savedBefore,eventItems(p)).map(c=>({item:Obj.get(c.id).debugname,count:c.count}))}));process.exit(0);
 }
 else if(scenario==='penalty'){
  // Deliberately withhold ordinary input, retaining all native NPC timers,
@@ -73,7 +87,8 @@ else if(scenario==='penalty'){
  s.events.budget=budget;for(let i=0;i<8;i++)tick();
  const event=s.events.snapshot(World.currentTick);assert(event.metrics.failed>0);assert(event.metrics.teleports>0);assert.equal(event.reason,'UNSUPPORTED_EVENT_DESTINATION');assert.equal(event.metrics.resumptions,0);
  const save=Buffer.from(p.save()),loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert(Buffer.from(loaded.save()).equals(save));assert.deepEqual([loaded.x,loaded.z,loaded.level],[p.x,p.z,p.level]);assert.deepEqual(eventItems(p),savedBefore);assert.equal(s.controller.activity,skill);assert(fs.readFileSync(bot.save_ref).equals(original));
- console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario,result:'SAFE WAIT',transport:'captured',sources:sources(),nativeOutcomes:true,controller:event,penaltyFromNativeTimer:true,inventoryConserved:true,goalPreserved:true,saveRoundTrip:true,position:{x:p.x,z:p.z,level:p.level}}));process.exit(0);
+ const protectedInactivity=holdProtected();
+ console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario,protectedInactivity,result:'SAFE WAIT',transport:'captured',sources:sources(),nativeOutcomes:true,controller:event,penaltyFromNativeTimer:true,inventoryConserved:true,goalPreserved:true,saveRoundTrip:true,position:{x:p.x,z:p.z,level:p.level}}));process.exit(0);
 }
 else if(['genie','dwarf','old_man','plant','swarm','mime','maze'].includes(scenario))native('[proc,macro_event_general_spawn]',[{genie:2,dwarf:3,old_man:4,plant:5,swarm:1,mime:7,maze:8}[scenario]]);
 else if(['dryad','troll','golem','zombie','shade','watchman'].includes(scenario))native(`[proc,macro_event_${{dryad:'dryad',troll:'river_troll',golem:'rock_golem',zombie:'zombie',shade:'shade',watchman:'watchman'}[scenario]}_spawn]`);
@@ -110,4 +125,5 @@ for(let hidden=0;hidden<3;hidden++){p.vars[Var.getId('xplamp')]=hidden;assert.eq
 assert.equal(solveBox('Unknown?',['a','b','c'],visible),null);
 assert(!reconcileSignature('[[0,[[1,1]]]]','[[0,[[1,1],[2,1],[3,1]]]]',[{inventory:0,id:2,count:1}]),'Unknown reward-adjacent item must fail');
 const save=Buffer.from(p.save());assert(PlayerLoading.verify(new Packet(save)));const loaded=PlayerLoading.load(bot.username,new Packet(save),null);assert(Buffer.from(loaded.save()).equals(save));assert.deepEqual(eventItems(loaded),eventItems(p));assert(fs.readFileSync(bot.save_ref).equals(original));
-console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario:requested,result:safeWait?'SAFE WAIT':'PASS',seed:289,transport:'captured',nativeOutcomes:true,sources:sources(),controller:result,items:earned.map(c=>({item:Obj.get(c.id).debugname,count:c.count})),activity:skill,newActivityXpTenths:p.stats[stat]-xp,...(skill==='wander'?{nativeWanderMovementResumed:wanderMoved}:{}),saveRoundTrip:true,hiddenAnswerIsolation:true,wrongAnswerConfirmed,unexplainedMutationRejected:true}));process.exit(0);
+const protectedInactivity=safeWait?holdProtected():undefined;
+console.log('HALLUMINA_EVENT_FIXTURE='+JSON.stringify({scenario:requested,protectedInactivity,result:safeWait?'SAFE WAIT':'PASS',seed:289,transport:'captured',nativeOutcomes:true,sources:sources(),controller:result,items:earned.map(c=>({item:Obj.get(c.id).debugname,count:c.count})),activity:skill,newActivityXpTenths:p.stats[stat]-xp,...(skill==='wander'?{nativeWanderMovementResumed:wanderMoved}:{}),saveRoundTrip:true,hiddenAnswerIsolation:true,wrongAnswerConfirmed,unexplainedMutationRejected:true}));process.exit(0);

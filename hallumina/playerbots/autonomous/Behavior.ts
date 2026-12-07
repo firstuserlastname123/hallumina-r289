@@ -12,6 +12,7 @@ export interface BehaviorController {
     paused?:boolean;
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
+    canReassign?(player: Player): boolean;
     nativeScript?(name: string,aborted: boolean,source?:string): void;
     suspendNavigation?(player:Player):void;
     approvedNavigationTransition?(from:Tile,to:Tile,tick:number):boolean;

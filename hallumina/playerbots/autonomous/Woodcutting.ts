@@ -24,7 +24,7 @@ export class Woodcutting implements BehaviorController {
     reason: string|null=null;
     paused=false;
     private next=0;
-    private target?: {loc:Loc;type:number;key:string};
+    private target?: {loc:Loc;type:number;key:string;initialXp:number};
     private deadline=0;
     private lastGain=0;
     private cooldown=new Map<string,number>();
@@ -42,7 +42,7 @@ export class Woodcutting implements BehaviorController {
     private escapeTarget: Tile=refuge;
     private deposited=0;
     private scriptNames=new Set<string>();
-    metrics={treesSelected:0,successfulInteractions:0,failedInteractions:0,logsCollected:0,xpTenthsEarned:0,levelsGained:0,bankTrips:0,completedBankTrips:0,successfulDeposits:0,logsDeposited:0,interruptions:0,nativeThreats:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,stateTicks:{} as Record<string,number>};
+    metrics={treesSelected:0,successfulInteractions:0,failedInteractions:0,logsCollected:0,xpTenthsEarned:0,levelsGained:0,bankTrips:0,completedBankTrips:0,successfulDeposits:0,logsDeposited:0,interruptions:0,depletions:0,completedActions:0,resourceInterruptions:0,routeRejections:0,nativeThreats:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,stateTicks:{} as Record<string,number>};
     constructor(player: Player,private config: ActivityConfig['woodcutting'],private budget: ()=>boolean,private discover: ()=>boolean,private event: (name:string,extra?:Record<string,unknown>)=>void,random: ()=>number,tick: number) {
         this.next=tick+1+Math.floor(random()*12); this.travel=new Travel(budget);
         this.previousXp=player.stats[8]; this.previousLevel=player.baseLevels[8]; this.previousLogs=resourceCount(player); this.lastGain=tick;
@@ -50,6 +50,10 @@ export class Woodcutting implements BehaviorController {
     }
     locationSupported(p:Tile){return permittedTravel(p)||!!this.navigator&&!!worldGraph().at(p);}
     reconcileEvent(p:Player,tick:number,changes:readonly ItemChange[]){const signature=protectedItems(p);if(!permittedTravel(p)||!reconcileSignature(this.protectedItems,signature,changes))return false;this.stop(p);this.target=undefined;this.bank=undefined;this.navigator=undefined;this.route=undefined;const paused=this.paused;this.resume(tick);this.paused=paused;this.protectedItems=signature;return true;}
+    canReassign(player: Player) {
+        return !this.bank && !this.navigator && !this.route && !this.target && !this.escaping &&
+            !player.target && !player.activeScript && !player.hasWaypoints() && !player.protect && !player.delayed;
+    }
     snapshot(player: Player) {
         return {activity:this.activity,state:this.state,reason:this.reason,paused:this.paused,navigation:this.navigator?.snapshot()??null,xpTenths:player.stats[8],level:player.baseLevels[8],hitpoints:player.levels[3],freeSlots:player.invFreeSpace(InvType.INV),logs:resourceCount(player),tool:usableAxe(player)??null,bankResources:Object.fromEntries([...new Set([...treeMetadata().values()].map(t=>t.product))].map(id=>[ObjType.get(id).debugname,player.invTotal(InvType.getId('bank'),id)])),metrics:this.metrics};
     }
@@ -143,12 +147,18 @@ export class Woodcutting implements BehaviorController {
         }
         if (this.target) {
             const {loc,type,key}=this.target;
-            if (!loc.isValid() || loc.type!==type) { this.cooldown.set(key,tick+40); this.target=undefined; this.metrics.interruptions++; this.state='FIND_RESOURCE'; this.next=tick+2; return; }
+            if (!loc.isValid() || loc.type!==type) { if (xp>this.target.initialXp) this.metrics.completedActions++; this.cooldown.set(key,tick+40); this.target=undefined; this.metrics.depletions++; this.state='FIND_RESOURCE'; this.next=tick+2; return; }
             if (player.target===loc || player.activeScript) {
                 this.state=player.hasWaypoints()?'TRAVEL_TO_RESOURCE':'WAIT_FOR_NATIVE_ACTION';
-                if (tick>=this.deadline || tick-this.lastGain>220) this.reject(player,tick,'NATIVE_ACTION_TIMEOUT');
+                if (player.hasWaypoints() && tick>=this.deadline || tick-this.lastGain>220) this.reject(player,tick,'NATIVE_ACTION_TIMEOUT');
                 return;
             }
+            if (xp > this.target.initialXp) {
+                this.metrics.completedActions++;
+                this.target = undefined; this.state = 'FIND_RESOURCE'; this.next = tick + 2;
+                return;
+            }
+            this.metrics.resourceInterruptions++;
             this.reject(player,tick,'RESOURCE_INTERRUPTED'); return;
         }
         if (!player.canAccess() || player.hasWaypoints() || !this.discover()) return;
@@ -156,26 +166,37 @@ export class Woodcutting implements BehaviorController {
         const metadata=treeMetadata();
         const candidates=nearbyLocations(training.minX,training.maxX,training.minZ,training.maxZ).filter(loc=>{
             const data=metadata.get(loc.type);
-            return data && data.level<=player.levels[8] && data.axes.has(axe!) && (!ObjType.get(data.product).members || player.members) && safeTile(loc,player) && !this.cooldown.has(treeKey(loc));
+            return data && distance(player,loc)<=48 && data.level<=player.levels[8] && data.axes.has(axe!) && (!ObjType.get(data.product).members || player.members) && safeTile(loc,player) && !this.cooldown.has(treeKey(loc));
         });
         const occupants=Array.from(World.playerLoop.all());
         const score=(loc: Loc)=>{
             const row=metadata.get(loc.type)!;
-            return distance(player,loc)+distance(loc,{x:3092,z:3243})*0.15+occupants.filter(p=>p!==player && p.target===loc).length*12-(this.config.preferHigherTrees ? row.level*2 : 0);
+            return distance(player,loc)+distance(loc,{x:3092,z:3243})*0.15+occupants.filter(p=>p!==player && p.target===loc).length*1000-(this.config.preferHigherTrees ? row.level*2 : 0);
         };
         candidates.sort((a,b)=>score(a)-score(b));
-        const loc=candidates[0];
-        if (!loc) { this.wait(player,tick,'NO_SUITABLE_RESOURCE'); return; }
-        if (distance(player,loc)>48) { this.route=[trainingAnchor]; this.state='TRAVEL_TO_RESOURCE'; return; }
-        if (!this.budget()) { this.next=tick+1; return; }
-        const type=loc.type,key=treeKey(loc);
-        this.metrics.treesSelected++;
-        if (!locationAction(player,loc,1) || !routePermitted(player,player.waypoints.filter((_,i)=>i<=player.waypointIndex).reverse())) { this.cooldown.set(key,tick+100); this.reject(player,tick,'RESOURCE_UNREACHABLE'); return; }
-        this.target={loc,type,key}; this.deadline=tick+300; this.lastGain=tick; this.state='TRAVEL_TO_RESOURCE'; this.metrics.successfulInteractions++;
-        this.event('tree_interaction',{type,x:loc.x,z:loc.z,requiredLevel:metadata.get(type)!.level});
+        if (!candidates.length) { this.wait(player,tick,'NO_SUITABLE_RESOURCE'); return; }
+        // Each preflight consumes the existing global native-route budget. A
+        // bounded scan can move past an inaccessible nearest/higher-level tree.
+        for (const loc of candidates.slice(0, 4)) {
+            if (!this.budget()) { this.next=tick+1; return; }
+            const type=loc.type,key=treeKey(loc);
+            this.metrics.treesSelected++;
+            if (!locationAction(player,loc,1,true) || !routePermitted(player,player.waypoints.filter((_,i)=>i<=player.waypointIndex).reverse())) {
+                cancelAction(player);
+                this.cooldown.set(key,tick+400);
+                this.metrics.routeRejections++;
+                this.event('resource_rejected',{reason:'RESOURCE_UNREACHABLE'});
+                continue;
+            }
+            this.target={loc,type,key,initialXp:xp}; this.deadline=tick+300; this.lastGain=tick; this.state='TRAVEL_TO_RESOURCE'; this.metrics.successfulInteractions++;
+            this.event('tree_interaction',{type,x:loc.x,z:loc.z,requiredLevel:metadata.get(type)!.level});
+            return;
+        }
+        this.wait(player,tick,'NO_REACHABLE_TREE');
     }
+
     private reject(player: Player,tick: number,reason: string) {
-        if (this.target) this.cooldown.set(this.target.key,tick+100);
+        if (this.target) this.cooldown.set(this.target.key,tick+400);
         this.metrics.failedInteractions++; this.failures++; this.wait(player,tick,reason);
     }
     private wait(player: Player,tick: number,reason: string,permanent=false) {

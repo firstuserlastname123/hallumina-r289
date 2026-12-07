@@ -63,6 +63,7 @@ export class Gathering implements BehaviorController {
         if(aborted){this.metrics.nativeScriptErrors++;this.reason='NATIVE_SCRIPT_ERROR';}
         if((name.includes('fish')||name.includes('mining')||name.includes('bank')||aborted)&&!this.scripts.has(name)&&this.scripts.size<64){this.scripts.add(name);this.event('native_script_executed',{script:name,aborted});}
     }
+    canReassign(player:Player){return !this.bank&&!this.route&&!this.target&&!this.escaping&&!player.target&&!player.activeScript&&!player.hasWaypoints()&&!player.protect&&!player.delayed;}
     stop(player:Player){cancelAction(player);this.travel.cancel();}
     resume(tick:number,player?:Player){this.paused=false;this.escaping=undefined;this.reason=null;this.next=tick+1;this.state='FIND_RESOURCE';if(player){this.stop(player);this.target=undefined;this.route=undefined;this.bank=undefined;this.protectedSignature=this.signature(player);this.previousItems=this.counts(player);}}
     tick(player:Player,tick:number){const at=performance.now();try{this.update(player,tick);}finally{const ms=performance.now()-at;this.metrics.controllerMs+=ms;this.metrics.maxControllerMs=Math.max(this.metrics.maxControllerMs,ms);this.metrics.stateTicks[this.state]=(this.metrics.stateTicks[this.state]??0)+1;}}
