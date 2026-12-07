@@ -1,0 +1,142 @@
+[
+  {
+    "site": "draynor-trees",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "draynor-trees",
+      "travelCost": 0,
+      "bankCost": 48,
+      "resources": 43,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 52,
+    "xpTenthsGained": 250,
+    "interaction": {
+      "x": 3076,
+      "z": 3269,
+      "type": 1276,
+      "product": "logs"
+    }
+  },
+  {
+    "site": "lumbridge-trees",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "lumbridge-trees",
+      "travelCost": 0,
+      "bankCost": 600,
+      "resources": 28,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 28,
+    "xpTenthsGained": 250,
+    "interaction": {
+      "x": 3212,
+      "z": 3232,
+      "type": 1278,
+      "product": "logs"
+    }
+  },
+  {
+    "site": "varrock-west-trees",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "varrock-west-trees",
+      "travelCost": 0,
+      "bankCost": 104,
+      "resources": 14,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 14,
+    "xpTenthsGained": 250,
+    "interaction": {
+      "x": 3162,
+      "z": 3403,
+      "type": 1276,
+      "product": "logs"
+    }
+  },
+  {
+    "site": "varrock-east-trees",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "varrock-east-trees",
+      "travelCost": 0,
+      "bankCost": 108,
+      "resources": 17,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 17,
+    "xpTenthsGained": 250,
+    "interaction": {
+      "x": 3276,
+      "z": 3415,
+      "type": 1278,
+      "product": "logs"
+    }
+  },
+  {
+    "site": "falador-trees",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "falador-trees",
+      "travelCost": 0,
+      "bankCost": 160,
+      "resources": 15,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 15,
+    "xpTenthsGained": 375,
+    "interaction": {
+      "x": 2947,
+      "z": 3399,
+      "type": 1281,
+      "product": "oak_logs"
+    }
+  },
+  {
+    "site": "edgeville-trees",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "edgeville-trees",
+      "travelCost": 0,
+      "bankCost": 86,
+      "resources": 7,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 7,
+    "xpTenthsGained": 675,
+    "interaction": {
+      "x": 3113,
+      "z": 3494,
+      "type": 1308,
+      "product": "willow_logs"
+    }
+  },
+  {
+    "site": "edgeville-yews",
+    "anchorAllowed": true,
+    "observation": {
+      "siteId": "edgeville-yews",
+      "travelCost": 0,
+      "bankCost": 86,
+      "resources": 2,
+      "congestion": 0,
+      "threat": 0
+    },
+    "candidateCount": 2,
+    "xpTenthsGained": 1750,
+    "interaction": {
+      "x": 3085,
+      "z": 3468,
+      "type": 1309,
+      "product": "yew_logs"
+    }
+  }
+]

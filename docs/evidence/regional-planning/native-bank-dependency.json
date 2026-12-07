@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "syntheticInitialPrerequisites": true,
+  "bank": "bank-0-3186-3436",
+  "site": "varrock-west-trees",
+  "nativeAxeWithdrawal": 1,
+  "xpTenthsGained": 375,
+  "receipts": [
+    {
+      "event": "bank_interaction",
+      "x": 3186,
+      "z": 3436,
+      "type": 2213
+    },
+    {
+      "event": "native_tool_withdrawn",
+      "item": 1351
+    },
+    {
+      "event": "navigation_route_selected",
+      "cost": 52,
+      "expanded": 30,
+      "legs": 4,
+      "destination": {
+        "x": 3174,
+        "z": 3416,
+        "level": 0
+      }
+    },
+    {
+      "event": "tree_interaction",
+      "type": 1281,
+      "x": 3167,
+      "z": 3420,
+      "requiredLevel": 15
+    }
+  ]
+}

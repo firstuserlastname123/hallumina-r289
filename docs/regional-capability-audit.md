@@ -42,3 +42,10 @@ High-level map investigation does not extend the graph: Gnome, Seers, Catherby,
 Ardougne and Entrana remain disabled destinations even where loaded resources
 exist. January-2005 target fidelity also means unused later-looking definitions
 in this reconstruction do not authorize new mechanics.
+
+The Ardougne-area source investigation inspected native LOC sections in map
+squares 40–42 / 51–52. Yews occur at (2731,3331) and (2736,3334) in
+`maps/m42_52.jm2:6478` and `:6681`, northeast of the city area. These are source
+locations only: no approach, banking, quest access or native autonomous action
+was validated there. Their coordinates are outside the unchanged PR #12 graph.
+No Ardougne site is enabled.

@@ -1,0 +1,673 @@
+{
+  "result": "PASS",
+  "sourceCommit": "4d7ace82b00fd7deaf46554df8ee28933586de8b",
+  "sourceHashes": {
+    "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+    "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+    "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+    "Banking.ts": "2b7045903d32ecc62f70f499698d36fdfcd40ab67a98601e7fa640620d91995d",
+    "Behavior.ts": "bcc0de3b340fc847590cd6b6e3adf76e7afe74943c67b6762e6441a2904094b9",
+    "Combat.ts": "1f88aab26f5c3fcb614f76657258119d20e81ef4c15779228331043385ee7555",
+    "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+    "CombatSupplies.ts": "30248406cceda511e1ba7d0022b7a8eb1a92b2d803eb0a290e60e029fc175767",
+    "CombatTargets.ts": "0227cb0350deaadd8e294bd518299e5e33c6051d653499abb69139ea01fd01bd",
+    "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+    "Fishing.ts": "16e95d15be0869ba54cd280942b88f2f78aa0f5df8c43291f09f74fe8e490486",
+    "Gathering.ts": "38a803154456e2dba082b1020c5bf246c45474399c90fd45449eb3fe55571227",
+    "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+    "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+    "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+    "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+    "Mining.ts": "7744d157c83d5aae8bb284f5074093a0e81c4ab67d63c4ba02ccf78a32da23a5",
+    "MiningResources.ts": "f2ced67d431bf8766e9ec915be35ae42c5aac8d87b7a25f6028f55c5c9db7c0a",
+    "NativeActions.ts": "5fd5a0cb0a6130cce67288aa485c10c3d67f0c849c0ad38da48ef9672a7bda66",
+    "NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+    "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+    "NavigationPlanner.ts": "6bb877fc11a66a3babeda735566d2d6be8c768000ba9d933d45187d37173cf7e",
+    "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+    "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+    "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+    "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+    "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+    "PlayerbotRuntime.ts": "06ac676eb05a296d5286aff32cb5db3075e7f83b1aaa46d88cbe62b910b56369",
+    "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+    "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+    "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+    "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+    "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+    "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+    "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+    "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+    "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+    "Resources.ts": "192c1d179393039fb5fb512d13dd1ac8216b789824a529923ab99765b1029939",
+    "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "Woodcutting.ts": "36040472f59394dcfb13fcee5520f6a5e05a89a25f1fed0c27195c06d69fa62b",
+    "WorldGraph.ts": "30b339e8470d59b3fc3370155e7cdb5e2426a46a8e4e2231c9e9f0fdb34879f8",
+    "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+    "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+    "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+    "world-navigation-index.json": "f5ea93b07bed7d675d0b727869738b63ca14fea99e51d261ce5ec0190388dd6d"
+  },
+  "count": 25,
+  "holdSeconds": 180.96,
+  "xpTenthsGained": 21297,
+  "nativeSaveIntegrity": true,
+  "acknowledgedLogouts": 25,
+  "unresolved": 0,
+  "unreleasedOwners": 0,
+  "failedSaves": 0,
+  "serverExit": 0,
+  "tick": {
+    "samples": 333,
+    "mean": 25.333333333333332,
+    "p95": 40,
+    "p99": 60,
+    "max": 106,
+    "lifetime": {
+      "count": 333,
+      "mean": 25.333333333333332,
+      "p95": 40,
+      "p99": 60,
+      "max": 106,
+      "window": 333
+    },
+    "overruns": 0
+  },
+  "performance": {
+    "cpuPercent": 6.587302904564315,
+    "memory": {
+      "rss": 841834496,
+      "heapTotal": 413855744,
+      "heapUsed": 346445384,
+      "external": 64893425,
+      "arrayBuffers": 43416956
+    },
+    "controllerMs": 701.2042379990617,
+    "maxControllerMs": 18.697873000000982
+  },
+  "planning": null,
+  "productivity": {
+    "windowTicks": 300,
+    "failureGraceTicks": 600,
+    "inactivityTicks": 1200,
+    "progressWithinWindow": 11,
+    "sustainedInactivity": 0,
+    "stalledAssignments": 0,
+    "recoveryAttempts": 0,
+    "activitySwitches": 0,
+    "confirmedProductiveSwitches": 0
+  },
+  "simulation": {
+    "navigationFailures": 0,
+    "navigationRecoveryAttempts": 0,
+    "deaths": 0,
+    "respawns": 0,
+    "completedBankCycles": 1,
+    "resupplyWithdrawals": 0,
+    "completedGoals": 1,
+    "abandonedGoals": 0,
+    "unreachableActivities": 0,
+    "unsupportedActivities": 0,
+    "population": {
+      "combatTiers": {
+        "41–70": 7,
+        "71–100": 9,
+        "3–15": 3,
+        "16–40": 5,
+        "101–126": 1
+      },
+      "regions": {
+        "falador": 4,
+        "lumbridge": 9,
+        "varrock": 3,
+        "draynor": 5,
+        "edgeville": 3,
+        "al-kharid": 1
+      },
+      "physicalOperatingRegions": {
+        "outside-operating-regions": 23,
+        "draynor": 2
+      },
+      "activities": {
+        "navigation": 11,
+        "woodcutting": 6,
+        "fishing": 3,
+        "mining": 3,
+        "combat": 2
+      }
+    }
+  },
+  "productiveSites": [
+    "draynor-small-net",
+    "draynor-trees",
+    "lumbridge-melee"
+  ],
+  "productiveRegions": [
+    "draynor",
+    "lumbridge"
+  ],
+  "siteSelections": {},
+  "netResourceChanges": {
+    "logs": 19,
+    "raw_shrimp": 18,
+    "feather": 70,
+    "raw_chicken": 11,
+    "willow_logs": 4,
+    "oak_logs": 26
+  },
+  "bankedByNativeItemId": {
+    "1511": 4,
+    "1521": 11
+  },
+  "withdrawnByNativeItemId": {},
+  "sessionActivityChanges": 0,
+  "characters": [
+    {
+      "character": 1,
+      "location": {
+        "x": 3100,
+        "z": 3271,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 2,
+      "location": {
+        "x": 3096,
+        "z": 3283,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 3,
+      "location": {
+        "x": 3085,
+        "z": 3310,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 4,
+      "location": {
+        "x": 3080,
+        "z": 3277,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 5,
+      "location": {
+        "x": 3087,
+        "z": 3228,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "fishing",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "ACTIVITY_WAITING",
+      "reason": "NO_REACHABLE_RESOURCE",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 6,
+      "location": {
+        "x": 3089,
+        "z": 3320,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 7,
+      "location": {
+        "x": 3096,
+        "z": 3278,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 8,
+      "location": {
+        "x": 3096,
+        "z": 3273,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 9,
+      "location": {
+        "x": 3102,
+        "z": 3257,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 10,
+      "location": {
+        "x": 3096,
+        "z": 3279,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 11,
+      "location": {
+        "x": 3088,
+        "z": 3325,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "mining",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 12,
+      "location": {
+        "x": 3020,
+        "z": 3256,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "mining",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 13,
+      "location": {
+        "x": 3096,
+        "z": 3281,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "fishing",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 14,
+      "location": {
+        "x": 3019,
+        "z": 3256,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "mining",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 15,
+      "location": {
+        "x": 3186,
+        "z": 3279,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "SELECT_MONSTER",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 16,
+      "location": {
+        "x": 3095,
+        "z": 3278,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 17,
+      "location": {
+        "x": 3088,
+        "z": 3236,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 18,
+      "location": {
+        "x": 3239,
+        "z": 3261,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 19,
+      "location": {
+        "x": 3087,
+        "z": 3228,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "fishing",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "ACTIVITY_WAITING",
+      "reason": "NO_REACHABLE_RESOURCE",
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 20,
+      "location": {
+        "x": 3092,
+        "z": 3245,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "fishing",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "FIND_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 21,
+      "location": {
+        "x": 3085,
+        "z": 3282,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 22,
+      "location": {
+        "x": 3184,
+        "z": 3278,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "BURY_BONES",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    },
+    {
+      "character": 23,
+      "location": {
+        "x": 3026,
+        "z": 3255,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "mining",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVEL_TO_RESOURCE",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 24,
+      "location": {
+        "x": 3090,
+        "z": 3287,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "combat",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "TRAVELING",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": false
+    },
+    {
+      "character": 25,
+      "location": {
+        "x": 3097,
+        "z": 3290,
+        "level": 0
+      },
+      "region": null,
+      "assigned": "woodcutting",
+      "site": null,
+      "goal": null,
+      "archetype": null,
+      "session": null,
+      "dependency": [],
+      "state": "WAIT_FOR_NATIVE_ACTION",
+      "reason": null,
+      "event": null,
+      "intervention": false,
+      "progress": true
+    }
+  ]
+}
