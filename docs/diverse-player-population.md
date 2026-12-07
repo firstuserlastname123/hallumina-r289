@@ -1,5 +1,10 @@
 # Diverse player populations
 
+The final [Woodcutting contention and productivity correction](woodcutting-contention-correction.md)
+documents native interaction root causes, recovery thresholds, private status
+semantics, current measurements and remaining limitations. Earlier measurements
+below describe their named source versions.
+
 ## Integration plan
 
 The base is main at PR #12 merge `3c13740`. The existing stopped-world
