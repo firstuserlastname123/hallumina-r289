@@ -70,6 +70,32 @@ The 100-character, 30-minute campaign and restart results will be added after
 the complete observation and acknowledged save audit. No result is inferred
 from the fixture tests or the short campaign.
 
+## Restart goal correction
+
+The first 100-character drain passed independent exact native-save and private
+intent audits. On re-admission, all 100 preferences survived, but seven goals
+changed before the initial snapshot. Some transitions were legitimate completed
+goals or an expired session; others occurred below the minimum commitment.
+The captured-native reproduction forces a different activity to score higher:
+the original source incorrectly changed an unfinished Woodcutting goal to
+Mining after restoring a blocked plan without an installed activity controller.
+
+Regional revalidation now prefers the durable goal's activity when its session
+is unfinished, independently of the transient installed activity field. A
+temporary activity-capacity conflict waits with the goal/session intact, then
+revalidates when capacity returns. Missing native prerequisites or exhausted
+verified alternatives can still trigger the existing fallback policy. Operator,
+inventory, native-event, ownership and recovery-limit exclusions retain
+precedence. Sixteen captured-native planner scenarios, including the new
+preference/capacity cases, and the existing blocked-restart/site/bank fixtures
+pass. The exact earlier failure and correction proof are retained in
+`evidence/regional-activities/goal-continuity-correction.json`.
+
+The long population observations remain frozen on the earlier activity sources;
+they are not claimed as endurance verification of this later goal correction.
+The corrected source receives a separate authenticated save/restart check after
+the long observation. No saved native state is reset to repeat an experiment.
+
 ## Reproduce
 
 Use NEW external runtime paths. Source the prepared toolchain where applicable.

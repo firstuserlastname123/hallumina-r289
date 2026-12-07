@@ -750,15 +750,23 @@ export class PlayerbotRuntime {
             failSite(plan,reason??invalid??'UNPRODUCTIVE_SITE',this.now(),this.planning);this.plans.write(s.id,plan);
         }
         const priorActivity=s.activity,priorSite=plan.site;
+        // A restored blocked plan may have no installed activity. Its durable
+        // goal, rather than that transient controller field, owns the session.
+        const preferred=failed?(plan.goal?.activity??priorActivity):!due?plan.goal?.activity:undefined;
+        const activityLoad=(activity:Activity)=>[...this.sessions.values()].filter(other=>other!==s&&other.desired&&(other.activity??other.reservedActivity)===activity).length;
+        if(!due&&preferred&&this.activities.enabled&&this.activities[preferred].enabled&&this.activities[preferred].maxActive>0&&
+            activityLoad(preferred)>=this.activities[preferred].maxActive&&trainingSites.some(candidate=>candidate.enabled&&candidate.activity===preferred&&!siteEligibility(candidate.id,facts)&&dependencyEligible(candidate.id,plan,facts))){
+            controller.stop?.(player);controller.paused=true;plan.stage='blocked';plan.reason='WAITING_FOR_ACTIVITY_CAPACITY';plan.cooldownUntil=this.now()+60000;s.goalStatus=plan.reason;this.plans.write(s.id,plan);return;
+        }
         const candidates=trainingSites.filter(candidate=>candidate.enabled&&!sharedEntryCooling(s,candidate,this.now())&&!siteEligibility(candidate.id,facts)&&dependencyEligible(candidate.id,plan,facts)&&
             this.activities.enabled&&this.activities[candidate.activity].enabled&&
             (!this.activities[candidate.activity].archetypes.length||this.activities[candidate.activity].archetypes.includes(this.inventory.find(i=>i.id===s.id)?.archetype??''))&&
-            [...this.sessions.values()].filter(other=>other!==s&&other.desired&&(other.activity??other.reservedActivity)===candidate.activity).length<this.activities[candidate.activity].maxActive&&
+            activityLoad(candidate.activity)<this.activities[candidate.activity].maxActive&&
             (s.goalCooldown?.get(candidate.activity)??0)<=this.now()&&
             (plan.failedSites[candidate.id]?.until??0)<=this.now());
         const estimated=(candidate:typeof trainingSites[number]):SiteObservation=>({siteId:candidate.id,travelCost:Math.max(Math.abs(player.x-candidate.anchor.x),Math.abs(player.z-candidate.anchor.z)),bankCost:30,resources:candidate.density,congestion:[...this.sessions.values()].filter(other=>other!==s&&other.plan?.site===candidate.id).length+Array.from(this.world!.playerLoop.all()).filter(other=>!this.manages(other)&&atSite(candidate,other)).length,threat:0});
         candidates.sort((a,b)=>{
-            if(failed&&priorActivity){const same=Number(b.activity===priorActivity)-Number(a.activity===priorActivity);if(same)return same;}
+            if(preferred){const same=Number(b.activity===preferred)-Number(a.activity===preferred);if(same)return same;}
             if(due&&!failed){const alternative=Number(a.activity===priorActivity)-Number(b.activity===priorActivity);if(alternative)return alternative;}
             return scoreSite(estimated(b),plan,facts,s.username,this.planning)-scoreSite(estimated(a),plan,facts,s.username,this.planning)||a.id.localeCompare(b.id);
         });
@@ -770,7 +778,7 @@ export class PlayerbotRuntime {
             if(observation)observations.push(observation);
             else plan.failedSites[candidate.id]={until:this.now()+this.planning.failureCooldownMs,attempts:(plan.failedSites[candidate.id]?.attempts??0)+1,reason:'NO_VERIFIED_RESOURCE_BANK_ROUTE'};
         }
-        const selected=selectSite(observations,plan,facts,s.username,this.planning,this.now(),failed?priorActivity:undefined);
+        const selected=selectSite(observations,plan,facts,s.username,this.planning,this.now(),preferred);
         if(!selected){
             if(due&&!failed&&!invalid&&site){continueSession(plan);s.reviewAfterBank=false;this.plans.write(s.id,plan);return;}
             controller.stop?.(player);controller.paused=true;plan.stage='blocked';plan.reason=evaluated?'NO_VERIFIED_SITE':'NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES';plan.cooldownUntil=this.now()+60000;s.goalStatus=plan.reason;this.planMetrics.blockedSelections++;this.plans.write(s.id,plan);return;
