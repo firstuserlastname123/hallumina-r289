@@ -41,9 +41,9 @@ import {worldGraph} from './WorldGraph.js';
 import {navigationAccess, navigationCondition} from './NavigationSafety.js';
 import {planNavigation,navigationPlanningMetrics} from './NavigationPlanner.js';
 
-import {AutonomousPlans,planningConfiguration,createIntent,siteEligibility,dependencyEligible,selectSite,scoreSite,beginPlan,sessionReviewDue,goalComplete,failSite,type PlanIntent,type SiteObservation} from './AutonomousPlans.js';
+import {AutonomousPlans,planningConfiguration,createIntent,siteEligibility,dependencyEligible,selectSite,scoreSite,beginPlan,continueSession,sessionReviewDue,goalComplete,failSite,type PlanIntent,type SiteObservation} from './AutonomousPlans.js';
 import {characterFacts,observeSite} from './PlanObservation.js';
-import {trainingSites,trainingSite,atSite,physicalRegion} from './TrainingSites.js';
+import {trainingSites,trainingSite,atSite,physicalRegion,type TrainingSite} from './TrainingSites.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Activity = 'woodcutting' | 'fishing' | 'mining' | 'combat';
@@ -100,6 +100,7 @@ type Session = {
     enteredAt?: number;
     saveAt?: number;
 };
+const sharedEntryCooling=(s:Session,site:TrainingSite,now:number)=>(s.routeRetryAfter??0)>now&&site.anchor.x===refuge.x&&site.anchor.z===refuge.z&&site.anchor.level===refuge.level;
 type Response = { type?: string; id?: string; token?: string; username?: string; reply?: number; reason?: string; success?: boolean; headlessSession?: string; save?: Uint8Array | null; staffmodlevel?: number; members?: boolean; muted_until?: string; messageCount?: number; identities?: RosterIdentity[]; stored?: number; enabled?: number; service?: Record<string, number>; ineligible?: { id: string; reason: string }[]; };
 
 export class PlayerbotRuntime {
@@ -713,7 +714,7 @@ export class PlayerbotRuntime {
             failSite(plan,reason??invalid??'UNPRODUCTIVE_SITE',this.now(),this.planning);this.plans.write(s.id,plan);
         }
         const priorActivity=s.activity,priorSite=plan.site;
-        const candidates=trainingSites.filter(candidate=>candidate.enabled&&!siteEligibility(candidate.id,facts)&&dependencyEligible(candidate.id,plan,facts)&&
+        const candidates=trainingSites.filter(candidate=>candidate.enabled&&!sharedEntryCooling(s,candidate,this.now())&&!siteEligibility(candidate.id,facts)&&dependencyEligible(candidate.id,plan,facts)&&
             this.activities.enabled&&this.activities[candidate.activity].enabled&&
             (!this.activities[candidate.activity].archetypes.length||this.activities[candidate.activity].archetypes.includes(this.inventory.find(i=>i.id===s.id)?.archetype??''))&&
             [...this.sessions.values()].filter(other=>other!==s&&other.desired&&(other.activity??other.reservedActivity)===candidate.activity).length<this.activities[candidate.activity].maxActive&&
@@ -735,7 +736,7 @@ export class PlayerbotRuntime {
         }
         const selected=selectSite(observations,plan,facts,s.username,this.planning,this.now(),failed?priorActivity:undefined);
         if(!selected){
-            if(due&&!failed&&!invalid&&site){plan.session.durationMs=Math.max(plan.session.durationMs,plan.session.elapsedMs)+300000;plan.reason='CONTINUE_PRODUCTIVE_SESSION';s.reviewAfterBank=false;this.plans.write(s.id,plan);return;}
+            if(due&&!failed&&!invalid&&site){continueSession(plan);s.reviewAfterBank=false;this.plans.write(s.id,plan);return;}
             controller.stop?.(player);controller.paused=true;plan.stage='blocked';plan.reason=evaluated?'NO_VERIFIED_SITE':'NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES';plan.cooldownUntil=this.now()+60000;s.goalStatus=plan.reason;this.planMetrics.blockedSelections++;this.plans.write(s.id,plan);return;
         }
         const preserve=Boolean((failed||!due)&&plan.goal?.activity===trainingSite(selected.siteId)!.activity);
@@ -831,7 +832,7 @@ export class PlayerbotRuntime {
                 s.preferences??=['woodcutting','fishing','mining','combat'];
                 s.plan=this.plans.read(s.id)??createIntent(s.username,s.preferences,this.planning);
                 const site=trainingSite(s.plan.site),facts=characterFacts(player,this.activities.combat.minimumFoodToFight);
-                if(site&&!siteEligibility(site.id,facts)&&dependencyEligible(site.id,s.plan,facts)&&this.activities.enabled&&this.activityCandidates(s,player,this.inventory.find(i=>i.id===s.id)?.archetype,true).some(c=>c.activity===site.activity)){s.activity=site.activity;s.approach=site.navigation==='graph'?!atSite(site,player):!this.activityCandidates(s,player).some(c=>c.activity===site.activity&&c.eligible);s.recovery=null;}
+                if(site&&!sharedEntryCooling(s,site,this.now())&&!siteEligibility(site.id,facts)&&dependencyEligible(site.id,s.plan,facts)&&this.activities.enabled&&this.activityCandidates(s,player,this.inventory.find(i=>i.id===s.id)?.archetype,true).some(c=>c.activity===site.activity)){s.activity=site.activity;s.approach=site.navigation==='graph'?!atSite(site,player):!this.activityCandidates(s,player).some(c=>c.activity===site.activity&&c.eligible);s.recovery=null;}
                 else {s.activity=undefined;s.approach=false;s.plan.stage='blocked';s.plan.reason=site?'REVALIDATION_REQUIRED':'INITIAL_PLAN';s.recovery=null;}
             }else{
             if (populationEnabled() && this.activities.enabled) {

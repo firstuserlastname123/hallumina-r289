@@ -85,6 +85,7 @@ export function beginPlan(state:PlanIntent,siteId:string,f:CharacterFacts,identi
 }
 export function goalComplete(state:PlanIntent,f:CharacterFacts){const g=state.goal;return !!g&&(g.kind==='resources'?f.resources[g.activity]>=g.target:f.levels[g.activity]>=g.target);}
 export function sessionReviewDue(state:PlanIntent,f:CharacterFacts){return state.session.elapsedMs>=state.session.minimumMs&&(goalComplete(state,f)||state.session.elapsedMs>=state.session.durationMs);}
+export function continueSession(state:PlanIntent){state.session.durationMs=Math.min(14400000,Math.max(state.session.durationMs,state.session.elapsedMs)+300000);state.reason='CONTINUE_PRODUCTIVE_SESSION';}
 export function failSite(state:PlanIntent,reason:string,now:number,config:PlanConfig){
  if(state.site){const old=state.failedSites[state.site];state.failedSites[state.site]={until:now+config.failureCooldownMs,attempts:(old?.attempts??0)+1,reason};}
  state.failedSites=Object.fromEntries(Object.entries(state.failedSites).slice(-16));state.failedPlans++;state.reason=reason;
