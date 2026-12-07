@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "516d6750b4f90bec43bb58ba497c81261665c7cd",
+  "nativeGameplaySources": "3e53af7fcafb1c940280367f5ad0cab3f9ed2f5d",
+  "cpuLimit": "200000 100000",
+  "cpuThrottledPeriodsDelta": 519,
+  "cpuThrottledSecondsDelta": 37.550481,
+  "nativeDeathAndEscapeEvents": [
+    {
+      "tick": 1076,
+      "state": "EVADING_EVENT_THREAT",
+      "kind": "swarm",
+      "reason": "EVENT_REFUGE_UNREACHABLE"
+    },
+    {
+      "tick": 1413,
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "kind": "swarm",
+      "reason": "NATIVE_EVENT_DEATH"
+    },
+    {
+      "tick": 1597,
+      "state": "EVADING_EVENT_THREAT",
+      "kind": "swarm",
+      "reason": "EVENT_REFUGE_UNREACHABLE"
+    },
+    {
+      "tick": 2085,
+      "state": "EVADING_EVENT_THREAT",
+      "kind": "swarm",
+      "reason": "EVENT_REFUGE_UNREACHABLE"
+    },
+    {
+      "tick": 2338,
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "kind": "swarm",
+      "reason": "NATIVE_EVENT_DEATH"
+    }
+  ],
+  "completedPlansDuringHold": 82,
+  "failedPlansDuringHold": 16,
+  "finalManualInterventions": 8
+}
