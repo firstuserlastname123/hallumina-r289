@@ -13,6 +13,7 @@ export interface BehaviorController {
     snapshot?(player: Player): unknown;
     stop?(player: Player): void;
     canReassign?(player: Player): boolean;
+    planningSafe?(player:Player):boolean;
     nativeScript?(name: string,aborted: boolean,source?:string): void;
     suspendNavigation?(player:Player):void;
     approvedNavigationTransition?(from:Tile,to:Tile,tick:number):boolean;
@@ -77,4 +78,16 @@ export class Wander implements BehaviorController {
         player.clearWaypoints(); this.destination = null; this.state = 'IDLE';
         this.nextDecision = tick + 4 + Math.floor(this.random() * 13) + Math.min(80, this.failures * 4);
     }
+}
+
+// A blocked regional plan holds its native position. It has no gameplay actions.
+export class PlanningWait implements BehaviorController {
+    readonly activity='idle';
+    state:BehaviorState='ACTIVITY_WAITING';
+    paused=false;
+    tick(_player:Player,_tick:number){}
+    stop(_player:Player){}
+    resume(_tick:number,_player?:Player){this.paused=false;}
+    canReassign(_player:Player){return true;}
+    snapshot(_player:Player){return {activity:this.activity,state:this.state,reason:null,paused:this.paused};}
 }

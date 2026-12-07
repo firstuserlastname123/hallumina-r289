@@ -18,7 +18,7 @@ export function treeMetadata() {
         if (id < 0) throw new Error('missing_native_tree_column');
         return id;
     };
-    const supported = new Set(['logs','oak_logs','willow_logs'].map(n=>ObjType.getId(n)));
+    const supported = new Set(['logs','oak_logs','willow_logs','yew_logs','magic_logs'].map(n=>ObjType.getId(n)));
     for (const row of DbRowType.getInTable(table.id)) {
         const product = Number(row.getValue(column('product'),0)[0]);
         if (!supported.has(product)) continue;
