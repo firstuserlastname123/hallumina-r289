@@ -1,5 +1,9 @@
 # Regional activity expansion validation
 
+This page retains the earlier observations and their source provenance.
+The [final review](regional-performance-review.md) contains the later food-risk
+correction, isolated profiling and matched control/restart measurements.
+
 The implementation extends merged PR #14 on the unchanged r289 pins in
 `hallumina/compatibility.json`. New gameplay remains gated by enabled population,
 activities, navigation and regional planning. Existing planning-disabled
@@ -183,7 +187,8 @@ The account audit checked 100 accounts/ready bots/saves with no issues, and all
 startup/handshake/shutdown smoke, 23 models, 13 overlay/runtime tests and four
 native regional regression fixtures passed. The short corrected-source run
 still had six tick overruns; it does not resolve the long-run latency issue or
-establish final-head 30-minute endurance. No saved native state was reset.
+establish final-head 30-minute endurance at that earlier checkpoint. Later
+measurements are documented in the final review. No saved native state was reset.
 See [corrected run](evidence/regional-activities/corrected100.json) and
 [final audit](evidence/regional-activities/final-native-audit.json).
 

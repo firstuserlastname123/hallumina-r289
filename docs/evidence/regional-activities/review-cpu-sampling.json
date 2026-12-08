@@ -1,0 +1,1397 @@
+{
+  "scope": "Bounded V8 main-thread sampling. Weights are sampled wall time, not exclusive CPU. Long sampling gaps cannot be attributed as CPU cost to their ending frame.",
+  "captures": [
+    {
+      "phase": "pr15",
+      "file": "world-120s.cpuprofile",
+      "durationSeconds": 120.468075,
+      "samples": 108134,
+      "largestSamplingGaps": [
+        {
+          "atCaptureMs": 454.544,
+          "gapMs": 454.544,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 79975.235,
+          "gapMs": 106.861,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 2953.274,
+          "gapMs": 48.002,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 85144.323,
+          "gapMs": 29.589,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 84945.242,
+          "gapMs": 28.655,
+          "endingFunction": "(garbage collector)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 18380.247,
+          "gapMs": 26.106,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 85045.139,
+          "gapMs": 25.732,
+          "endingFunction": "(garbage collector)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 2905.272,
+          "gapMs": 25.01,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 2877.034,
+          "gapMs": 23.701,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 3734.675,
+          "gapMs": 19.68,
+          "endingFunction": "writeUtf8String",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 18354.141,
+          "gapMs": 18.443,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 3162.297,
+          "gapMs": 16.054,
+          "endingFunction": "(idle)",
+          "source": ""
+        }
+      ],
+      "flatSampleFrequency": [
+        {
+          "function": "(idle)",
+          "source": "",
+          "hits": 101153,
+          "sampledWallMs": 111721.054
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 396,
+          "sampledWallMs": 460.056
+        },
+        {
+          "function": "cpuUsage",
+          "source": "",
+          "hits": 342,
+          "sampledWallMs": 456.252
+        },
+        {
+          "function": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 326,
+          "sampledWallMs": 359.06
+        },
+        {
+          "function": "processInfo",
+          "source": "src/engine/World.ts",
+          "hits": 306,
+          "sampledWallMs": 358.589
+        },
+        {
+          "function": "turn",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 265,
+          "sampledWallMs": 304.053
+        },
+        {
+          "function": "all",
+          "source": "src/datastruct/LinkList.ts",
+          "hits": 253,
+          "sampledWallMs": 292.331
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "hits": 234,
+          "sampledWallMs": 341.691
+        },
+        {
+          "function": "",
+          "source": "src/engine/entity/EntityList.ts",
+          "hits": 225,
+          "sampledWallMs": 265.874
+        },
+        {
+          "function": "processWorld",
+          "source": "src/engine/World.ts",
+          "hits": 207,
+          "sampledWallMs": 263.626
+        },
+        {
+          "function": "computeNpc",
+          "source": "src/network/rsbuf/index.ts",
+          "hits": 185,
+          "sampledWallMs": 212.23
+        },
+        {
+          "function": "writeUtf8String",
+          "source": "",
+          "hits": 159,
+          "sampledWallMs": 219.312
+        },
+        {
+          "function": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 154,
+          "sampledWallMs": 183.592
+        },
+        {
+          "function": "lstat",
+          "source": "",
+          "hits": 127,
+          "sampledWallMs": 143.801
+        },
+        {
+          "function": "processMovementInteraction",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 111,
+          "sampledWallMs": 120.876
+        },
+        {
+          "function": "validateDistanceWalked",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 106,
+          "sampledWallMs": 114.056
+        },
+        {
+          "function": "cycle",
+          "source": "src/engine/World.ts",
+          "hits": 98,
+          "sampledWallMs": 114.214
+        },
+        {
+          "function": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 97,
+          "sampledWallMs": 112.671
+        },
+        {
+          "function": "get",
+          "source": "src/engine/routefinder/CollisionEngine.ts",
+          "hits": 96,
+          "sampledWallMs": 107.133
+        },
+        {
+          "function": "tick",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 95,
+          "sampledWallMs": 106.056
+        },
+        {
+          "function": "execute",
+          "source": "src/engine/script/ScriptRunner.ts",
+          "hits": 93,
+          "sampledWallMs": 109.677
+        },
+        {
+          "function": "resetEntity",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 85,
+          "sampledWallMs": 95.372
+        },
+        {
+          "function": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 85,
+          "sampledWallMs": 101.007
+        },
+        {
+          "function": "get",
+          "source": "src/cache/config/HuntType.ts",
+          "hits": 81,
+          "sampledWallMs": 90.002
+        },
+        {
+          "function": "isBlockedSouthEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 68,
+          "sampledWallMs": 75.66
+        }
+      ]
+    },
+    {
+      "phase": "pr15",
+      "file": "world-next90s.cpuprofile",
+      "durationSeconds": 90.472929,
+      "samples": 80208,
+      "largestSamplingGaps": [
+        {
+          "atCaptureMs": 456.295,
+          "gapMs": 456.295,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 71858.498,
+          "gapMs": 73.849,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 4914.514,
+          "gapMs": 64.591,
+          "endingFunction": "removeTemporary",
+          "source": "src/network/rsbuf/renderer.ts"
+        },
+        {
+          "atCaptureMs": 45016.986,
+          "gapMs": 40.334,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 37975.357,
+          "gapMs": 27.241,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 3255.719,
+          "gapMs": 26.919,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 3279.389,
+          "gapMs": 23.67,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 38075.35,
+          "gapMs": 22.914,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 44790.208,
+          "gapMs": 20.49,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 44956.596,
+          "gapMs": 17.119,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 44653.295,
+          "gapMs": 16.696,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 83773.845,
+          "gapMs": 13.221,
+          "endingFunction": "(idle)",
+          "source": ""
+        }
+      ],
+      "flatSampleFrequency": [
+        {
+          "function": "(idle)",
+          "source": "",
+          "hits": 74310,
+          "sampledWallMs": 82863.356
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 348,
+          "sampledWallMs": 414.935
+        },
+        {
+          "function": "cpuUsage",
+          "source": "",
+          "hits": 299,
+          "sampledWallMs": 394.716
+        },
+        {
+          "function": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 256,
+          "sampledWallMs": 310.7
+        },
+        {
+          "function": "processInfo",
+          "source": "src/engine/World.ts",
+          "hits": 253,
+          "sampledWallMs": 284.291
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "hits": 233,
+          "sampledWallMs": 268.349
+        },
+        {
+          "function": "",
+          "source": "src/engine/entity/EntityList.ts",
+          "hits": 205,
+          "sampledWallMs": 245.114
+        },
+        {
+          "function": "all",
+          "source": "src/datastruct/LinkList.ts",
+          "hits": 204,
+          "sampledWallMs": 225.777
+        },
+        {
+          "function": "turn",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 184,
+          "sampledWallMs": 215.669
+        },
+        {
+          "function": "processWorld",
+          "source": "src/engine/World.ts",
+          "hits": 163,
+          "sampledWallMs": 201.47
+        },
+        {
+          "function": "computeNpc",
+          "source": "src/network/rsbuf/index.ts",
+          "hits": 139,
+          "sampledWallMs": 159.801
+        },
+        {
+          "function": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 116,
+          "sampledWallMs": 132.861
+        },
+        {
+          "function": "writeUtf8String",
+          "source": "",
+          "hits": 102,
+          "sampledWallMs": 137.198
+        },
+        {
+          "function": "validateDistanceWalked",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 100,
+          "sampledWallMs": 116.395
+        },
+        {
+          "function": "tick",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 99,
+          "sampledWallMs": 116.494
+        },
+        {
+          "function": "lstat",
+          "source": "",
+          "hits": 91,
+          "sampledWallMs": 110.501
+        },
+        {
+          "function": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 78,
+          "sampledWallMs": 93.686
+        },
+        {
+          "function": "(program)",
+          "source": "",
+          "hits": 75,
+          "sampledWallMs": 634.196
+        },
+        {
+          "function": "execute",
+          "source": "src/engine/script/ScriptRunner.ts",
+          "hits": 75,
+          "sampledWallMs": 94.565
+        },
+        {
+          "function": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 75,
+          "sampledWallMs": 83.226
+        },
+        {
+          "function": "cycle",
+          "source": "src/engine/World.ts",
+          "hits": 75,
+          "sampledWallMs": 85.853
+        },
+        {
+          "function": "get",
+          "source": "src/engine/routefinder/CollisionEngine.ts",
+          "hits": 73,
+          "sampledWallMs": 79.562
+        },
+        {
+          "function": "get",
+          "source": "src/cache/config/HuntType.ts",
+          "hits": 72,
+          "sampledWallMs": 82.902
+        },
+        {
+          "function": "processMovementInteraction",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 71,
+          "sampledWallMs": 83.964
+        },
+        {
+          "function": "isBlockedNorth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 67,
+          "sampledWallMs": 78.156
+        }
+      ]
+    },
+    {
+      "phase": "pr15",
+      "file": "world-adaptive.cpuprofile",
+      "durationSeconds": 245.190152,
+      "samples": 213889,
+      "largestSamplingGaps": [
+        {
+          "atCaptureMs": 228320.404,
+          "gapMs": 801.531,
+          "endingFunction": "validateAndAdvanceStep",
+          "source": "src/engine/entity/PathingEntity.ts"
+        },
+        {
+          "atCaptureMs": 394.94,
+          "gapMs": 394.94,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 227344.066,
+          "gapMs": 323.64,
+          "endingFunction": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts"
+        },
+        {
+          "atCaptureMs": 225013.642,
+          "gapMs": 310.701,
+          "endingFunction": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts"
+        },
+        {
+          "atCaptureMs": 226811.232,
+          "gapMs": 292.12,
+          "endingFunction": "status",
+          "source": "src/hallumina/PlayerbotRuntime.ts"
+        },
+        {
+          "atCaptureMs": 225828.358,
+          "gapMs": 180.578,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 227518.873,
+          "gapMs": 174.807,
+          "endingFunction": "isBlockedSouthWest",
+          "source": "src/engine/routefinder/StepValidator.ts"
+        },
+        {
+          "atCaptureMs": 228511.366,
+          "gapMs": 158.451,
+          "endingFunction": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts"
+        },
+        {
+          "atCaptureMs": 227019.411,
+          "gapMs": 137.683,
+          "endingFunction": "turn",
+          "source": "src/engine/entity/Npc.ts"
+        },
+        {
+          "atCaptureMs": 228941.516,
+          "gapMs": 122.612,
+          "endingFunction": "npcAction",
+          "source": "src/hallumina/NativeActions.ts"
+        },
+        {
+          "atCaptureMs": 42566.588,
+          "gapMs": 116.744,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 63064.269,
+          "gapMs": 115.787,
+          "endingFunction": "(idle)",
+          "source": ""
+        }
+      ],
+      "flatSampleFrequency": [
+        {
+          "function": "(idle)",
+          "source": "",
+          "hits": 195629,
+          "sampledWallMs": 219192.362
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 1927,
+          "sampledWallMs": 2296.892
+        },
+        {
+          "function": "cpuUsage",
+          "source": "",
+          "hits": 827,
+          "sampledWallMs": 1168.626
+        },
+        {
+          "function": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 753,
+          "sampledWallMs": 915.592
+        },
+        {
+          "function": "processInfo",
+          "source": "src/engine/World.ts",
+          "hits": 692,
+          "sampledWallMs": 790.488
+        },
+        {
+          "function": "writeUtf8String",
+          "source": "",
+          "hits": 611,
+          "sampledWallMs": 750.255
+        },
+        {
+          "function": "",
+          "source": "src/engine/entity/EntityList.ts",
+          "hits": 572,
+          "sampledWallMs": 728.684
+        },
+        {
+          "function": "turn",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 563,
+          "sampledWallMs": 959.203
+        },
+        {
+          "function": "all",
+          "source": "src/datastruct/LinkList.ts",
+          "hits": 547,
+          "sampledWallMs": 640.974
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "hits": 508,
+          "sampledWallMs": 827.678
+        },
+        {
+          "function": "processWorld",
+          "source": "src/engine/World.ts",
+          "hits": 476,
+          "sampledWallMs": 655.82
+        },
+        {
+          "function": "computeNpc",
+          "source": "src/network/rsbuf/index.ts",
+          "hits": 413,
+          "sampledWallMs": 487.335
+        },
+        {
+          "function": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 337,
+          "sampledWallMs": 707.801
+        },
+        {
+          "function": "tick",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 278,
+          "sampledWallMs": 318.467
+        },
+        {
+          "function": "validateDistanceWalked",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 269,
+          "sampledWallMs": 305.457
+        },
+        {
+          "function": "lstat",
+          "source": "",
+          "hits": 268,
+          "sampledWallMs": 310.055
+        },
+        {
+          "function": "get",
+          "source": "src/engine/routefinder/CollisionEngine.ts",
+          "hits": 229,
+          "sampledWallMs": 263.205
+        },
+        {
+          "function": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 216,
+          "sampledWallMs": 410.568
+        },
+        {
+          "function": "invTotal",
+          "source": "src/engine/entity/Player.ts",
+          "hits": 207,
+          "sampledWallMs": 258.956
+        },
+        {
+          "function": "resetEntity",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 196,
+          "sampledWallMs": 223.942
+        },
+        {
+          "function": "get",
+          "source": "src/cache/config/HuntType.ts",
+          "hits": 189,
+          "sampledWallMs": 242.629
+        },
+        {
+          "function": "processMovementInteraction",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 184,
+          "sampledWallMs": 216.758
+        },
+        {
+          "function": "isBlockedNorth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 182,
+          "sampledWallMs": 210.437
+        },
+        {
+          "function": "execute",
+          "source": "src/engine/script/ScriptRunner.ts",
+          "hits": 178,
+          "sampledWallMs": 200.042
+        },
+        {
+          "function": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 167,
+          "sampledWallMs": 613.122
+        }
+      ]
+    },
+    {
+      "phase": "pr14",
+      "file": "cpu-120.cpuprofile",
+      "durationSeconds": 120.918516,
+      "samples": 105576,
+      "largestSamplingGaps": [
+        {
+          "atCaptureMs": 445.004,
+          "gapMs": 445.004,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 85648.305,
+          "gapMs": 171.308,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 90912.213,
+          "gapMs": 156.163,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 90110.179,
+          "gapMs": 130.51,
+          "endingFunction": "processWorld",
+          "source": "src/engine/World.ts"
+        },
+        {
+          "atCaptureMs": 91584.006,
+          "gapMs": 128.107,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 86607.588,
+          "gapMs": 115.312,
+          "endingFunction": "tick",
+          "source": "src/hallumina/Combat.ts"
+        },
+        {
+          "atCaptureMs": 85079.329,
+          "gapMs": 113.393,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 89597.412,
+          "gapMs": 107.589,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 86890.139,
+          "gapMs": 102.46,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 87498.67,
+          "gapMs": 99.715,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 91069.834,
+          "gapMs": 90.186,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 94774.642,
+          "gapMs": 85.239,
+          "endingFunction": "enter",
+          "source": "src/engine/zone/Zone.ts"
+        }
+      ],
+      "flatSampleFrequency": [
+        {
+          "function": "(idle)",
+          "source": "",
+          "hits": 97904,
+          "sampledWallMs": 110696.976
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 392,
+          "sampledWallMs": 454.535
+        },
+        {
+          "function": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 367,
+          "sampledWallMs": 414.343
+        },
+        {
+          "function": "processInfo",
+          "source": "src/engine/World.ts",
+          "hits": 354,
+          "sampledWallMs": 406.261
+        },
+        {
+          "function": "",
+          "source": "src/engine/entity/EntityList.ts",
+          "hits": 353,
+          "sampledWallMs": 415.139
+        },
+        {
+          "function": "all",
+          "source": "src/datastruct/LinkList.ts",
+          "hits": 320,
+          "sampledWallMs": 390.35
+        },
+        {
+          "function": "cpuUsage",
+          "source": "",
+          "hits": 313,
+          "sampledWallMs": 476.363
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "hits": 284,
+          "sampledWallMs": 393.294
+        },
+        {
+          "function": "turn",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 279,
+          "sampledWallMs": 324.251
+        },
+        {
+          "function": "processWorld",
+          "source": "src/engine/World.ts",
+          "hits": 201,
+          "sampledWallMs": 393.795
+        },
+        {
+          "function": "writeUtf8String",
+          "source": "",
+          "hits": 156,
+          "sampledWallMs": 193.875
+        },
+        {
+          "function": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 150,
+          "sampledWallMs": 176.358
+        },
+        {
+          "function": "computeNpc",
+          "source": "src/network/rsbuf/index.ts",
+          "hits": 144,
+          "sampledWallMs": 177.427
+        },
+        {
+          "function": "lstat",
+          "source": "",
+          "hits": 133,
+          "sampledWallMs": 160.528
+        },
+        {
+          "function": "validateDistanceWalked",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 133,
+          "sampledWallMs": 171.916
+        },
+        {
+          "function": "tick",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 110,
+          "sampledWallMs": 132.301
+        },
+        {
+          "function": "processQueue",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 104,
+          "sampledWallMs": 122.021
+        },
+        {
+          "function": "get",
+          "source": "src/engine/routefinder/CollisionEngine.ts",
+          "hits": 100,
+          "sampledWallMs": 116.251
+        },
+        {
+          "function": "execute",
+          "source": "src/engine/script/ScriptRunner.ts",
+          "hits": 97,
+          "sampledWallMs": 118.314
+        },
+        {
+          "function": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 95,
+          "sampledWallMs": 113.315
+        },
+        {
+          "function": "get",
+          "source": "src/cache/config/HuntType.ts",
+          "hits": 94,
+          "sampledWallMs": 111.015
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/Resources.ts",
+          "hits": 93,
+          "sampledWallMs": 118.776
+        },
+        {
+          "function": "resetEntity",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 87,
+          "sampledWallMs": 98.086
+        },
+        {
+          "function": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 84,
+          "sampledWallMs": 93.471
+        },
+        {
+          "function": "(program)",
+          "source": "",
+          "hits": 83,
+          "sampledWallMs": 597.451
+        }
+      ]
+    },
+    {
+      "phase": "pr14",
+      "file": "cpu-90.cpuprofile",
+      "durationSeconds": 90.673684,
+      "samples": 80254,
+      "largestSamplingGaps": [
+        {
+          "atCaptureMs": 468.514,
+          "gapMs": 468.514,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 23949.51,
+          "gapMs": 137.432,
+          "endingFunction": "profileEnd",
+          "source": "src/hallumina/BoundedProfile.ts"
+        },
+        {
+          "atCaptureMs": 59199.868,
+          "gapMs": 80.348,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 80083.342,
+          "gapMs": 63.922,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 80409.557,
+          "gapMs": 58.982,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 52378.387,
+          "gapMs": 57.371,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 24121.435,
+          "gapMs": 56.401,
+          "endingFunction": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts"
+        },
+        {
+          "atCaptureMs": 18904.116,
+          "gapMs": 54.965,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 21868.443,
+          "gapMs": 45.281,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 24065.034,
+          "gapMs": 42.925,
+          "endingFunction": "processNpcs",
+          "source": "src/engine/World.ts"
+        },
+        {
+          "atCaptureMs": 12136.56,
+          "gapMs": 32.393,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 30338.932,
+          "gapMs": 31.325,
+          "endingFunction": "(idle)",
+          "source": ""
+        }
+      ],
+      "flatSampleFrequency": [
+        {
+          "function": "(idle)",
+          "source": "",
+          "hits": 74592,
+          "sampledWallMs": 83152.465
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 362,
+          "sampledWallMs": 406.581
+        },
+        {
+          "function": "cpuUsage",
+          "source": "",
+          "hits": 271,
+          "sampledWallMs": 335.319
+        },
+        {
+          "function": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 252,
+          "sampledWallMs": 349.589
+        },
+        {
+          "function": "processInfo",
+          "source": "src/engine/World.ts",
+          "hits": 239,
+          "sampledWallMs": 274.555
+        },
+        {
+          "function": "all",
+          "source": "src/datastruct/LinkList.ts",
+          "hits": 229,
+          "sampledWallMs": 274.962
+        },
+        {
+          "function": "turn",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 226,
+          "sampledWallMs": 258.124
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "hits": 218,
+          "sampledWallMs": 307.276
+        },
+        {
+          "function": "",
+          "source": "src/engine/entity/EntityList.ts",
+          "hits": 217,
+          "sampledWallMs": 264.106
+        },
+        {
+          "function": "processWorld",
+          "source": "src/engine/World.ts",
+          "hits": 164,
+          "sampledWallMs": 203.105
+        },
+        {
+          "function": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 142,
+          "sampledWallMs": 166.922
+        },
+        {
+          "function": "writeUtf8String",
+          "source": "",
+          "hits": 109,
+          "sampledWallMs": 124.378
+        },
+        {
+          "function": "computeNpc",
+          "source": "src/network/rsbuf/index.ts",
+          "hits": 106,
+          "sampledWallMs": 128.642
+        },
+        {
+          "function": "validateDistanceWalked",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 98,
+          "sampledWallMs": 115.506
+        },
+        {
+          "function": "lstat",
+          "source": "",
+          "hits": 95,
+          "sampledWallMs": 107.367
+        },
+        {
+          "function": "execute",
+          "source": "src/engine/script/ScriptRunner.ts",
+          "hits": 77,
+          "sampledWallMs": 91.481
+        },
+        {
+          "function": "get",
+          "source": "src/engine/routefinder/CollisionEngine.ts",
+          "hits": 74,
+          "sampledWallMs": 87.202
+        },
+        {
+          "function": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 71,
+          "sampledWallMs": 81.888
+        },
+        {
+          "function": "tick",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 70,
+          "sampledWallMs": 83.21
+        },
+        {
+          "function": "get",
+          "source": "src/cache/config/HuntType.ts",
+          "hits": 67,
+          "sampledWallMs": 72.3
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/Resources.ts",
+          "hits": 66,
+          "sampledWallMs": 77.714
+        },
+        {
+          "function": "isBlockedNorth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 65,
+          "sampledWallMs": 73.897
+        },
+        {
+          "function": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 65,
+          "sampledWallMs": 80.293
+        },
+        {
+          "function": "(program)",
+          "source": "",
+          "hits": 59,
+          "sampledWallMs": 570.422
+        },
+        {
+          "function": "processMovementInteraction",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 59,
+          "sampledWallMs": 72.364
+        }
+      ]
+    },
+    {
+      "phase": "pr14",
+      "file": "cpu-matched.cpuprofile",
+      "durationSeconds": 245.699405,
+      "samples": 218702,
+      "largestSamplingGaps": [
+        {
+          "atCaptureMs": 481.981,
+          "gapMs": 481.981,
+          "endingFunction": "(program)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 189315.515,
+          "gapMs": 107.21,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 64800.82,
+          "gapMs": 97.955,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 245270.597,
+          "gapMs": 82.506,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 171217.416,
+          "gapMs": 73.45,
+          "endingFunction": "encodeInfo",
+          "source": "src/network/rsbuf/renderer.ts"
+        },
+        {
+          "atCaptureMs": 104276.227,
+          "gapMs": 72.664,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 138874.521,
+          "gapMs": 69.659,
+          "endingFunction": "computeNpc",
+          "source": "src/network/rsbuf/index.ts"
+        },
+        {
+          "atCaptureMs": 32788.823,
+          "gapMs": 68.799,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 70664.539,
+          "gapMs": 65.547,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 51102.222,
+          "gapMs": 55.674,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 65347.491,
+          "gapMs": 51.545,
+          "endingFunction": "(idle)",
+          "source": ""
+        },
+        {
+          "atCaptureMs": 189553.285,
+          "gapMs": 46.835,
+          "endingFunction": "(idle)",
+          "source": ""
+        }
+      ],
+      "flatSampleFrequency": [
+        {
+          "function": "(idle)",
+          "source": "",
+          "hits": 202514,
+          "sampledWallMs": 225867.632
+        },
+        {
+          "function": "",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 1500,
+          "sampledWallMs": 1757.162
+        },
+        {
+          "function": "processInfo",
+          "source": "src/engine/World.ts",
+          "hits": 733,
+          "sampledWallMs": 844.989
+        },
+        {
+          "function": "takeStep",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 667,
+          "sampledWallMs": 756.005
+        },
+        {
+          "function": "all",
+          "source": "src/datastruct/LinkList.ts",
+          "hits": 659,
+          "sampledWallMs": 760.066
+        },
+        {
+          "function": "cpuUsage",
+          "source": "",
+          "hits": 650,
+          "sampledWallMs": 847.33
+        },
+        {
+          "function": "turn",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 602,
+          "sampledWallMs": 682.758
+        },
+        {
+          "function": "writeUtf8String",
+          "source": "",
+          "hits": 558,
+          "sampledWallMs": 713.965
+        },
+        {
+          "function": "",
+          "source": "src/engine/entity/EntityList.ts",
+          "hits": 522,
+          "sampledWallMs": 627.045
+        },
+        {
+          "function": "processWorld",
+          "source": "src/engine/World.ts",
+          "hits": 449,
+          "sampledWallMs": 560.236
+        },
+        {
+          "function": "(garbage collector)",
+          "source": "",
+          "hits": 386,
+          "sampledWallMs": 524.154
+        },
+        {
+          "function": "refreshZonePresence",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 315,
+          "sampledWallMs": 354.342
+        },
+        {
+          "function": "validateDistanceWalked",
+          "source": "src/engine/entity/PathingEntity.ts",
+          "hits": 295,
+          "sampledWallMs": 330.691
+        },
+        {
+          "function": "lstat",
+          "source": "",
+          "hits": 270,
+          "sampledWallMs": 313.212
+        },
+        {
+          "function": "tick",
+          "source": "src/hallumina/PlayerbotRuntime.ts",
+          "hits": 241,
+          "sampledWallMs": 275.576
+        },
+        {
+          "function": "computeNpc",
+          "source": "src/network/rsbuf/index.ts",
+          "hits": 223,
+          "sampledWallMs": 336.774
+        },
+        {
+          "function": "processMovementInteraction",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 205,
+          "sampledWallMs": 223.272
+        },
+        {
+          "function": "get",
+          "source": "src/engine/routefinder/CollisionEngine.ts",
+          "hits": 197,
+          "sampledWallMs": 223.243
+        },
+        {
+          "function": "resetEntity",
+          "source": "src/engine/entity/Npc.ts",
+          "hits": 195,
+          "sampledWallMs": 227.215
+        },
+        {
+          "function": "isBlockedEast",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 190,
+          "sampledWallMs": 217.179
+        },
+        {
+          "function": "isBlockedNorth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 181,
+          "sampledWallMs": 211.879
+        },
+        {
+          "function": "execute",
+          "source": "src/engine/script/ScriptRunner.ts",
+          "hits": 173,
+          "sampledWallMs": 197.478
+        },
+        {
+          "function": "getZone",
+          "source": "src/engine/GameMap.ts",
+          "hits": 156,
+          "sampledWallMs": 179.163
+        },
+        {
+          "function": "get",
+          "source": "src/cache/config/HuntType.ts",
+          "hits": 153,
+          "sampledWallMs": 189.833
+        },
+        {
+          "function": "isBlockedSouth",
+          "source": "src/engine/routefinder/StepValidator.ts",
+          "hits": 150,
+          "sampledWallMs": 174.525
+        }
+      ]
+    }
+  ]
+}

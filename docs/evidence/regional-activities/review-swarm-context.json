@@ -1,0 +1,40 @@
+{
+  "category": "Historical context and static policy equivalence, not exact native encounter replay",
+  "sourceControl": "0a83b2e",
+  "historicalPR15Source": "3e53af7",
+  "unchangedCodeHashes": {
+    "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+    "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30"
+  },
+  "records": [
+    {
+      "character": 56,
+      "firstPostFailureSnapshot": {
+        "x": 3272,
+        "z": 3320,
+        "level": 0
+      },
+      "combatLevelAtDetection": 40,
+      "comparedSurfaceRadius": 64,
+      "comparedTiles": 16641,
+      "graphPermissionDifferences": 0,
+      "exactEncounterReplay": false
+    },
+    {
+      "character": 65,
+      "firstPostFailureSnapshot": {
+        "x": 3170,
+        "z": 3387,
+        "level": 0
+      },
+      "combatLevelAtDetection": 30,
+      "comparedSurfaceRadius": 64,
+      "comparedTiles": 16641,
+      "graphPermissionDifferences": 0,
+      "exactEncounterReplay": false
+    }
+  ],
+  "limitation": "Snapshots are after refuge failure, not a capture of original NPC positions, collision or attempted routes. Native membership/collision content is unchanged; graph membership/hazard permission agrees locally."
+}

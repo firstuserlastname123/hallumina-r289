@@ -117,3 +117,14 @@ disabled. Higher-level characters can use measured safe melee guards; this is
 not coverage of every high-level monster. Native equip/style changes, prepared
 food acquisition beyond bank withdrawal and full death recovery remain future
 work. No controller equips equipment or writes combat variables.
+
+
+## Final-review food eligibility correction
+
+Planning and execution now share exact carried prepared-food healing from native
+`consume_table` rows (`shrimp` three, `bread` four). Banked food contributes only
+to the separate native withdrawal dependency, never immediate risk capacity.
+Native food count minimums and all risk limits remain unchanged. See the
+[final performance/eligibility review](regional-performance-review.md) for the
+reproduced former bank-food mismatch, 120 native food/risk cases, measured VM
+scheduling interference, matched control and acknowledged-save restart.

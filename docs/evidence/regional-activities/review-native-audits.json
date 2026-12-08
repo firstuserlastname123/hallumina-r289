@@ -1,0 +1,68 @@
+{
+  "final30": {
+    "accounts": {
+      "ok": true,
+      "accounts": 100,
+      "playerbots": 100,
+      "ready": 100,
+      "nativeSavesChecked": 100,
+      "unregisteredAccounts": 0,
+      "quarantinedFiles": 0,
+      "issues": []
+    },
+    "privateIntents": {
+      "result": "PASS",
+      "characters": 100,
+      "validatedActivityAssignments": 100,
+      "validatedPrivatePlans": 100,
+      "goals": 100,
+      "blocked": 7,
+      "dependencies": 0,
+      "noWrites": true
+    }
+  },
+  "control30": {
+    "accounts": {
+      "ok": true,
+      "accounts": 100,
+      "playerbots": 100,
+      "ready": 100,
+      "nativeSavesChecked": 100,
+      "unregisteredAccounts": 0,
+      "quarantinedFiles": 0,
+      "issues": []
+    },
+    "privateIntents": {
+      "result": "PASS",
+      "characters": 100,
+      "validatedActivityAssignments": 100,
+      "validatedPrivatePlans": 100,
+      "goals": 91,
+      "blocked": 13,
+      "dependencies": 0,
+      "noWrites": true
+    }
+  },
+  "restart": {
+    "accounts": {
+      "ok": true,
+      "accounts": 100,
+      "playerbots": 100,
+      "ready": 100,
+      "nativeSavesChecked": 100,
+      "unregisteredAccounts": 0,
+      "quarantinedFiles": 0,
+      "issues": []
+    },
+    "privateIntents": {
+      "result": "PASS",
+      "characters": 100,
+      "validatedActivityAssignments": 100,
+      "validatedPrivatePlans": 100,
+      "goals": 100,
+      "blocked": 8,
+      "dependencies": 1,
+      "noWrites": true
+    }
+  }
+}
