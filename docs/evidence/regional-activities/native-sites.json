@@ -1,0 +1,2220 @@
+{
+  "result": "PASS",
+  "syntheticInitialPrerequisites": true,
+  "authenticated": false,
+  "evidence": [
+    {
+      "site": "varrock-west-mine",
+      "setupLevel": 80,
+      "productPolicy": [
+        "tin_ore",
+        "clay",
+        "iron_ore",
+        "silver_ore"
+      ],
+      "observation": {
+        "siteId": "varrock-west-mine",
+        "travelCost": 0,
+        "bankCost": 330,
+        "resources": 17,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        350,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "mining",
+        "state": "FIND_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "varrock-west-mine",
+        "site": "varrock-west-mine",
+        "navigation": null,
+        "supplies": {
+          "items": []
+        },
+        "failedTargets": [
+          [
+            "0:3175:3366:2093",
+            30
+          ]
+        ],
+        "target": null,
+        "xpTenths": 19861030,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 17,
+        "tool": 1275,
+        "resources": {
+          "clay": 0,
+          "copper_ore": 0,
+          "tin_ore": 0,
+          "iron_ore": 0,
+          "coal": 0,
+          "gold_ore": 0,
+          "silver_ore": 0,
+          "mithril_ore": 0,
+          "adamantite_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "bankResources": {
+          "clay": 0,
+          "copper_ore": 0,
+          "tin_ore": 0,
+          "iron_ore": 1,
+          "coal": 0,
+          "gold_ore": 0,
+          "silver_ore": 0,
+          "mithril_ore": 0,
+          "adamantite_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "iron_ore": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 0,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 350,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 1,
+          "relocations": 0,
+          "depletions": 1,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 4.843054000001757,
+          "maxControllerMs": 3.921306000000186,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 1,
+            "WAIT_FOR_NATIVE_ACTION": 3,
+            "FIND_RESOURCE": 1
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "mining",
+          "target": "0:3175:3366:2093",
+          "requiredLevel": 15
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "mining",
+          "products": {
+            "iron_ore": 1
+          },
+          "xpTenths": 19861030,
+          "xpTenthsDelta": 350,
+          "items": {
+            "434": 0,
+            "436": 0,
+            "438": 0,
+            "440": 1,
+            "442": 0,
+            "444": 0,
+            "447": 0,
+            "449": 0,
+            "453": 0,
+            "1617": 0,
+            "1619": 0,
+            "1621": 0,
+            "1623": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 165,
+          "expanded": 62,
+          "legs": 12,
+          "destination": {
+            "x": 3185,
+            "z": 3436,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3186,
+          "z": 3436,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 440,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 165,
+          "expanded": 46,
+          "legs": 12,
+          "destination": {
+            "x": 3174,
+            "z": 3367,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "varrock-east-mine",
+      "setupLevel": 80,
+      "productPolicy": [
+        "copper_ore",
+        "tin_ore",
+        "iron_ore"
+      ],
+      "observation": {
+        "siteId": "varrock-east-mine",
+        "travelCost": 0,
+        "bankCost": 382,
+        "resources": 19,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        350,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "mining",
+        "state": "FIND_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "varrock-east-mine",
+        "site": "varrock-east-mine",
+        "navigation": null,
+        "supplies": {
+          "items": []
+        },
+        "failedTargets": [
+          [
+            "0:3285:3368:2092",
+            295
+          ]
+        ],
+        "target": null,
+        "xpTenths": 19861030,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 17,
+        "tool": 1275,
+        "resources": {
+          "clay": 0,
+          "copper_ore": 0,
+          "tin_ore": 0,
+          "iron_ore": 0,
+          "coal": 0,
+          "gold_ore": 0,
+          "silver_ore": 0,
+          "mithril_ore": 0,
+          "adamantite_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "bankResources": {
+          "clay": 0,
+          "copper_ore": 0,
+          "tin_ore": 0,
+          "iron_ore": 1,
+          "coal": 0,
+          "gold_ore": 0,
+          "silver_ore": 0,
+          "mithril_ore": 0,
+          "adamantite_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "iron_ore": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 0,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 350,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 1,
+          "relocations": 0,
+          "depletions": 1,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 1.6210050000008778,
+          "maxControllerMs": 0.8494360000004235,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 2,
+            "WAIT_FOR_NATIVE_ACTION": 3,
+            "FIND_RESOURCE": 1
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "mining",
+          "target": "0:3285:3368:2092",
+          "requiredLevel": 15
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "mining",
+          "products": {
+            "iron_ore": 1
+          },
+          "xpTenths": 19861030,
+          "xpTenthsDelta": 350,
+          "items": {
+            "434": 0,
+            "436": 0,
+            "438": 0,
+            "440": 1,
+            "442": 0,
+            "444": 0,
+            "447": 0,
+            "449": 0,
+            "453": 0,
+            "1617": 0,
+            "1619": 0,
+            "1621": 0,
+            "1623": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 189,
+          "expanded": 109,
+          "legs": 17,
+          "destination": {
+            "x": 3252,
+            "z": 3420,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3252,
+          "z": 3419,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 440,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 191,
+          "expanded": 163,
+          "legs": 17,
+          "destination": {
+            "x": 3285,
+            "z": 3365,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "al-kharid-mine",
+      "setupLevel": 80,
+      "productPolicy": [
+        "copper_ore",
+        "tin_ore",
+        "iron_ore",
+        "silver_ore",
+        "gold_ore",
+        "coal",
+        "mithril_ore",
+        "adamantite_ore"
+      ],
+      "observation": {
+        "siteId": "al-kharid-mine",
+        "travelCost": 0,
+        "bankCost": 566,
+        "resources": 27,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        650,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "mining",
+        "state": "FIND_RESOURCE",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "al-kharid-mine",
+        "site": "al-kharid-mine",
+        "navigation": null,
+        "supplies": {
+          "items": []
+        },
+        "failedTargets": [
+          [
+            "0:3294:3287:2099",
+            617
+          ]
+        ],
+        "target": null,
+        "xpTenths": 19861330,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 17,
+        "tool": 1275,
+        "resources": {
+          "clay": 0,
+          "copper_ore": 0,
+          "tin_ore": 0,
+          "iron_ore": 0,
+          "coal": 0,
+          "gold_ore": 0,
+          "silver_ore": 0,
+          "mithril_ore": 0,
+          "adamantite_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "bankResources": {
+          "clay": 0,
+          "copper_ore": 0,
+          "tin_ore": 0,
+          "iron_ore": 0,
+          "coal": 0,
+          "gold_ore": 1,
+          "silver_ore": 0,
+          "mithril_ore": 0,
+          "adamantite_ore": 0,
+          "uncut_sapphire": 0,
+          "uncut_emerald": 0,
+          "uncut_ruby": 0,
+          "uncut_diamond": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "gold_ore": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 0,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 650,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 1,
+          "relocations": 0,
+          "depletions": 1,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 1.5051109999967593,
+          "maxControllerMs": 0.5570029999998951,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 3,
+            "WAIT_FOR_NATIVE_ACTION": 4,
+            "FIND_RESOURCE": 1
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "mining",
+          "target": "0:3294:3287:2099",
+          "requiredLevel": 40
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "mining",
+          "products": {
+            "gold_ore": 1
+          },
+          "xpTenths": 19861330,
+          "xpTenthsDelta": 650,
+          "items": {
+            "434": 0,
+            "436": 0,
+            "438": 0,
+            "440": 0,
+            "442": 0,
+            "444": 1,
+            "447": 0,
+            "449": 0,
+            "453": 0,
+            "1617": 0,
+            "1619": 0,
+            "1621": 0,
+            "1623": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 280,
+          "expanded": 108,
+          "legs": 20,
+          "destination": {
+            "x": 3269,
+            "z": 3167,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3268,
+          "z": 3167,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 444,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 283,
+          "expanded": 89,
+          "legs": 20,
+          "destination": {
+            "x": 3298,
+            "z": 3290,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "rimmington-small-net",
+      "setupLevel": 80,
+      "productPolicy": [
+        "raw_shrimp",
+        "raw_anchovies"
+      ],
+      "observation": {
+        "siteId": "rimmington-small-net",
+        "travelCost": 0,
+        "bankCost": 702,
+        "resources": 2,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "rimmington-small-net",
+        "site": "rimmington-small-net",
+        "navigation": null,
+        "supplies": {
+          "items": []
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21302310:2996:3157",
+          "type": 325,
+          "x": 2996,
+          "z": 3157
+        },
+        "xpTenths": 19860780,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 16,
+        "tool": 303,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 1,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_shrimp": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 0,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 100,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 0,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 3.382635999998456,
+          "maxControllerMs": 2.535237000000052,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 1,
+            "WAIT_FOR_NATIVE_ACTION": 5
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "fishing",
+          "target": "npc:21302310:2996:3157",
+          "requiredLevel": 1
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "products": {
+            "raw_shrimp": 1
+          },
+          "xpTenths": 19860780,
+          "xpTenthsDelta": 100,
+          "items": {
+            "317": 1,
+            "321": 0,
+            "327": 0,
+            "331": 0,
+            "335": 0,
+            "345": 0,
+            "349": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 351,
+          "expanded": 321,
+          "legs": 32,
+          "destination": {
+            "x": 3092,
+            "z": 3242,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3091,
+          "z": 3242,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 317,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 351,
+          "expanded": 415,
+          "legs": 32,
+          "destination": {
+            "x": 2997,
+            "z": 3158,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "al-kharid-small-net",
+      "setupLevel": 80,
+      "productPolicy": [
+        "raw_shrimp",
+        "raw_anchovies"
+      ],
+      "observation": {
+        "siteId": "al-kharid-small-net",
+        "travelCost": 0,
+        "bankCost": 94,
+        "resources": 2,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        400,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "al-kharid-small-net",
+        "site": "al-kharid-small-net",
+        "navigation": null,
+        "supplies": {
+          "items": []
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21627108:3267:3148",
+          "type": 330,
+          "x": 3267,
+          "z": 3148
+        },
+        "xpTenths": 19861080,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 16,
+        "tool": 303,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 1,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_anchovies": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 0,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 400,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 0,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 1.1222019999950135,
+          "maxControllerMs": 0.574294000001828,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 1,
+            "WAIT_FOR_NATIVE_ACTION": 5
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "fishing",
+          "target": "npc:21627108:3267:3148",
+          "requiredLevel": 1
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "products": {
+            "raw_anchovies": 1
+          },
+          "xpTenths": 19861080,
+          "xpTenthsDelta": 400,
+          "items": {
+            "317": 0,
+            "321": 1,
+            "327": 0,
+            "331": 0,
+            "335": 0,
+            "345": 0,
+            "349": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 47,
+          "expanded": 11,
+          "legs": 4,
+          "destination": {
+            "x": 3269,
+            "z": 3164,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3268,
+          "z": 3164,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 321,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 47,
+          "expanded": 9,
+          "legs": 4,
+          "destination": {
+            "x": 3267,
+            "z": 3149,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "lumbridge-fly",
+      "setupLevel": 80,
+      "productPolicy": [
+        "raw_trout",
+        "raw_salmon"
+      ],
+      "observation": {
+        "siteId": "lumbridge-fly",
+        "travelCost": 0,
+        "bankCost": 792,
+        "resources": 2,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        700,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 1,
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "lumbridge-fly",
+        "site": "lumbridge-fly",
+        "navigation": null,
+        "supplies": {
+          "items": [
+            {
+              "item": "feather",
+              "inventory": 39,
+              "bank": 0
+            }
+          ]
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21564197:3238:3251",
+          "type": 329,
+          "x": 3238,
+          "z": 3251
+        },
+        "xpTenths": 19861380,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 15,
+        "tool": 309,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 1,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_salmon": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 1,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 700,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 0,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 1.1511280000013357,
+          "maxControllerMs": 0.6795239999992191,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 1,
+            "WAIT_FOR_NATIVE_ACTION": 5
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "fishing",
+          "target": "npc:21564197:3238:3251",
+          "requiredLevel": 20
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "products": {
+            "raw_salmon": 1
+          },
+          "xpTenths": 19861380,
+          "xpTenthsDelta": 700,
+          "items": {
+            "317": 0,
+            "321": 0,
+            "327": 0,
+            "331": 1,
+            "335": 0,
+            "345": 0,
+            "349": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 396,
+          "expanded": 646,
+          "legs": 39,
+          "destination": {
+            "x": 3269,
+            "z": 3167,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3268,
+          "z": 3167,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 331,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 396,
+          "expanded": 343,
+          "legs": 39,
+          "destination": {
+            "x": 3239,
+            "z": 3251,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "barbarian-fly",
+      "setupLevel": 80,
+      "productPolicy": [
+        "raw_trout",
+        "raw_salmon"
+      ],
+      "observation": {
+        "siteId": "barbarian-fly",
+        "travelCost": 0,
+        "bankCost": 304,
+        "resources": 2,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        500,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 1,
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "barbarian-fly",
+        "site": "barbarian-fly",
+        "navigation": null,
+        "supplies": {
+          "items": [
+            {
+              "item": "feather",
+              "inventory": 39,
+              "bank": 0
+            }
+          ]
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21500174:3104:3425",
+          "type": 328,
+          "x": 3104,
+          "z": 3425
+        },
+        "xpTenths": 19861180,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 15,
+        "tool": 309,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 1,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_trout": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 1,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 500,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 0,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 1.6760389999908512,
+          "maxControllerMs": 0.9065530000007129,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 1,
+            "WAIT_FOR_NATIVE_ACTION": 5
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "fishing",
+          "target": "npc:21500174:3104:3425",
+          "requiredLevel": 20
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "products": {
+            "raw_trout": 1
+          },
+          "xpTenths": 19861180,
+          "xpTenthsDelta": 500,
+          "items": {
+            "317": 0,
+            "321": 0,
+            "327": 0,
+            "331": 0,
+            "335": 1,
+            "345": 0,
+            "349": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 152,
+          "expanded": 41,
+          "legs": 11,
+          "destination": {
+            "x": 3094,
+            "z": 3489,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3095,
+          "z": 3489,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 335,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 152,
+          "expanded": 55,
+          "legs": 11,
+          "destination": {
+            "x": 3103,
+            "z": 3425,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "draynor-bait",
+      "setupLevel": 80,
+      "productPolicy": [
+        "raw_sardine",
+        "raw_herring"
+      ],
+      "observation": {
+        "siteId": "draynor-bait",
+        "travelCost": 0,
+        "bankCost": 98,
+        "resources": 1,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        300,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 1,
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "draynor-bait",
+        "site": "draynor-bait",
+        "navigation": null,
+        "supplies": {
+          "items": [
+            {
+              "item": "fishing_bait",
+              "inventory": 39,
+              "bank": 0
+            }
+          ]
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21434568:3086:3227",
+          "type": 327,
+          "x": 3086,
+          "z": 3227
+        },
+        "xpTenths": 19860980,
+        "level": 80,
+        "hitpoints": 80,
+        "freeSlots": 15,
+        "tool": 307,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 1,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_herring": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 1,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 300,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 0,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 6.415231000006315,
+          "maxControllerMs": 4.66680500000075,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 9,
+            "WAIT_FOR_NATIVE_ACTION": 6
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "fishing",
+          "target": "npc:21434568:3086:3227",
+          "requiredLevel": 5
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "products": {
+            "raw_herring": 1
+          },
+          "xpTenths": 19860980,
+          "xpTenthsDelta": 300,
+          "items": {
+            "317": 0,
+            "321": 0,
+            "327": 0,
+            "331": 0,
+            "335": 0,
+            "345": 1,
+            "349": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 55,
+          "expanded": 14,
+          "legs": 5,
+          "destination": {
+            "x": 3092,
+            "z": 3242,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3091,
+          "z": 3242,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 345,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 49,
+          "expanded": 10,
+          "legs": 4,
+          "destination": {
+            "x": 3090,
+            "z": 3225,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "lumbridge-goblins",
+      "setupLevel": 80,
+      "productPolicy": [
+        "goblin"
+      ],
+      "observation": {
+        "siteId": "lumbridge-goblins",
+        "travelCost": 0,
+        "bankCost": 786,
+        "resources": 13,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        200,
+        0,
+        0,
+        66,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "combat",
+        "state": "FIND_LOOT",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "lumbridge-goblins",
+        "navigation": null,
+        "selectedBank": null,
+        "resourceAcquisition": null,
+        "site": "lumbridge-goblins",
+        "risk": null,
+        "equipment": [],
+        "failedTargets": [],
+        "target": null,
+        "hitpoints": {
+          "current": 80,
+          "maximum": 80,
+          "percent": 100
+        },
+        "food": 10,
+        "freeSlots": 17,
+        "loot": {
+          "bones": 0,
+          "feather": 0,
+          "raw_chicken": 0,
+          "cow_hide": 0,
+          "raw_beef": 0
+        },
+        "combatLevel": 92,
+        "xpTenths": {
+          "attack": 19860880,
+          "defence": 19860680,
+          "strength": 19860680,
+          "hitpoints": 19860746,
+          "prayer": 0
+        },
+        "levels": {
+          "attack": 80,
+          "defence": 80,
+          "strength": 80,
+          "hitpoints": 80,
+          "prayer": 0
+        },
+        "metrics": {
+          "attacksInitiated": 1,
+          "nativeHitsObserved": 1,
+          "damageDealt": 5,
+          "damageReceived": 0,
+          "kills": 1,
+          "killsByType": {
+            "goblin": 1
+          },
+          "xpTenthsEarned": {
+            "attack": 200,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 66,
+            "prayer": 0
+          },
+          "levelsGained": {
+            "attack": 0,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 0,
+            "prayer": 0
+          },
+          "interruptions": 0,
+          "failedInteractions": 0,
+          "retreats": 0,
+          "deaths": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 43.43805000001885,
+          "maxControllerMs": 35.32045500000095,
+          "dropsObserved": 0,
+          "pickupAttempts": 0,
+          "successfulPickups": 0,
+          "itemsCollected": {},
+          "lootDisappeared": 0,
+          "bonesBuried": 0,
+          "foodConsumed": 0,
+          "hitpointsHealed": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "itemsDeposited": 0,
+          "itemsBanked": {},
+          "foodWithdrawn": 0,
+          "foodWithdrawnByItem": {},
+          "completedCombatLoops": 0,
+          "foodEvents": []
+        }
+      },
+      "events": [
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 200
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 66
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 6556482,
+          "damage": 5,
+          "hp": 0
+        },
+        {
+          "name": "native_kill",
+          "uid": 6556482,
+          "type": "goblin",
+          "x": 3258,
+          "z": 3240
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 416,
+          "expanded": 687,
+          "legs": 43,
+          "destination": {
+            "x": 3269,
+            "z": 3167,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3268,
+          "z": 3167,
+          "type": 2213
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 393,
+          "expanded": 360,
+          "legs": 40,
+          "destination": {
+            "x": 3254,
+            "z": 3240,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "varrock-melee-guards",
+      "setupLevel": 80,
+      "productPolicy": [
+        "guard1"
+      ],
+      "observation": {
+        "siteId": "varrock-melee-guards",
+        "travelCost": 0,
+        "bankCost": 72,
+        "resources": 3,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        880,
+        0,
+        0,
+        289,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "combat",
+        "state": "FIND_LOOT",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "varrock-melee-guards",
+        "navigation": null,
+        "selectedBank": null,
+        "resourceAcquisition": null,
+        "site": "varrock-melee-guards",
+        "risk": null,
+        "equipment": [],
+        "failedTargets": [],
+        "target": null,
+        "hitpoints": {
+          "current": 78,
+          "maximum": 80,
+          "percent": 97.5
+        },
+        "food": 10,
+        "freeSlots": 17,
+        "loot": {
+          "bones": 0,
+          "feather": 0,
+          "raw_chicken": 0,
+          "cow_hide": 0,
+          "raw_beef": 0
+        },
+        "combatLevel": 92,
+        "xpTenths": {
+          "attack": 19861560,
+          "defence": 19860680,
+          "strength": 19860680,
+          "hitpoints": 19860969,
+          "prayer": 0
+        },
+        "levels": {
+          "attack": 80,
+          "defence": 80,
+          "strength": 80,
+          "hitpoints": 80,
+          "prayer": 0
+        },
+        "metrics": {
+          "attacksInitiated": 1,
+          "nativeHitsObserved": 8,
+          "damageDealt": 22,
+          "damageReceived": 0,
+          "kills": 1,
+          "killsByType": {
+            "guard1": 1
+          },
+          "xpTenthsEarned": {
+            "attack": 880,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 289,
+            "prayer": 0
+          },
+          "levelsGained": {
+            "attack": 0,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 0,
+            "prayer": 0
+          },
+          "interruptions": 0,
+          "failedInteractions": 0,
+          "retreats": 0,
+          "deaths": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 12.768455999990692,
+          "maxControllerMs": 7.221935999987181,
+          "dropsObserved": 0,
+          "pickupAttempts": 0,
+          "successfulPickups": 0,
+          "itemsCollected": {},
+          "lootDisappeared": 0,
+          "bonesBuried": 0,
+          "foodConsumed": 0,
+          "hitpointsHealed": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "itemsDeposited": 0,
+          "itemsBanked": {},
+          "foodWithdrawn": 0,
+          "foodWithdrawnByItem": {},
+          "completedCombatLoops": 0,
+          "foodEvents": []
+        }
+      },
+      "events": [
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 40
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 13
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 1,
+          "hp": 21
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 40
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 13
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 1,
+          "hp": 20
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 40
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 13
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 1,
+          "hp": 19
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 160
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 53
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 4,
+          "hp": 15
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 40
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 13
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 1,
+          "hp": 14
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 240
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 79
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 6,
+          "hp": 8
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 240
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 79
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 6,
+          "hp": 2
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 80
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 26
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 591702,
+          "damage": 2,
+          "hp": 0
+        },
+        {
+          "name": "native_kill",
+          "uid": 591702,
+          "type": "guard1",
+          "x": 3173,
+          "z": 3429
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 36,
+          "expanded": 9,
+          "legs": 3,
+          "destination": {
+            "x": 3185,
+            "z": 3436,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3186,
+          "z": 3436,
+          "type": 2213
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 36,
+          "expanded": 6,
+          "legs": 3,
+          "destination": {
+            "x": 3173,
+            "z": 3427,
+            "level": 0
+          }
+        }
+      ]
+    },
+    {
+      "site": "falador-melee-guards",
+      "setupLevel": 80,
+      "productPolicy": [
+        "guard1"
+      ],
+      "observation": {
+        "siteId": "falador-melee-guards",
+        "travelCost": 0,
+        "bankCost": 80,
+        "resources": 3,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        880,
+        0,
+        0,
+        290,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 0,
+      "snapshot": {
+        "activity": "combat",
+        "state": "FIND_LOOT",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "falador-melee-guards",
+        "navigation": null,
+        "selectedBank": null,
+        "resourceAcquisition": null,
+        "site": "falador-melee-guards",
+        "risk": null,
+        "equipment": [],
+        "failedTargets": [],
+        "target": null,
+        "hitpoints": {
+          "current": 79,
+          "maximum": 80,
+          "percent": 98.75
+        },
+        "food": 10,
+        "freeSlots": 17,
+        "loot": {
+          "bones": 0,
+          "feather": 0,
+          "raw_chicken": 0,
+          "cow_hide": 0,
+          "raw_beef": 0
+        },
+        "combatLevel": 92,
+        "xpTenths": {
+          "attack": 19861560,
+          "defence": 19860680,
+          "strength": 19860680,
+          "hitpoints": 19860970,
+          "prayer": 0
+        },
+        "levels": {
+          "attack": 80,
+          "defence": 80,
+          "strength": 80,
+          "hitpoints": 80,
+          "prayer": 0
+        },
+        "metrics": {
+          "attacksInitiated": 1,
+          "nativeHitsObserved": 5,
+          "damageDealt": 22,
+          "damageReceived": 0,
+          "kills": 1,
+          "killsByType": {
+            "guard1": 1
+          },
+          "xpTenthsEarned": {
+            "attack": 880,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 290,
+            "prayer": 0
+          },
+          "levelsGained": {
+            "attack": 0,
+            "defence": 0,
+            "strength": 0,
+            "hitpoints": 0,
+            "prayer": 0
+          },
+          "interruptions": 0,
+          "failedInteractions": 0,
+          "retreats": 0,
+          "deaths": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 6.6088350000209175,
+          "maxControllerMs": 1.4672889999928884,
+          "dropsObserved": 0,
+          "pickupAttempts": 0,
+          "successfulPickups": 0,
+          "itemsCollected": {},
+          "lootDisappeared": 0,
+          "bonesBuried": 0,
+          "foodConsumed": 0,
+          "hitpointsHealed": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "itemsDeposited": 0,
+          "itemsBanked": {},
+          "foodWithdrawn": 0,
+          "foodWithdrawnByItem": {},
+          "completedCombatLoops": 0,
+          "foodEvents": []
+        }
+      },
+      "events": [
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 360
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 119
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 592993,
+          "damage": 9,
+          "hp": 13
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 240
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 79
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 592993,
+          "damage": 6,
+          "hp": 7
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 160
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 53
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 592993,
+          "damage": 4,
+          "hp": 3
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 80
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 26
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 592993,
+          "damage": 2,
+          "hp": 1
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "attack",
+          "xpTenthsDelta": 40
+        },
+        {
+          "name": "native_skill_xp",
+          "skill": "hitpoints",
+          "xpTenthsDelta": 13
+        },
+        {
+          "name": "native_combat_damage",
+          "uid": 592993,
+          "damage": 1,
+          "hp": 0
+        },
+        {
+          "name": "native_kill",
+          "uid": 592993,
+          "type": "guard1",
+          "x": 2963,
+          "z": 3380
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 39,
+          "expanded": 7,
+          "legs": 3,
+          "destination": {
+            "x": 2949,
+            "z": 3368,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 2949,
+          "z": 3367,
+          "type": 2213
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 40,
+          "expanded": 7,
+          "legs": 3,
+          "destination": {
+            "x": 2965,
+            "z": 3380,
+            "level": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "result": "PASS",
+  "syntheticInitialPrerequisites": true,
+  "registeredSavesUnchanged": true,
+  "evidence": [
+    {
+      "site": "draynor-bait",
+      "setupLevel": 5,
+      "productPolicy": [
+        "raw_sardine",
+        "raw_herring"
+      ],
+      "initialObservation": {
+        "siteId": "draynor-bait",
+        "travelCost": 0,
+        "bankCost": 104,
+        "resources": 1,
+        "congestion": 0,
+        "threat": 0
+      },
+      "observation": {
+        "siteId": "draynor-bait",
+        "travelCost": 0,
+        "bankCost": 104,
+        "resources": 1,
+        "congestion": 0,
+        "threat": 0
+      },
+      "productive": true,
+      "outward": true,
+      "bankResult": "complete",
+      "returned": true,
+      "xpTenthsDelta": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        200,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "baitConsumed": 1,
+      "snapshot": {
+        "activity": "fishing",
+        "state": "WAIT_FOR_NATIVE_ACTION",
+        "reason": null,
+        "paused": false,
+        "trainingRegion": "draynor-bait",
+        "site": "draynor-bait",
+        "navigation": null,
+        "supplies": {
+          "items": [
+            {
+              "item": "fishing_bait",
+              "inventory": 39,
+              "bank": 0
+            }
+          ]
+        },
+        "failedTargets": [],
+        "target": {
+          "key": "npc:21434566:3086:3228",
+          "type": 327,
+          "x": 3086,
+          "z": 3228
+        },
+        "xpTenths": 4080,
+        "level": 5,
+        "hitpoints": 5,
+        "freeSlots": 15,
+        "tool": 307,
+        "resources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 0,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "bankResources": {
+          "raw_shrimp": 0,
+          "raw_anchovies": 0,
+          "raw_sardine": 1,
+          "raw_herring": 0,
+          "raw_trout": 0,
+          "raw_salmon": 0,
+          "raw_pike": 0
+        },
+        "metrics": {
+          "targetsSelected": 1,
+          "successfulInteractions": 1,
+          "failedInteractions": 0,
+          "itemsCollected": {
+            "raw_sardine": 1
+          },
+          "itemsDeposited": 0,
+          "suppliesConsumed": 1,
+          "suppliesWithdrawn": 0,
+          "xpTenthsEarned": 200,
+          "levelsGained": 0,
+          "bankTrips": 0,
+          "completedBankTrips": 0,
+          "successfulDeposits": 0,
+          "interruptions": 0,
+          "relocations": 0,
+          "depletions": 0,
+          "nativeThreats": 0,
+          "nativeScriptErrors": 0,
+          "controllerMs": 7.4816600000021936,
+          "maxControllerMs": 4.73893599999974,
+          "stateTicks": {
+            "TRAVEL_TO_RESOURCE": 8,
+            "WAIT_FOR_NATIVE_ACTION": 11
+          }
+        }
+      },
+      "events": [
+        {
+          "name": "resource_interaction",
+          "activity": "fishing",
+          "target": "npc:21434566:3086:3228",
+          "requiredLevel": 5
+        },
+        {
+          "name": "native_resource_gain",
+          "activity": "fishing",
+          "products": {
+            "raw_sardine": 1
+          },
+          "xpTenths": 4080,
+          "xpTenthsDelta": 200,
+          "items": {
+            "317": 0,
+            "321": 0,
+            "327": 1,
+            "331": 0,
+            "335": 0,
+            "345": 0,
+            "349": 0
+          }
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 57,
+          "expanded": 9,
+          "legs": 5,
+          "destination": {
+            "x": 3092,
+            "z": 3245,
+            "level": 0
+          }
+        },
+        {
+          "name": "bank_interaction",
+          "x": 3091,
+          "z": 3245,
+          "type": 2213
+        },
+        {
+          "name": "native_deposit",
+          "item": 327,
+          "count": 1,
+          "inventory": 0,
+          "bank": 1
+        },
+        {
+          "name": "navigation_route_selected",
+          "cost": 52,
+          "expanded": 10,
+          "legs": 4,
+          "destination": {
+            "x": 3090,
+            "z": 3225,
+            "level": 0
+          }
+        }
+      ]
+    }
+  ]
+}

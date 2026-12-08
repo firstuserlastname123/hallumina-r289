@@ -98,3 +98,6 @@ the PR #13 controllers with verified site choice and longer sessions. Review the
 [r289 capability audit](docs/regional-capability-audit.md),
 [regional validation](docs/regional-planning-validation.md) and
 [cooperative activity blockers](docs/cooperative-playerbot-feasibility.md).
+Regional Mining, Fishing and melee expansion: [native capability audit](docs/regional-activity-audit.md)
+and [validation/reproduction](docs/regional-activities-validation.md). Regional
+planning remains optional and defaults off.

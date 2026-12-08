@@ -1,0 +1,220 @@
+{
+  "pr15": {
+    "nativeDeaths": 2,
+    "nativeRespawns": 2,
+    "manualOrReasonedEvents": [
+      {
+        "character": 6,
+        "site": "varrock-west-mine",
+        "kind": "swarm",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "NATIVE_EVENT_DEATH",
+        "damageReceived": 65,
+        "attempts": 0,
+        "nativeDeathItems": [
+          {
+            "inventory": 93,
+            "item": "bronze_pickaxe",
+            "count": -1
+          },
+          {
+            "inventory": 93,
+            "item": "shrimp",
+            "count": -10
+          },
+          {
+            "inventory": 93,
+            "item": "tin_ore",
+            "count": -15
+          },
+          {
+            "inventory": 94,
+            "item": "oak_shortbow",
+            "count": -1
+          },
+          {
+            "inventory": 94,
+            "item": "bronze_arrow",
+            "count": -60
+          },
+          {
+            "inventory": 93,
+            "item": "oak_shortbow",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "character": 37,
+        "site": "al-kharid-mine",
+        "kind": "genie",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNSUPPORTED_EVENT_DESTINATION",
+        "damageReceived": 0,
+        "attempts": 36,
+        "nativeDeathItems": []
+      },
+      {
+        "character": 71,
+        "site": "al-kharid-small-net",
+        "kind": "old_man",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNSUPPORTED_EVENT_DESTINATION",
+        "damageReceived": 0,
+        "attempts": 33,
+        "nativeDeathItems": []
+      },
+      {
+        "character": 97,
+        "site": "rimmington-small-net",
+        "kind": "dwarf",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "NATIVE_EVENT_DEATH",
+        "damageReceived": 50,
+        "attempts": 64,
+        "nativeDeathItems": [
+          {
+            "inventory": 93,
+            "item": "bronze_pickaxe",
+            "count": -1
+          },
+          {
+            "inventory": 93,
+            "item": "shrimp",
+            "count": -10
+          },
+          {
+            "inventory": 93,
+            "item": "raw_shrimp",
+            "count": -15
+          },
+          {
+            "inventory": 94,
+            "item": "adamant_sword",
+            "count": -1
+          },
+          {
+            "inventory": 93,
+            "item": "adamant_sword",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "plansBlocked": 7,
+    "sustainedInactivity": 14,
+    "recentlyProductive": 76,
+    "stalledAssignments": 0
+  },
+  "pr14": {
+    "nativeDeaths": 1,
+    "nativeRespawns": 1,
+    "manualOrReasonedEvents": [
+      {
+        "character": 21,
+        "site": "draynor-small-net",
+        "kind": "swarm",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "EVENT_REFUGE_UNREACHABLE",
+        "damageReceived": 48,
+        "attempts": 0,
+        "nativeDeathItems": []
+      },
+      {
+        "character": 24,
+        "site": "edgeville-trees",
+        "kind": "maze",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+        "damageReceived": 0,
+        "attempts": 0,
+        "nativeDeathItems": []
+      },
+      {
+        "character": 47,
+        "site": "lumbridge-melee",
+        "kind": "zombie",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "NATIVE_EVENT_DEATH",
+        "damageReceived": 71,
+        "attempts": 0,
+        "nativeDeathItems": [
+          {
+            "inventory": 93,
+            "item": "bronze_pickaxe",
+            "count": -1
+          },
+          {
+            "inventory": 93,
+            "item": "shrimp",
+            "count": -10
+          },
+          {
+            "inventory": 93,
+            "item": "raw_chicken",
+            "count": -5
+          },
+          {
+            "inventory": 93,
+            "item": "feather",
+            "count": -40
+          },
+          {
+            "inventory": 94,
+            "item": "rune_sword",
+            "count": -1
+          },
+          {
+            "inventory": 93,
+            "item": "rune_sword",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "character": 62,
+        "site": "rimmington-mine",
+        "kind": "dwarf",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "OWNED_EVENT_NPC_UNAVAILABLE",
+        "damageReceived": 0,
+        "attempts": 1,
+        "nativeDeathItems": []
+      }
+    ],
+    "plansBlocked": 13,
+    "sustainedInactivity": 23,
+    "recentlyProductive": 72,
+    "stalledAssignments": 0
+  },
+  "restart": {
+    "nativeDeaths": 0,
+    "nativeRespawns": 0,
+    "manualOrReasonedEvents": [
+      {
+        "character": 37,
+        "site": "al-kharid-mine",
+        "kind": "unknown",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNSUPPORTED_EVENT_DESTINATION",
+        "damageReceived": 0,
+        "attempts": 0,
+        "nativeDeathItems": []
+      },
+      {
+        "character": 71,
+        "site": "al-kharid-small-net",
+        "kind": "unknown",
+        "state": "MANUAL_INTERVENTION_REQUIRED",
+        "reason": "UNSUPPORTED_EVENT_DESTINATION",
+        "damageReceived": 0,
+        "attempts": 0,
+        "nativeDeathItems": []
+      }
+    ],
+    "plansBlocked": 8,
+    "sustainedInactivity": 0,
+    "recentlyProductive": 52,
+    "stalledAssignments": 0
+  }
+}

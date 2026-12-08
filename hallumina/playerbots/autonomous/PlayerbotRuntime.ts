@@ -41,7 +41,7 @@ import {worldGraph} from './WorldGraph.js';
 import {navigationAccess, navigationCondition} from './NavigationSafety.js';
 import {planNavigation,navigationPlanningMetrics} from './NavigationPlanner.js';
 
-import {AutonomousPlans,planningConfiguration,createIntent,siteEligibility,dependencyEligible,selectSite,scoreSite,beginPlan,continueSession,sessionReviewDue,goalComplete,failSite,type PlanIntent,type SiteObservation} from './AutonomousPlans.js';
+import {AutonomousPlans,planningConfiguration,createIntent,siteEligibility,siteSupplies,dependencyEligible,selectSite,scoreSite,beginPlan,continueSession,sessionReviewDue,goalComplete,failSite,type PlanIntent,type SiteObservation} from './AutonomousPlans.js';
 import {characterFacts,observeSite} from './PlanObservation.js';
 import {trainingSites,trainingSite,atSite,physicalRegion,type TrainingSite} from './TrainingSites.js';
 
@@ -52,7 +52,7 @@ const goalReviewInterval = 100;
 const goalFailureCooldownMs = 600_000;
 const assignmentBlocked = 'ASSIGNED_ACTIVITY_DISABLED_OR_AT_CAPACITY';
 type ActivityChoice = {activity?: Activity; approach?: boolean; reason: string};
-const exhaustionReasons = new Set(['MISSING_TOOL', 'NO_FOOD', 'NO_SUPPORTED_PATH', 'ROUTE_UNREACHABLE',
+const exhaustionReasons = new Set(['MISSING_BAIT','NO_SUPPLIES','MISSING_TOOL', 'NO_FOOD', 'NO_SUPPORTED_PATH', 'ROUTE_UNREACHABLE',
     'STUCK', 'TARGET_NOT_REACHABLE', 'PATH_BUDGET_EXHAUSTED', 'NATIVE_TRANSITION_FAILED',
     'BANK_UNREACHABLE', 'UNSUPPORTED_LOCATION', 'UNSUPPORTED_DESTINATION', 'NO_ELIGIBLE_SOURCE', 'RESOURCE_GOALS_COMPLETE']);
 type Phase = 'ACTIVATING' | BehaviorState | 'DEACTIVATING';
@@ -114,6 +114,7 @@ export class PlayerbotRuntime {
     private activities = activityConfiguration();
     private planning = planningConfiguration();
     private plans = new AutonomousPlans();
+    private nativeTotals={xpTenthsBySkill:{} as Record<string,number>,resourcesByType:{} as Record<string,number>,killsByType:{} as Record<string,number>,lootByType:{} as Record<string,number>,bankedByType:{} as Record<string,number>,foodConsumed:0,suppliesWithdrawn:0,retreats:0,interactionFailures:0};
     private planMetrics={selectedSiteChanges:0,successfulSiteChanges:0,activityChangesAfterSessions:0,crossRegionJourneys:0,physicalRegionTransitions:0,blockedSelections:0,observations:0};
     private dropIndex = this.activities.resourceGoals.enabled ? npcDropIndex() : undefined;
     private assignments = new ActivityAssignments();
@@ -287,7 +288,7 @@ export class PlayerbotRuntime {
                 inactivityTicks: Productivity.inactivityTicks, progressWithinWindow: observations.filter(value => value?.progressWithinWindow).length,
                 sustainedInactivity: observations.filter(value => value?.sustainedInactivity).length,
                 stalledAssignments: [...this.sessions.values()].filter(session => session.stalled).length, ...this.productivityMetrics },
-            simulation: { ...this.simulation, population }, navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
+            nativeTotals:this.nativeTotals,simulation: { ...this.simulation, population }, navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
             active: Array.from(this.sessions.values()).filter(current => current.player?.isActive).length, pendingActivation: this.inFlight(),
             pendingDeactivation: Array.from(this.sessions.values()).filter(current => current.phase === 'DEACTIVATING').length, state: s?.phase ?? 'OFFLINE',
             id: s?.id ?? null, username: s?.username ?? null, slot: s?.player?.slot ?? null,
@@ -466,10 +467,24 @@ export class PlayerbotRuntime {
     }
 
     private controllerEvent(s: Session, name: string, extra?: Record<string, unknown>) {
+        const add=(map:Record<string,number>,key:string,n:number)=>{if(Number.isFinite(n)&&n>0)map[key]=(map[key]??0)+n;};
+        if(name==='native_skill_xp'){add(this.nativeTotals.xpTenthsBySkill,String(extra?.skill),Number(extra?.xpTenthsDelta));return;}
+        if(name==='native_resource_gain'){
+            add(this.nativeTotals.xpTenthsBySkill,s.activity??'unknown',Number(extra?.xpTenthsDelta));
+            for(const [item,n] of Object.entries(extra?.products??{}))add(this.nativeTotals.resourcesByType,item,Number(n));
+        }
+        if(name==='native_kill')add(this.nativeTotals.killsByType,String(extra?.type),1);
+        if(name==='native_pickup')add(this.nativeTotals.lootByType,String(extra?.item),Number(extra?.count));
+        if(name==='native_deposit')add(this.nativeTotals.bankedByType,ObjType.get(Number(extra?.item)).debugname??String(extra?.item),Number(extra?.count));
+        if(name==='native_food')this.nativeTotals.foodConsumed++;
+        if(name==='native_supply_withdrawn')this.nativeTotals.suppliesWithdrawn+=Number(extra?.count??1);
+        if(name==='native_retreat')this.nativeTotals.retreats++;
+        if(name==='resource_rejected'||['activity_waiting','combat_waiting'].includes(name)&&/UNREACHABLE|INTERRUPTED|TIMEOUT|REJECTED|STALLED/.test(String(extra?.reason)))this.nativeTotals.interactionFailures++;
+
         if(s.plan){
             if(['native_resource_gain','native_kill'].includes(name)&&s.plan.pendingSiteChange===s.plan.site){this.planMetrics.successfulSiteChanges++;delete s.plan.pendingSiteChange;s.plan.lastMilestone='productive_at_new_site';this.plans.write(s.id,s.plan);}
-            if(name==='native_tool_withdrawn'||name==='native_food_withdrawn'){
-                for(const d of s.plan.dependencies)if(d.action===(name==='native_tool_withdrawn'?'native_tool_withdrawal':'native_food_withdrawal')){d.state='complete';s.plan.lastMilestone=name;}
+            if(name==='native_tool_withdrawn'||name==='native_food_withdrawn'||name==='native_supply_withdrawn'){
+                for(const d of s.plan.dependencies)if(d.action===(name==='native_food_withdrawn'?'native_food_withdrawal':'native_tool_withdrawal')&&(s.activity!=='fishing'||characterFacts(s.player!,this.activities.combat.minimumFoodToFight,s.plan.training?.risk).siteSupplies?.[s.plan.site!]?.carried)){d.state='complete';s.plan.lastMilestone=name;}
                 this.plans.write(s.id,s.plan);
             }
             if(name==='bank_cycle_completed'||name==='native_combat_bank_complete'){s.plan.lastMilestone='native_bank_cycle';this.plans.write(s.id,s.plan);}
@@ -492,7 +507,7 @@ export class PlayerbotRuntime {
             this.simulation.completedGoals++;
             s.reviewAfterBank = true;
         }
-        if (name === 'native_food_withdrawn' || name === 'native_tool_withdrawn') this.simulation.resupplyWithdrawals++;
+        if (name === 'native_supply_withdrawn' || name === 'native_food_withdrawn' || name === 'native_tool_withdrawn') this.simulation.resupplyWithdrawals++;
         if (name === 'activity_waiting' || name === 'combat_waiting' || name === 'navigation_blocked') {
             const reason = String(extra?.reason);
             if (reason.includes('UNREACHABLE') || reason === 'NO_SUPPORTED_PATH') this.simulation.unreachableActivities++;
@@ -517,9 +532,9 @@ export class PlayerbotRuntime {
         const event = (name: string, extra?: Record<string, unknown>) => this.controllerEvent(s, name, extra);
         const random = seededRandom(s.id), tick = this.world!.currentTick;
         s.controller = s.plan&&!s.activity ? new PlanningWait() : s.activity === 'woodcutting' ? new Woodcutting(player, this.activities.woodcutting, budget, discover, event, random, tick, trainingSite(s.plan?.site))
-            : s.activity === 'fishing' ? new Fishing(player, this.activities.fishing, budget, discover, event, random, tick)
-            : s.activity === 'mining' ? new Mining(player, this.activities.mining, budget, discover, event, random, tick)
-            : s.activity === 'combat' ? new Combat(player, this.activities.combat, budget, discover, event, random, tick, this.resourceContext(s.id))
+            : s.activity === 'fishing' ? new Fishing(player, this.activities.fishing, budget, discover, event, random, tick, trainingSite(s.plan?.site))
+            : s.activity === 'mining' ? new Mining(player, this.activities.mining, budget, discover, event, random, tick, trainingSite(s.plan?.site),s.plan?.training?.resource==='stockpile'||s.plan?.goal?.kind==='resources')
+            : s.activity === 'combat' ? new Combat(player, this.activities.combat, budget, discover, event, random, tick, this.resourceContext(s.id),(trainingSite(s.plan?.site)?.navigation==='graph'?trainingSite(s.plan?.site):undefined),s.plan?.training?.risk)
             : new Wander((name, extra) => {
                 if (name === 'movement_attempt') { this.metrics.movementAttempts++; return; }
                 if (name === 'destination_unreachable') {
@@ -703,12 +718,12 @@ export class PlayerbotRuntime {
             !arrived&&!bankCheckpoint&&player.hasWaypoints()||navigationCondition(player)||nativeAttacker(player)||!safeTile(player,player)||this.resourceContext(s.id))return;
         s.planReviewTick=tick+this.planning.reviewTicks;
         if((controller as BehaviorController).planningSafe?.(player)===false)return;
-        const facts=characterFacts(player,this.activities.combat.minimumFoodToFight),site=trainingSite(plan.site);
+        const facts=characterFacts(player,this.activities.combat.minimumFoodToFight,s.plan?.training?.risk),site=trainingSite(plan.site);
         const snapshot=controller.snapshot?.(player) as {reason?:string;navigation?:{reason?:string}}|undefined;
         const routeFailed=s.approach&&controller.state==='ROUTE_BLOCKED';
         const nativeReason=routeFailed?snapshot?.navigation?.reason:snapshot?.reason;
         const reason=plan.stage==='blocked'&&nativeReason==='PAUSED'?undefined:nativeReason;
-        const recoverable=!reason||['RESOURCE_INTERRUPTED','RESOURCE_UNREACHABLE','NATIVE_ACTION_TIMEOUT','NO_SUITABLE_RESOURCE','NO_REACHABLE_RESOURCE','NO_REACHABLE_TREE'].includes(reason);
+        const recoverable=!reason||['RESOURCE_INTERRUPTED','RESOURCE_UNREACHABLE','NATIVE_ACTION_TIMEOUT','NO_SUITABLE_RESOURCE','NO_REACHABLE_RESOURCE','NO_REACHABLE_TREE','NO_LEGAL_TARGET','TARGET_INTERRUPTED','COMBAT_STALLED','ATTACK_INTERRUPTED','ATTACK_UNREACHABLE_OR_REJECTED'].includes(reason);
         // PR13's intervention exclusions and two attempts per recovery window
         // remain authoritative. A site switch does not reset those counters.
         const unproductive=!!s.activity&&!s.approach&&recoverable&&s.productivity?.exhausted(tick)&&(controller as BehaviorController).canReassign?.(player);
@@ -721,8 +736,8 @@ export class PlayerbotRuntime {
         if(site&&!failed&&!invalid&&!due&&!automaticBlock&&plan.stage!=='blocked'){
             s.reviewAfterBank=false;
             if(arrived){if(s.planJourney)this.planMetrics.crossRegionJourneys++;s.planJourney=false;s.approach=false;plan.stage=plan.dependencies.some(d=>d.state==='pending')?'dependencies':'train';plan.lastMilestone='arrived_at_site';this.installController(s,player);this.assignments.replace(s.id,this.assignment(s));}
-            for(const d of plan.dependencies)if(facts.supplies[site.activity].carried)d.state='complete';
-            if(facts.supplies[site.activity].carried&&!s.approach)plan.stage='train';
+            for(const d of plan.dependencies)if(siteSupplies(site.id,facts).carried)d.state='complete';
+            if(siteSupplies(site.id,facts).carried&&!s.approach)plan.stage='train';
             this.plans.write(s.id,plan);return;
         }
         if(due&&!failed&&!invalid&&!arrived&&!bankCheckpoint&&!(controller as BehaviorController).canReassign?.(player))return;
@@ -735,15 +750,23 @@ export class PlayerbotRuntime {
             failSite(plan,reason??invalid??'UNPRODUCTIVE_SITE',this.now(),this.planning);this.plans.write(s.id,plan);
         }
         const priorActivity=s.activity,priorSite=plan.site;
+        // A restored blocked plan may have no installed activity. Its durable
+        // goal, rather than that transient controller field, owns the session.
+        const preferred=failed?(plan.goal?.activity??priorActivity):!due?plan.goal?.activity:undefined;
+        const activityLoad=(activity:Activity)=>[...this.sessions.values()].filter(other=>other!==s&&other.desired&&(other.activity??other.reservedActivity)===activity).length;
+        if(!due&&preferred&&this.activities.enabled&&this.activities[preferred].enabled&&this.activities[preferred].maxActive>0&&
+            activityLoad(preferred)>=this.activities[preferred].maxActive&&trainingSites.some(candidate=>candidate.enabled&&candidate.activity===preferred&&!siteEligibility(candidate.id,facts)&&dependencyEligible(candidate.id,plan,facts))){
+            controller.stop?.(player);controller.paused=true;plan.stage='blocked';plan.reason='WAITING_FOR_ACTIVITY_CAPACITY';plan.cooldownUntil=this.now()+60000;s.goalStatus=plan.reason;this.plans.write(s.id,plan);return;
+        }
         const candidates=trainingSites.filter(candidate=>candidate.enabled&&!sharedEntryCooling(s,candidate,this.now())&&!siteEligibility(candidate.id,facts)&&dependencyEligible(candidate.id,plan,facts)&&
             this.activities.enabled&&this.activities[candidate.activity].enabled&&
             (!this.activities[candidate.activity].archetypes.length||this.activities[candidate.activity].archetypes.includes(this.inventory.find(i=>i.id===s.id)?.archetype??''))&&
-            [...this.sessions.values()].filter(other=>other!==s&&other.desired&&(other.activity??other.reservedActivity)===candidate.activity).length<this.activities[candidate.activity].maxActive&&
+            activityLoad(candidate.activity)<this.activities[candidate.activity].maxActive&&
             (s.goalCooldown?.get(candidate.activity)??0)<=this.now()&&
             (plan.failedSites[candidate.id]?.until??0)<=this.now());
         const estimated=(candidate:typeof trainingSites[number]):SiteObservation=>({siteId:candidate.id,travelCost:Math.max(Math.abs(player.x-candidate.anchor.x),Math.abs(player.z-candidate.anchor.z)),bankCost:30,resources:candidate.density,congestion:[...this.sessions.values()].filter(other=>other!==s&&other.plan?.site===candidate.id).length+Array.from(this.world!.playerLoop.all()).filter(other=>!this.manages(other)&&atSite(candidate,other)).length,threat:0});
         candidates.sort((a,b)=>{
-            if(failed&&priorActivity){const same=Number(b.activity===priorActivity)-Number(a.activity===priorActivity);if(same)return same;}
+            if(preferred){const same=Number(b.activity===preferred)-Number(a.activity===preferred);if(same)return same;}
             if(due&&!failed){const alternative=Number(a.activity===priorActivity)-Number(b.activity===priorActivity);if(alternative)return alternative;}
             return scoreSite(estimated(b),plan,facts,s.username,this.planning)-scoreSite(estimated(a),plan,facts,s.username,this.planning)||a.id.localeCompare(b.id);
         });
@@ -755,15 +778,17 @@ export class PlayerbotRuntime {
             if(observation)observations.push(observation);
             else plan.failedSites[candidate.id]={until:this.now()+this.planning.failureCooldownMs,attempts:(plan.failedSites[candidate.id]?.attempts??0)+1,reason:'NO_VERIFIED_RESOURCE_BANK_ROUTE'};
         }
-        const selected=selectSite(observations,plan,facts,s.username,this.planning,this.now(),failed?priorActivity:undefined);
+        const selected=selectSite(observations,plan,facts,s.username,this.planning,this.now(),preferred);
         if(!selected){
             if(due&&!failed&&!invalid&&site){continueSession(plan);s.reviewAfterBank=false;this.plans.write(s.id,plan);return;}
             controller.stop?.(player);controller.paused=true;plan.stage='blocked';plan.reason=evaluated?'NO_VERIFIED_SITE':'NO_ELIGIBLE_ACTIVITY_OR_SUPPLIES';plan.cooldownUntil=this.now()+60000;s.goalStatus=plan.reason;this.planMetrics.blockedSelections++;this.plans.write(s.id,plan);return;
         }
         const preserve=Boolean((failed||!due)&&plan.goal?.activity===trainingSite(selected.siteId)!.activity);
         if(due&&!failed){plan.completedPlans++;plan.lastMilestone=goalComplete(plan,facts)?'goal_achieved':'session_completed';}
+        const decisionScore=scoreSite(selected,plan,facts,s.username,this.planning);
         beginPlan(plan,selected.siteId,facts,s.username,this.planning,preserve);
         const next=trainingSite(selected.siteId)!;
+        plan.decision={score:decisionScore,level:facts.levels[next.activity],quality:facts.siteQuality?.[next.id]??0,travelCost:selected.travelCost,bankCost:selected.bankCost,resources:selected.resources,congestion:selected.congestion,threat:selected.threat};
         controller.stop?.(player);
         s.activity=next.activity;s.approach=next.navigation==='graph'?!atSite(next,player):!this.activityCandidates(s,player).some(c=>c.activity===next.activity&&c.eligible);
         s.recovery=null;s.stalled=false;s.reviewAfterBank=false;s.reservedActivity=undefined;s.goalStatus=plan.reason;
@@ -852,7 +877,7 @@ export class PlayerbotRuntime {
             if(this.planning.enabled&&navigationEnabled()&&!this.resourceContext(s.id)&&!new NavigationGoals().read(s.id)){
                 s.preferences??=['woodcutting','fishing','mining','combat'];
                 s.plan=this.plans.read(s.id)??createIntent(s.username,s.preferences,this.planning);
-                const site=trainingSite(s.plan.site),facts=characterFacts(player,this.activities.combat.minimumFoodToFight);
+                const site=trainingSite(s.plan.site),facts=characterFacts(player,this.activities.combat.minimumFoodToFight,s.plan?.training?.risk);
                 if(site&&!sharedEntryCooling(s,site,this.now())&&!siteEligibility(site.id,facts)&&dependencyEligible(site.id,s.plan,facts)&&this.activities.enabled&&this.activityCandidates(s,player,this.inventory.find(i=>i.id===s.id)?.archetype,true).some(c=>c.activity===site.activity)){s.activity=site.activity;s.approach=site.navigation==='graph'?!atSite(site,player):!this.activityCandidates(s,player).some(c=>c.activity===site.activity&&c.eligible);s.recovery=null;}
                 else {s.activity=undefined;s.approach=false;if(s.plan.stage!=='blocked'){s.plan.stage='blocked';s.plan.reason=site?'REVALIDATION_REQUIRED':'INITIAL_PLAN';}s.recovery=null;}
             }else{

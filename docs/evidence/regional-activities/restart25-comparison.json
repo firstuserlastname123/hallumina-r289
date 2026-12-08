@@ -1,0 +1,11 @@
+{
+  "characters": 25,
+  "sameGoals": 25,
+  "samePreferences": 25,
+  "sameSessionDurations": 25,
+  "beforeSavesEqualPriorAcknowledgedSaves": true,
+  "firstSaveIntegrity": true,
+  "restartSaveIntegrity": true,
+  "firstAcknowledged": 25,
+  "restartAcknowledged": 25
+}

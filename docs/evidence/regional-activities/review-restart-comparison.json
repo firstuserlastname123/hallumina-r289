@@ -1,0 +1,140 @@
+{
+  "result": "PASS",
+  "gameplaySourceCommit": "5677d0023b85089ee9a1fb2249b1163b5e05365c",
+  "characters": 100,
+  "exactNativeBeforeAsPriorAcknowledgedAfter": true,
+  "samePreferences": 100,
+  "sameGoals": 95,
+  "sameSessionDurations": 95,
+  "unchangedGoalElapsedDeltaMsRange": [
+    0,
+    59400
+  ],
+  "initialNativeTick": 106,
+  "elapsedBoundMs": 63600,
+  "offlineTimeExcluded": true,
+  "goalTransitions": [
+    {
+      "character": 6,
+      "previousGoal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 10,
+        "baseline": 8010
+      },
+      "newGoal": {
+        "skill": "attack",
+        "activity": "combat",
+        "kind": "skill",
+        "target": 24,
+        "baseline": 50180
+      },
+      "previousSession": {
+        "durationMs": 2994233,
+        "elapsedMs": 900000,
+        "minimumMs": 600000
+      },
+      "nativeLevelAtSave": 9,
+      "ownedPickaxesAtSave": 0,
+      "verifiedReason": "NO_OWNED_PICKAXE_IN_NATIVE_INVENTORY_EQUIPMENT_OR_BANK"
+    },
+    {
+      "character": 8,
+      "previousGoal": {
+        "activity": "woodcutting",
+        "kind": "resources",
+        "target": 110,
+        "baseline": 0
+      },
+      "newGoal": {
+        "activity": "mining",
+        "kind": "resources",
+        "target": 43,
+        "baseline": 0
+      },
+      "previousSession": {
+        "durationMs": 1802003,
+        "elapsedMs": 1854000,
+        "minimumMs": 600000
+      },
+      "nativeLevelAtSave": 35,
+      "ownedPickaxesAtSave": 1,
+      "verifiedReason": "SESSION_EXPIRED_IN_SAVED_NATIVE_PLAY_TIME"
+    },
+    {
+      "character": 43,
+      "previousGoal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 32,
+        "baseline": 148330
+      },
+      "newGoal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 25,
+        "baseline": 62910
+      },
+      "previousSession": {
+        "durationMs": 1656879,
+        "elapsedMs": 1833600,
+        "minimumMs": 600000
+      },
+      "nativeLevelAtSave": 32,
+      "ownedPickaxesAtSave": 1,
+      "verifiedReason": "SESSION_EXPIRED_IN_SAVED_NATIVE_PLAY_TIME"
+    },
+    {
+      "character": 48,
+      "previousGoal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 21,
+        "baseline": 35230
+      },
+      "newGoal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 18,
+        "baseline": 21070
+      },
+      "previousSession": {
+        "durationMs": 684453,
+        "elapsedMs": 724200,
+        "minimumMs": 600000
+      },
+      "nativeLevelAtSave": 18,
+      "ownedPickaxesAtSave": 1,
+      "verifiedReason": "SESSION_EXPIRED_IN_SAVED_NATIVE_PLAY_TIME"
+    },
+    {
+      "character": 68,
+      "previousGoal": {
+        "activity": "mining",
+        "kind": "skill",
+        "target": 10,
+        "baseline": 7205
+      },
+      "newGoal": {
+        "activity": "woodcutting",
+        "kind": "skill",
+        "target": 6,
+        "baseline": 1740
+      },
+      "previousSession": {
+        "durationMs": 3560251,
+        "elapsedMs": 956400,
+        "minimumMs": 600000
+      },
+      "nativeLevelAtSave": 10,
+      "ownedPickaxesAtSave": 1,
+      "verifiedReason": "NATIVE_SKILL_GOAL_COMPLETE_BEFORE_RESTART"
+    }
+  ],
+  "allGoalTransitionsExplainedByNativeState": true,
+  "acknowledgedLogouts": 100,
+  "nativeSaveIntegrity": true,
+  "unreleasedOwners": 0,
+  "controllerErrors": 0,
+  "failedSaves": 0
+}

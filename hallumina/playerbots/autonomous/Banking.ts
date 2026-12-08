@@ -7,8 +7,8 @@ import { axes, nearbyLocations, protectedItems, resourceIds } from './Resources.
 import { distance, routePermitted, training, permittedTravel, type TravelPolicy } from './Travel.js';
 import { safeTile } from './Safety.js';
 
-export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED'|'NO_FOOD';
-export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy; stock?:{items:number[];minimum:number;target:number} };
+export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED'|'NO_FOOD'|'NO_SUPPLIES';
+export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy; stock?:{items:number[];minimum:number;target:number;kind?:'bait'} };
 export class Banking {
     private booth?: Loc;
     private deadline=0;
@@ -88,9 +88,9 @@ export class Banking {
                     if(player.invTotal(InvType.INV,id)-before!==1||stored-player.invTotal(bankId,id)!==1)return 'INVENTORY_CHANGED';
                     this.withdrawn++;this.withdrawnByItem[id]=(this.withdrawnByItem[id]??0)+1;
                     this.protectedItems=this.protectedSnapshot(player);
-                    this.event('native_food_withdrawn',{item:id,count:1});this.next=tick+2;return 'working';
+                    this.event(stock.kind==='bait'?'native_supply_withdrawn':'native_food_withdrawn',{item:id,count:1});this.next=tick+2;return 'working';
                 }
-                if(carried<stock.minimum)return 'NO_FOOD';
+                if(carried<stock.minimum)return stock.kind==='bait'?'NO_SUPPLIES':'NO_FOOD';
             }
         }
         cancelAction(player);

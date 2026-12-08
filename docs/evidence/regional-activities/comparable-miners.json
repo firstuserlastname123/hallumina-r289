@@ -1,0 +1,61 @@
+{
+  "nativePopulation": true,
+  "sourceCommit": "516d6750b4f90bec43bb58ba497c81261665c7cd",
+  "characters": [
+    {
+      "character": 56,
+      "level": 7,
+      "site": "al-kharid-mine",
+      "preference": {
+        "risk": "adventurous",
+        "resource": "stockpile",
+        "quiet": 1,
+        "banking": 0
+      },
+      "decision": {
+        "score": 76.38875723195137,
+        "level": 3,
+        "quality": 7.937253933193771,
+        "travelCost": 679,
+        "bankCost": 566,
+        "resources": 4,
+        "congestion": 3,
+        "threat": 0
+      },
+      "xpTenthsEarnedByCurrentController": 2625,
+      "products": {
+        "copper_ore": 13,
+        "tin_ore": 2
+      },
+      "physicalRegionAtSnapshot": "lumbridge",
+      "trainingRegion": "al-kharid"
+    },
+    {
+      "character": 84,
+      "level": 7,
+      "site": "rimmington-mine",
+      "preference": {
+        "risk": "balanced",
+        "resource": "stockpile",
+        "quiet": 3,
+        "banking": 9
+      },
+      "decision": {
+        "score": 81.82584019590416,
+        "level": 7,
+        "quality": 7.937253933193771,
+        "travelCost": 2,
+        "bankCost": 608,
+        "resources": 9,
+        "congestion": 4,
+        "threat": 0
+      },
+      "xpTenthsEarnedByCurrentController": 175,
+      "products": {
+        "copper_ore": 1
+      },
+      "physicalRegionAtSnapshot": "rimmington",
+      "trainingRegion": "rimmington"
+    }
+  ]
+}
