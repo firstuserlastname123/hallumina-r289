@@ -1,0 +1,1101 @@
+{
+  "result": "PASS",
+  "syntheticInitialPrerequisites": true,
+  "noRegisteredSaveWrites": true,
+  "witnessedMismatch": {
+    "level": 30,
+    "risk": "balanced",
+    "oldBankHealing": 30,
+    "carriedHealing": 0,
+    "oldEligible": true,
+    "correctedEligible": false
+  },
+  "dependencyCount": 9,
+  "nativeBreadWithdrawal": 2,
+  "nativeEating": {
+    "bread": 4,
+    "shrimp": 3
+  },
+  "cases": [
+    {
+      "level": 10,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 10,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 15,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 20,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 25,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 30,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 30,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 35,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 35,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 35,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 35,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 0
+    },
+    {
+      "level": 35,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 35,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 50,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "cautious",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "cautious",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "cautious",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "cautious",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "cautious",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "balanced",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "balanced",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "balanced",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "balanced",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "balanced",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "adventurous",
+      "food": "shrimp",
+      "healing": 6,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "adventurous",
+      "food": "bread",
+      "healing": 8,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "adventurous",
+      "food": "mixed",
+      "healing": 7,
+      "carried": true,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "adventurous",
+      "food": "banked-only",
+      "healing": 0,
+      "carried": false,
+      "banked": true,
+      "safeTargets": 3
+    },
+    {
+      "level": 80,
+      "risk": "adventurous",
+      "food": "raw-only",
+      "healing": 0,
+      "carried": false,
+      "banked": false,
+      "safeTargets": 3
+    }
+  ]
+}

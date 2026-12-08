@@ -1,4 +1,3 @@
-import InvType from '#/cache/config/InvType.js';
 import NpcType from '#/cache/config/NpcType.js';
 import VarNpcType from '#/cache/config/VarNpcType.js';
 import VarPlayerType from '#/cache/config/VarPlayerType.js';
@@ -11,8 +10,8 @@ import {within,type Circuit} from './GatheringTravel.js';
 import {npcAction,cancelAction} from './NativeActions.js';
 import {distance,routePermitted} from './Travel.js';
 import {combatSuitability,type RiskPreference} from './CombatSuitability.js';
-import {foodMetadata} from './CombatSupplies.js';
-export const carriedHealing=(p:Player)=>[...foodMetadata()].reduce((n,[id,hp])=>n+p.invTotal(InvType.INV,id)*hp,0);
+import {foodHealing} from './CombatSupplies.js';
+export const carriedHealing=(p:Player)=>foodHealing(p);
 
 export type Monster={entity:Npc;uid:number;type:number;selectedAt:number;heroPoints:number;lastProgress:number};
 export const playerVar=(p:Player,name:string)=>p.vars[VarPlayerType.getId(name)];

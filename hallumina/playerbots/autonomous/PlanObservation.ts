@@ -7,7 +7,7 @@ import type Player from '#/engine/entity/Player.js';
 import {axes,usableAxe,treeMetadata,nearbyLocations} from './Resources.js';
 import {pickaxes,usablePickaxe,miningProducts,rockMetadata} from './MiningResources.js';
 import {fishingTools,usableNet,fishingProducts} from './Fishing.js';
-import {foodCount} from './CombatSupplies.js';
+import {foodCount,foodHealing} from './CombatSupplies.js';
 import {combatSuitability,type RiskPreference} from './CombatSuitability.js';
 import {compatibleFishingSpot,fishingSupplies,fishingCatch} from './FishingResources.js';
 import {meleeEligible} from './CombatTargets.js';
@@ -32,7 +32,7 @@ export function characterFacts(p:Player,minimumFood:number,risk:RiskPreference='
   if(site.activity==='mining')siteQuality[site.id]=Math.max(0,...[...rockMetadata().values()].filter(r=>r.level<=p.levels[14]&&site.products.includes(ObjType.get(r.product).debugname??'')).map(r=>Math.min(16,Math.sqrt(r.xpTenths)*.6)));
   if(site.activity==='fishing')siteQuality[site.id]=Math.min(16,site.minimumLevel*.4);
   if(site.activity==='combat'&&site.navigation==='graph'){
-   const suitable=siteNpcs(site).filter(n=>site.products.includes(NpcType.get(n.type).debugname??'')).map(n=>combatSuitability(p,n,risk,foodCount(p)*3+foodCount(p,bank)*3)).filter(r=>r.eligible);
+   const suitable=siteNpcs(site).filter(n=>site.products.includes(NpcType.get(n.type).debugname??'')).map(n=>combatSuitability(p,n,risk,foodHealing(p))).filter(r=>r.eligible);
    const base={carried:melee&&foodCount(p)>=minimumFood,banked:melee&&foodCount(p)+foodCount(p,bank)>=minimumFood};
    suppliesBySite[site.id]={...base,carried:base.carried&&suitable.length>0,banked:base.banked&&suitable.length>0,bait:undefined,carriedBait:null,bankedBait:null};
    siteQuality[site.id]=Math.max(-20,...suitable.map(r=>r.score));

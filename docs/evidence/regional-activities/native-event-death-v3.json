@@ -1,0 +1,133 @@
+{
+  "scenario": "event_death",
+  "protectedInactivity": {
+    "ticks": 300,
+    "event": "NATIVE_EVENT_DEATH",
+    "interventions": 1
+  },
+  "result": "SAFE WAIT",
+  "transport": "captured",
+  "sources": {
+    "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+    "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+    "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+    "PlayerbotRuntime.ts": "c9aab8425fb191b630208ffc9cdb24bdeadf09666308651142ed9abe27cc54ce"
+  },
+  "controlledInitialHitpoints": 1,
+  "inputsWithheld": true,
+  "nativeOutcomes": true,
+  "controller": {
+    "kind": "swarm",
+    "nativeId": 0,
+    "npc": {
+      "type": "macro_swarm",
+      "uid": -1
+    },
+    "state": "MANUAL_INTERVENTION_REQUIRED",
+    "reason": "NATIVE_EVENT_DEATH",
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 42,
+    "attempts": 0,
+    "lastInteraction": null,
+    "outcome": null,
+    "health": {
+      "current": 30,
+      "maximum": 30,
+      "percent": 100
+    },
+    "xpTenthsGained": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "damageReceived": 1,
+    "teleportDestination": {
+      "x": 3219,
+      "z": 3218,
+      "level": 0
+    },
+    "threat": {
+      "policy": "escape",
+      "hitpoints": {
+        "current": 1,
+        "maximum": 30,
+        "percent": 3.3333333333333335
+      },
+      "food": 2,
+      "combatLevel": 34,
+      "npcLevel": 0,
+      "equipment": []
+    },
+    "items": [
+      {
+        "inventory": 93,
+        "item": "copper_ore",
+        "count": -1
+      }
+    ],
+    "metrics": {
+      "encountered": 1,
+      "solved": 0,
+      "failed": 1,
+      "escaped": 0,
+      "interventions": 1,
+      "deaths": 1,
+      "teleports": 1,
+      "itemChanges": 1,
+      "resumptions": 0,
+      "boxesSolved": 0
+    },
+    "history": []
+  },
+  "nativeLethalDamage": true,
+  "goalPreserved": true,
+  "saveRoundTrip": true,
+  "position": {
+    "x": 3219,
+    "z": 3218,
+    "level": 0
+  },
+  "items": [
+    {
+      "item": "copper_ore",
+      "count": -1
+    }
+  ],
+  "syntheticInitialPrerequisites": true,
+  "planningDisabledFixture": true,
+  "historicalDeathReplay": false,
+  "initialContext": {
+    "location": {
+      "x": 3100,
+      "z": 3253,
+      "level": 0
+    },
+    "combatAndWoodcuttingStats": 30,
+    "inventory": [
+      "bronze_axe",
+      "bread",
+      "shrimp",
+      "copper_ore"
+    ]
+  }
+}

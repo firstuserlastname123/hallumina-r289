@@ -21,6 +21,9 @@ export function foodMetadata(){
     }
     return foods;
 }
+// Only verified native prepared food, with its exact consume_table healing.
+// Inventory defaults to carried supplies; a bank is never immediate healing.
+export const foodHealing=(p:Player,inv=InvType.INV)=>[...foodMetadata()].reduce((n,[id,hp])=>n+p.invTotal(inv,id)*hp,0);
 export const foodCount=(p:Player,inv=InvType.INV)=>[...foodMetadata().keys()].reduce((n,id)=>n+p.invTotal(inv,id),0);
 export const health=(p:Player)=>({current:p.levels[3],maximum:p.baseLevels[3],percent:100*p.levels[3]/Math.max(1,p.baseLevels[3])});
 export function eatFood(p:Player,tick:number,budget:()=>boolean):{result:'ate'|'cooldown'|'blocked'|'none'|'rejected';item?:number;healed?:number}{
