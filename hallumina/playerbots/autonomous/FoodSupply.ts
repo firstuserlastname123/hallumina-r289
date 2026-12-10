@@ -31,6 +31,7 @@ export function foodSource(p:Player,minimum:number,canFish:boolean) {
 }
 
 type Stage='source'|'withdraw-raw'|'fish'|'cook'|'deposit'|'resupply';
+export type FoodSupplyWork={activeTicks:number;trips:number;fishingFailures:number;stage:Stage};
 type Event=(name:string,extra?:Record<string,unknown>)=>void;
 
 export class FoodSupply implements BehaviorController {
@@ -39,22 +40,26 @@ export class FoodSupply implements BehaviorController {
     paused=false;
     done=false;
     reason?:string;
-    private stage:Stage='source';
+    private work:FoodSupplyWork;
+    private lastWorkTick?:number;
+    private resumeStage?:Stage;
+    private revalidating=false;
     private journey?:NavigationExecutor;
     private bank?:Banking;
     private escape?:EventEscape;
     private fishing?:Fishing;
     private cooking?:Cooking;
-    private trips=0;
-    private fishingFailures=0;
+
     private suspended=false;
-    private deadline?:number;
     private permitted=(tile:WorldTile)=>safeTile(tile,this.player)&&navigationAccess(worldGraph(),this.player).tile(tile);
 
     constructor(private player:Player,private minimum:number,private target:number,private canFish:boolean,
-        private budget:()=>boolean,private discover:()=>boolean,private event:Event,private random:()=>number) {}
+        private budget:()=>boolean,private discover:()=>boolean,private event:Event,private random:()=>number,work?:FoodSupplyWork) {
+        this.work=work??{activeTicks:0,trips:0,fishingFailures:0,stage:'source'};
+        this.suspended=!!work&&(work.activeTicks>0||work.stage!=='source');
+    }
 
-    snapshot() {return {activity:this.activity,state:this.state,stage:this.stage,reason:this.reason??null,done:this.done};}
+    snapshot() {return {activity:this.activity,state:this.state,stage:this.work.stage,work:{...this.work},reason:this.reason??null,done:this.done};}
     locationSupported(p:WorldTile) {return !!worldGraph().at(p);}
     nativeScript(name:string,aborted:boolean,source?:string) {
         this.journey?.nativeScript(name,aborted,source);
@@ -81,7 +86,7 @@ export class FoodSupply implements BehaviorController {
         this.stop(p);
         this.reason=reason;
         this.state='ACTIVITY_WAITING';
-        this.event('food_supply_blocked',{reason,stage:this.stage});
+        this.event('food_supply_blocked',{reason,stage:this.work.stage});
     }
     private journeyTo(p:Player,tick:number,destination:WorldTile) {
         this.journey??=new NavigationExecutor(destination,worldGraph(),this.budget,this.discover,this.event);
@@ -106,26 +111,36 @@ export class FoodSupply implements BehaviorController {
         }
         if (navigationCondition(p)) {this.fail(p,'UNSAFE_FOOD_SUPPLY');return;}
         if (this.paused) {this.suspendNavigation(p);this.state='ACTIVITY_WAITING';return;}
-        if (this.suspended) {this.suspended=false;this.stage='source';}
-        this.deadline??=tick+1000;
-        if (tick>=this.deadline) {this.fail(p,'FOOD_SUPPLY_TIMEOUT');return;}
+        if (this.suspended) {
+            this.suspended=false;
+            this.resumeStage=this.work.stage==='source'?undefined:this.work.stage;
+            this.revalidating=true;
+        }
+        if (this.work.activeTicks>=1000) {this.fail(p,'FOOD_SUPPLY_TIMEOUT');return;}
+        if (this.lastWorkTick===tick) return;
+        this.lastWorkTick=tick;
+        this.work.activeTicks++;
         if (p.delayed||p.protect) return;
 
-        if (this.stage==='source') {
-            if (foodCount(p)>=this.minimum) {this.complete();return;}
+        if (this.work.stage==='source'||this.revalidating) {
+            const deposit=(this.resumeStage==='cook'||this.resumeStage==='deposit')&&!raw(p)&&
+                p.invTotal(InvType.INV,shrimpRecipe.cooked)+p.invTotal(InvType.INV,shrimpRecipe.burnt)>0;
+            if (!deposit&&!(this.resumeStage==='cook'&&raw(p)>0)&&foodCount(p)>=this.minimum) {this.complete();return;}
             const source=foodSource(p,this.minimum,this.canFish);
-            if (!source||this.trips>=3) {this.fail(p,'NO_VERIFIED_FOOD_SOURCE');return;}
+            if ((!deposit&&!source)||(!this.resumeStage&&this.work.trips>=3)) {this.fail(p,'NO_VERIFIED_FOOD_SOURCE');return;}
             if (!this.discover()) return;
             // Verify both directions before spending an ingredient or acquiring a catch.
-            const via=source==='prepared'?bankTile:raw(p)?cookTile:source==='fish'?fishSite.anchor:bankTile;
-            const graph=worldGraph(),access=navigationAccess(graph,p),legs=source==='prepared'?[[p,bankTile]]:
+            const via=deposit?bankTile:source==='prepared'?bankTile:raw(p)?cookTile:source==='fish'?fishSite.anchor:bankTile;
+            const graph=worldGraph(),access=navigationAccess(graph,p),legs=deposit||source==='prepared'?[[p,bankTile]]:
                 [[p,via],[via, cookTile],[cookTile,bankTile],[bankTile,cookTile]];
             if (legs.some(([from,to])=>!planNavigation(graph,from,to,access,new Set(),2048).plan)) {this.fail(p,'FOOD_ROUTE_UNREACHABLE');return;}
-            this.trips++;
-            this.stage=source==='prepared'?'resupply':raw(p)?'cook':source==='fish'?'fish':'withdraw-raw';
+            if (!this.resumeStage) this.work.trips++;
+            this.revalidating=false;
+            this.work.stage=deposit?'deposit':this.resumeStage==='cook'&&raw(p)?'cook':source==='prepared'?'resupply':raw(p)?'cook':source==='fish'?'fish':'withdraw-raw';
+            this.resumeStage=undefined;
             return;
         }
-        if (this.stage==='fish') {
+        if (this.work.stage==='fish') {
             if (!this.fishing) {
                 if (!this.journeyTo(p,tick,fishSite.anchor)) return;
                 this.fishing=new Fishing(p,{bankWhenFull:false},this.budget,this.discover,this.event,this.random,tick,fishSite);
@@ -134,18 +149,18 @@ export class FoodSupply implements BehaviorController {
             this.fishing.tick(p,tick);
             this.state=this.fishing.state;
             if (raw(p)>=Math.min(10,this.target*2)||p.invFreeSpace(InvType.INV)===0&&raw(p)>0) {
-                this.fishing.stop(p);this.fishing=undefined;this.stage='cook';return;
+                this.fishing.stop(p);this.fishing=undefined;this.work.stage='cook';return;
             }
             if (this.fishing.state==='ACTIVITY_WAITING') {
                 if (raw(p)>0) {
-                    this.fishing.stop(p);this.fishing=undefined;this.stage='cook';
-                } else if (previous!=='ACTIVITY_WAITING' && ++this.fishingFailures>=3) {
+                    this.fishing.stop(p);this.fishing=undefined;this.work.stage='cook';
+                } else if (previous!=='ACTIVITY_WAITING' && ++this.work.fishingFailures>=3) {
                     this.fail(p,'FISHING_DEPENDENCY_BLOCKED');
                 }
             }
             return;
         }
-        if (this.stage==='cook') {
+        if (this.work.stage==='cook') {
             if (!this.cooking) {
                 if (!this.journeyTo(p,tick,cookTile)) return;
                 this.cooking=new Cooking(this.budget,this.permitted);
@@ -157,16 +172,16 @@ export class FoodSupply implements BehaviorController {
             if (result==='cooked'||result==='burnt') {
                 this.event('native_cooking_result',{result,xpTenths:this.cooking.metrics.xpTenths-oldXp,rawConsumed:1,prepared:result==='cooked'?1:0});
             } else if (result==='NO_RAW_FOOD') {
-                this.cooking=undefined;this.stage='deposit';
+                this.cooking=undefined;this.work.stage='deposit';
             } else if (result!=='working') this.fail(p,result);
             return;
         }
         if (!this.bank) {
             if (!this.journeyTo(p,tick,bankTile)) return;
-            if (this.stage==='withdraw-raw'&&!p.invFreeSpace(InvType.INV)) {this.fail(p,'INVENTORY_BLOCKED');return;}
-            const products=this.stage==='deposit'?[shrimpRecipe.cooked,shrimpRecipe.burnt]:[];
-            const stock=this.stage==='withdraw-raw'?{items:[shrimpRecipe.raw],minimum:1,target:Math.min(14,p.invFreeSpace(InvType.INV)),kind:'raw' as const}:
-                this.stage==='resupply'?{items:[...foodMetadata().keys()],minimum:this.minimum,target:Math.min(this.target,foodCount(p)+p.invFreeSpace(InvType.INV))}:undefined;
+            if (this.work.stage==='withdraw-raw'&&!p.invFreeSpace(InvType.INV)) {this.fail(p,'INVENTORY_BLOCKED');return;}
+            const products=this.work.stage==='deposit'?[shrimpRecipe.cooked,shrimpRecipe.burnt]:[];
+            const stock=this.work.stage==='withdraw-raw'?{items:[shrimpRecipe.raw],minimum:1,target:Math.min(14,p.invFreeSpace(InvType.INV)),kind:'raw' as const}:
+                this.work.stage==='resupply'?{items:[...foodMetadata().keys()],minimum:this.minimum,target:Math.min(this.target,foodCount(p)+p.invFreeSpace(InvType.INV))}:undefined;
             this.bank=new Banking(this.budget,this.discover,(name,extra)=>{
                 this.event(name,extra);
                 if (name==='native_deposit'&&extra?.item===shrimpRecipe.cooked) this.event('native_cooked_food_deposited',extra);
@@ -177,8 +192,8 @@ export class FoodSupply implements BehaviorController {
         if (result==='working') return;
         if (result!=='complete') {this.fail(p,result);return;}
         this.bank=undefined;
-        if (this.stage==='resupply'&&foodCount(p)>=this.minimum) this.complete();
-        else this.stage=this.stage==='withdraw-raw'?'cook':'source';
+        if (this.work.stage==='resupply'&&foodCount(p)>=this.minimum) this.complete();
+        else this.work.stage=this.work.stage==='withdraw-raw'?'cook':'source';
     }
 
     private complete() {

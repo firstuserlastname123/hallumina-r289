@@ -8,6 +8,7 @@ import {root} from './verify-upstreams.mjs';
 
 for (const [name,option,marker] of [
     ['native conversion, burn, withdrawal, round-trip, consumption and restored intent',null,'HALLUMINA_NATIVE_COOKING='],
+    ['blocked supply retries, intervention budgets and native restart','--review','HALLUMINA_NATIVE_FOOD_REVIEW='],
     ['native small-net fishing, cooking, banking and resupply','--fish-chain','HALLUMINA_NATIVE_FOOD_CHAIN=']
 ]) {
     test(name,{timeout:90000},async()=>{

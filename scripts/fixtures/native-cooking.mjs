@@ -43,7 +43,7 @@ Font.load('data/pack');
 World.reload();
 World.gameMap.init();
 
-const player = new Player('cooking_fixture',1n,1n);
+let player = new Player('cooking_fixture',1n,1n);
 player.slot=1;
 player.uid=((Number(player.username37&0x1fffffn)<<11)|1)>>>0;
 Object.assign(player,bankAnchor,{isActive:true});
@@ -99,6 +99,26 @@ function navigate(destination) {
     assert.fail('navigation timeout');
 }
 for (let i=0;i<5;i++) step();
+if (process.argv.includes('--review')) {
+    const {reviewFood}=await import('./native-food-review.mjs');
+    function restartPlayer() {
+        player.clearPendingAction();player.clearWaypoints();
+        const save=Buffer.from(player.save());
+        const loaded=PlayerLoading.load(player.username,new Packet(save),null);
+        assert.deepEqual(Buffer.from(loaded.save()),save);
+        World.gameMap.getZone(player.x,player.z,player.level).leave(player);
+        World.players[1]=null;rsbuf.removePlayer(1);player.unlink();player.cleanup();
+        player=loaded;player.slot=1;
+        player.uid=((Number(player.username37&0x1fffffn)<<11)|1)>>>0;
+        player.isActive=true;World.players[1]=player;World.playerLoop.add(player.username37,player);
+        World.gameMap.getZone(player.x,player.z,player.level).enter(player);rsbuf.addPlayer(1);
+        player.onLogin();
+        for(let i=0;i<5;i++)step();
+        return player;
+    }
+    await reviewFood({at,player,World,step,navigate,Inv,Vars,events,restartPlayer});
+    process.exit(0);
+}
 if (fishChain) {
     assert.equal(foodSource(player,2,false),undefined);
     assert.equal(foodSource(player,2,true),'fish');
