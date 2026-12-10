@@ -6,13 +6,13 @@ import {assertAncestry} from './paths.mjs';
 import {seededRandom} from './Regions.js';
 import {populationEnabled} from './Population.js';
 import {trainingSite,type TrainingActivity} from './TrainingSites.js';
-export const planDefaults={enabled:false,seed:'r289',minimumMinutes:10,shortMinutes:[10,25],normalMinutes:[25,60],longMinutes:[60,120],reviewTicks:100,failureCooldownMs:600000,maxDependencyAttempts:2};
+export const planDefaults={enabled:false,seed:'r289',minimumMinutes:10,shortMinutes:[10,25],normalMinutes:[25,60],longMinutes:[60,120],reviewTicks:100,failureCooldownMs:600000,maxDependencyAttempts:2,nativeFoodSupply:false};
 export type PlanConfig=typeof planDefaults;
 export function validatePlanning(v:unknown):PlanConfig{
  assert(v&&typeof v==='object'&&!Array.isArray(v),'invalid_planning_config');
  const input=v as Record<string,unknown>;assert(Object.keys(input).every(k=>Object.hasOwn(planDefaults,k)),'unknown_planning_config');
  const c={...planDefaults,...input} as PlanConfig;
- assert(typeof c.enabled==='boolean'&&typeof c.seed==='string'&&c.seed.length>0&&c.seed.length<=80,'invalid_planning_config');
+ assert(typeof c.enabled==='boolean'&&typeof c.nativeFoodSupply==='boolean'&&typeof c.seed==='string'&&c.seed.length>0&&c.seed.length<=80,'invalid_planning_config');
  assert(Number.isFinite(c.minimumMinutes)&&c.minimumMinutes>=1&&c.minimumMinutes<=120,'invalid_commitment');
  for(const key of ['shortMinutes','normalMinutes','longMinutes'] as const)assert(Array.isArray(c[key])&&c[key].length===2&&c[key].every(n=>Number.isFinite(n)&&n>=1&&n<=240)&&c[key][0]<=c[key][1]&&c[key][0]>=c.minimumMinutes,'invalid_session_window');
  assert(Number.isSafeInteger(c.reviewTicks)&&c.reviewTicks>=100&&c.reviewTicks<=1000&&Number.isSafeInteger(c.failureCooldownMs)&&c.failureCooldownMs>=60000&&c.failureCooldownMs<=3600000&&Number.isSafeInteger(c.maxDependencyAttempts)&&c.maxDependencyAttempts>=1&&c.maxDependencyAttempts<=3,'invalid_planning_bounds');
@@ -23,8 +23,8 @@ export function planningConfiguration(){
  assertAncestry(file);const s=fs.lstatSync(file);assert(s.isFile()&&s.nlink===1&&s.size<4096&&(s.mode&0o077)===0&&s.uid===process.getuid?.(),'unsafe_planning_configuration');
  return validatePlanning(JSON.parse(fs.readFileSync(file,'utf8')));
 }
-export type Dependency={id:string;requires:string[];action:'native_tool_withdrawal'|'native_food_withdrawal';state:'pending'|'complete'|'blocked';attempts:number;completion:string;failure?:string;fallback:'another_verified_plan'};
-export type CharacterFacts={combatSkill?:'attack'|'strength'|'defence'|'melee';siteSupplies?:Record<string,{carried:boolean;banked:boolean}>;siteQuality?:Record<string,number>;levels:Record<TrainingActivity,number>;xp:Record<TrainingActivity,number>;members:boolean;quests:Record<string,number>;supplies:Record<TrainingActivity,{carried:boolean;banked:boolean}>;resources:Record<TrainingActivity,number>};
+export type Dependency={id:string;requires:string[];action:'native_tool_withdrawal'|'native_food_withdrawal'|'native_food_supply';state:'pending'|'complete'|'blocked';attempts:number;completion:string;failure?:string;fallback:'another_verified_plan'};
+export type CharacterFacts={foodSupplyAvailable?:boolean;combatSkill?:'attack'|'strength'|'defence'|'melee';siteSupplies?:Record<string,{carried:boolean;banked:boolean}>;siteQuality?:Record<string,number>;levels:Record<TrainingActivity,number>;xp:Record<TrainingActivity,number>;members:boolean;quests:Record<string,number>;supplies:Record<TrainingActivity,{carried:boolean;banked:boolean}>;resources:Record<TrainingActivity,number>};
 export type SiteObservation={siteId:string;travelCost:number;bankCost:number;resources:number;congestion:number;threat:number};
 export type PlanIntent={decision?:{score:number;level:number;quality:number;travelCost:number;bankCost:number;resources:number;congestion:number;threat:number};training?:{risk:'cautious'|'balanced'|'adventurous';resource:'xp'|'stockpile';quiet:number;banking:number};schemaVersion:1;revision:number;archetype:string;preferences:Record<TrainingActivity,number>;goal?:{skill?:'attack'|'strength'|'defence'|'melee';activity:TrainingActivity;kind:'skill'|'resources';target:number;baseline:number};site?:string;pendingSiteChange?:string;stage:'select'|'dependencies'|'travel'|'train'|'blocked';session:{durationMs:number;elapsedMs:number;minimumMs:number};dependencies:Dependency[];failedSites:Record<string,{until:number;attempts:number;reason:string}>;cooldownUntil:number;previousSites:string[];lastMilestone:string;reason:string;history:{at:number;reason:string;site?:string}[];completedPlans:number;failedPlans:number};
 const activities=['woodcutting','fishing','mining','combat'] as const;
@@ -42,7 +42,7 @@ export function siteEligibility(siteId:string,f:CharacterFacts):string|null{
  if(s.members&&!f.members)return 'MEMBERSHIP_REQUIRED';
  if(Object.entries(s.quests).some(([q,required])=>(f.quests[q]??0)<required))return 'QUEST_REQUIRED';
  if(f.levels[s.activity]<s.minimumLevel)return 'SKILL_REQUIRED';
- const supplies=siteSupplies(siteId,f);if(!supplies.carried&&!supplies.banked)return s.activity==='combat'?'NO_VERIFIED_PREPARED_FOOD_OR_MELEE':'MISSING_TOOL';
+ const supplies=siteSupplies(siteId,f);if(!supplies.carried&&!supplies.banked&&!(s.activity==='combat'&&s.navigation==='circuit'&&f.foodSupplyAvailable))return s.activity==='combat'?'NO_VERIFIED_PREPARED_FOOD_OR_MELEE':'MISSING_TOOL';
  return null;
 }
 export function dependencyOrder(dependencies:readonly Dependency[]):Dependency[]{
@@ -58,7 +58,7 @@ export function scoreSite(o:SiteObservation,state:PlanIntent,f:CharacterFacts,id
  return state.preferences[s.activity]+random*30+familiarity+resourceQuality+Math.min(8,o.resources)*2-o.travelCost*(state.archetype==='explorer'?0.015:0.035)-o.bankCost*(.01+(state.training?.banking??5)*.002)-o.congestion/Math.max(1,s.density)*(25+(state.training?.quiet??5)*4)-o.threat*20+(siteSupplies(s.id,f).carried?8:0);
 }
 export const siteSupplies=(siteId:string,f:CharacterFacts)=>f.siteSupplies?.[siteId]??f.supplies[trainingSite(siteId)!.activity];
-export function dependencyEligible(siteId:string,state:PlanIntent,f:CharacterFacts){const activity=trainingSite(siteId)?.activity;return !!activity&&(state.goal?.activity!==activity||siteSupplies(siteId,f).carried||!state.dependencies.some(d=>d.state==='blocked'));}
+export function dependencyEligible(siteId:string,state:PlanIntent,f:CharacterFacts){const activity=trainingSite(siteId)?.activity;return !!activity&&(state.goal?.activity!==activity||siteSupplies(siteId,f).carried||!state.dependencies.some(d=>d.state==='blocked'&&d.action!=='native_food_supply'));}
 export function selectSite(observations:readonly SiteObservation[],state:PlanIntent,f:CharacterFacts,identity:string,config:PlanConfig,now:number,preferActivity?:TrainingActivity){
  const candidates=observations.filter(o=>!siteEligibility(o.siteId,f)&&dependencyEligible(o.siteId,state,f)&&o.resources>0&&Number.isFinite(o.travelCost)&&Number.isFinite(o.bankCost)&&(state.failedSites[o.siteId]?.until??0)<=now);
  // Recover the existing goal at another site before abandoning its activity.
@@ -109,7 +109,7 @@ export function validateIntent(v:unknown):PlanIntent{
  assert(short(s.lastMilestone)&&short(s.reason)&&Array.isArray(s.previousSites)&&s.previousSites.length<=8&&s.previousSites.every(id=>!!trainingSite(id)),'invalid_plan_history');
  assert(Array.isArray(s.history)&&s.history.length<=12&&s.history.every(h=>integer(h.at)&&short(h.reason)&&(!h.site||trainingSite(h.site))),'invalid_recovery_history');
  assert(s.failedSites&&typeof s.failedSites==='object'&&!Array.isArray(s.failedSites)&&Object.entries(s.failedSites).length<=32&&Object.entries(s.failedSites).every(([id,f])=>trainingSite(id)&&integer(f.until)&&integer(f.attempts)&&short(f.reason)),'invalid_failed_sites');
- assert(Array.isArray(s.dependencies)&&s.dependencies.every(d=>short(d.id)&&Array.isArray(d.requires)&&d.requires.length<=16&&d.requires.every(short)&&['native_tool_withdrawal','native_food_withdrawal'].includes(d.action)&&['pending','complete','blocked'].includes(d.state)&&integer(d.attempts)&&d.attempts<=3&&short(d.completion)&&(!d.failure||short(d.failure))&&d.fallback==='another_verified_plan'),'invalid_dependencies');dependencyOrder(s.dependencies);return s;
+ assert(Array.isArray(s.dependencies)&&s.dependencies.every(d=>short(d.id)&&Array.isArray(d.requires)&&d.requires.length<=16&&d.requires.every(short)&&['native_tool_withdrawal','native_food_withdrawal','native_food_supply'].includes(d.action)&&['pending','complete','blocked'].includes(d.state)&&integer(d.attempts)&&d.attempts<=3&&short(d.completion)&&(!d.failure||short(d.failure))&&d.fallback==='another_verified_plan'),'invalid_dependencies');dependencyOrder(s.dependencies);return s;
 }
 export class AutonomousPlans{
  constructor(private directory=path.resolve(process.cwd(),'../playerbots/autonomous-plans')){}

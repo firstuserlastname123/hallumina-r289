@@ -82,13 +82,16 @@ function initializeProfile(player, profile) {
     const inventory = InvType.getId('inv'), worn = InvType.getId('worn');
     assert(inventory >= 0 && worn >= 0);
     player.invClear(inventory);
-    for (const [name, count] of supplies) assert.equal(player.invAdd(inventory, item(name).id, count), count);
+    for (const [name, count] of supplies) {
+        if (profile.foodSupplyFixture && name==='shrimp') continue;
+        assert.equal(player.invAdd(inventory, item(name).id, count), count);
+    }
     for (const [name, count] of equipment) {
         const equipped = item(name);
         assert(equipped.wearpos >= 0, 'Invalid native wield slot');
         player.invSet(worn, equipped.id, count, equipped.wearpos);
     }
-    assert.equal(player.invAdd(InvType.getId('bank'), item('shrimp').id, 12), 12);
+    if (!profile.foodSupplyFixture) assert.equal(player.invAdd(InvType.getId('bank'), item('shrimp').id, 12), 12);
     player.buildAppearance(worn);
 }
 

@@ -8,7 +8,7 @@ import { distance, routePermitted, training, permittedTravel, type TravelPolicy 
 import { safeTile } from './Safety.js';
 
 export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED'|'NO_FOOD'|'NO_SUPPLIES';
-export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy; stock?:{items:number[];minimum:number;target:number;kind?:'bait'} };
+export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy; allowFullStock?:boolean; stock?:{items:number[];minimum:number;target:number;kind?:'bait'|'raw'} };
 export class Banking {
     private booth?: Loc;
     private deadline=0;
@@ -88,12 +88,12 @@ export class Banking {
                     if(player.invTotal(InvType.INV,id)-before!==1||stored-player.invTotal(bankId,id)!==1)return 'INVENTORY_CHANGED';
                     this.withdrawn++;this.withdrawnByItem[id]=(this.withdrawnByItem[id]??0)+1;
                     this.protectedItems=this.protectedSnapshot(player);
-                    this.event(stock.kind==='bait'?'native_supply_withdrawn':'native_food_withdrawn',{item:id,count:1});this.next=tick+2;return 'working';
+                    this.event(stock.kind==='raw'?'native_raw_food_withdrawn':stock.kind==='bait'?'native_supply_withdrawn':'native_food_withdrawn',{item:id,count:1});this.next=tick+2;return 'working';
                 }
-                if(carried<stock.minimum)return stock.kind==='bait'?'NO_SUPPLIES':'NO_FOOD';
+                if(carried<stock.minimum)return stock.kind?'NO_SUPPLIES':'NO_FOOD';
             }
         }
         cancelAction(player);
-        return player.invFreeSpace(InvType.INV)>0 ? 'complete' : 'INVENTORY_BLOCKED';
+        return player.invFreeSpace(InvType.INV)>0 || (this.policy.allowFullStock&&this.policy.stock&&this.policy.stock.items.reduce((n,id)=>n+player.invTotal(InvType.INV,id),0)>=this.policy.stock.minimum) ? 'complete' : 'INVENTORY_BLOCKED';
     }
 }

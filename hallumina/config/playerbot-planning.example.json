@@ -7,5 +7,6 @@
   "longMinutes": [60, 120],
   "reviewTicks": 100,
   "failureCooldownMs": 600000,
-  "maxDependencyAttempts": 2
+  "maxDependencyAttempts": 2,
+  "nativeFoodSupply": false
 }
