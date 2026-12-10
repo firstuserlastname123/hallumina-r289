@@ -29,6 +29,15 @@ const {NavigationExecutor}=await at('hallumina/NavigationExecutor');
 const {worldGraph}=await at('hallumina/WorldGraph');
 const {observeWith}=await at('hallumina/NativeObservation');
 const rsbuf = await at('network/rsbuf/index');
+const {default:JavaRandom}=await at('util/JavaRandom');
+
+// Reproducible fixture inputs for the unchanged native rolls and NPC movement.
+JavaRandom.setSeed(130289);
+let seed=130289;
+Math.random=()=>{
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/2**32;
+};
 
 Font.load('data/pack');
 World.reload();

@@ -39,7 +39,7 @@ HALLUMINA_TEST_COUNT=8 HALLUMINA_TEST_SECONDS=240 \
   node scripts/regional-population-campaign.mjs
 ```
 
-For a separately labelled food-dependency test, use `playerbot-food-supply-disposable.example.json` during initial provisioning in another new world, and disable Woodcutting and Mining in the disposable activity configuration before provisioning. This profile uses the diverse provisioner with low combat tiers and a Draynor spawn. It has the ordinary owned net, armor and weapons as applicable, and other normal supplies with the carried and banked shrimp omitted. It starts with no raw fish or prepared food. Accounts and saves remain in the private runtime. A restart uses a fresh evidence path in the same runtime after the first campaign has drained and acknowledged its saves.
+For a separately labelled food-dependency test, use `playerbot-food-supply-disposable.example.json` during initial provisioning in another new world, and disable Woodcutting and Mining in the disposable activity configuration before provisioning. This profile uses the diverse provisioner with low combat tiers and a Draynor spawn. It retains one net, bronze axe, and bronze pickaxe, the usual archetype equipment and ammunition, and the native starter coins. The profile omits the carried and banked shrimp. It starts with no raw fish or prepared food. Accounts and saves remain in the private runtime. A restart uses a fresh evidence path in the same runtime after the first campaign has drained and acknowledged its saves.
 
 ## Measured scope
 
