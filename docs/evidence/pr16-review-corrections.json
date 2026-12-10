@@ -1,0 +1,490 @@
+{
+  "sourceCommit": "191d406718359d6a7e53b9e814c1184b4b738f83",
+  "fixtures": {
+    "nativeCookingAndReview": 3,
+    "parent": 53,
+    "regionalAndRecovery": 20,
+    "separateCombatAndNavigation": 3,
+    "blockedAttempts": [
+      {
+        "attempts": 1,
+        "state": "pending",
+        "reason": "FOOD_SUPPLY_TIMEOUT"
+      },
+      {
+        "attempts": 2,
+        "state": "blocked",
+        "reason": "FOOD_SUPPLY_TIMEOUT"
+      }
+    ]
+  },
+  "authenticated": [
+    {
+      "phase": "review16-auth",
+      "result": "PASS",
+      "sourceCommit": "191d406718359d6a7e53b9e814c1184b4b738f83",
+      "sourceDirty": false,
+      "supportHashes": {
+        "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+        "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+        "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+        "AutonomousPlans.ts": "fc0460b2b76ed05e60615c0edb5ce712891eaa1de22f037e6453dfb1e57b2480",
+        "Banking.ts": "74e5f362d1f1250d5895597c4a2860ad9d2c72ef774f5af203c37ee28ebf92bb",
+        "Behavior.ts": "cb2610bcb4ff3f7dcfc3067e751fe0a8b92fb0eb654842e32c67edd77f451701",
+        "Combat.ts": "126e90a70fee76d6c6c5f4e8ab88ce53e5175006ee54128bfeae6cec1ca9b17a",
+        "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+        "CombatSuitability.ts": "28cdfba860d50714c909cb9305645228e3cf80bfeca6d7dd21e825f2fb6aea35",
+        "CombatSupplies.ts": "64ec3c65799fb2e90d20dac3ef273187ef2d64e11d2ee228df44691bebcabf9a",
+        "CombatTargets.ts": "dbd8841bd3cde33e398f6e7cff016d2bcdfc8efc3bf5c2c0bbc39dba335b3576",
+        "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+        "Cooking.ts": "548e186054a358bad8036b2de37558a555085a2d2898fb6095e748ede8baead6",
+        "Cooperation.ts": "86f920251d24a826125359d05d8c2454b3689f16e844fe7762438087ea3f4348",
+        "Fishing.ts": "053b6b81c5f3fdf1ef8b38f097540b2a98d4d883f46b1ff90eb27cea97764565",
+        "FishingResources.ts": "73fa57afa1bdd3c1c944009d97a14689d542fba69c3baa224efe86b8c7831eb9",
+        "FoodSupply.ts": "9b3b76ac9cdcfc377f4408479f0d3cce9015587ce0743844b854e953de4adb33",
+        "Gathering.ts": "c05e6dfa8ec1a5a8e65a93c16995e6e31f757117510d9763e325f61a4be6f3f7",
+        "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+        "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+        "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+        "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+        "Mining.ts": "bb5ad48c052be6f3e1255f935e262062f1478c81673707921a35ce1214ccb1f9",
+        "MiningResources.ts": "002b6d37f7e393f4fdb86aa3268d9ca75e61c011a5e5ad66c5590074866f522e",
+        "NativeActions.ts": "329066d6c4b59d20fbc670f6ce973893573a6d8e52ca818614af3b17b3df6c43",
+        "NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+        "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+        "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+        "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+        "NavigationPlanner.ts": "8d97c9e2e814d86253fd0f6a1b30553bb625974e78baea9ade4a261ab1b5568f",
+        "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+        "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+        "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+        "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+        "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+        "PlanObservation.ts": "070d12b03a969889c1f4ad1485621ead8841827a5391cc27e2a4651bae1ff54d",
+        "PlayerbotRuntime.ts": "b1e6e4e771cc93d5c2a4af62b8cb9449dc86a081ecebd25de06af60ee9695cd3",
+        "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+        "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+        "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+        "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+        "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+        "RegionalPolicy.ts": "163ed5d602a1989e1487a3b9ef369ba26c794ccd5e8535dfc64dd444dc60dce8",
+        "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+        "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+        "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+        "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+        "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+        "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+        "Resources.ts": "4a88f4311c5c285d8f91f7a5352f6798d7fed8db0249745fed66a51ccf826a34",
+        "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+        "TrainingSites.ts": "3ec1bc963e7fb8a614f3e345d52d0b18e3be4814998d0114671abaec98fb6521",
+        "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+        "Woodcutting.ts": "cea64c66b09f43c904eef5389357317a62fb96c4e246104c75265a12a5a2e9a1",
+        "WorldGraph.ts": "ae778b35ba279a49788a67b1e1cb78272b82dbf48fbd12503474e4ecbe29d6fa",
+        "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+        "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+        "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+        "world-navigation-index.json": "da6e78fe3660b3b9b76ecfd3cce20638666010067b29ee789476b2475f891d10"
+      },
+      "activeCharacters": 8,
+      "holdSeconds": 300.724,
+      "cooking": {
+        "attempts": 40,
+        "successes": 20,
+        "burns": 20,
+        "xpTenths": 6000,
+        "rawConsumed": 40,
+        "prepared": 20,
+        "deposited": 17,
+        "withdrawn": 14,
+        "rawWithdrawn": 0,
+        "completedChains": 4,
+        "blockedChains": 0
+      },
+      "savedCookingXpTenthsGained": 6000,
+      "kills": {},
+      "deaths": 0,
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "acknowledgedLogouts": 8,
+      "unreleasedOwners": 0,
+      "serverExit": 0
+    },
+    {
+      "phase": "review16-restart",
+      "result": "PASS",
+      "sourceCommit": "191d406718359d6a7e53b9e814c1184b4b738f83",
+      "sourceDirty": false,
+      "supportHashes": {
+        "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+        "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+        "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+        "AutonomousPlans.ts": "fc0460b2b76ed05e60615c0edb5ce712891eaa1de22f037e6453dfb1e57b2480",
+        "Banking.ts": "74e5f362d1f1250d5895597c4a2860ad9d2c72ef774f5af203c37ee28ebf92bb",
+        "Behavior.ts": "cb2610bcb4ff3f7dcfc3067e751fe0a8b92fb0eb654842e32c67edd77f451701",
+        "Combat.ts": "126e90a70fee76d6c6c5f4e8ab88ce53e5175006ee54128bfeae6cec1ca9b17a",
+        "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+        "CombatSuitability.ts": "28cdfba860d50714c909cb9305645228e3cf80bfeca6d7dd21e825f2fb6aea35",
+        "CombatSupplies.ts": "64ec3c65799fb2e90d20dac3ef273187ef2d64e11d2ee228df44691bebcabf9a",
+        "CombatTargets.ts": "dbd8841bd3cde33e398f6e7cff016d2bcdfc8efc3bf5c2c0bbc39dba335b3576",
+        "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+        "Cooking.ts": "548e186054a358bad8036b2de37558a555085a2d2898fb6095e748ede8baead6",
+        "Cooperation.ts": "86f920251d24a826125359d05d8c2454b3689f16e844fe7762438087ea3f4348",
+        "Fishing.ts": "053b6b81c5f3fdf1ef8b38f097540b2a98d4d883f46b1ff90eb27cea97764565",
+        "FishingResources.ts": "73fa57afa1bdd3c1c944009d97a14689d542fba69c3baa224efe86b8c7831eb9",
+        "FoodSupply.ts": "9b3b76ac9cdcfc377f4408479f0d3cce9015587ce0743844b854e953de4adb33",
+        "Gathering.ts": "c05e6dfa8ec1a5a8e65a93c16995e6e31f757117510d9763e325f61a4be6f3f7",
+        "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+        "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+        "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+        "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+        "Mining.ts": "bb5ad48c052be6f3e1255f935e262062f1478c81673707921a35ce1214ccb1f9",
+        "MiningResources.ts": "002b6d37f7e393f4fdb86aa3268d9ca75e61c011a5e5ad66c5590074866f522e",
+        "NativeActions.ts": "329066d6c4b59d20fbc670f6ce973893573a6d8e52ca818614af3b17b3df6c43",
+        "NativeObservation.ts": "0d89c2ed1d570aa2676ea8efc37373cc4e289961bbcd3531764c375265ababc3",
+        "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+        "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+        "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+        "NavigationPlanner.ts": "8d97c9e2e814d86253fd0f6a1b30553bb625974e78baea9ade4a261ab1b5568f",
+        "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+        "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+        "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+        "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+        "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+        "PlanObservation.ts": "070d12b03a969889c1f4ad1485621ead8841827a5391cc27e2a4651bae1ff54d",
+        "PlayerbotRuntime.ts": "b1e6e4e771cc93d5c2a4af62b8cb9449dc86a081ecebd25de06af60ee9695cd3",
+        "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+        "Productivity.ts": "12acc42522d4f7464c5e79591a5ce245e5182ef8c703a55ec8d92d4f0c998394",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+        "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+        "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+        "RandomEvents.ts": "1e4c53c00a8ec0d71ce67698876a1aa8aebb28837bb28c69853fa64ce952898c",
+        "RegionalPolicy.ts": "163ed5d602a1989e1487a3b9ef369ba26c794ccd5e8535dfc64dd444dc60dce8",
+        "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+        "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+        "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+        "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+        "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+        "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+        "Resources.ts": "4a88f4311c5c285d8f91f7a5352f6798d7fed8db0249745fed66a51ccf826a34",
+        "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+        "TrainingSites.ts": "3ec1bc963e7fb8a614f3e345d52d0b18e3be4814998d0114671abaec98fb6521",
+        "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+        "Woodcutting.ts": "cea64c66b09f43c904eef5389357317a62fb96c4e246104c75265a12a5a2e9a1",
+        "WorldGraph.ts": "ae778b35ba279a49788a67b1e1cb78272b82dbf48fbd12503474e4ecbe29d6fa",
+        "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+        "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+        "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+        "world-navigation-index.json": "da6e78fe3660b3b9b76ecfd3cce20638666010067b29ee789476b2475f891d10"
+      },
+      "activeCharacters": 8,
+      "holdSeconds": 180.53,
+      "cooking": {
+        "attempts": 0,
+        "successes": 0,
+        "burns": 0,
+        "xpTenths": 0,
+        "rawConsumed": 0,
+        "prepared": 0,
+        "deposited": 3,
+        "withdrawn": 3,
+        "rawWithdrawn": 0,
+        "completedChains": 1,
+        "blockedChains": 0
+      },
+      "savedCookingXpTenthsGained": 0,
+      "kills": {
+        "chicken": 11
+      },
+      "deaths": 0,
+      "controllerErrors": 0,
+      "failedSaves": 0,
+      "acknowledgedLogouts": 8,
+      "unreleasedOwners": 0,
+      "serverExit": 0
+    }
+  ],
+  "restart": {
+    "exactAcknowledgedNativeSaves": 8,
+    "intentRestoration": [
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": null,
+        "dependencyAfterAdmission": null
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": null,
+        "dependencyAfterAdmission": null
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        },
+        "dependencyAfterAdmission": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        }
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        },
+        "dependencyAfterAdmission": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        }
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        },
+        "dependencyAfterAdmission": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        }
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "pending",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan",
+          "work": {
+            "activeTicks": 449,
+            "trips": 1,
+            "fishingFailures": 0,
+            "stage": "deposit"
+          }
+        },
+        "dependencyAfterAdmission": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "pending",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan",
+          "work": {
+            "activeTicks": 449,
+            "trips": 1,
+            "fishingFailures": 0,
+            "stage": "deposit"
+          }
+        }
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": null,
+        "dependencyAfterAdmission": null
+      },
+      {
+        "goalAndPreferencesRestored": true,
+        "elapsedOnlineOnly": true,
+        "dependencyBefore": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        },
+        "dependencyAfterAdmission": {
+          "id": "food-supply",
+          "requires": [],
+          "action": "native_food_supply",
+          "state": "complete",
+          "attempts": 0,
+          "completion": "Native carried prepared food reaches the combat minimum",
+          "fallback": "another_verified_plan"
+        }
+      }
+    ],
+    "receipts": [
+      {
+        "character": 6,
+        "before": [
+          {
+            "tick": 133,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 157,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 163,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 223,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 295,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 301,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 307,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 325,
+            "event": "native_resource_gain"
+          },
+          {
+            "tick": 392,
+            "event": "native_cooking_result",
+            "result": "burnt"
+          },
+          {
+            "tick": 396,
+            "event": "native_cooking_result",
+            "result": "cooked"
+          },
+          {
+            "tick": 400,
+            "event": "native_cooking_result",
+            "result": "burnt"
+          },
+          {
+            "tick": 404,
+            "event": "native_cooking_result",
+            "result": "burnt"
+          },
+          {
+            "tick": 408,
+            "event": "native_cooking_result",
+            "result": "burnt"
+          },
+          {
+            "tick": 412,
+            "event": "native_cooking_result",
+            "result": "cooked"
+          },
+          {
+            "tick": 416,
+            "event": "native_cooking_result",
+            "result": "burnt"
+          },
+          {
+            "tick": 420,
+            "event": "native_cooking_result",
+            "result": "cooked"
+          },
+          {
+            "tick": 515,
+            "event": "logout_acknowledged"
+          }
+        ],
+        "restart": [
+          {
+            "tick": 47,
+            "event": "native_deposit",
+            "count": 3,
+            "item": 315
+          },
+          {
+            "tick": 49,
+            "event": "native_deposit",
+            "count": 5,
+            "item": 323
+          },
+          {
+            "tick": 54,
+            "event": "native_food_withdrawn",
+            "count": 1,
+            "item": 315
+          },
+          {
+            "tick": 56,
+            "event": "native_food_withdrawn",
+            "count": 1,
+            "item": 315
+          },
+          {
+            "tick": 58,
+            "event": "native_food_withdrawn",
+            "count": 1,
+            "item": 315
+          },
+          {
+            "tick": 60,
+            "event": "native_food_supply_completed"
+          },
+          {
+            "tick": 317,
+            "event": "logout_acknowledged"
+          }
+        ]
+      }
+    ]
+  },
+  "operatorIntervention": {
+    "pausedAtTick": 465,
+    "resumeAtRestartTick": 45,
+    "preservedWork": {
+      "activeTicks": 449,
+      "trips": 1,
+      "fishingFailures": 0,
+      "stage": "deposit"
+    },
+    "heldRestartTicks": 30,
+    "completionAtRestartTick": 60,
+    "newCookingAttempts": 0
+  }
+}
