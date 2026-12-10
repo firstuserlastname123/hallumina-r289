@@ -8,6 +8,8 @@ import {pathToFileURL} from 'node:url';
 assert.deepEqual(JSON.parse(fs.readFileSync('../playerbot-disposable.json')), {schemaVersion:1});
 const at = file => import(pathToFileURL(`${process.cwd()}/src/${file}.ts`));
 const {default:World} = await at('engine/World');
+const {default:Loc}=await at('cache/config/LocType');
+const {useItemOnLocation}=await at('hallumina/NativeActions');
 const {PlayerLoading}=await at('engine/entity/PlayerLoading');
 const {default:Packet}=await at('io/Packet');
 const {default:Player} = await at('engine/entity/Player');
@@ -120,6 +122,10 @@ const insufficient=new Cooking(()=>true,permitted);
 assert.equal(step(()=>insufficient.tick(player,World.currentTick)),'COOKING_LEVEL_REQUIRED');
 assert.equal(player.invTotal(Inv.INV,shrimpRecipe.raw),batch);
 player.levels[7]=1;
+const surface=World.getLoc(draynorFireplace.x,draynorFireplace.z,draynorFireplace.level,Loc.getId('fireplace'));
+assert(surface);
+assert.equal(step(()=>useItemOnLocation(player,surface,28,shrimpRecipe.raw,permitted)),false);
+assert.equal(player.invTotal(Inv.INV,shrimpRecipe.raw),batch);
 const cooking=new Cooking(()=>true,permitted);
 const startingXp=player.stats[7];
 until(()=>cooking.tick(player,World.currentTick),'NO_RAW_FOOD',400);
@@ -190,6 +196,18 @@ try {
     assert.deepEqual(intent.session,before.session);
     assert.deepEqual(intent.preferences,before.preferences);
     assert.equal(intent.dependencies[0].state,'pending');
+    runtime.setFoodHold(session,'operator',true);
+    runtime.setFoodHold(session,'event',true);
+    const paused=new AutonomousPlans(dir).read(id);
+    assert.deepEqual(paused.foodHold,{operator:true,event:true});
+    const restarted={...session,plan:paused,controller:{canReassign:()=>true}};
+    assert.equal(runtime.startFoodSupply(restarted,player,World.currentTick),false);
+    runtime.setFoodHold(restarted,'operator',false);
+    assert.equal(runtime.startFoodSupply(restarted,player,World.currentTick),false);
+    runtime.setFoodHold(restarted,'event',false);
+    assert.equal(runtime.startFoodSupply(restarted,player,World.currentTick),true);
+    assert.deepEqual(restarted.plan.goal,before.goal);
+    assert.deepEqual(restarted.plan.session,before.session);
 } finally {
     fs.rmSync(dir,{recursive:true});
 }
