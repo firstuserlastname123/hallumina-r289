@@ -14,6 +14,7 @@ const hashes = {
     'src/network/game/client/handler/OpNpcHandler.ts': '23484f95b242019b08b3dc994f13208f64e8c10747d3ed4e7c7cde1403c179fc',
     'src/engine/entity/Player.ts': '1fe09118d6335adf857b1dc3c785c64e10e848d297b41113abf1ed8219f98459',
     'src/network/game/client/handler/OpLocHandler.ts': 'fb9a31977602f5f3bbb78c8aef7688a65220f237c1316c3fc5d814f08b48d4a2',
+    'src/network/game/client/handler/OpLocUHandler.ts': 'fd6335dd6f68c079d8bd9dc059c639a6d4380e8e3a75b0dc7d786dbe8aa37557',
     'src/engine/World.ts': '68eee7393120531b64684f57d70e70f56c7fb0f42f26bf9c37be3705b76cefea',
     'src/server/login/LoginThread.ts': '1a7afd3f4935219f1da653e37791132f70e40a084c6ecc6fea2257d730b7b49d',
     'src/server/login/LoginClient.ts': '02dcf1647f631a52c03b647676e685c41461c90e8c5926ba315faccda764a0e9',
@@ -30,7 +31,7 @@ export function patchedSource(file, source) {
         source = once(source, '    write(message: ServerGameMessage) {', '    write(message: ServerGameMessage) {\n        observeNativeMessage(this, message);');
         source = once(source, '        const state = ScriptRunner.execute(script);', '        const entryName = script.script.name;\n        observeBeforeNativeScript(this);\n        const state = ScriptRunner.execute(script);\n        observeNativeScript(this, entryName, state === ScriptState.ABORTED, script.script.fileName);');
     }
-    if (file.endsWith('/OpLocHandler.ts') || file.endsWith('/OpNpcHandler.ts') || file.endsWith('/OpObjHandler.ts')) {
+    if (file.endsWith('/OpLocHandler.ts') || file.endsWith('/OpNpcHandler.ts') || file.endsWith('/OpObjHandler.ts') || file.endsWith('/OpLocUHandler.ts')) {
         // The handler uses only Player APIs. Share the exact client validation
         // and dispatcher with headless Players; no wire packet or cast required.
         source = once(source, "import { NetworkPlayer } from '#/engine/entity/NetworkPlayer.js';", "import Player from '#/engine/entity/Player.js';");
@@ -147,7 +148,7 @@ const originals = Object.fromEntries(Object.entries(hashes).map(([file, hash]) =
     return [file, source];
 }));
 export const overlaySources = Object.fromEntries(Object.entries(originals).map(([file, source]) => [file, { original: source, patched: patchedSource(file, source) }]));
-export const supportFiles = ['RegionalPolicy.ts','CombatSuitability.ts','FishingResources.ts','Cooperation.ts','AutonomousPlans.ts','PlanObservation.ts','TrainingSites.ts','Productivity.ts','NavigationSources.ts','WorldNavigation.ts','NavigationGoals.ts','NavigationTransitions.ts','WorldGraph.ts','NavigationPlanner.ts','NavigationSafety.ts','NavigationExecutor.ts','world-navigation-index.json','NpcDropTypes.ts','NpcDropIndex.ts','npc-drop-index.json','ResourceGoals.ts','ResourceInventory.ts','ResourceSources.ts','ResourcePlanner.ts','ResourceAcquisition.ts','RandomEvents.ts', 'RandomEventDetector.ts', 'RandomEventRegistry.ts', 'RandomEventInteractions.ts', 'RandomEventRecovery.ts', 'Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'ActivityAssignments.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'NativeScene.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
+export const supportFiles = ['RegionalPolicy.ts','CombatSuitability.ts','FishingResources.ts','Cooking.ts','FoodSupply.ts','Cooperation.ts','AutonomousPlans.ts','PlanObservation.ts','TrainingSites.ts','Productivity.ts','NavigationSources.ts','WorldNavigation.ts','NavigationGoals.ts','NavigationTransitions.ts','WorldGraph.ts','NavigationPlanner.ts','NavigationSafety.ts','NavigationExecutor.ts','world-navigation-index.json','NpcDropTypes.ts','NpcDropIndex.ts','npc-drop-index.json','ResourceGoals.ts','ResourceInventory.ts','ResourceSources.ts','ResourcePlanner.ts','ResourceAcquisition.ts','RandomEvents.ts', 'RandomEventDetector.ts', 'RandomEventRegistry.ts', 'RandomEventInteractions.ts', 'RandomEventRecovery.ts', 'Population.ts', 'Regions.ts', 'Accounts.ts', 'Behavior.ts', 'ActivityConfig.ts', 'ActivityAssignments.ts', 'Resources.ts', 'Safety.ts', 'Travel.ts', 'Banking.ts', 'Woodcutting.ts', 'Gathering.ts', 'GatheringTravel.ts', 'Fishing.ts', 'Mining.ts', 'MiningResources.ts', 'Combat.ts', 'CombatTargets.ts', 'CombatTravel.ts', 'CombatSupplies.ts', 'CombatRecovery.ts', 'Looting.ts', 'NativeActions.ts', 'NativeObservation.ts', 'NativeScene.ts', 'LoginSessions.ts', 'LoginWorker.ts', 'PlayerbotRuntime.ts', 'paths.mjs'];
 const supportSource = file => fs.readFileSync(path.join(root, 'hallumina/playerbots', file === 'paths.mjs' ? file : `autonomous/${file}`));
 
 const reviewed = JSON.parse(fs.readFileSync(new URL('./playerbot-overlay-pr5.json', import.meta.url)));

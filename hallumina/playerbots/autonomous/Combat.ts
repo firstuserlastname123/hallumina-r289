@@ -70,7 +70,7 @@ export class Combat implements BehaviorController {
     private returnPending=false;
     private protectedSignature:string;
     metrics={attacksInitiated:0,nativeHitsObserved:0,damageDealt:0,damageReceived:0,kills:0,killsByType:{} as Record<string,number>,xpTenthsEarned:{} as Record<string,number>,levelsGained:{} as Record<string,number>,interruptions:0,failedInteractions:0,retreats:0,deaths:0,nativeScriptErrors:0,controllerMs:0,maxControllerMs:0,dropsObserved:0,pickupAttempts:0,successfulPickups:0,itemsCollected:{} as Record<string,number>,lootDisappeared:0,bonesBuried:0,foodConsumed:0,hitpointsHealed:0,bankTrips:0,completedBankTrips:0,itemsDeposited:0,itemsBanked:{} as Record<string,number>,foodWithdrawn:0,foodWithdrawnByItem:{} as Record<string,number>,completedCombatLoops:0,foodEvents:[] as Record<string,number|string>[]};
-    constructor(p:Player,private policy:CombatPolicy,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void,random:()=>number,tick:number,resourceContext?:ResourceContext,private site?:TrainingSite,private risk:RiskPreference='balanced'){
+    constructor(p:Player,private policy:CombatPolicy,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void,random:()=>number,tick:number,resourceContext?:ResourceContext,private site?:TrainingSite,private risk:RiskPreference='balanced',private recheckCarriedRisk=false){
         this.actor=p;this.circuit=site?regionalCircuit(site,p):combatCircuit(policy.targets);
         if(resourceContext&&!site){this.resources=new ResourceAcquisition({...resourceContext,navigationDiscover:discover});if(!this.circuit.permitted(p)&&cowCircuit.permitted(p))this.circuit=cowCircuit;this.resources.refresh(p,tick,this.circuit,policy.minimumFoodToFight);const source=this.resources.plan?.source;if(source&&source.circuit.permitted(p)&&!within(this.circuit.area,p))this.circuit=source.circuit;}
         this.xp=[...p.stats];this.levels=[...p.baseLevels];this.next=tick+1+Math.floor(random()*12);this.travel=new Travel(budget,this.circuit.permitted);this.protectedSignature=this.signature(p);
@@ -249,12 +249,13 @@ export class Combat implements BehaviorController {
             if(this.attempts>=3){this.retry(p,tick,'ATTACK_INTERRUPTED');return;}
             if(!this.budget())return;
             this.attempts++;this.next=tick+8;this.state='INITIATE_COMBAT';
-            if((!this.site||combatSuitability(p,this.target.entity,this.risk,carriedHealing(p)).eligible)&&attackMonster(p,this.target,this.circuit)){this.metrics.attacksInitiated++;this.state='FIGHTING';}else this.retry(p,tick,'ATTACK_UNREACHABLE_OR_REJECTED');
+            if((!(this.site||this.recheckCarriedRisk)||combatSuitability(p,this.target.entity,this.risk,carriedHealing(p)).eligible)&&attackMonster(p,this.target,this.circuit)){this.metrics.attacksInitiated++;this.state='FIGHTING';}else this.retry(p,tick,'ATTACK_UNREACHABLE_OR_REJECTED');
             return;
         }
         if(!this.discover())return;
         for(const [uid,until] of this.cooldown)if(until<=tick)this.cooldown.delete(uid);
-        const npc=monsters(p,this.circuit,this.resources?.plan?[this.resources.plan.source.npc]:this.site?.products??this.policy.targets,this.resources?.plan?.source.maximumNpcLevel??2,this.site?this.risk:undefined).find(n=>(this.cooldown.get(n.uid)??0)<=tick);
+        const npc=monsters(p,this.circuit,this.resources?.plan?[this.resources.plan.source.npc]:this.site?.products??this.policy.targets,this.resources?.plan?.source.maximumNpcLevel??2,this.site?this.risk:undefined).find(n=>(this.cooldown.get(n.uid)??0)<=tick&&
+            (!this.recheckCarriedRisk||this.site||combatSuitability(p,n,this.risk,carriedHealing(p)).eligible));
         if(!npc){this.next=tick+5;this.reason='NO_LEGAL_TARGET';return;}
         this.target={entity:npc,uid:npc.uid,type:npc.type,selectedAt:tick,heroPoints:ownDamage(p,npc),lastProgress:tick,lootPolicy:this.resources?.lootPolicy()};this.attempts=0;this.state='INITIATE_COMBAT';this.reason=null;
     }
