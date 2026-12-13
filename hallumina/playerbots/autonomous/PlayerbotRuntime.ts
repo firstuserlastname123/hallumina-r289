@@ -23,6 +23,7 @@ import {ActivityAssignments,type Assignment} from './ActivityAssignments.js';
 import {updateNativeScene} from './NativeScene.js';
 import { RandomEvents } from './RandomEvents.js';
 import { combatCircuit } from './CombatTravel.js';
+import { FoodSupply, foodSource } from './FoodSupply.js';
 import { foodCount } from './CombatSupplies.js';
 import { nativeAttacker, safeTile } from './Safety.js';
 import { meleeEligible } from './CombatTargets.js';
@@ -115,6 +116,7 @@ export class PlayerbotRuntime {
     private planning = planningConfiguration();
     private plans = new AutonomousPlans();
     private nativeTotals={xpTenthsBySkill:{} as Record<string,number>,resourcesByType:{} as Record<string,number>,killsByType:{} as Record<string,number>,lootByType:{} as Record<string,number>,bankedByType:{} as Record<string,number>,foodConsumed:0,suppliesWithdrawn:0,retreats:0,interactionFailures:0};
+    private cookingTotals={attempts:0,successes:0,burns:0,xpTenths:0,rawConsumed:0,prepared:0,deposited:0,withdrawn:0,rawWithdrawn:0,completedChains:0,blockedChains:0};
     private planMetrics={selectedSiteChanges:0,successfulSiteChanges:0,activityChangesAfterSessions:0,crossRegionJourneys:0,physicalRegionTransitions:0,blockedSelections:0,observations:0};
     private dropIndex = this.activities.resourceGoals.enabled ? npcDropIndex() : undefined;
     private assignments = new ActivityAssignments();
@@ -195,13 +197,16 @@ export class PlayerbotRuntime {
     private control(request: { command?: string; id?: string; target?: number; seconds?: number }) {
         const world = this.world!;
         assert(Object.keys(request).every(key => ['command', 'id', 'target', 'seconds'].includes(key)), 'invalid_control_fields');
-        if(request.command==='event-retry'){const session=this.sessions.get(request.id??'');assert(session?.player?.isActive&&session.events,'event_character_not_active');session.events.retry(world.currentTick);return {ok:true,...this.status()};}
+        if(request.command==='event-retry'){const session=this.sessions.get(request.id??'');assert(session?.player?.isActive&&session.events,'event_character_not_active');session.events.retry(world.currentTick);this.setFoodHold(session,'event',false);return {ok:true,...this.status()};}
         if (request.command === 'activity-pause' || request.command === 'activity-resume') {
             const session = this.sessions.get(request.id ?? '');
             const controller = session?.controller;
-            assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat || controller instanceof WorldNavigation || controller instanceof PlanningWait, 'skiller_not_active');
-            if (session) session.operatorPaused = request.command === 'activity-pause';
-            if (request.command === 'activity-pause') {if(controller instanceof WorldNavigation)controller.pause();else controller.paused=true;}
+            assert(controller instanceof Woodcutting || controller instanceof Gathering || controller instanceof Combat || controller instanceof WorldNavigation || controller instanceof PlanningWait || controller instanceof FoodSupply, 'skiller_not_active');
+            if (session) {
+                session.operatorPaused = request.command === 'activity-pause';
+                this.setFoodHold(session,'operator',session.operatorPaused);
+            }
+            if (request.command === 'activity-pause') {if(controller instanceof WorldNavigation)controller.pause();else {controller.paused=true;if(controller instanceof FoodSupply&&session?.player)controller.suspendNavigation(session.player);}}
             else if (session?.plan?.stage === 'blocked') {
                 session.planReviewTick = world.currentTick;
             } else if (session?.preferences && (session.recovery === assignmentBlocked || session.stalled)) {
@@ -288,7 +293,7 @@ export class PlayerbotRuntime {
                 inactivityTicks: Productivity.inactivityTicks, progressWithinWindow: observations.filter(value => value?.progressWithinWindow).length,
                 sustainedInactivity: observations.filter(value => value?.sustainedInactivity).length,
                 stalledAssignments: [...this.sessions.values()].filter(session => session.stalled).length, ...this.productivityMetrics },
-            nativeTotals:this.nativeTotals,simulation: { ...this.simulation, population }, navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
+            nativeTotals:this.nativeTotals,cooking:this.cookingTotals,simulation: { ...this.simulation, population }, navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
             active: Array.from(this.sessions.values()).filter(current => current.player?.isActive).length, pendingActivation: this.inFlight(),
             pendingDeactivation: Array.from(this.sessions.values()).filter(current => current.phase === 'DEACTIVATING').length, state: s?.phase ?? 'OFFLINE',
             id: s?.id ?? null, username: s?.username ?? null, slot: s?.player?.slot ?? null,
@@ -331,7 +336,7 @@ export class PlayerbotRuntime {
                 if (this.shuttingDown) { s.controller?.stop?.(player); player.clearWaypoints(); continue; }
                 if(s.plan){
                     const tickDelta=Math.max(0,world.currentTick-(s.planClockTick??world.currentTick));s.planClockTick=world.currentTick;
-                    if(!s.operatorPaused&&!s.controller?.paused&&!s.events?.snapshot(world.currentTick).kind&&s.plan.stage!=='blocked')s.plan.session.elapsedMs=Math.min(Number.MAX_SAFE_INTEGER,s.plan.session.elapsedMs+tickDelta*(world.tickRate||600));
+                    if(!s.operatorPaused&&!(s.controller instanceof FoodSupply)&&!s.controller?.paused&&!s.events?.snapshot(world.currentTick).kind&&s.plan.stage!=='blocked')s.plan.session.elapsedMs=Math.min(Number.MAX_SAFE_INTEGER,s.plan.session.elapsedMs+tickDelta*(world.tickRate||600));
                     const actualRegion=physicalRegion(player);if(s.physicalRegion&&s.physicalRegion!==actualRegion)this.planMetrics.physicalRegionTransitions++;s.physicalRegion=actualRegion;
                 }
                 const position = `${player.x},${player.z},${player.level}`;
@@ -351,13 +356,16 @@ export class PlayerbotRuntime {
                     if (s.events?.tick(player, world.currentTick)) {
                         s.controller?.suspendNavigation?.(player);
                         s.phase = s.events.state;
+                        if (s.phase==='MANUAL_INTERVENTION_REQUIRED') this.setFoodHold(s,'event',true);
                     } else {
+                        if (dead && s.controller instanceof FoodSupply) this.finishFoodSupply(s,player,'NATIVE_DEATH');
                         if (!dead) this.reviewGoal(s, player, world.currentTick);
                         const prior = s.controller!.state;
                         // Planning intent is also an execution gate. A freshly
                         // loaded controller, operator resume or event receipt
                         // must not bypass a durable blocked plan.
-                        if (s.plan?.stage === 'blocked') {
+                        const foodHold=this.planning.nativeFoodSupply?s.plan?.foodHold:undefined;
+                        if (s.plan?.stage === 'blocked' || foodHold?.operator || foodHold?.event) {
                             s.controller!.paused = true;
                             if (!dead && !player.activeScript && !player.protect && !player.delayed &&
                                 s.controller instanceof WorldNavigation && (nativeAttacker(player) || s.controller.state === 'EVADING_THREAT')) {
@@ -368,11 +376,13 @@ export class PlayerbotRuntime {
                             } else {
                                 if (!dead && !player.activeScript && !player.protect && !player.delayed &&
                                     (player.target || player.hasWaypoints())) s.controller!.stop?.(player);
-                                s.phase = 'ACTIVITY_WAITING';
+                                s.phase = foodHold?.event?'MANUAL_INTERVENTION_REQUIRED':'ACTIVITY_WAITING';
                             }
                         } else {
                             s.controller!.tick(player, world.currentTick);
                             s.phase = s.controller!.state;
+                            if(s.controller instanceof FoodSupply && (s.controller.done||s.controller.reason))
+                                this.finishFoodSupply(s,player,s.controller.reason);
                         }
                         if (!s.approach && s.phase === 'ARRIVED' && prior !== 'ARRIVED' && s.controller instanceof WorldNavigation) this.simulation.completedGoals++;
                         s.events?.capture(player);
@@ -466,11 +476,102 @@ export class PlayerbotRuntime {
         }
     }
 
+    private setFoodHold(s:Session,kind:'operator'|'event',hold:boolean) {
+        const plan=s.plan;
+        if (!this.planning.nativeFoodSupply || !plan || Boolean(plan.foodHold?.[kind])===hold ||
+            hold&&!plan.dependencies.some(d=>d.action==='native_food_supply'&&d.state==='pending')) return;
+        if (hold) (plan.foodHold??={})[kind]=true;
+        else {
+            delete plan.foodHold![kind];
+            if (!Object.keys(plan.foodHold!).length) {
+                delete plan.foodHold;
+                if (plan.stage!=='blocked'&&!s.operatorPaused&&!s.stalled&&!s.recovery&&s.controller)s.controller.paused=false;
+            }
+        }
+        this.plans.write(s.id,plan);
+    }
+
+    private finishFoodSupply(s:Session,p:Player,reason?:string) {
+        const plan=s.plan!, dependency=plan.dependencies.find(d=>d.action==='native_food_supply')!;
+        s.controller?.stop?.(p);
+        if (reason) {
+            dependency.attempts=Math.min(this.planning.maxDependencyAttempts,dependency.attempts+1);
+            dependency.state=dependency.attempts>=this.planning.maxDependencyAttempts?'blocked':'pending';
+            dependency.failure=reason;
+            delete dependency.work;
+            plan.stage='blocked';
+            plan.reason=reason;
+            plan.cooldownUntil=this.now()+this.planning.failureCooldownMs;
+        } else {
+            dependency.state='complete';
+            dependency.attempts=0;
+            delete dependency.failure;
+            delete dependency.work;
+            plan.stage='travel';
+            plan.reason='FOOD_SUPPLY_COMPLETE';
+            plan.lastMilestone='native_food_supply_completed';
+        }
+        s.planReviewTick=this.world!.currentTick+this.planning.reviewTicks;
+        s.approach=!reason;
+        this.installController(s,p);
+        this.plans.write(s.id,plan);
+    }
+
+    private startFoodSupply(s:Session,p:Player,tick:number) {
+        const plan=s.plan!,controller=s.controller!,site=trainingSite(plan.site), now=this.now();
+        const minimum=this.activities.combat.minimumFoodToFight;
+        let dependency=plan.dependencies.find(d=>d.action==='native_food_supply');
+        const processing=dependency?.work?.stage==='cook'||dependency?.work?.stage==='deposit';
+        if (!this.planning.nativeFoodSupply || plan.goal?.activity!=='combat' || site?.activity!=='combat' ||
+            controller instanceof FoodSupply || s.approach || s.stalled || s.recovery || s.operatorPaused || plan.foodHold?.operator || plan.foodHold?.event ||
+            (s.routeRetryAfter??0)>now || (s.goalCooldown?.get('combat')??0)>now ||
+            (plan.failedSites[site.id]?.until??0)>now ||
+            plan.cooldownUntil>now || (s.productivity?.recovery.attempts??0)>=2 &&
+                now-s.productivity!.recovery.windowAt<Productivity.recoveryWindowMs ||
+            !controller.canReassign?.(p) || !meleeEligible(p) || foodCount(p)>=minimum&&!processing) return false;
+        const choices=this.activityCandidates(s,p,this.inventory.find(i=>i.id===s.id)?.archetype,true);
+        if (!choices.some(c=>c.activity==='combat')) return false;
+        const canFish=(s.goalCooldown?.get('fishing')??0)<=now && choices.some(c=>c.activity==='fishing');
+        if (!foodSource(p,minimum,canFish)) return false;
+        if (dependency?.state==='blocked'||(dependency?.attempts??0)>=this.planning.maxDependencyAttempts) return false;
+        if (!dependency) {
+            dependency={id:'food-supply',requires:[],action:'native_food_supply',state:'pending',attempts:0,
+                completion:'Native carried prepared food reaches the combat minimum',fallback:'another_verified_plan'};
+            plan.dependencies.push(dependency);
+        }
+        dependency.state='pending';
+        dependency.work??={activeTicks:0,trips:0,fishingFailures:0,stage:'source'};
+        plan.stage='dependencies';plan.reason='NATIVE_FOOD_SUPPLY';s.activity='combat';
+        controller.stop?.(p);
+        const budget=()=>{if(this.routesLeft<=0)return false;this.routesLeft--;this.routeAfter=s.id;return true;};
+        const discover=()=>{if(this.discoveriesLeft<=0)return false;this.discoveriesLeft--;this.routeAfter=s.id;return true;};
+        s.controller=new FoodSupply(p,minimum,this.activities.combat.restockFood,canFish,budget,discover,
+            (name,extra)=>this.controllerEvent(s,name,extra),seededRandom(s.id),dependency.work);
+        s.events?.setActivity(s.controller);
+        s.planReviewTick=tick+this.planning.reviewTicks;
+        this.plans.write(s.id,plan);
+        return true;
+    }
+
     private controllerEvent(s: Session, name: string, extra?: Record<string, unknown>) {
         const add=(map:Record<string,number>,key:string,n:number)=>{if(Number.isFinite(n)&&n>0)map[key]=(map[key]??0)+n;};
+        if(name==='random_event_completed')this.setFoodHold(s,'event',false);
+        if(name==='native_cooking_attempt')this.cookingTotals.attempts++;
+        if(name==='native_cooking_result'){
+            if(extra?.result==='cooked')this.cookingTotals.successes++;else this.cookingTotals.burns++;
+            this.cookingTotals.xpTenths+=Number(extra?.xpTenths);
+            this.cookingTotals.rawConsumed+=Number(extra?.rawConsumed);
+            this.cookingTotals.prepared+=Number(extra?.prepared);
+            add(this.nativeTotals.xpTenthsBySkill,'cooking',Number(extra?.xpTenths));
+        }
+        if(name==='native_cooked_food_deposited')this.cookingTotals.deposited+=Number(extra?.count);
+        if(name==='native_raw_food_withdrawn')this.cookingTotals.rawWithdrawn+=Number(extra?.count);
+        if(name==='native_food_withdrawn'&&s.controller instanceof FoodSupply)this.cookingTotals.withdrawn+=Number(extra?.count);
+        if(name==='native_food_supply_completed')this.cookingTotals.completedChains++;
+        if(name==='food_supply_blocked')this.cookingTotals.blockedChains++;
         if(name==='native_skill_xp'){add(this.nativeTotals.xpTenthsBySkill,String(extra?.skill),Number(extra?.xpTenthsDelta));return;}
         if(name==='native_resource_gain'){
-            add(this.nativeTotals.xpTenthsBySkill,s.activity??'unknown',Number(extra?.xpTenthsDelta));
+            add(this.nativeTotals.xpTenthsBySkill,s.controller instanceof FoodSupply?'fishing':s.activity??'unknown',Number(extra?.xpTenthsDelta));
             for(const [item,n] of Object.entries(extra?.products??{}))add(this.nativeTotals.resourcesByType,item,Number(n));
         }
         if(name==='native_kill')add(this.nativeTotals.killsByType,String(extra?.type),1);
@@ -482,7 +583,7 @@ export class PlayerbotRuntime {
         if(name==='resource_rejected'||['activity_waiting','combat_waiting'].includes(name)&&/UNREACHABLE|INTERRUPTED|TIMEOUT|REJECTED|STALLED/.test(String(extra?.reason)))this.nativeTotals.interactionFailures++;
 
         if(s.plan){
-            if(['native_resource_gain','native_kill'].includes(name)&&s.plan.pendingSiteChange===s.plan.site){this.planMetrics.successfulSiteChanges++;delete s.plan.pendingSiteChange;s.plan.lastMilestone='productive_at_new_site';this.plans.write(s.id,s.plan);}
+            if(!(s.controller instanceof FoodSupply)&&['native_resource_gain','native_kill'].includes(name)&&s.plan.pendingSiteChange===s.plan.site){this.planMetrics.successfulSiteChanges++;delete s.plan.pendingSiteChange;s.plan.lastMilestone='productive_at_new_site';this.plans.write(s.id,s.plan);}
             if(name==='native_tool_withdrawn'||name==='native_food_withdrawn'||name==='native_supply_withdrawn'){
                 for(const d of s.plan.dependencies)if(d.action===(name==='native_food_withdrawn'?'native_food_withdrawal':'native_tool_withdrawal')&&(s.activity!=='fishing'||characterFacts(s.player!,this.activities.combat.minimumFoodToFight,s.plan.training?.risk).siteSupplies?.[s.plan.site!]?.carried)){d.state='complete';s.plan.lastMilestone=name;}
                 this.plans.write(s.id,s.plan);
@@ -534,7 +635,7 @@ export class PlayerbotRuntime {
         s.controller = s.plan&&!s.activity ? new PlanningWait() : s.activity === 'woodcutting' ? new Woodcutting(player, this.activities.woodcutting, budget, discover, event, random, tick, trainingSite(s.plan?.site))
             : s.activity === 'fishing' ? new Fishing(player, this.activities.fishing, budget, discover, event, random, tick, trainingSite(s.plan?.site))
             : s.activity === 'mining' ? new Mining(player, this.activities.mining, budget, discover, event, random, tick, trainingSite(s.plan?.site),s.plan?.training?.resource==='stockpile'||s.plan?.goal?.kind==='resources')
-            : s.activity === 'combat' ? new Combat(player, this.activities.combat, budget, discover, event, random, tick, this.resourceContext(s.id),(trainingSite(s.plan?.site)?.navigation==='graph'?trainingSite(s.plan?.site):undefined),s.plan?.training?.risk)
+            : s.activity === 'combat' ? new Combat(player, this.activities.combat, budget, discover, event, random, tick, this.resourceContext(s.id),(trainingSite(s.plan?.site)?.navigation==='graph'?trainingSite(s.plan?.site):undefined),s.plan?.training?.risk,Boolean(s.plan&&this.planning.nativeFoodSupply))
             : new Wander((name, extra) => {
                 if (name === 'movement_attempt') { this.metrics.movementAttempts++; return; }
                 if (name === 'destination_unreachable') {
@@ -558,7 +659,7 @@ export class PlayerbotRuntime {
                 s.controller = new WorldNavigation(s.id, goal, goals, budget, discover, event);
             }
         }
-        if (s.plan?.stage === 'blocked') s.controller.paused = true;
+        if (s.plan?.stage === 'blocked' || this.planning.nativeFoodSupply&&s.plan?.foodHold) s.controller.paused = true;
         if (s.events) s.events.setActivity(s.controller);
         else if (s.loginReceived) s.events = new RandomEvents(player, s.controller, budget, discover, event);
     }
@@ -707,7 +808,7 @@ export class PlayerbotRuntime {
     private reviewRegionalGoal(s:Session,player:Player,tick:number){
         const plan=s.plan!,controller=s.controller;
         const automaticBlock=s.recovery===assignmentBlocked;
-        if(!s.loginReceived||!controller||s.operatorPaused||s.aborting||s.saveAt||
+        if(!s.loginReceived||!controller||controller instanceof FoodSupply||s.operatorPaused||this.planning.nativeFoodSupply&&s.plan?.foodHold||s.aborting||s.saveAt||
             controller instanceof WorldNavigation&&!s.approach||
             controller.paused&&!automaticBlock&&!s.stalled&&plan.stage!=='blocked'||s.recovery&&!automaticBlock)return;
         if(plan.stage==='blocked'&&this.now()<plan.cooldownUntil)return;
@@ -718,7 +819,26 @@ export class PlayerbotRuntime {
             !arrived&&!bankCheckpoint&&player.hasWaypoints()||navigationCondition(player)||nativeAttacker(player)||!safeTile(player,player)||this.resourceContext(s.id))return;
         s.planReviewTick=tick+this.planning.reviewTicks;
         if((controller as BehaviorController).planningSafe?.(player)===false)return;
+        const foodDependency=plan.dependencies.find(d=>d.action==='native_food_supply');
+        if (this.planning.nativeFoodSupply&&foodDependency&&!foodDependency.work&&foodCount(player)>=this.activities.combat.minimumFoodToFight) {
+            foodDependency.state='complete';foodDependency.attempts=0;
+            delete foodDependency.failure;delete foodDependency.work;
+        }
+        if(this.startFoodSupply(s,player,tick))return;
         const facts=characterFacts(player,this.activities.combat.minimumFoodToFight,s.plan?.training?.risk),site=trainingSite(plan.site);
+        if(this.planning.nativeFoodSupply&&meleeEligible(player)) {
+            const canFish=this.activityCandidates(s,player,this.inventory.find(i=>i.id===s.id)?.archetype,true).some(c=>c.activity==='fishing');
+            const source=foodSource(player,this.activities.combat.minimumFoodToFight,canFish);
+            facts.foodSupplyAvailable=source==='raw'||source==='fish';
+        }
+        if (this.planning.nativeFoodSupply && plan.goal?.activity==='combat' && plan.dependencies.some(d=>d.action==='native_food_supply'&&d.state!=='complete') &&
+            foodCount(player)<this.activities.combat.minimumFoodToFight) {
+            controller.paused=true;
+            plan.stage='blocked';
+            plan.cooldownUntil=this.now()+this.planning.failureCooldownMs;
+            this.plans.write(s.id,plan);
+            return;
+        }
         const snapshot=controller.snapshot?.(player) as {reason?:string;navigation?:{reason?:string}}|undefined;
         const routeFailed=s.approach&&controller.state==='ROUTE_BLOCKED';
         const nativeReason=routeFailed?snapshot?.navigation?.reason:snapshot?.reason;
@@ -735,8 +855,8 @@ export class PlayerbotRuntime {
         if(s.approach&&!arrived&&!failed&&!automaticBlock&&plan.stage!=='blocked')return;
         if(site&&!failed&&!invalid&&!due&&!automaticBlock&&plan.stage!=='blocked'){
             s.reviewAfterBank=false;
-            if(arrived){if(s.planJourney)this.planMetrics.crossRegionJourneys++;s.planJourney=false;s.approach=false;plan.stage=plan.dependencies.some(d=>d.state==='pending')?'dependencies':'train';plan.lastMilestone='arrived_at_site';this.installController(s,player);this.assignments.replace(s.id,this.assignment(s));}
-            for(const d of plan.dependencies)if(siteSupplies(site.id,facts).carried)d.state='complete';
+            if(arrived){if(s.planJourney)this.planMetrics.crossRegionJourneys++;s.planJourney=false;s.approach=false;plan.stage=plan.dependencies.some(d=>d.state==='pending')?'dependencies':'train';plan.lastMilestone='arrived_at_site';this.installController(s,player);this.startFoodSupply(s,player,tick);this.assignments.replace(s.id,this.assignment(s));}
+            for(const d of plan.dependencies)if(siteSupplies(site.id,facts).carried){d.state='complete';if(d.action==='native_food_supply')delete d.failure;}
             if(siteSupplies(site.id,facts).carried&&!s.approach)plan.stage='train';
             this.plans.write(s.id,plan);return;
         }
@@ -797,6 +917,7 @@ export class PlayerbotRuntime {
         if(unproductive&&priorActivity!==s.activity){s.productivity!.switchActivity(s.activity);this.productivityMetrics.activitySwitches++;}
         s.productivity?.beginActivity(tick);this.plans.write(s.id,plan);this.assignments.replace(s.id,this.assignment(s));this.savedActivities.set(s.id,s.activity);
         this.installController(s,player);
+        this.startFoodSupply(s,player,tick);
         this.event('regional_plan_selected',{site:next.id,activity:s.activity,previousSite:priorSite??null,reason:plan.reason,sessionMs:plan.session.durationMs},s);
     }
 
@@ -810,7 +931,10 @@ export class PlayerbotRuntime {
 
     saveSubmitted(player: Player) {
         if (!this.manages(player)) return;
-        const s = this.players.get(player)!; if(s.plan)this.plans.write(s.id,s.plan);s.saveAt = this.now();
+        const s = this.players.get(player)!;
+        if(s.events?.snapshot(this.world!.currentTick).kind)this.setFoodHold(s,'event',true);
+        if(s.plan)this.plans.write(s.id,s.plan);
+        s.saveAt = this.now();
         s.desired = false; s.phase = 'DEACTIVATING'; this.event('save_submitted', {}, s);
     }
 
@@ -877,6 +1001,7 @@ export class PlayerbotRuntime {
             if(this.planning.enabled&&navigationEnabled()&&!this.resourceContext(s.id)&&!new NavigationGoals().read(s.id)){
                 s.preferences??=['woodcutting','fishing','mining','combat'];
                 s.plan=this.plans.read(s.id)??createIntent(s.username,s.preferences,this.planning);
+                if(this.planning.nativeFoodSupply&&s.plan.foodHold?.operator)s.operatorPaused=true;
                 const site=trainingSite(s.plan.site),facts=characterFacts(player,this.activities.combat.minimumFoodToFight,s.plan?.training?.risk);
                 if(site&&!sharedEntryCooling(s,site,this.now())&&!siteEligibility(site.id,facts)&&dependencyEligible(site.id,s.plan,facts)&&this.activities.enabled&&this.activityCandidates(s,player,this.inventory.find(i=>i.id===s.id)?.archetype,true).some(c=>c.activity===site.activity)){s.activity=site.activity;s.approach=site.navigation==='graph'?!atSite(site,player):!this.activityCandidates(s,player).some(c=>c.activity===site.activity&&c.eligible);s.recovery=null;}
                 else {s.activity=undefined;s.approach=false;if(s.plan.stage!=='blocked'){s.plan.stage='blocked';s.plan.reason=site?'REVALIDATION_REQUIRED':'INITIAL_PLAN';}s.recovery=null;}

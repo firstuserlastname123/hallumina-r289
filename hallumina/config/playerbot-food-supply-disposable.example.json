@@ -1,0 +1,7 @@
+{
+  "mode": "disposable",
+  "foodSupplyFixture": true,
+  "tierWeights": [1, 0, 0, 0, 0],
+  "regionWeights": {"lumbridge": 0, "draynor": 1, "varrock": 0, "falador": 0, "al-kharid": 0, "edgeville": 0},
+  "activityWeights": {"combat": 1, "woodcutting": 0, "fishing": 0, "mining": 0, "wander": 0}
+}

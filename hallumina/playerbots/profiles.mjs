@@ -37,16 +37,17 @@ function weights(defaults, overrides = {}, maximum = 1000) {
 
 export function profileConfig(input) {
     assert(input && typeof input === 'object' && !Array.isArray(input), 'Expected a diverse population configuration.');
-    assert(Object.keys(input).every(key => ['mode', 'tierWeights', 'regionWeights', 'regionCaps', 'activityWeights'].includes(key)), 'Unknown population configuration field.');
+    assert(Object.keys(input).every(key => ['mode', 'foodSupplyFixture', 'tierWeights', 'regionWeights', 'regionCaps', 'activityWeights'].includes(key)), 'Unknown population configuration field.');
     const mode = input.mode ?? 'persistent';
     assert(['persistent', 'disposable'].includes(mode), 'Expected persistent or disposable population mode.');
+    assert(input.foodSupplyFixture===undefined || input.foodSupplyFixture===true && mode==='disposable', 'Food supply fixture requires disposable mode.');
     const tierWeights = input.tierWeights ?? [20, 30, 30, 15, 5];
     assert(Array.isArray(tierWeights) && tierWeights.length === tiers.length &&
         tierWeights.every(value => Number.isSafeInteger(value) && value >= 0 && value <= 1000) &&
         tierWeights.some(Boolean), 'Expected five nonnegative tier weights with at least one positive weight.');
     const regions = Object.keys(spawnBounds);
     return {
-        mode, tierWeights,
+        mode, tierWeights, ...(input.foodSupplyFixture ? {foodSupplyFixture:true} : {}),
         regionWeights: weights(Object.fromEntries(regions.map(region => [region, 1])), input.regionWeights),
         regionCaps: weights(Object.fromEntries(regions.map(region => [region, 1000])), input.regionCaps),
         activityWeights: weights({ combat: 4, woodcutting: 4, fishing: 4, mining: 4, wander: 1 }, input.activityWeights)
@@ -80,7 +81,7 @@ export function populationProfiles(identities, seed, config) {
             activities.push(choice);
             options.find(([activity]) => activity === choice)[1] = 0;
         }
-        return { seed: profileSeed, region, tier, archetype, activities };
+        return { seed: profileSeed, region, tier, archetype, activities, ...(config.foodSupplyFixture ? {foodSupplyFixture:true} : {}) };
     });
 }
 

@@ -11,6 +11,8 @@ import Component from '#/cache/config/Component.js';
 import LocType from '#/cache/config/LocType.js';
 import { findPathToLoc, reachedLoc } from '#/engine/GameMap.js';
 import OpLocHandler from '#/network/game/client/handler/OpLocHandler.js';
+import OpLocUHandler from '#/network/game/client/handler/OpLocUHandler.js';
+import OpLocU from '#/network/game/client/model/OpLocU.js';
 import OpLoc from '#/network/game/client/model/OpLoc.js';
 import InvButtonHandler from '#/network/game/client/handler/InvButtonHandler.js';
 import InvButton from '#/network/game/client/model/InvButton.js';
@@ -105,4 +107,23 @@ export function heldUse(p:Player,slot:number,obj:number,useSlot:number,useObj:nu
     if(!p.isActive||World.getPlayer(p.slot)!==p||p.loggingOut||p.delayed||p.protect||p.activeScript)return false;
     const com=Component.getId('inventory:inv');
     return com>=0&&new OpHeldUHandler().handle(new OpHeldU(obj,slot,com,useObj,useSlot,com),p);
+}
+
+const locationUse = new OpLocUHandler();
+export function useItemOnLocation(player: Player, loc: Loc, slot: number, item: number, permitted: TravelPolicy): boolean {
+    if (!player.isActive || World.getPlayer(player.slot)!==player || player.loggingOut || !player.canAccess() ||
+        player.protect || player.activeScript || player.level!==loc.level || !loc.isValid() ||
+        World.getLoc(loc.x,loc.z,loc.level,loc.type)!==loc || Math.max(Math.abs(player.x-loc.x),Math.abs(player.z-loc.z))>15) return false;
+    const component=Component.getId('inventory:inv'), type=LocType.get(loc.type);
+    if (component<0 || !type) return false;
+    const route=findPathToLoc(player.level,player.x,player.z,loc.x,loc.z,player.width,loc.width,loc.length,loc.angle,loc.shape,type.forceapproach);
+    const end=route.length ? CoordGrid.unpackCoord(route[route.length-1]) : player;
+    if (!permitted(player) || !permitted(end) || !routePermitted(player,route,false,permitted) ||
+        !reachedLoc(player.level,end.x,end.z,loc.x,loc.z,loc.width,loc.length,player.width,loc.angle,loc.shape,type.forceapproach)) return false;
+    player.originX=player.x;
+    player.originZ=player.z;
+    if (!locationUse.handle(new OpLocU(loc.x,loc.z,loc.type,item,slot,component),player)) return false;
+    player.run=0;
+    player.queueWaypoints(route);
+    return true;
 }
