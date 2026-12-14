@@ -42,6 +42,7 @@ export class RandomEvents {
     private view=new EventInterfaceView();
     private gift=false;
     private interacted=false;
+    private interactionAt=0;
     private suspended=false;
     private rewardConfirmed=false;
     private nativeReturn=false;
@@ -66,7 +67,24 @@ export class RandomEvents {
     setActivity(activity: BehaviorController) { this.activity = activity; }
     constructor(p:Player,private activity:BehaviorController,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
     damage(p:Player,damage:number){if(this.current)this.damageReceived+=damage;if(p.levels[3]===0)this.deathAt=World.currentTick;}
-    retry(tick:number){if(!this.current)return;this.retryPending=true;this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;}
+    retry(tick:number){if(!this.current)return;this.retryPending=true;this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;this.event('random_event_retry',{kind:this.current.kind});}
+    restoreHold(hold:{kind:Detection['kind'];id:number;reason:string}){
+        this.current={kind:hold.kind,id:hold.id};this.reason=hold.reason;this.state='MANUAL_INTERVENTION_REQUIRED';this.detectedAt=World.currentTick;
+    }
+    canRecoverDeath(p:Player){
+        if(this.reason&&this.reason!=='NATIVE_EVENT_DEATH'||this.current&&['maze','mime','unknown'].includes(this.current.kind)||playerVar(p,'macro_event')>0)return false;
+        const detected=detectEvent(p,()=>false);
+        return !detected||detected.kind==='box'||Boolean(detected.npc&&detected.npc.level===p.level&&Math.max(Math.abs(detected.npc.x-p.x),Math.abs(detected.npc.z-p.z))>15);
+    }
+    recoveredDeath(p:Player,tick:number,activity:BehaviorController){
+        if(this.current){
+            this.metrics.deaths++;this.metrics.failed++;
+            this.history.push({...this.snapshot(tick),history:undefined,outcome:'NATIVE_DEATH_RECOVERED',activityResumed:false});
+            if(this.history.length>16)this.history.shift();
+        }
+        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.escape=undefined;this.head=undefined;this.mime=undefined;this.threat=null;
+        this.activity=activity;this.capture(p);this.state='RESUMING_ACTIVITY';
+    }
     capture(p:Player){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
     snapshot(tick:number){return {kind:this.current?.kind??null,nativeId:this.current?.id??null,npc:this.current?.npc?{type:NpcType.get(this.current.npc.type).debugname,uid:this.current.npc.uid}:null,state:this.current?this.state:null,reason:this.reason,triggeringActivity:this.activity.activity??'wander',ageTicks:this.current?tick-this.detectedAt:0,attempts:this.attempts,lastInteraction:this.lastInteraction,outcome:this.outcome,health:health(this.player),xpTenthsGained:this.current?Array.from(this.player.stats,(n,i)=>n-(this.xp[i]??n)):[],damageReceived:this.damageReceived,teleportDestination:this.lastTeleport,threat:this.threat,items:this.receipts.map(c=>({inventory:c.inventory,item:ObjType.get(c.id).debugname,count:c.count})),metrics:{...this.metrics},history:this.history};}
     message(message:ServerGameMessage){this.view.message(message);if(message instanceof MessageGame&&message.msg.startsWith('You have been given a Mysterious box!'))this.gift=true;}
@@ -271,11 +289,15 @@ export class RandomEvents {
                 if(playerVar(p,'macro_event')===0&&this.outcome){this.finish(p,tick);return true;}
                 this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>120)this.wait('OWNED_EVENT_NPC_UNAVAILABLE');return true;
             }
-            if(p.target===n||p.hasWaypoints())return true;
+            if(p.target===n||p.hasWaypoints()){
+                if(tick-this.interactionAt<=30)return true;
+                p.clearPendingAction();p.clearWaypoints();this.event('random_event_interaction_interrupted',{kind,reason:'EVENT_NPC_ACTION_TIMEOUT'});
+            }
+            if(this.attempts>=4){this.wait('NATIVE_EVENT_INTERACTION_LIMIT');return true;}
             if(!this.budget())return true;
             const route=findPathToEntity(p.level,p.x,p.z,n.x,n.z,p.width,n.width,n.length);
             if(!routePermitted(p,route,false,tile=>Boolean(this.activity.locationSupported?.(tile)))){this.wait('EVENT_NPC_OUTSIDE_APPROVED_ROUTE');return true;}
-            this.interacted=true;this.attempts++;this.lastInteraction=`Talk/Pick ${kind}`;
+            this.interacted=true;this.interactionAt=tick;this.attempts++;this.lastInteraction=`Talk/Pick ${kind}`;
             if(!npcAction(p,n,1)){this.next=tick+3;if(this.attempts>=4)this.wait('NATIVE_EVENT_NPC_REFUSED');}
             return true;
         }

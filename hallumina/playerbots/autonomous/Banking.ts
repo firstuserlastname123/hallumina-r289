@@ -1,5 +1,6 @@
 import InvType from '#/cache/config/InvType.js';
 import LocType from '#/cache/config/LocType.js';
+import ObjType from '#/cache/config/ObjType.js';
 import type Player from '#/engine/entity/Player.js';
 import type Loc from '#/engine/entity/Loc.js';
 import { bankVisible, cancelAction, inventoryAction, locationAction } from './NativeActions.js';
@@ -7,13 +8,15 @@ import { axes, nearbyLocations, protectedItems, resourceIds } from './Resources.
 import { distance, routePermitted, training, permittedTravel, type TravelPolicy } from './Travel.js';
 import { safeTile } from './Safety.js';
 
-export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED'|'NO_FOOD'|'NO_SUPPLIES';
+export type BankResult = 'working'|'complete'|'BANK_UNREACHABLE'|'BANK_REJECTED'|'BANK_FULL_OR_REJECTED'|'INVENTORY_BLOCKED'|'INVENTORY_CHANGED'|'MISSING_TOOL'|'NO_FOOD'|'NO_SUPPLIES';
 export type BankPolicy = { resources: number[]; tools: (player: Player)=>number[]; retain?: ReadonlyMap<number,number>; area: typeof training; permitted: TravelPolicy; allowFullStock?:boolean; stock?:{items:number[];minimum:number;target:number;kind?:'bait'|'raw'} };
 export class Banking {
     private booth?: Loc;
     private deadline=0;
     private next=0;
     private opened=false;
+    private retries=0;
+    private failedBooths=new Set<Loc>();
     private protectedItems?: string;
     deposits=0;
     deposited=0;
@@ -24,6 +27,13 @@ export class Banking {
     private protectedSnapshot(player: Player) {
         return protectedItems(player,this.policy.resources,this.policy.retain);
     }
+    private retry(player:Player,tick:number,reason:'BANK_UNREACHABLE'|'BANK_REJECTED',alternate=false):BankResult {
+        cancelAction(player);
+        if(++this.retries>=3)return reason;
+        if(alternate&&this.booth)this.failedBooths.add(this.booth);
+        this.booth=undefined;this.deadline=0;this.opened=false;this.next=tick+this.retries*4;
+        this.event('bank_retry',{reason,attempt:this.retries,retryTick:this.next});return 'working';
+    }
     tick(player: Player,tick: number,retrieveAxe: boolean): BankResult {
         if (tick<this.next || player.delayed || player.protect || player.activeScript) return 'working';
         if (!this.protectedItems) this.protectedItems=this.protectedSnapshot(player);
@@ -31,15 +41,15 @@ export class Banking {
         if (!this.booth) {
             if (!this.discover()) return 'working';
             const area=this.policy.area;
-            this.booth=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).filter(loc=>LocType.get(loc.type).debugname==='bankbooth' && loc.isValid() && safeTile(loc,player)).sort((a,b)=>distance(player,a)-distance(player,b) || Math.hypot(player.x-a.x,player.z-a.z)-Math.hypot(player.x-b.x,player.z-b.z))[0];
+            this.booth=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).filter(loc=>!this.failedBooths.has(loc)&&LocType.get(loc.type).debugname==='bankbooth' && loc.isValid() && safeTile(loc,player)).sort((a,b)=>distance(player,a)-distance(player,b) || Math.hypot(player.x-a.x,player.z-a.z)-Math.hypot(player.x-b.x,player.z-b.z))[0];
             if (!this.booth) return 'BANK_UNREACHABLE';
         }
         if (!bankVisible(player)) {
-            if (this.opened) return 'BANK_REJECTED';
-            if (this.deadline) return tick>=this.deadline || (!player.target && !player.hasWaypoints()) ? 'BANK_UNREACHABLE' : 'working';
+            if (this.opened) return this.retry(player,tick,'BANK_REJECTED');
+            if (this.deadline) return tick>=this.deadline || (!player.target && !player.hasWaypoints()) ? this.retry(player,tick,'BANK_UNREACHABLE',true) : 'working';
             if (!player.canAccess() || !this.budget()) return 'working';
-            if (!locationAction(player,this.booth,2)) return 'BANK_REJECTED';
-            if (!routePermitted(player,player.waypoints.filter((_,i)=>i<=player.waypointIndex).reverse(),false,this.policy.permitted)) { cancelAction(player); return 'BANK_UNREACHABLE'; }
+            if (!locationAction(player,this.booth,2)) return this.retry(player,tick,'BANK_REJECTED',true);
+            if (!routePermitted(player,player.waypoints.filter((_,i)=>i<=player.waypointIndex).reverse(),false,this.policy.permitted)) return this.retry(player,tick,'BANK_UNREACHABLE',true);
             this.deadline=tick+100;
             this.event('bank_interaction',{x:this.booth.x,z:this.booth.z,type:this.booth.type});
             return 'working';
@@ -67,7 +77,8 @@ export class Banking {
         if (retrieveAxe) {
             const bank=player.getInventory(InvType.getId('bank'))!;
             const slot=bank.items.findIndex(item=>item && this.policy.tools(player).includes(item.id));
-            if (slot<0 || player.invFreeSpace(InvType.INV)<1) return 'INVENTORY_BLOCKED';
+            if (slot<0) return 'MISSING_TOOL';
+            if (player.invFreeSpace(InvType.INV)<1) return 'INVENTORY_BLOCKED';
             const id=bank.items[slot]!.id, before=player.invTotal(InvType.getId('bank'),id);
             if(!this.budget())return 'working';
             if (!inventoryAction(player,'bank_main:inv',slot,id,1) || player.invTotal(InvType.INV,id)<1 || before-player.invTotal(InvType.getId('bank'),id)!==1) return 'BANK_REJECTED';
@@ -79,9 +90,10 @@ export class Banking {
             if(carried<stock.target){
                 const bank=player.getInventory(bankId)!,slot=bank.items.findIndex(item=>item&&stock.items.includes(item.id));
                 if(slot>=0){
-                    if(player.invFreeSpace(InvType.INV)<1)return 'INVENTORY_BLOCKED';
+                    const id=bank.items[slot]!.id;
+                    if(player.invFreeSpace(InvType.INV)<1&&!(ObjType.get(id).stackable&&player.invTotal(InvType.INV,id)>0))return 'INVENTORY_BLOCKED';
                     if(!this.budget())return 'working';
-                    const id=bank.items[slot]!.id,before=player.invTotal(InvType.INV,id),stored=player.invTotal(bankId,id);
+                    const before=player.invTotal(InvType.INV,id),stored=player.invTotal(bankId,id);
                     // openbank selects item withdrawal natively. Withdraw-1 is
                     // the public interface action, with both containers checked.
                     if(!inventoryAction(player,'bank_main:inv',slot,id,1))return 'BANK_REJECTED';

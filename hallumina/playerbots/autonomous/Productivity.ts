@@ -34,7 +34,7 @@ export class Productivity {
     }
     failure(reason: string) {
         if (reason === 'RESOURCE_INTERRUPTED') this.interruptions++;
-        if (['RESOURCE_INTERRUPTED','RESOURCE_UNREACHABLE','NATIVE_ACTION_TIMEOUT'].includes(reason)) this.failures++;
+        if (['RESOURCE_INTERRUPTED','RESOURCE_UNREACHABLE','NATIVE_ACTION_TIMEOUT','NO_SUITABLE_RESOURCE','NO_REACHABLE_RESOURCE','NO_REACHABLE_TREE','NO_LEGAL_TARGET'].includes(reason)) this.failures++;
     }
     exhausted(tick: number) {
         const age = tick - Math.max(this.lastProgressTick ?? this.activityStartedTick, this.activityStartedTick);

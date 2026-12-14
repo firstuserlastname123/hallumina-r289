@@ -46,6 +46,8 @@ import {AutonomousPlans,planningConfiguration,createIntent,siteEligibility,siteS
 import {characterFacts,observeSite} from './PlanObservation.js';
 import {trainingSites,trainingSite,atSite,physicalRegion,type TrainingSite} from './TrainingSites.js';
 
+import {DeathRecovery,RecoveryRecords,nativeDead,type RecoveryRecord} from './EnduranceRecovery.js';
+
 type NativeWorld = typeof import('#/engine/World.js').default;
 type Activity = 'woodcutting' | 'fishing' | 'mining' | 'combat';
 const activityNames = ['woodcutting', 'fishing', 'mining', 'combat'] as const;
@@ -77,6 +79,8 @@ type Session = {
     goalCooldown?: Map<Activity, number>;
     reviewAfterBank?: boolean;
     wasDead?: boolean;
+    deathRecovery?:DeathRecovery;
+    recoveryRecord?:RecoveryRecord;
     id: string;
     token: string;
     username: string;
@@ -115,6 +119,8 @@ export class PlayerbotRuntime {
     private activities = activityConfiguration();
     private planning = planningConfiguration();
     private plans = new AutonomousPlans();
+    private recoveryRecords=new RecoveryRecords();
+    private enduranceMetrics={deathAttempts:0,verifiedRespawns:0,deathInterventions:0,eventRetries:0,bankRetries:0,failureReasons:{} as Record<string,number>};
     private nativeTotals={xpTenthsBySkill:{} as Record<string,number>,resourcesByType:{} as Record<string,number>,killsByType:{} as Record<string,number>,lootByType:{} as Record<string,number>,bankedByType:{} as Record<string,number>,foodConsumed:0,suppliesWithdrawn:0,retreats:0,interactionFailures:0};
     private cookingTotals={attempts:0,successes:0,burns:0,xpTenths:0,rawConsumed:0,prepared:0,deposited:0,withdrawn:0,rawWithdrawn:0,completedChains:0,blockedChains:0};
     private planMetrics={selectedSiteChanges:0,successfulSiteChanges:0,activityChangesAfterSessions:0,crossRegionJourneys:0,physicalRegionTransitions:0,blockedSelections:0,observations:0};
@@ -293,7 +299,7 @@ export class PlayerbotRuntime {
                 inactivityTicks: Productivity.inactivityTicks, progressWithinWindow: observations.filter(value => value?.progressWithinWindow).length,
                 sustainedInactivity: observations.filter(value => value?.sustainedInactivity).length,
                 stalledAssignments: [...this.sessions.values()].filter(session => session.stalled).length, ...this.productivityMetrics },
-            nativeTotals:this.nativeTotals,cooking:this.cookingTotals,simulation: { ...this.simulation, population }, navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
+            endurance:{...this.enduranceMetrics,categories:this.enduranceCategories()},nativeTotals:this.nativeTotals,cooking:this.cookingTotals,simulation: { ...this.simulation, population }, navigation:navigationEnabled()?{graph:worldGraph().measurements,planning:navigationPlanningMetrics()}:null,resourceKnowledge:this.dropIndex?{bytes:this.dropIndex.bytes,sha256:this.dropIndex.artifactSha256,sourceDigest:this.dropIndex.sourceDigest}:null, enabled: pilotEnabled(), ready: this.ready, tick: this.world?.currentTick ?? 0,
             active: Array.from(this.sessions.values()).filter(current => current.player?.isActive).length, pendingActivation: this.inFlight(),
             pendingDeactivation: Array.from(this.sessions.values()).filter(current => current.phase === 'DEACTIVATING').length, state: s?.phase ?? 'OFFLINE',
             id: s?.id ?? null, username: s?.username ?? null, slot: s?.player?.slot ?? null,
@@ -302,7 +308,7 @@ export class PlayerbotRuntime {
             cancellationAttempts: s?.abortAttempts ?? 0, nextCancellationRetryAt: s?.retryAt ?? null, metrics: this.metrics,
             desiredPopulation: this.target, stored: this.stored, enabledIdentities: this.enabledIdentities,
             eligible: this.inventory.length, ineligible: this.ineligible, queuedActivations: Math.max(0, Math.min(this.target, this.inventory.length) - this.sessions.size),
-            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, goalStatus: current.goalStatus ?? null, physicalRegion:current.player?physicalRegion(current.player):null, plan:current.plan?{...current.plan,remainingCommitmentMs:Math.max(0,current.plan.session.durationMs-current.plan.session.elapsedMs)}:null, productivity: current.productivity?.snapshot(this.world?.currentTick ?? 0) ?? null, physicalOperatingRegion: current.player ? regionAt(current.player.x,current.player.z,current.player.level)?.id ?? null : null, assignedActivity: current.activity ?? 'wander', approach: current.approach ?? false, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, activity: current.controller?.snapshot?.(current.player!) ?? null, randomEvent:current.events?.snapshot(this.world?.currentTick??0)??null })),
+            sessions: Array.from(this.sessions.values(), current => ({ id: current.id, username: current.username, phase: current.phase, active: Boolean(current.player?.isActive), slot: current.player?.slot ?? null, location: current.player ? { x: current.player.x, z: current.player.z, level: current.player.level } : null, region: current.region?.id, goalStatus: current.goalStatus ?? null, physicalRegion:current.player?physicalRegion(current.player):null, plan:current.plan?{...current.plan,remainingCommitmentMs:Math.max(0,current.plan.session.durationMs-current.plan.session.elapsedMs)}:null, productivity: current.productivity?.snapshot(this.world?.currentTick ?? 0) ?? null, physicalOperatingRegion: current.player ? regionAt(current.player.x,current.player.z,current.player.level)?.id ?? null : null, assignedActivity: current.activity ?? 'wander', approach: current.approach ?? false, ownershipUnresolved: current.aborting || Boolean(current.saveAt), ageMs: this.now() - current.requestedAt, recovery: current.recovery, deathRecovery:current.deathRecovery?.snapshot()??null, activity: current.controller?.snapshot?.(current.player!) ?? null, randomEvent:current.events?.snapshot(this.world?.currentTick??0)??null })),
             failures: Array.from(this.failures, ([id, failure]) => ({ id, ...failure })),
             paused: this.paused, pressure: this.pressure.reason, shuttingDown: this.shuttingDown,
             humans: this.world ? Array.from(this.world.playerLoop.all()).filter(player => !this.manages(player)).length : 0,
@@ -310,6 +316,20 @@ export class PlayerbotRuntime {
             unresolvedSessions: Array.from(this.sessions.values()).filter(current => current.aborting || current.saveAt).length,
             performance: { tick: this.tickSamples.summary(), tickWindow: this.tickSamples.window(), authentication: this.authSamples.summary(), logout: this.logoutSamples.summary(), overruns: this.overruns, tickIntervalMs: this.world?.tickRate, cpuPercent: this.cpuPercent, memory: process.memoryUsage(), saveQueueAgeMs: this.saveAge(), nativeLoginQueue: this.world?.loginRequests?.size ?? 0, nativeSaveQueue: this.world?.logoutRequests?.size ?? 0 },
             service: this.service, configuration: this.config, activities: { configuration: this.activities, activeWoodcutters: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'woodcutting').length, activeFishermen: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'fishing').length, activeMiners: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'mining').length, activeCombatants: Array.from(this.sessions.values()).filter(s=>s.desired&&s.activity==='combat').length, history: this.activityHistory } };
+    }
+
+    private enduranceCategories(){
+        const counts={productive:0,waiting:0,intervention:0,operatorPaused:0,unproductive:0};
+        for(const s of this.sessions.values()){
+            if(!s.player?.isActive)continue;
+            const reason=(s.controller?.snapshot?.(s.player) as {reason?:string}|undefined)?.reason??'';
+            if(s.deathRecovery?.state==='manual'||s.phase==='MANUAL_INTERVENTION_REQUIRED'||['INVENTORY_CHANGED','INVENTORY_BLOCKED','NATIVE_SCRIPT_ERROR','BANK_FULL_OR_REJECTED','BANK_REJECTED'].includes(reason))counts.intervention++;
+            else if(s.operatorPaused)counts.operatorPaused++;
+            else if(s.deathRecovery?.state==='waiting'||s.events?.snapshot(this.world?.currentTick??0).kind||s.plan?.stage==='blocked'||['ACTIVITY_WAITING','ROUTE_BLOCKED'].includes(s.phase))counts.waiting++;
+            else if(s.productivity?.snapshot(this.world?.currentTick??0).progressWithinWindow)counts.productive++;
+            else counts.unproductive++;
+        }
+        return counts;
     }
 
     private event(event: string, extra: Record<string, unknown> = {}, s = this.session) {
@@ -336,7 +356,7 @@ export class PlayerbotRuntime {
                 if (this.shuttingDown) { s.controller?.stop?.(player); player.clearWaypoints(); continue; }
                 if(s.plan){
                     const tickDelta=Math.max(0,world.currentTick-(s.planClockTick??world.currentTick));s.planClockTick=world.currentTick;
-                    if(!s.operatorPaused&&!(s.controller instanceof FoodSupply)&&!s.controller?.paused&&!s.events?.snapshot(world.currentTick).kind&&s.plan.stage!=='blocked')s.plan.session.elapsedMs=Math.min(Number.MAX_SAFE_INTEGER,s.plan.session.elapsedMs+tickDelta*(world.tickRate||600));
+                    if(!s.operatorPaused&&!(s.controller instanceof FoodSupply)&&!s.controller?.paused&&!s.events?.snapshot(world.currentTick).kind&&(!s.deathRecovery||s.deathRecovery.state==='idle')&&s.plan.stage!=='blocked')s.plan.session.elapsedMs=Math.min(Number.MAX_SAFE_INTEGER,s.plan.session.elapsedMs+tickDelta*(world.tickRate||600));
                     const actualRegion=physicalRegion(player);if(s.physicalRegion&&s.physicalRegion!==actualRegion)this.planMetrics.physicalRegionTransitions++;s.physicalRegion=actualRegion;
                 }
                 const position = `${player.x},${player.z},${player.level}`;
@@ -353,7 +373,9 @@ export class PlayerbotRuntime {
                     if (dead && !s.wasDead) this.simulation.deaths++;
                     if (!dead && s.wasDead) this.simulation.respawns++;
                     s.wasDead = dead;
-                    if (s.events?.tick(player, world.currentTick)) {
+                    if(this.deathRecoveryTick(s,player,world.currentTick)) {
+                        s.controller?.suspendNavigation?.(player);
+                    } else if (s.events?.tick(player, world.currentTick)) {
                         s.controller?.suspendNavigation?.(player);
                         s.phase = s.events.state;
                         if (s.phase==='MANUAL_INTERVENTION_REQUIRED') this.setFoodHold(s,'event',true);
@@ -400,10 +422,10 @@ export class PlayerbotRuntime {
     }
 
     nativeScene(world:NativeWorld){for(const s of this.sessions.values())if(s.player?.isActive&&!s.player.loggingOut)updateNativeScene(s.player);}
-    nativeScript(player: Player, name: string, aborted: boolean,source?:string) { this.players.get(player)?.events?.nativeScript(player,name,aborted,source);this.players.get(player)?.controller?.nativeScript?.(name, aborted,source); }
-    nativeDamage(player:Player,damage:number){this.players.get(player)?.events?.damage(player,damage);this.players.get(player)?.controller?.nativeDamage?.(player,damage);}
+    nativeScript(player: Player, name: string, aborted: boolean,source?:string,completed=false) { this.players.get(player)?.deathRecovery?.script(player,name,aborted,source,completed);this.players.get(player)?.events?.nativeScript(player,name,aborted,source);this.players.get(player)?.controller?.nativeScript?.(name, aborted,source); }
+    nativeDamage(player:Player,damage:number){const s=this.players.get(player);if(s)this.beginDeathRecovery(s,player);this.players.get(player)?.events?.damage(player,damage);this.players.get(player)?.controller?.nativeDamage?.(player,damage);}
 
-    beforeScript(player:Player){this.players.get(player)?.events?.beforeScript(player);}
+    beforeScript(player:Player){const s=this.players.get(player);if(s){this.beginDeathRecovery(s,player);s.deathRecovery?.beforeScript(player);}this.players.get(player)?.events?.beforeScript(player);}
     nativeMessage(player:Player,message:import('#/network/game/server/ServerGameMessage.js').default){this.players.get(player)?.events?.message(message);}
     manages(player: Player) { return this.players.has(player); }
     token(player: Player) { return this.players.get(player)?.token; }
@@ -437,6 +459,41 @@ export class PlayerbotRuntime {
         return true;
     }
 
+    private beginDeathRecovery(s:Session,p:Player){
+        if(!s.deathRecovery||s.deathRecovery.state!=='idle'||!nativeDead(p))return;
+        const e=s.events?.snapshot(this.world!.currentTick);
+        const activityReason=(s.controller?.snapshot?.(p) as {reason?:string}|undefined)?.reason;
+        const unsafe=['INVENTORY_CHANGED','NATIVE_SCRIPT_ERROR','UNEXPLAINED_EVENT_INVENTORY_CHANGE'].includes(activityReason??'')||e?.kind==='maze'||e?.kind==='mime'||Boolean(e?.reason&&e.reason!=='NATIVE_EVENT_DEATH')||Boolean(s.recoveryRecord?.event);
+        s.deathRecovery?.begin(p,this.world!.currentTick,unsafe);
+    }
+
+    private deathRecoveryTick(s:Session,p:Player,tick:number){
+        this.beginDeathRecovery(s,p);
+        const recovery=s.deathRecovery;
+        if(!recovery||recovery.state==='idle')return false;
+        const result=recovery.tick(p,tick);
+        if(result==='verified'){
+            if(navigationCondition(p)||nativeAttacker(p)||!safeTile(p,p))return true;
+            if(!s.events?.canRecoverDeath(p)){recovery.block('UNRESOLVED_EVENT_AFTER_RESPAWN');}
+            else if(s.plan&&!this.resourceContext(s.id)&&!(s.controller instanceof WorldNavigation&&!s.approach)){
+                // Rebuild from authoritative ownership, then let the ordinary
+                // planner revalidate tools, food, equipment and safe routes.
+                // Preserve the goal, commitment, failed sites and retry budgets.
+                s.controller?.stop?.(p);
+                s.activity=undefined;s.approach=false;
+                s.plan.stage='blocked';s.plan.reason='NATIVE_RESPAWN_REVIEW';
+                s.planReviewTick=tick;s.nextGoalReview=tick;
+                s.controller=new PlanningWait();s.controller.paused=Boolean(s.operatorPaused);
+                s.events.recoveredDeath(p,tick,s.controller);
+                this.plans.write(s.id,s.plan);this.assignments.replace(s.id,this.assignment(s));
+                recovery.resolve();s.phase='ACTIVITY_WAITING';return true;
+            }else recovery.block('RESPAWN_REQUIRES_REGIONAL_PLAN');
+        }
+        if(recovery.state==='manual'){s.phase='MANUAL_INTERVENTION_REQUIRED';this.setFoodHold(s,'event',true);}
+        else s.phase='WAITING_FOR_NATIVE_ACTION';
+        return true;
+    }
+
     private resourceContext(id:string){
         if(!this.activities.resourceGoals.enabled)return undefined;
         const record=this.resourceGoals.read(id);return record?.enabled?{id,record,store:this.resourceGoals,secondaryLoot:this.activities.resourceGoals.secondaryLoot}:undefined;
@@ -448,6 +505,12 @@ export class PlayerbotRuntime {
         s.productivity = new Productivity(this.world!.currentTick, s.productivityRecovery);
         s.nativeXp = player.stats ? [...player.stats] : undefined;
         this.installController(s, player, true);
+        if(s.loginReceived){
+            s.recoveryRecord=this.recoveryRecords.read(s.id);
+            s.deathRecovery=new DeathRecovery(s.recoveryRecord,()=>this.recoveryRecords.write(s.id,s.recoveryRecord!),
+                (name,extra)=>this.controllerEvent(s,name,extra),this.now);
+            if(s.recoveryRecord.event)s.events?.restoreHold(s.recoveryRecord.event);
+        }
         // Scheduler-only reservations are not native characters and own no goals.
         if (s.loginReceived && (s.activity || this.activities.enabled || s.preferences)) {
             if (s.activity) this.savedActivities.set(s.id, s.activity);
@@ -554,6 +617,20 @@ export class PlayerbotRuntime {
     }
 
     private controllerEvent(s: Session, name: string, extra?: Record<string, unknown>) {
+        if(name==='death_recovery_started')this.enduranceMetrics.deathAttempts++;
+        if(name==='death_recovery_verified')this.enduranceMetrics.verifiedRespawns++;
+        if(name==='death_recovery_blocked')this.enduranceMetrics.deathInterventions++;
+        if(name==='random_event_retry')this.enduranceMetrics.eventRetries++;
+        if(name==='bank_retry')this.enduranceMetrics.bankRetries++;
+        if(['activity_waiting','combat_waiting','navigation_blocked','random_event_waiting','death_recovery_blocked','bank_retry','resource_rejected'].includes(name)){
+            const reason=String(extra?.reason??'UNKNOWN');this.enduranceMetrics.failureReasons[reason]=(this.enduranceMetrics.failureReasons[reason]??0)+1;
+        }
+        if(s.recoveryRecord&&name==='random_event_waiting'){
+            const e=s.events?.snapshot(this.world!.currentTick);
+            if(e?.kind){s.recoveryRecord.event={kind:e.kind,id:e.nativeId??0,reason:String(extra?.reason)};this.recoveryRecords.write(s.id,s.recoveryRecord);}
+        }
+        if(s.recoveryRecord&&name==='random_event_completed'&&s.recoveryRecord.event){delete s.recoveryRecord.event;this.recoveryRecords.write(s.id,s.recoveryRecord);}
+
         const add=(map:Record<string,number>,key:string,n:number)=>{if(Number.isFinite(n)&&n>0)map[key]=(map[key]??0)+n;};
         if(name==='random_event_completed')this.setFoodHold(s,'event',false);
         if(name==='native_cooking_attempt')this.cookingTotals.attempts++;
@@ -1150,7 +1227,7 @@ export class PlayerbotRuntime {
 }
 
 const runtime = new PlayerbotRuntime();
-observeWith((player,name,aborted,source)=>runtime.nativeScript(player,name,aborted,source));
+observeWith((player,name,aborted,source,completed)=>runtime.nativeScript(player,name,aborted,source,completed));
 observeDamageWith((player,damage)=>runtime.nativeDamage(player,damage));
 export default runtime;
 

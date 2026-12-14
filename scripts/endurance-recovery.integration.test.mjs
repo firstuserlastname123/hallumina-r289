@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {runtimeInfo,assertStopped,lock} from './runtime-lib.mjs';
+import {root} from './verify-upstreams.mjs';
+const cases=['death','death-event','death-pause','death-limit','death-unsafe','death-restart','death-timeout','death-no-receipt','death-bank-mutation','death-item-mutation','death-xp-mutation','death-location','event-genie','event-dwarf','event-genie-unverified','event-dwarf-unverified','event-interrupted','bank','bank-stack-full','bank-protected-full','bank-missing-tool','bank-interrupted','bank-unreachable','bank-mutation','resource'];
+for(const scenario of cases)test('native endurance recovery: '+scenario,{timeout:90000},async()=>{
+ const info=runtimeInfo(),release=lock(info.runtime);
+ try{
+  await assertStopped(info.config);
+  const env={...process.env,HALLUMINA_PLAYERBOT_POPULATION:'1'};delete env.NODE_TEST_CONTEXT;
+  const run=spawnSync(process.execPath,['--import','tsx',path.join(root,'scripts/fixtures/endurance-recovery.mjs'),scenario],{cwd:info.engine,env,encoding:'utf8',timeout:80000,maxBuffer:8*1024*1024});
+  assert.equal(run.status,0,run.stderr+run.stdout.slice(-8000));
+  const line=run.stdout.split('\n').find(l=>l.startsWith('HALLUMINA_ENDURANCE='));assert(line,'native evidence missing');
+  const result=JSON.parse(line.slice('HALLUMINA_ENDURANCE='.length));
+  if(process.env.HALLUMINA_EVIDENCE_DIR){fs.mkdirSync(process.env.HALLUMINA_EVIDENCE_DIR,{recursive:true,mode:0o700});fs.writeFileSync(path.join(process.env.HALLUMINA_EVIDENCE_DIR,scenario+'.json'),JSON.stringify(result,null,2)+'\n',{mode:0o600});}
+  console.log(JSON.stringify({scenario,result:result.result}));
+ }finally{release();}
+});
