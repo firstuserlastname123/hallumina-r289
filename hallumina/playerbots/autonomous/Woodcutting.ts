@@ -72,7 +72,7 @@ export class Woodcutting implements BehaviorController {
         // Record the first execution of each native entry point, not every chop tick.
         if ((name.includes('_tree]') || name.includes('bank') || aborted) && !this.scriptNames.has(name)) { this.scriptNames.add(name); this.event('native_script_executed',{script:name,aborted}); }
     }
-    suspendNavigation(player:Player){this.navigator?.suspend(player);}
+    suspendNavigation(player:Player){if(this.navigator&&this.navigator.state!=='SUSPENDED_BY_EVENT')this.navigator.suspend(player);}
     approvedNavigationTransition(from:Tile,to:Tile,tick:number){return this.navigator?.approvedNavigationTransition(from,to,tick)??false;}
     stop(player: Player) { this.navigator?.suspend(player);cancelAction(player); this.travel.cancel(); }
     tick(player: Player,tick: number) {

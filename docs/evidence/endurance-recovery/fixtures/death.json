@@ -3,12 +3,14 @@
   "scenario": "death",
   "syntheticInitialPrerequisites": true,
   "details": {
+    "nativeItemLoss": 8,
+    "nativeKeptEquipmentReturnedToInventory": true,
     "nativeXpTenthsAfterRecovery": 375,
     "recovery": {
       "state": "idle",
       "reason": null,
       "attempts": 1,
-      "windowAt": 1800000007200,
+      "windowAt": 1800000009000,
       "nativeScriptCompleted": false
     },
     "nativeDeathQueue": true

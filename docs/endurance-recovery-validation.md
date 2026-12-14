@@ -16,9 +16,9 @@ No account names, credentials, databases, native saves or backups are included i
 | Engine content/cache/RuneScript build | PASS |
 | Engine upstream and staged overlay TypeScript | PASS |
 | rs2b0t TypeScript | PASS |
-| Parent unit/regression suite with locked tsx loader | 53 passed; the additional merged PR #16 upgrade regression also passed |
+| Parent unit/regression suite with locked tsx loader | 54 passed on the final code |
 | Overlay install, rollback, released upgrade and unknown-edit protection | 14 passed |
-| New endurance native cases | 25 unique cases passed; [individual anonymous receipts](evidence/endurance-recovery/fixtures/) |
+| New endurance native cases | 27 unique cases passed; [individual anonymous receipts](evidence/endurance-recovery/fixtures/) |
 | Existing native Cooking/resupply/restart tests | 3 passed |
 | Existing regional activity tests | 10 passed, including advanced ores, bait/fly Fishing and stronger native combat |
 | Existing regional planning/restart tests | 5 passed, including 16 captured restart scenarios |
@@ -30,7 +30,7 @@ No account names, credentials, databases, native saves or backups are included i
 
 The two upstream full-suite failures are `a missing /loginkey falls back to the same-origin client bundle` and `/loginkey wins when both answer`, in unchanged `rs2b0t/test/client/config/loginKey.test.ts`. The isolated file passes. No upstream test, source, lockfile or skip was changed, and no all-green upstream-suite claim is made.
 
-The new native fixtures explicitly label controlled initial prerequisites, captured transport or adversarial mutations. A positive native death fixture proves actual item loss, the pinned death queue, restored hitpoints, ordinary navigation and new Woodcutting XP on the preserved goal. A second fixture obtains lethal damage from an actual native Swarm event. Negative cases reject missing completion evidence, timeouts, exhausted retries, unsupported-event holds, extra items, bank/XP changes and wrong respawn locations. Operator holds and pending evidence survive private journal reload. Bank tests exercise native reopening, conservation after partial deposits, missing tools, protected full inventories and withdrawal into a full inventory's existing stack. These are fixtures, not authenticated population deaths.
+The new native fixtures explicitly label controlled initial prerequisites, captured transport or adversarial mutations. A positive native death fixture proves actual item loss, the pinned death queue, restored hitpoints, ordinary navigation and new Woodcutting XP on the preserved goal. A second fixture obtains lethal damage from an actual native Swarm event. Negative cases reject missing completion evidence, timeouts, exhausted retries, unsupported-event holds, extra items, bank/XP changes and wrong respawn locations. Operator holds remain in force during recovery; pending evidence survives private journal reload. Bank tests exercise native reopening, conservation after partial deposits, missing tools, protected full inventories and withdrawal into a full inventory's existing stack. These are fixtures, not authenticated population deaths.
 
 ## Authenticated campaigns
 
@@ -52,11 +52,34 @@ The Cloud host has a two-CPU cgroup quota (`200000 100000`) and an 8 GiB memory 
 
 The depleted-food profile starts all 25 characters with no raw fish, carried prepared food or banked prepared food. Woodcutting/Mining are disabled only in that separate disposable world's activity configuration. At the final observation it had completed four native food-supply chains, recorded 31 successful cooks and 27 burns, deposited 15 prepared items and withdrawn 13. One Cooking action was still in flight. Acknowledged saves contain 960 Cooking XP and 1,850 Fishing XP gained, including the last conversion during drain. Native saves own that final outcome; final controller counters need not include work completed during drain. Both ordinary and depleted runs retained all accounts and acknowledged 25 logouts.
 
-Recent productivity means native progress within 300 ticks. The mutually exclusive `endurance.categories` gives intervention, operator hold and waiting precedence over recent progress, so its `productive` count can be lower. `unproductive` also includes characters still travelling before their first gain; phase/site reports explain those cases. Failure counters count reported notifications, not unique failure episodes. `eventRetries` counts explicit operator retry requests; per-event attempts and interruption events explain automatic NPC interaction retries.
+Recent productivity means native progress within 300 ticks. The mutually exclusive `endurance.categories` gives intervention, operator hold and waiting precedence over recent progress, so its `productive` count can be lower. `unproductive` also includes characters still travelling before their first gain; phase/site reports explain those cases. Failure counters count reported notifications, not unique failure episodes. The native p95/p99 status metrics describe the latest 512 tick samples; the exporter additionally reconstructs the complete tick sequence from overlapping windows, checks every repeated value and the lifetime count/mean, and reports exact whole-campaign and full-population percentiles. Aggregate native-save digests provide anonymous restart receipts. `eventRetries` counts explicit operator retry requests; per-event attempts and interruption events explain automatic NPC interaction retries.
 
 ### 100-character endurance and restart
 
-The real-time 100-character, 30-minute campaign is running. Its completed result, baseline comparison and exact post-drain restart receipt will be added before this PR leaves draft. No completed four-hour result is claimed.
+The initial 100-character campaign passed at `50296f3`, before the subsequent two-line navigation/event correction. It held the complete population for **1,800.914 seconds**, acknowledged 100 logouts, round-tripped all 100 native saves exactly and released every SQLite owner. It recorded zero controller errors, failed saves and tick overruns. [Complete anonymous receipt](evidence/endurance-recovery/authenticated-100-initial.json).
+
+| Measurement | PR #16 VM handoff | PR #17 initial 100 |
+| --- | ---: | ---: |
+| Native XP gained | 102,596.3 | 89,258.1 |
+| Reported mean tick | 38.24 ms | 37.47 ms |
+| Reported p99, latest 512 samples | 73 ms | 117 ms |
+| Full-population p99, all 3,000 ticks | Not retained here | 114 ms |
+| Maximum tick | 371 ms | 249 ms |
+| Tick overruns | 0 | 0 |
+| Peak sampled process RSS | ~966 MiB | 986.2 MiB |
+| Banking cycles | 209 | 176 |
+| Recently productive at final status | 78/100 | 67/100 |
+| Intervention category | 9 | 7 |
+| Deaths / respawns | 4 / 4 | 2 / 2 |
+| Failed native saves | 0 | 0 |
+
+These are different hosts, profiles and starting progress: the baseline is the user's retained VM population; this run starts with fresh diverse profiles, including 25 characters from the preceding short run. It is not a matched performance or productivity experiment. Mean tick cost remains within the native budget, while the reported p99 and final productivity are worse than the supplied baseline. The report preserves that result.
+
+At final observation there were 63 mutually exclusive productive actors, 13 waiting, seven intervention holds and 17 others without recent progress; recent-progress accounting independently includes 67 actors. The two deaths occurred after unresolved event holds and stayed manual after genuine respawn. Automatic death verification was not exercised by this authenticated campaign. Native fixtures separately demonstrate successful recovery and retained equipment, followed by new XP. There were 26 productivity recovery attempts and eight confirmed productive site changes. The exported `withoutRecentProgress` entries explain actor phases, sites and reasons, including bank travel, recovery limits, unavailable targets, missing event NPCs and unsupported mazes.
+
+The event holds prompted a regression for a training controller with an active native navigation executor. Both Genie and dwarf cases failed on the earlier implementation: each fresh native interaction was cancelled by the activity's repeated navigation suspension, eventually producing a penalty or hostility. Woodcutting and the shared Fishing/Mining controller now suspend a journey once, matching the existing Combat and WorldNavigation guards. Both corrected cases verify native rewards and new training XP. Explicit stop remains forceful. The final staged TypeScript and all 27 native cases pass. The initial post-event XP fixture also exposed its own missing scheduler budget refresh; it now replenishes the ordinary eight-route/four-discovery budget and fixes both random seeds and its synthetic identity.
+
+Authenticated restart checks on the corrected final code are in progress. Their exact save and intervention-hold comparisons will be recorded before this PR leaves draft. No completed four-hour result is claimed.
 
 ## Reproduction and negative results
 

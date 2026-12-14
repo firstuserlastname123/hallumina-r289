@@ -81,6 +81,8 @@
         "woodcutting": 1110,
         "mining": 722.5
       },
+      "nativeSaveDigestBefore": "95bcd43b169c43b21902c980c97278fd0b70581d21fa5f39d5d4e38e177754d0",
+      "nativeSaveDigestAfter": "38f202dc2c35e3d7c4141f134af32e16adb0c885909a06d47c42bd598cb5a5d9",
       "exactNativeSaves": 25,
       "failedSaves": 0,
       "unreleasedOwners": 0,
@@ -94,6 +96,20 @@
           "p99": 298,
           "max": 932,
           "window": 332
+        },
+        "wholeCampaignTicks": {
+          "count": 332,
+          "mean": 70.38253012048193,
+          "p95": 189,
+          "p99": 298,
+          "max": 932
+        },
+        "fullPopulationTicks": {
+          "count": 300,
+          "mean": 67.78,
+          "p95": 184,
+          "p99": 255,
+          "max": 932
         },
         "overruns": 1,
         "peakSampledRssMiB": 981.234375,
@@ -127,6 +143,18 @@
           "operatorPaused": 0,
           "unproductive": 14
         }
+      },
+      "randomEvents": {
+        "encountered": 0,
+        "solved": 0,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 0,
+        "resumptions": 0,
+        "boxesSolved": 0
       },
       "simulation": {
         "navigationFailures": 0,
@@ -211,6 +239,92 @@
       "finalFailureReasons": {
         "RESOURCE_INTERRUPTED": 1
       },
+      "withoutRecentProgress": [
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "varrock-east-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 2
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "varrock-west-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 2
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "varrock-east-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "varrock-melee-guards",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "falador-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "rimmington-small-net",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "falador-melee-guards",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "draynor-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 2
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "varrock-west-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "RETURN_TO_TRAINING",
+          "activity": "mining",
+          "site": "rimmington-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "site": "lumbridge-trees",
+          "reason": "RESOURCE_INTERRUPTED",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "lumbridge-melee",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        }
+      ],
       "stateCounts": {
         "BURY_BONES": 1,
         "WAIT_FOR_NATIVE_ACTION": 6,

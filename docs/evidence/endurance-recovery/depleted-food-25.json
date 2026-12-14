@@ -78,6 +78,8 @@
         "cooking": 960,
         "fishing": 1850
       },
+      "nativeSaveDigestBefore": "04d444f0fbb993acfe77ce699453e75386f92e126d32c9881f6a9aa34dd940a9",
+      "nativeSaveDigestAfter": "2370e4fe70a2efe48a3449798db4c0b87892dfeb1a296976b50af3b5bfa4a481",
       "exactNativeSaves": 25,
       "failedSaves": 0,
       "unreleasedOwners": 0,
@@ -91,6 +93,20 @@
           "p99": 269,
           "max": 331,
           "window": 431
+        },
+        "wholeCampaignTicks": {
+          "count": 431,
+          "mean": 57.15777262180975,
+          "p95": 163,
+          "p99": 269,
+          "max": 331
+        },
+        "fullPopulationTicks": {
+          "count": 400,
+          "mean": 54.7125,
+          "p95": 157,
+          "p99": 269,
+          "max": 331
         },
         "overruns": 0,
         "peakSampledRssMiB": 983.34765625,
@@ -124,6 +140,18 @@
           "operatorPaused": 0,
           "unproductive": 9
         }
+      },
+      "randomEvents": {
+        "encountered": 0,
+        "solved": 0,
+        "failed": 0,
+        "escaped": 0,
+        "interventions": 0,
+        "deaths": 0,
+        "teleports": 0,
+        "itemChanges": 0,
+        "resumptions": 0,
+        "boxesSolved": 0
       },
       "simulation": {
         "navigationFailures": 0,
@@ -180,6 +208,22 @@
       "finalFailureReasons": {
         "RESOURCE_INTERRUPTED": 4
       },
+      "withoutRecentProgress": [
+        {
+          "phase": "WAIT_FOR_NATIVE_ACTION",
+          "activity": "fishing",
+          "site": "rimmington-small-net",
+          "reason": "SELECTED_SESSION",
+          "count": 4
+        },
+        {
+          "phase": "TRAVEL_TO_RESOURCE",
+          "activity": "fishing",
+          "site": "rimmington-small-net",
+          "reason": "SELECTED_SESSION",
+          "count": 5
+        }
+      ],
       "stateCounts": {
         "WAIT_FOR_NATIVE_ACTION": 6,
         "TRAVELING": 8,

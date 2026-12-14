@@ -5,7 +5,7 @@ import test from 'node:test';
 import {spawnSync} from 'node:child_process';
 import {runtimeInfo,assertStopped,lock} from './runtime-lib.mjs';
 import {root} from './verify-upstreams.mjs';
-const cases=['death','death-event','death-pause','death-limit','death-unsafe','death-restart','death-timeout','death-no-receipt','death-bank-mutation','death-item-mutation','death-xp-mutation','death-location','event-genie','event-dwarf','event-genie-unverified','event-dwarf-unverified','event-interrupted','bank','bank-stack-full','bank-protected-full','bank-missing-tool','bank-interrupted','bank-unreachable','bank-mutation','resource'];
+const cases=['death','death-event','death-pause','death-limit','death-unsafe','death-restart','death-timeout','death-no-receipt','death-bank-mutation','death-item-mutation','death-xp-mutation','death-location','event-genie','event-dwarf','event-genie-in-navigation','event-dwarf-in-navigation','event-genie-unverified','event-dwarf-unverified','event-interrupted','bank','bank-stack-full','bank-protected-full','bank-missing-tool','bank-interrupted','bank-unreachable','bank-mutation','resource'];
 for(const scenario of cases)test('native endurance recovery: '+scenario,{timeout:90000},async()=>{
  const info=runtimeInfo(),release=lock(info.runtime);
  try{
