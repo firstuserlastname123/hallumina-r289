@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scenario": "bank-interrupted",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "result": "complete",
+    "bankRetries": 1,
+    "oreConserved": true
+  }
+}

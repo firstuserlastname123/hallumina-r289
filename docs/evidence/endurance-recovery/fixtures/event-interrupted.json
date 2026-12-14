@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "scenario": "event-interrupted",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "kind": "genie",
+    "nativeId": 2,
+    "npc": {
+      "type": "macro_geni",
+      "uid": 26812366
+    },
+    "state": "MANUAL_INTERVENTION_REQUIRED",
+    "reason": "NATIVE_EVENT_INTERACTION_LIMIT",
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 9,
+    "attempts": 4,
+    "lastInteraction": "Talk/Pick genie",
+    "outcome": null,
+    "health": {
+      "current": 30,
+      "maximum": 30,
+      "percent": 100
+    },
+    "xpTenthsGained": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "damageReceived": 0,
+    "teleportDestination": null,
+    "threat": null,
+    "items": [],
+    "metrics": {
+      "encountered": 1,
+      "solved": 0,
+      "failed": 0,
+      "escaped": 0,
+      "interventions": 1,
+      "deaths": 0,
+      "teleports": 0,
+      "itemChanges": 0,
+      "resumptions": 0,
+      "boxesSolved": 0
+    },
+    "history": []
+  }
+}

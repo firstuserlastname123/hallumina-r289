@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "scenario": "death-timeout",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "recovery": {
+      "state": "manual",
+      "reason": "NATIVE_RESPAWN_TIMEOUT",
+      "attempts": 1,
+      "windowAt": 1800000007200,
+      "nativeScriptCompleted": false
+    },
+    "nativeDeathQueue": true
+  }
+}

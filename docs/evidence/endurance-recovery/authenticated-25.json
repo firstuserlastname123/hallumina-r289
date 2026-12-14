@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 1,
+  "campaigns": [
+    {
+      "result": "PASS",
+      "sourceCommit": "11e7340295953fb699e334e0769452d83f7b92d4",
+      "sourceDirty": false,
+      "sources": {
+        "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+        "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+        "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+        "AutonomousPlans.ts": "fc0460b2b76ed05e60615c0edb5ce712891eaa1de22f037e6453dfb1e57b2480",
+        "Banking.ts": "f0e430611d660fd12f55c02460fbc3d30355f7afba15cec83cb7aa9ddf93d215",
+        "Behavior.ts": "cb2610bcb4ff3f7dcfc3067e751fe0a8b92fb0eb654842e32c67edd77f451701",
+        "Combat.ts": "126e90a70fee76d6c6c5f4e8ab88ce53e5175006ee54128bfeae6cec1ca9b17a",
+        "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+        "CombatSuitability.ts": "28cdfba860d50714c909cb9305645228e3cf80bfeca6d7dd21e825f2fb6aea35",
+        "CombatSupplies.ts": "64ec3c65799fb2e90d20dac3ef273187ef2d64e11d2ee228df44691bebcabf9a",
+        "CombatTargets.ts": "dbd8841bd3cde33e398f6e7cff016d2bcdfc8efc3bf5c2c0bbc39dba335b3576",
+        "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+        "Cooking.ts": "548e186054a358bad8036b2de37558a555085a2d2898fb6095e748ede8baead6",
+        "Cooperation.ts": "86f920251d24a826125359d05d8c2454b3689f16e844fe7762438087ea3f4348",
+        "EnduranceRecovery.ts": "9e8fa07224bde88cae1ecb1b5d845eebac37b91e1b6460b1d9e062a5548a20d5",
+        "Fishing.ts": "053b6b81c5f3fdf1ef8b38f097540b2a98d4d883f46b1ff90eb27cea97764565",
+        "FishingResources.ts": "73fa57afa1bdd3c1c944009d97a14689d542fba69c3baa224efe86b8c7831eb9",
+        "FoodSupply.ts": "9b3b76ac9cdcfc377f4408479f0d3cce9015587ce0743844b854e953de4adb33",
+        "Gathering.ts": "c05e6dfa8ec1a5a8e65a93c16995e6e31f757117510d9763e325f61a4be6f3f7",
+        "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+        "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+        "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+        "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+        "Mining.ts": "bb5ad48c052be6f3e1255f935e262062f1478c81673707921a35ce1214ccb1f9",
+        "MiningResources.ts": "002b6d37f7e393f4fdb86aa3268d9ca75e61c011a5e5ad66c5590074866f522e",
+        "NativeActions.ts": "329066d6c4b59d20fbc670f6ce973893573a6d8e52ca818614af3b17b3df6c43",
+        "NativeObservation.ts": "c75738b89699036769e776e9d9b47d979329eb570127dbad6c28af06385d81a2",
+        "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+        "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+        "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+        "NavigationPlanner.ts": "8d97c9e2e814d86253fd0f6a1b30553bb625974e78baea9ade4a261ab1b5568f",
+        "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+        "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+        "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+        "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+        "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+        "PlanObservation.ts": "070d12b03a969889c1f4ad1485621ead8841827a5391cc27e2a4651bae1ff54d",
+        "PlayerbotRuntime.ts": "ec005f3d252391bcd13413597066b8fde38ba55b720a2b563c640e8dac164cc7",
+        "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+        "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+        "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+        "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+        "RandomEvents.ts": "f77295447c5b5f40245ca2b8df6f0f36ab0a8ebea4512ceb37203b0d69b865ad",
+        "RegionalPolicy.ts": "163ed5d602a1989e1487a3b9ef369ba26c794ccd5e8535dfc64dd444dc60dce8",
+        "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+        "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+        "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+        "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+        "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+        "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+        "Resources.ts": "4a88f4311c5c285d8f91f7a5352f6798d7fed8db0249745fed66a51ccf826a34",
+        "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+        "TrainingSites.ts": "3ec1bc963e7fb8a614f3e345d52d0b18e3be4814998d0114671abaec98fb6521",
+        "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+        "Woodcutting.ts": "cea64c66b09f43c904eef5389357317a62fb96c4e246104c75265a12a5a2e9a1",
+        "WorldGraph.ts": "ae778b35ba279a49788a67b1e1cb78272b82dbf48fbd12503474e4ecbe29d6fa",
+        "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+        "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+        "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+        "world-navigation-index.json": "da6e78fe3660b3b9b76ecfd3cce20638666010067b29ee789476b2475f891d10"
+      },
+      "started": "2026-12-14T14:40:42.555Z",
+      "finished": "2026-12-14T14:44:28.727Z",
+      "characters": 25,
+      "observedHoldSeconds": 180.594,
+      "nativeXpGained": 2122.9,
+      "xpGainedBySkill": {
+        "attack": 188,
+        "hitpoints": 61.9,
+        "prayer": 40.5,
+        "woodcutting": 1110,
+        "mining": 722.5
+      },
+      "exactNativeSaves": 25,
+      "failedSaves": 0,
+      "unreleasedOwners": 0,
+      "controllerErrors": 0,
+      "completedLogouts": 25,
+      "performance": {
+        "tick": {
+          "count": 332,
+          "mean": 70.38253012048193,
+          "p95": 189,
+          "p99": 298,
+          "max": 932,
+          "window": 332
+        },
+        "overruns": 1,
+        "peakSampledRssMiB": 981.234375,
+        "cpuQuota": "200000 100000"
+      },
+      "productivity": {
+        "windowTicks": 300,
+        "failureGraceTicks": 600,
+        "inactivityTicks": 1200,
+        "progressWithinWindow": 10,
+        "sustainedInactivity": 0,
+        "stalledAssignments": 0,
+        "recoveryAttempts": 0,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "endurance": {
+        "deathAttempts": 0,
+        "verifiedRespawns": 0,
+        "deathInterventions": 0,
+        "eventRetries": 0,
+        "bankRetries": 0,
+        "failureReasons": {
+          "RESOURCE_UNREACHABLE": 1,
+          "RESOURCE_INTERRUPTED": 1
+        },
+        "categories": {
+          "productive": 10,
+          "waiting": 1,
+          "intervention": 0,
+          "operatorPaused": 0,
+          "unproductive": 14
+        }
+      },
+      "simulation": {
+        "navigationFailures": 0,
+        "navigationRecoveryAttempts": 3,
+        "deaths": 0,
+        "respawns": 0,
+        "completedBankCycles": 0,
+        "resupplyWithdrawals": 0,
+        "completedGoals": 0,
+        "abandonedGoals": 0,
+        "unreachableActivities": 0,
+        "unsupportedActivities": 0,
+        "population": {
+          "combatTiers": {
+            "16–40": 9,
+            "41–70": 7,
+            "3–15": 3,
+            "71–100": 5,
+            "101–126": 1
+          },
+          "regions": {
+            "draynor": 5,
+            "lumbridge": 5,
+            "falador": 7,
+            "edgeville": 3,
+            "al-kharid": 1,
+            "varrock": 4
+          },
+          "physicalRegions": {
+            "lumbridge": 3,
+            "draynor": 6,
+            "varrock": 8,
+            "al-kharid": 1,
+            "journey-or-unregistered": 2,
+            "rimmington": 1,
+            "falador": 3,
+            "edgeville": 1
+          },
+          "trainingSites": {
+            "lumbridge-melee": 2,
+            "draynor-trees": 3,
+            "varrock-east-trees": 2,
+            "varrock-west-mine": 3,
+            "varrock-east-mine": 2,
+            "al-kharid-mine": 1,
+            "varrock-west-trees": 2,
+            "varrock-melee-guards": 1,
+            "rimmington-mine": 2,
+            "falador-trees": 2,
+            "rimmington-small-net": 1,
+            "falador-melee-guards": 1,
+            "lumbridge-goblins": 1,
+            "edgeville-trees": 1,
+            "lumbridge-trees": 1
+          },
+          "physicalOperatingRegions": {
+            "outside-operating-regions": 22,
+            "draynor": 2,
+            "lumbridge": 1
+          },
+          "activities": {
+            "combat": 2,
+            "woodcutting": 5,
+            "navigation": 13,
+            "mining": 5
+          }
+        }
+      },
+      "cooking": {
+        "attempts": 0,
+        "successes": 0,
+        "burns": 0,
+        "xpTenths": 0,
+        "rawConsumed": 0,
+        "prepared": 0,
+        "deposited": 0,
+        "withdrawn": 0,
+        "rawWithdrawn": 0,
+        "completedChains": 0,
+        "blockedChains": 0
+      },
+      "finalFailureReasons": {
+        "RESOURCE_INTERRUPTED": 1
+      },
+      "stateCounts": {
+        "BURY_BONES": 1,
+        "WAIT_FOR_NATIVE_ACTION": 6,
+        "TRAVELING": 13,
+        "TRAVEL_TO_RESOURCE": 2,
+        "FIND_LOOT": 1,
+        "RETURN_TO_TRAINING": 1,
+        "ACTIVITY_WAITING": 1
+      },
+      "productiveSites": 10,
+      "productiveRegions": 8,
+      "samples": [
+        {
+          "at": "2026-12-14T14:41:04.724Z",
+          "tick": 5,
+          "active": 0,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 0,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {},
+            "categories": {
+              "productive": 0,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 0
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 5,
+              "mean": 210.8,
+              "p95": 461,
+              "p99": 461,
+              "max": 461,
+              "window": 5
+            },
+            "overruns": 0,
+            "rssMiB": 920.609375
+          }
+        },
+        {
+          "at": "2026-12-14T14:41:35.400Z",
+          "tick": 56,
+          "active": 25,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 0,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {},
+            "categories": {
+              "productive": 0,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 25
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 56,
+              "mean": 68.58928571428571,
+              "p95": 216,
+              "p99": 461,
+              "max": 461,
+              "window": 56
+            },
+            "overruns": 0,
+            "rssMiB": 980.0078125
+          }
+        },
+        {
+          "at": "2026-12-14T14:42:06.128Z",
+          "tick": 107,
+          "active": 25,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 2,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1
+            },
+            "categories": {
+              "productive": 2,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 23
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 107,
+              "mean": 72.99065420560747,
+              "p95": 216,
+              "p99": 426,
+              "max": 461,
+              "window": 107
+            },
+            "overruns": 0,
+            "rssMiB": 981.234375
+          }
+        },
+        {
+          "at": "2026-12-14T14:42:36.303Z",
+          "tick": 157,
+          "active": 25,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 5,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1
+            },
+            "categories": {
+              "productive": 5,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 20
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 157,
+              "mean": 85.56050955414013,
+              "p95": 228,
+              "p99": 426,
+              "max": 461,
+              "window": 157
+            },
+            "overruns": 0,
+            "rssMiB": 934.5078125
+          }
+        },
+        {
+          "at": "2026-12-14T14:43:06.395Z",
+          "tick": 207,
+          "active": 25,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 6,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1
+            },
+            "categories": {
+              "productive": 6,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 19
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 207,
+              "mean": 80.46376811594203,
+              "p95": 216,
+              "p99": 426,
+              "max": 932,
+              "window": 207
+            },
+            "overruns": 1,
+            "rssMiB": 758.1796875
+          }
+        },
+        {
+          "at": "2026-12-14T14:43:36.731Z",
+          "tick": 257,
+          "active": 25,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 8,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1
+            },
+            "categories": {
+              "productive": 8,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 17
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 257,
+              "mean": 74.46303501945525,
+              "p95": 216,
+              "p99": 426,
+              "max": 932,
+              "window": 257
+            },
+            "overruns": 1,
+            "rssMiB": 777.3828125
+          }
+        },
+        {
+          "at": "2026-12-14T14:44:07.256Z",
+          "tick": 308,
+          "active": 25,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 10,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1,
+              "RESOURCE_INTERRUPTED": 1
+            },
+            "categories": {
+              "productive": 10,
+              "waiting": 1,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 14
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 308,
+              "mean": 70.4090909090909,
+              "p95": 189,
+              "p99": 298,
+              "max": 932,
+              "window": 308
+            },
+            "overruns": 1,
+            "rssMiB": 801.59375
+          }
+        }
+      ]
+    }
+  ],
+  "restarts": []
+}

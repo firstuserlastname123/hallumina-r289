@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scenario": "bank-unreachable",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "result": "BANK_UNREACHABLE",
+    "bankRetries": 2,
+    "oreConserved": true
+  }
+}

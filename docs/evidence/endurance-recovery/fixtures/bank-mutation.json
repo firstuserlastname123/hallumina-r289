@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scenario": "bank-mutation",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "result": "INVENTORY_CHANGED",
+    "bankRetries": 0,
+    "oreConserved": true
+  }
+}

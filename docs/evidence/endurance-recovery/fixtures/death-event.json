@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "scenario": "death-event",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "nativeXpTenthsAfterRecovery": 375,
+    "recovery": {
+      "state": "idle",
+      "reason": null,
+      "attempts": 1,
+      "windowAt": 1800000033600,
+      "nativeScriptCompleted": false
+    },
+    "nativeDeathQueue": true
+  }
+}
