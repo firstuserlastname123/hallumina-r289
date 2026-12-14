@@ -156,6 +156,34 @@
         "resumptions": 0,
         "boxesSolved": 0
       },
+      "nativeTotals": {
+        "xpTenthsBySkill": {
+          "woodcutting": 10425,
+          "attack": 1880,
+          "hitpoints": 619,
+          "prayer": 405,
+          "mining": 7225
+        },
+        "resourcesByType": {
+          "iron_ore": 18,
+          "copper_ore": 3,
+          "silver_ore": 1
+        },
+        "killsByType": {
+          "goblin": 8,
+          "chicken": 2
+        },
+        "lootByType": {
+          "bones": 9,
+          "feather": 10,
+          "raw_chicken": 1
+        },
+        "bankedByType": {},
+        "foodConsumed": 0,
+        "suppliesWithdrawn": 0,
+        "retreats": 0,
+        "interactionFailures": 2
+      },
       "simulation": {
         "navigationFailures": 0,
         "navigationRecoveryAttempts": 3,

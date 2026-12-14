@@ -32,7 +32,7 @@ const result=campaigns.map(e=>{
   nativeXpGained:e.xpTenthsGained/10,xpGainedBySkill:Object.fromEntries(skills.map((skill,i)=>[skill,e.after.reduce((sum,p,n)=>sum+p.xpTenths[i]-e.before[n].xpTenths[i],0)/10]).filter(([,xp])=>xp!==0)),
   nativeSaveDigestBefore:saveDigest(e.before),nativeSaveDigestAfter:saveDigest(e.after),exactNativeSaves:e.after.filter(s=>s.exactNativeRoundTrip).length,failedSaves:e.drain.metrics.failedSaves,unreleasedOwners:e.unreleasedOwners,controllerErrors:e.final.metrics.controllerErrors,completedLogouts:e.drain.metrics.completedLogouts,
   performance:{tick,wholeCampaignTicks,fullPopulationTicks,overruns:e.final.performance.overruns,peakSampledRssMiB:Math.max(...e.samples.map(s=>s.performance.memory.rss),e.final.performance.memory.rss)/2**20,cpuQuota:e.cgroupStart?.cpuMax},
-  productivity:e.final.productivity,endurance:e.final.endurance,randomEvents,simulation:e.final.simulation,cooking:e.final.cooking,finalFailureReasons:failures,
+  productivity:e.final.productivity,endurance:e.final.endurance,randomEvents,nativeTotals:e.final.nativeTotals,simulation:e.final.simulation,cooking:e.final.cooking,finalFailureReasons:failures,
   withoutRecentProgress:[...inactive.values()],stateCounts:e.final.sessions.reduce((m,s)=>(m[s.phase]=(m[s.phase]??0)+1,m),{}),
   productiveSites:[...new Set(e.final.sessions.filter(s=>s.productivity?.progressWithinWindow).map(s=>s.plan?.site).filter(Boolean))].length,
   productiveRegions:[...new Set(e.final.sessions.filter(s=>s.productivity?.progressWithinWindow).map(s=>s.physicalRegion).filter(Boolean))].length,

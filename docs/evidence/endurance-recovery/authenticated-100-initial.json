@@ -167,6 +167,56 @@
         "resumptions": 17,
         "boxesSolved": 4
       },
+      "nativeTotals": {
+        "xpTenthsBySkill": {
+          "mining": 235375,
+          "attack": 71560,
+          "hitpoints": 23430,
+          "woodcutting": 305575,
+          "prayer": 12240,
+          "fishing": 239700
+        },
+        "resourcesByType": {
+          "iron_ore": 424,
+          "copper_ore": 209,
+          "silver_ore": 14,
+          "tin_ore": 256,
+          "raw_shrimp": 977,
+          "raw_anchovies": 355,
+          "uncut_emerald": 1,
+          "uncut_sapphire": 1,
+          "uncut_ruby": 1
+        },
+        "killsByType": {
+          "goblin": 73,
+          "chicken": 178,
+          "guard1": 36
+        },
+        "lootByType": {
+          "bones": 272,
+          "feather": 935,
+          "raw_chicken": 152
+        },
+        "bankedByType": {
+          "oak_logs": 380,
+          "iron_ore": 333,
+          "logs": 441,
+          "willow_logs": 27,
+          "raw_shrimp": 843,
+          "raw_anchovies": 299,
+          "copper_ore": 143,
+          "tin_ore": 205,
+          "silver_ore": 15,
+          "uncut_emerald": 1,
+          "uncut_sapphire": 1,
+          "feather": 120,
+          "raw_chicken": 27
+        },
+        "foodConsumed": 5,
+        "suppliesWithdrawn": 0,
+        "retreats": 4,
+        "interactionFailures": 118
+      },
       "simulation": {
         "navigationFailures": 1,
         "navigationRecoveryAttempts": 16,

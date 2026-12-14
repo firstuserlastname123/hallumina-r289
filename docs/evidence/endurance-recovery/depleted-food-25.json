@@ -153,6 +153,26 @@
         "resumptions": 0,
         "boxesSolved": 0
       },
+      "nativeTotals": {
+        "xpTenthsBySkill": {
+          "fishing": 18500,
+          "cooking": 9300
+        },
+        "resourcesByType": {
+          "raw_shrimp": 145,
+          "raw_anchovies": 10
+        },
+        "killsByType": {},
+        "lootByType": {},
+        "bankedByType": {
+          "shrimp": 15,
+          "burntfish1": 17
+        },
+        "foodConsumed": 0,
+        "suppliesWithdrawn": 0,
+        "retreats": 0,
+        "interactionFailures": 5
+      },
       "simulation": {
         "navigationFailures": 0,
         "navigationRecoveryAttempts": 0,

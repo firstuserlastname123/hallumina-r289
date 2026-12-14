@@ -62,4 +62,6 @@ HALLUMINA_TEST_COUNT=100 HALLUMINA_TEST_SECONDS=1800 \
 
 Use a fresh evidence directory for each restart. Compare the prior `after` saves with the next `before` saves, including the exact bytes' hashes, inventories and XP. Campaign PASS means authenticated full-population observation and clean drain/save checks; it does not mean every character stayed productive. Compare host quotas and profile mix before comparing performance with the PR #16 two-vCPU VM baseline. Depleted-food profiles require a separately labelled world as described in [native food supply](native-food-supply.md).
 
+Export a completed campaign with `node scripts/summarize-endurance-evidence.mjs /private/evidence/campaign.json`. Pass consecutive campaign files from the same world to verify exact restart hashes and native state. The exporter checks complete tick-window coverage and reports whole-run and full-population percentiles.
+
 Measured results and outstanding limits are in [PR #17 validation](endurance-recovery-validation.md).
