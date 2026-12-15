@@ -105,9 +105,10 @@ export class RandomEvents {
         const c=this.current,uid=c?.uid;
         if(!c||c.npc!==n||uid!==n.uid||!eventOwner(this.player,n))return ()=>{};
         const type=NpcType.get(n.type).debugname??'';
-        const file:Record<string,string>={genie:'macro_event_genie.rs2',dwarf:'macro_event_drunken_dwarf.rs2',old_man:'macro_event_mysterious_old_man.rs2',swarm:'macro_event_swarm.rs2'};
+        const file:Record<string,string>={genie:'macro_event_genie.rs2',dwarf:'macro_event_drunken_dwarf.rs2',old_man:'macro_event_mysterious_old_man.rs2',swarm:'macro_event_swarm.rs2',shade:'macro_event_shade.rs2',zombie:'macro_event_zombie.rs2',dryad:'macro_event_dryad.rs2',troll:'macro_event_river_troll.rs2',golem:'macro_event_rock_golem.rs2',watchman:'macro_event_watchman.rs2'};
+        const hostileTimer:Record<string,string>={swarm:'macro_swarm',shade:'_macro_event_shade',zombie:'_macro_event_zombie',dryad:'_macro_event_dryad',troll:'_macro_event_river_troll',golem:'_macro_event_rock_golem',watchman:'_macro_event_watchman'};
         const penalty=['genie','old_man'].includes(c.kind)&&name===`[ai_timer,${type}]`;
-        const allowed=source===file[c.kind]&&(name===`[ai_queue5,${type}]`||name===`[ai_queue6,${type}]`||c.kind==='swarm'&&name===`[ai_timer,${type}]`||penalty);
+        const allowed=source===file[c.kind]&&(name===`[ai_queue5,${type}]`||name===`[ai_queue6,${type}]`||hostileTimer[c.kind]!==undefined&&name===`[ai_timer,${hostileTimer[c.kind]}]`||penalty);
         return (completed:boolean)=>{
             if(allowed&&completed&&this.current===c&&(!n.isActive||World.getNpc(n.nid)!==n)){
                 if(penalty)this.penaltyPending=true;

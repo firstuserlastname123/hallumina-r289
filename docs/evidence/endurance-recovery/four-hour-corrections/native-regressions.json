@@ -3,7 +3,7 @@
   "transport": "In-memory native Players, scripts, handlers and collision; synthetic initial prerequisites and adversarial faults; no authenticated campaign claim",
   "sourceHashes": {
     "EnduranceRecovery.ts": "4cf8c61fe6eacd455dbf10c56fee00254d1d020176e4badcc5d979af85763229",
-    "RandomEvents.ts": "591310a46658ec990575adaafc3248447603ad673d5fa334c90cdff49fbdd09b",
+    "RandomEvents.ts": "593d23cd86acba36b4a6762794d65243f999955ce03cb61ae172203fe809fb02",
     "PlayerbotRuntime.ts": "c32620fcc2c365e8055a98fbff9115c0b7a5c8f4051eba0428e8a85b850acb6d",
     "NativeObservation.ts": "b08d09b8e008baba1b38db8006d63e1aa7daf761d6462cf55a7dc851033c540d",
     "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e"
@@ -1118,6 +1118,1743 @@
                 "equipment": [
                   "bronze_dagger"
                 ]
+              },
+              "items": [],
+              "metrics": {
+                "encountered": 1,
+                "solved": 0,
+                "failed": 1,
+                "escaped": 0,
+                "interventions": 0,
+                "deaths": 1,
+                "teleports": 0,
+                "itemChanges": 0,
+                "resumptions": 0,
+                "boxesSolved": 0
+              },
+              "activityResumed": false
+            }
+          ]
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 1,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 0,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "RESOURCE_UNREACHABLE": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-dryad-unverified",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000008400,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "dryad",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_dryhadguardian_3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-dryad",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "nativeXpTenthsAfterHostileDeath": 375,
+        "recovery": {
+          "state": "idle",
+          "reason": null,
+          "attempts": 1,
+          "windowAt": 1800000008400,
+          "nativeScriptCompleted": false,
+          "nativeStateVerified": false
+        },
+        "event": {
+          "kind": null,
+          "nativeId": null,
+          "npc": null,
+          "state": null,
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 0,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": "NATIVE_EVENT_LIFETIME_ENDED",
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": null,
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 1,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 1,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": [
+            {
+              "kind": "dryad",
+              "nativeId": 0,
+              "npc": {
+                "type": "macro_dryhadguardian_3",
+                "uid": -1
+              },
+              "state": "EVADING_EVENT_THREAT",
+              "reason": null,
+              "triggeringActivity": "woodcutting",
+              "ageTicks": 30,
+              "attempts": 0,
+              "lastInteraction": null,
+              "outcome": "NATIVE_DEATH_RECOVERED",
+              "health": {
+                "current": 30,
+                "maximum": 30,
+                "percent": 100
+              },
+              "xpTenthsGained": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "damageReceived": 30,
+              "teleportDestination": null,
+              "threat": {
+                "policy": "escape",
+                "hitpoints": {
+                  "current": 30,
+                  "maximum": 30,
+                  "percent": 100
+                },
+                "food": 0,
+                "combatLevel": 34,
+                "npcLevel": 49,
+                "equipment": []
+              },
+              "items": [],
+              "metrics": {
+                "encountered": 1,
+                "solved": 0,
+                "failed": 1,
+                "escaped": 0,
+                "interventions": 0,
+                "deaths": 1,
+                "teleports": 0,
+                "itemChanges": 0,
+                "resumptions": 0,
+                "boxesSolved": 0
+              },
+              "activityResumed": false
+            }
+          ]
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 1,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 0,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "RESOURCE_UNREACHABLE": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-golem-unverified",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009000,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "golem",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_golemguardian_3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-golem",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "nativeXpTenthsAfterHostileDeath": 375,
+        "recovery": {
+          "state": "idle",
+          "reason": null,
+          "attempts": 1,
+          "windowAt": 1800000009000,
+          "nativeScriptCompleted": false,
+          "nativeStateVerified": false
+        },
+        "event": {
+          "kind": null,
+          "nativeId": null,
+          "npc": null,
+          "state": null,
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 0,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": "NATIVE_EVENT_LIFETIME_ENDED",
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": null,
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 1,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 1,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": [
+            {
+              "kind": "golem",
+              "nativeId": 0,
+              "npc": {
+                "type": "macro_golemguardian_3",
+                "uid": -1
+              },
+              "state": "EVADING_EVENT_THREAT",
+              "reason": null,
+              "triggeringActivity": "woodcutting",
+              "ageTicks": 30,
+              "attempts": 0,
+              "lastInteraction": null,
+              "outcome": "NATIVE_DEATH_RECOVERED",
+              "health": {
+                "current": 30,
+                "maximum": 30,
+                "percent": 100
+              },
+              "xpTenthsGained": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "damageReceived": 30,
+              "teleportDestination": null,
+              "threat": {
+                "policy": "escape",
+                "hitpoints": {
+                  "current": 30,
+                  "maximum": 30,
+                  "percent": 100
+                },
+                "food": 0,
+                "combatLevel": 34,
+                "npcLevel": 49,
+                "equipment": []
+              },
+              "items": [],
+              "metrics": {
+                "encountered": 1,
+                "solved": 0,
+                "failed": 1,
+                "escaped": 0,
+                "interventions": 0,
+                "deaths": 1,
+                "teleports": 0,
+                "itemChanges": 0,
+                "resumptions": 0,
+                "boxesSolved": 0
+              },
+              "activityResumed": false
+            }
+          ]
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 1,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 0,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "RESOURCE_UNREACHABLE": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-shade-foreign-owner",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "shade",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_shade3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-shade-incomplete",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "shade",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_shade3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-shade-unverified",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "shade",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_shade3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-shade-wrong-source",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "shade",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_shade3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-shade",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "nativeXpTenthsAfterHostileDeath": 375,
+        "recovery": {
+          "state": "idle",
+          "reason": null,
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": false,
+          "nativeStateVerified": false
+        },
+        "event": {
+          "kind": null,
+          "nativeId": null,
+          "npc": null,
+          "state": null,
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 0,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": "NATIVE_EVENT_LIFETIME_ENDED",
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": null,
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 1,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 1,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": [
+            {
+              "kind": "shade",
+              "nativeId": 0,
+              "npc": {
+                "type": "macro_shade3",
+                "uid": -1
+              },
+              "state": "EVADING_EVENT_THREAT",
+              "reason": null,
+              "triggeringActivity": "woodcutting",
+              "ageTicks": 30,
+              "attempts": 0,
+              "lastInteraction": null,
+              "outcome": "NATIVE_DEATH_RECOVERED",
+              "health": {
+                "current": 30,
+                "maximum": 30,
+                "percent": 100
+              },
+              "xpTenthsGained": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "damageReceived": 30,
+              "teleportDestination": null,
+              "threat": {
+                "policy": "escape",
+                "hitpoints": {
+                  "current": 30,
+                  "maximum": 30,
+                  "percent": 100
+                },
+                "food": 0,
+                "combatLevel": 34,
+                "npcLevel": 49,
+                "equipment": []
+              },
+              "items": [],
+              "metrics": {
+                "encountered": 1,
+                "solved": 0,
+                "failed": 1,
+                "escaped": 0,
+                "interventions": 0,
+                "deaths": 1,
+                "teleports": 0,
+                "itemChanges": 0,
+                "resumptions": 0,
+                "boxesSolved": 0
+              },
+              "activityResumed": false
+            }
+          ]
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 1,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 0,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "RESOURCE_UNREACHABLE": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-troll-unverified",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009000,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "troll",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_rivertrollguardian_3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-troll",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "nativeXpTenthsAfterHostileDeath": 375,
+        "recovery": {
+          "state": "idle",
+          "reason": null,
+          "attempts": 1,
+          "windowAt": 1800000009000,
+          "nativeScriptCompleted": false,
+          "nativeStateVerified": false
+        },
+        "event": {
+          "kind": null,
+          "nativeId": null,
+          "npc": null,
+          "state": null,
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 0,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": "NATIVE_EVENT_LIFETIME_ENDED",
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": null,
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 1,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 1,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": [
+            {
+              "kind": "troll",
+              "nativeId": 0,
+              "npc": {
+                "type": "macro_rivertrollguardian_3",
+                "uid": -1
+              },
+              "state": "EVADING_EVENT_THREAT",
+              "reason": null,
+              "triggeringActivity": "woodcutting",
+              "ageTicks": 30,
+              "attempts": 0,
+              "lastInteraction": null,
+              "outcome": "NATIVE_DEATH_RECOVERED",
+              "health": {
+                "current": 30,
+                "maximum": 30,
+                "percent": 100
+              },
+              "xpTenthsGained": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "damageReceived": 30,
+              "teleportDestination": null,
+              "threat": {
+                "policy": "escape",
+                "hitpoints": {
+                  "current": 30,
+                  "maximum": 30,
+                  "percent": 100
+                },
+                "food": 0,
+                "combatLevel": 34,
+                "npcLevel": 49,
+                "equipment": []
+              },
+              "items": [],
+              "metrics": {
+                "encountered": 1,
+                "solved": 0,
+                "failed": 1,
+                "escaped": 0,
+                "interventions": 0,
+                "deaths": 1,
+                "teleports": 0,
+                "itemChanges": 0,
+                "resumptions": 0,
+                "boxesSolved": 0
+              },
+              "activityResumed": false
+            }
+          ]
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 1,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 0,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "RESOURCE_UNREACHABLE": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-watchman-unverified",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009000,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "watchman",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_watchman3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-watchman",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "nativeXpTenthsAfterHostileDeath": 375,
+        "recovery": {
+          "state": "idle",
+          "reason": null,
+          "attempts": 1,
+          "windowAt": 1800000009000,
+          "nativeScriptCompleted": false,
+          "nativeStateVerified": false
+        },
+        "event": {
+          "kind": null,
+          "nativeId": null,
+          "npc": null,
+          "state": null,
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 0,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": "NATIVE_EVENT_LIFETIME_ENDED",
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": null,
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 1,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 1,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": [
+            {
+              "kind": "watchman",
+              "nativeId": 0,
+              "npc": {
+                "type": "macro_watchman3",
+                "uid": -1
+              },
+              "state": "EVADING_EVENT_THREAT",
+              "reason": null,
+              "triggeringActivity": "woodcutting",
+              "ageTicks": 30,
+              "attempts": 0,
+              "lastInteraction": null,
+              "outcome": "NATIVE_DEATH_RECOVERED",
+              "health": {
+                "current": 30,
+                "maximum": 30,
+                "percent": 100
+              },
+              "xpTenthsGained": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "damageReceived": 30,
+              "teleportDestination": null,
+              "threat": {
+                "policy": "escape",
+                "hitpoints": {
+                  "current": 30,
+                  "maximum": 30,
+                  "percent": 100
+                },
+                "food": 0,
+                "combatLevel": 34,
+                "npcLevel": 49,
+                "equipment": []
+              },
+              "items": [],
+              "metrics": {
+                "encountered": 1,
+                "solved": 0,
+                "failed": 1,
+                "escaped": 0,
+                "interventions": 0,
+                "deaths": 1,
+                "teleports": 0,
+                "itemChanges": 0,
+                "resumptions": 0,
+                "boxesSolved": 0
+              },
+              "activityResumed": false
+            }
+          ]
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 1,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 0,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "RESOURCE_UNREACHABLE": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-zombie-unverified",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "recovery": {
+          "state": "manual",
+          "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": true,
+          "nativeStateVerified": true
+        },
+        "event": {
+          "kind": "zombie",
+          "nativeId": 0,
+          "npc": {
+            "type": "macro_zombie3",
+            "uid": -1
+          },
+          "state": "EVADING_EVENT_THREAT",
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 30,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": null,
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": {
+            "policy": "escape",
+            "hitpoints": {
+              "current": 30,
+              "maximum": 30,
+              "percent": 100
+            },
+            "food": 0,
+            "combatLevel": 34,
+            "npcLevel": 49,
+            "equipment": []
+          },
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 0,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 0,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": []
+        },
+        "recoveryMetrics": {
+          "deathAttempts": 1,
+          "nativeRespawnProofs": 1,
+          "verifiedRespawns": 0,
+          "eventPendingRespawns": 0,
+          "eventCompletedRespawns": 0,
+          "deathInterventions": 1,
+          "eventRetries": 0,
+          "bankRetries": 0,
+          "failureReasons": {
+            "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+          }
+        },
+        "pendingEventDeathRecoveries": 0,
+        "nativeDeathQueue": true
+      }
+    },
+    {
+      "result": "PASS",
+      "scenario": "death-hostile-zombie",
+      "syntheticInitialPrerequisites": true,
+      "details": {
+        "nativeXpTenthsAfterHostileDeath": 375,
+        "recovery": {
+          "state": "idle",
+          "reason": null,
+          "attempts": 1,
+          "windowAt": 1800000009600,
+          "nativeScriptCompleted": false,
+          "nativeStateVerified": false
+        },
+        "event": {
+          "kind": null,
+          "nativeId": null,
+          "npc": null,
+          "state": null,
+          "reason": null,
+          "triggeringActivity": "woodcutting",
+          "ageTicks": 0,
+          "attempts": 0,
+          "lastInteraction": null,
+          "outcome": "NATIVE_EVENT_LIFETIME_ENDED",
+          "health": {
+            "current": 30,
+            "maximum": 30,
+            "percent": 100
+          },
+          "xpTenthsGained": [],
+          "damageReceived": 30,
+          "teleportDestination": null,
+          "threat": null,
+          "items": [],
+          "metrics": {
+            "encountered": 1,
+            "solved": 0,
+            "failed": 1,
+            "escaped": 0,
+            "interventions": 0,
+            "deaths": 1,
+            "teleports": 0,
+            "itemChanges": 0,
+            "resumptions": 0,
+            "boxesSolved": 0
+          },
+          "history": [
+            {
+              "kind": "zombie",
+              "nativeId": 0,
+              "npc": {
+                "type": "macro_zombie3",
+                "uid": -1
+              },
+              "state": "EVADING_EVENT_THREAT",
+              "reason": null,
+              "triggeringActivity": "woodcutting",
+              "ageTicks": 30,
+              "attempts": 0,
+              "lastInteraction": null,
+              "outcome": "NATIVE_DEATH_RECOVERED",
+              "health": {
+                "current": 30,
+                "maximum": 30,
+                "percent": 100
+              },
+              "xpTenthsGained": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "damageReceived": 30,
+              "teleportDestination": null,
+              "threat": {
+                "policy": "escape",
+                "hitpoints": {
+                  "current": 30,
+                  "maximum": 30,
+                  "percent": 100
+                },
+                "food": 0,
+                "combatLevel": 34,
+                "npcLevel": 49,
+                "equipment": []
               },
               "items": [],
               "metrics": {

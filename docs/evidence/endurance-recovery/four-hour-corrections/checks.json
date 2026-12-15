@@ -1,5 +1,5 @@
 {
-  "validatedAt": "2026-12-15T18:08:30.753885+00:00",
+  "validatedAt": "2026-12-15T19:54:23.232584+00:00",
   "upstreams": {
     "engine": "ddd01b3f32f0a04a18f05a468da962f57d0a1708",
     "content": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe",
@@ -7,13 +7,13 @@
   },
   "checks": {
     "parentAndObservationTests": {
-      "pass": 60,
+      "pass": 69,
       "fail": 0
     },
     "nativeRecoveryCookingRegionalActivities": {
-      "pass": 55,
+      "pass": 70,
       "fail": 0,
-      "seededRecoveryCases": 42
+      "seededRecoveryCases": 57
     },
     "registeredNativeEventsRegionalRestartLegacyRecoveryOwnership": {
       "pass": 38,
@@ -92,6 +92,6 @@
     ]
   },
   "retainedNativeTrialFailure": "The unseeded all-sites fixture once exhausted eight native goblin interactions without damage or a kill; unchanged rerun and final complete native suite passed. See retained-native-site-failure.json.",
-  "fourHourAcceptance": "Not yet run at this checkpoint; no population campaign was run during preliminary corrections.",
+  "fourHourAcceptance": "Fresh final corrected observation pending. Candidate 1769c39 was interrupted for an observed native cleanup recorder gap after 4747.971 seconds to last sample; its separate receipt explicitly denies a complete four-hour result.",
   "retainedSetupFailure": "A service-only smoke created an empty native database before accounts init; the initializer refused it before any characters or population observation. The wrapper no longer runs service smoke in the fresh authentication world. A separate fixture smoke passed; the failed setup directory was retained."
 }

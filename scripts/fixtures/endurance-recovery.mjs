@@ -78,6 +78,17 @@ if(scenario.startsWith('death')){
   if(scenario==='death-event-unverified'){World.removeNpc(s.events.current.npc,-1);p.vars[Vars.getId('macro_event')]=0;}
  }
  if(scenario==='death-event-mutation'){native('[proc,macro_event_general_spawn]',[1]);s.events.tick(p,World.currentTick);p.invAdd(Inv.INV,Obj.getId('coins'),1);}
+ if(scenario.startsWith('death-hostile-')){
+  const kind=scenario.split('-')[2],proc={shade:'shade',zombie:'zombie',dryad:'dryad',troll:'river_troll',golem:'rock_golem',watchman:'watchman'}[kind];
+  s.events.discover=()=>true;s.events.budget=()=>false;native(`[proc,macro_event_${proc}_spawn]`);
+  for(let i=0;i<12&&!s.events.current;i++)step(()=>s.events.tick(p,World.currentTick));
+  assert.equal(s.events.current?.kind,kind);const n=s.events.current.npc;assert(n);
+  if(/unverified|wrong-source|incomplete|foreign-owner/.test(scenario)){
+   if(scenario.endsWith('foreign-owner')){const {default:NpcVars}=await at('cache/config/VarNpcType');n.vars[NpcVars.getId('npc_macro_event_target')]=p.uid^2048;}
+   const observed=scenario.endsWith('foreign-owner')?s.events.beforeNpcScript(n,'[ai_timer,_macro_event_shade]','macro_event_shade.rs2'):scenario.endsWith('wrong-source')?s.events.beforeNpcScript(n,'[ai_timer,_macro_event_shade]','unrelated.rs2'):scenario.endsWith('incomplete')?s.events.beforeNpcScript(n,'[ai_timer,_macro_event_shade]','macro_event_shade.rs2'):null;
+   World.removeNpc(n,-1);observed?.(!scenario.endsWith('incomplete'));
+  }
+ }
  if(['death-event','death-event-held'].includes(scenario)){
   p.levels[3]=1;native('[proc,macro_event_general_spawn]',[1]);s.events.budget=()=>false;
   if(scenario==='death-event-held'){s.events.tick(p,World.currentTick);s.events.wait('OWNED_EVENT_NPC_UNAVAILABLE');}
@@ -102,7 +113,17 @@ if(scenario.startsWith('death')){
   if(scenario==='death-location')Object.assign(p,{x:3228,z:3228});
   if(scenario==='death-no-receipt')s.deathRecovery.completed=false;
   rt.deathRecoveryTick(s,p,World.currentTick);
-  if(scenario==='death-event-unverified'){assert.equal(s.deathRecovery.state,'waiting');assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'UNRESOLVED_EVENT_AFTER_RESPAWN');assert(s.events.current);assert.equal(rt.enduranceMetrics.verifiedRespawns,0);}
+  if(scenario.startsWith('death-hostile-')){
+   const unsafe=/unverified|wrong-source|incomplete|foreign-owner/.test(scenario);
+   if(unsafe){assert.equal(s.deathRecovery.state,'waiting');rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'UNRESOLVED_EVENT_AFTER_RESPAWN');assert.equal(rt.enduranceMetrics.verifiedRespawns,0);}
+   else {
+    for(let i=0;i<85&&s.deathRecovery.state==='waiting';i++)step(()=>rt.deathRecoveryTick(s,p,World.currentTick));
+    assert.equal(s.deathRecovery.state,'idle',JSON.stringify({recovery:s.deathRecovery.snapshot(),event:s.events.snapshot(World.currentTick)}));assert.equal(rt.enduranceMetrics.verifiedRespawns,1);assert(events.some(e=>e.name==='random_event_native_termination'),'native hostile cleanup receipt required');
+    assert.deepEqual(plan.goal,goal);assert.deepEqual(plan.session,commitment);const before=p.stats[8];
+    for(let i=0;i<900&&p.stats[8]===before;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
+    assert(p.stats[8]>before,JSON.stringify(s.controller.snapshot(p)));details.nativeXpTenthsAfterHostileDeath=p.stats[8]-before;
+   }
+  }else if(scenario==='death-event-unverified'){assert.equal(s.deathRecovery.state,'waiting');assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'UNRESOLVED_EVENT_AFTER_RESPAWN');assert(s.events.current);assert.equal(rt.enduranceMetrics.verifiedRespawns,0);}
   else if(['death-event-live','death-event-dwarf-live','death-event-limit-held','death-event-bank-after-handoff'].includes(scenario)){
    assert.equal(s.deathRecovery.state,'idle',JSON.stringify(s.deathRecovery.snapshot()));assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);assert.equal(rt.enduranceMetrics.verifiedRespawns,0,'event handoff is not a completed recovery');assert.equal(s.pendingEventDeathRecoveries,1);assert(s.events.current);assert(rt.recoveryRecords.read(id).event,'unresolved event intent must survive restart');
    assert.deepEqual(plan.goal,goal);assert.deepEqual(plan.session,commitment);
