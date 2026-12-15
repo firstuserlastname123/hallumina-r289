@@ -9,8 +9,8 @@ test -z "$(git status --porcelain)"
 node scripts/verify-upstreams.mjs
 node scripts/runtime.mjs prepare --disposable-playerbots
 node scripts/runtime.mjs build
-# No characters exist during this service/handshake smoke check.
-node scripts/runtime.mjs smoke
+# Service smoke belongs in a separate unprovisioned fixture: native startup can
+# create db.sqlite, which the fresh-account initializer correctly protects.
 node scripts/accounts.mjs init --offline-sql
 HALLUMINA_TEST_PLANNING=1 node scripts/regional-test-setup.mjs
 node --input-type=module <<'JS'

@@ -26,7 +26,7 @@ The unchanged client full suite reports 12,448 passed, 355 skipped and the same 
 
 One earlier unseeded all-sites trial reached `ATTACK_UNREACHABLE_OR_REJECTED` at Lumbridge goblins after eight failed native interactions and no damage/kill. Its unchanged rerun and the final complete suite passed. The [retained failure](evidence/endurance-recovery/four-hour-corrections/retained-native-site-failure.json) remains separate from deterministic corrected-path tests. Fixture diagnostics now report failed sites directly instead of truncating the relevant row. Earlier development failures also caught reward-versus-expiry classification, the large historical source fixture's child-output buffer and legacy test mode/journal isolation; their assertions were preserved and corrected reruns passed.
 
-The corrected four-hour population observation has not run at this checkpoint. No preliminary population campaign was run. The acceptance result will be recorded here after the complete observation, drain and native save/ownership audit.
+The initial launch stopped before provisioning: the service smoke created a database and the account initializer correctly refused to overwrite it. The wrapper now initializes accounts before any service startup; service smoke runs in a separate unprovisioned fixture. The failed setup was retained and a new disposable runtime will be used. The corrected four-hour population observation has not run at this checkpoint. No preliminary population campaign was run. The acceptance result will be recorded here after the complete observation, drain and native save/ownership audit.
 
 ## Reproduce the full acceptance observation
 
@@ -38,7 +38,7 @@ export HALLUMINA_EVIDENCE_DIR=/tmp/hallumina-pr17-four-hour-final-evidence
 bash scripts/run-endurance-four-hour.sh
 ```
 
-Both paths must be new. The script prepares a separate authenticated native world, performs a service-only smoke check before provisioning, creates 100 disposable profiles, enables planning and native food supply, observes a genuine 14,400 seconds after first reaching 100, drains through native saves, validates every save and SQLite owner, and exports anonymous results. It runs no preliminary population campaigns. A population dip is reported even if it occurs between harness polls. The technical campaign result and productivity targets are evaluated separately; valid intervention holds cannot be suppressed to meet a target.
+Both paths must be new. The script prepares a separate authenticated native world, creates 100 disposable profiles, enables planning and native food supply, observes a genuine 14,400 seconds after first reaching 100, drains through native saves, validates every save and SQLite owner, and exports anonymous results. It runs no preliminary population campaigns. A population dip is reported even if it occurs between harness polls. The technical campaign result and productivity targets are evaluated separately; valid intervention holds cannot be suppressed to meet a target.
 
 ## Remaining gameplay and deployment
 

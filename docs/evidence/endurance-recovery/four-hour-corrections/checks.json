@@ -92,5 +92,6 @@
     ]
   },
   "retainedNativeTrialFailure": "The unseeded all-sites fixture once exhausted eight native goblin interactions without damage or a kill; unchanged rerun and final complete native suite passed. See retained-native-site-failure.json.",
-  "fourHourAcceptance": "Not yet run at this checkpoint; no population campaign was run during preliminary corrections."
+  "fourHourAcceptance": "Not yet run at this checkpoint; no population campaign was run during preliminary corrections.",
+  "retainedSetupFailure": "A service-only smoke created an empty native database before accounts init; the initializer refused it before any characters or population observation. The wrapper no longer runs service smoke in the fresh authentication world. A separate fixture smoke passed; the failed setup directory was retained."
 }
