@@ -1,5 +1,7 @@
 # PR #17 validation
 
+The subsequent four-hour corrections and current acceptance record are documented in [four-hour corrections](endurance-four-hour-corrections.md). Results below retain the earlier PR #17 history; they are not the corrected four-hour acceptance result.
+
 Development started from merged PR #16 (`f23b78f`). Exact Engine, Content and rs2b0t pins are unchanged. Every runtime is new, marked disposable and external to the checkout. The persistent VM and its character saves were not accessed.
 
 ## Revisions and evidence

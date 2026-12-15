@@ -1,4 +1,5 @@
 import type Player from '#/engine/entity/Player.js';
+import type Npc from '#/engine/entity/Npc.js';
 import type ServerGameMessage from '#/network/game/server/ServerGameMessage.js';
 
 // Keep Player independent of controller imports and their engine dependency
@@ -15,3 +16,8 @@ export function observeBeforeWith(callback:typeof beforeObserver){beforeObserver
 export function observeBeforeNativeScript(player:Player){beforeObserver(player);}
 export function observeMessagesWith(callback:typeof messageObserver){messageObserver=callback;}
 export function observeNativeMessage(player:Player,message:ServerGameMessage){messageObserver(player,message);}
+// Capture ownership before npc_del invalidates uid. The returned observer is
+// read-only and runs after this exact native script segment.
+let npcObserver:(npc:Npc,name:string,source:string)=>(completed:boolean)=>void=()=>()=>{};
+export function observeNpcsWith(callback:typeof npcObserver){npcObserver=callback;}
+export function observeBeforeNativeNpcScript(npc:Npc,name:string,source:string){return npcObserver(npc,name,source);}

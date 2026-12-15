@@ -44,16 +44,18 @@ export class DeathRecovery {
     private receipts:ItemChange[]=[];
     private frames:Items[]=[];
     private completed=false;
+    private validated=false;
     constructor(private record:RecoveryRecord,private persist:()=>void,private event:(name:string,extra?:Record<string,unknown>)=>void,private now:()=>number){
         if(record.death){this.state='manual';this.reason=record.death==='VERIFYING_NATIVE_RESPAWN'?'RESPAWN_EVIDENCE_INTERRUPTED':record.death;}
     }
     begin(p:Player,tick:number,unsafe=false){
         if(this.state!=='idle'||!nativeDead(p))return;
+        this.validated=false;this.completed=false;
         if(this.now()-this.record.windowAt>=600000){this.record.windowAt=this.now();this.record.attempts=0;}
         if(unsafe){this.block('DEATH_WITH_UNRESOLVED_SAFETY_HOLD');return;}
         if(this.record.attempts>=2){this.block('DEATH_RECOVERY_LIMIT');return;}
         this.record.attempts++;this.started=tick;this.before=eventItems(p);this.bank=bankItems(p);this.xp=[...p.stats];
-        this.state='waiting';this.record.death='VERIFYING_NATIVE_RESPAWN';this.persist();this.event('death_recovery_started');
+        this.validated=false;this.state='waiting';this.record.death='VERIFYING_NATIVE_RESPAWN';this.persist();this.event('death_recovery_started');
     }
     beforeScript(p:Player){if(this.state==='waiting')this.frames.push(eventItems(p));}
     script(p:Player,name:string,aborted:boolean,source?:string,completed=false){
@@ -67,12 +69,14 @@ export class DeathRecovery {
     block(reason:string){this.state='manual';this.reason=reason;this.record.death=reason;this.persist();this.event('death_recovery_blocked',{reason});}
     tick(p:Player,tick:number):'idle'|'waiting'|'manual'|'verified'{
         if(this.state!=='waiting')return this.state;
-        if(tick-this.started>120){this.block('NATIVE_RESPAWN_TIMEOUT');return 'manual';}
+        if(tick-this.started>120){this.block(this.validated?'UNRESOLVED_EVENT_AFTER_RESPAWN':'NATIVE_RESPAWN_TIMEOUT');return 'manual';}
         if(nativeDead(p)||p.activeScript||p.delayed||p.protect||!this.completed)return 'waiting';
         if(!p.isActive||p.loggingOut||!p.canAccess()||p.level!==0||Math.max(Math.abs(p.x-3221),Math.abs(p.z-3218))>2||p.levels[3]!==p.baseLevels[3]){this.block('INVALID_NATIVE_RESPAWN');return 'manual';}
         if(!reconcileItemReceipts(this.before!,eventItems(p),this.receipts)||!reconcileItemReceipts(this.bank!,bankItems(p),[])||p.stats.some((n,i)=>n!==this.xp[i])){this.block('UNEXPLAINED_RESPAWN_STATE');return 'manual';}
+        if(!this.validated){this.validated=true;this.event('native_respawn_state_verified');}
         return 'verified';
     }
-    resolve(){delete this.record.death;this.state='idle';this.reason=null;this.before=undefined;this.bank=undefined;this.receipts=[];this.completed=false;this.persist();this.event('death_recovery_verified');}
-    snapshot(){return {state:this.state,reason:this.reason,attempts:this.record.attempts,windowAt:this.record.windowAt,nativeScriptCompleted:this.completed};}
+    verifiedReceipts(){assert(this.state==='waiting'&&this.validated&&this.completed,'death_not_verified');return this.receipts.map(c=>({...c}));}
+    resolve(eventPending=false){delete this.record.death;this.state='idle';this.reason=null;this.before=undefined;this.bank=undefined;this.receipts=[];this.completed=false;this.validated=false;this.persist();this.event(eventPending?'death_recovery_event_handoff':'death_recovery_verified');}
+    snapshot(){return {state:this.state,reason:this.reason,attempts:this.record.attempts,windowAt:this.record.windowAt,nativeScriptCompleted:this.completed,nativeStateVerified:this.validated};}
 }

@@ -189,3 +189,19 @@ test('merged PR16 staged code upgrades while native persistence and unknown-edit
         assert.throws(()=>applyPlayerbotOverlay(runtime),/Unexpected staged support/);
     }finally{fs.rmSync(runtime,{recursive:true});}
 });
+
+test('the four-hour PR17 revision upgrades without changing saves or accepting unknown NPC edits',()=>{
+    const runtime=fixture(),previous=JSON.parse(fs.readFileSync(path.join(root,'hallumina/playerbot-overlay-pr17-bed5b44.json')));
+    try{
+        applyPlayerbotOverlay(runtime);
+        for(const [name,hash] of Object.entries(previous.support)){
+            const relative=name==='paths.mjs'?'hallumina/playerbots/paths.mjs':'hallumina/playerbots/autonomous/'+name;
+            const bytes=execFileSync('git',['show','bed5b44a6a03b3feca2e39e24b2b70df2046823f:'+relative],{cwd:root,maxBuffer:16*1024*1024});
+            assert.equal(createHash('sha256').update(bytes).digest('hex'),hash);fs.writeFileSync(path.join(runtime,'engine/src/hallumina',name),bytes);
+        }
+        const npc=path.join(runtime,'engine/src/engine/entity/Npc.ts');fs.writeFileSync(npc,overlaySources['src/engine/entity/Npc.ts'].original);
+        const save=path.join(runtime,'engine/data/players/main/retained.sav');fs.mkdirSync(path.dirname(save),{recursive:true});fs.writeFileSync(save,'exact private save fixture');
+        applyPlayerbotOverlay(runtime);verifyPlayerbotOverlay(runtime);assert.equal(fs.readFileSync(save,'utf8'),'exact private save fixture');
+        fs.appendFileSync(npc,'\n// unknown NPC change\n');assert.throws(()=>applyPlayerbotOverlay(runtime),/Unexpected staged source/);
+    }finally{fs.rmSync(runtime,{recursive:true});}
+});

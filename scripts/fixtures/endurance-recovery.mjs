@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 assert.deepEqual(JSON.parse(fs.readFileSync('../playerbot-disposable.json')),{schemaVersion:1});
 assert(!fs.existsSync('../playerbots/registry.sqlite'),'requires unprovisioned fixture world');
@@ -48,7 +48,7 @@ const s={id,token:randomUUID(),username:p.username,phase:'IDLE',player:p,plan,ac
 rt.sessions.set(id,s);rt.players.set(p,s);rt.inventory=[{id,username:p.username,archetype:'skiller',preferences:s.preferences}];
 rt.entered(p);
 const originalEvent=rt.controllerEvent.bind(rt);rt.controllerEvent=(session,name,extra)=>{events.push({name,...extra});originalEvent(session,name,extra);};
-observation.observeBeforeWith(player=>rt.beforeScript(player));observation.observeWith((...args)=>rt.nativeScript(...args));observation.observeDamageWith((...args)=>rt.nativeDamage(...args));observation.observeMessagesWith((...args)=>rt.nativeMessage(...args));
+observation.observeBeforeWith(player=>rt.beforeScript(player));observation.observeWith((...args)=>rt.nativeScript(...args));observation.observeDamageWith((...args)=>rt.nativeDamage(...args));observation.observeMessagesWith((...args)=>rt.nativeMessage(...args));observation.observeNpcsWith((...args)=>rt.beforeNpcScript(...args));
 function native(name,args=[],target=null){const script=Scripts.getByName(name);assert(script,name);p.executeScript(Runner.init(script,p,target,args),true);}
 function step(action){World.currentTick++;now+=600;p.resetEntity(false);World.processWorld();World.processNpcEventQueue();World.processNpcs();const r=action?.();World.processPlayers();World.processZones();World.processInfo();World.processCleanup();return r;}
 for(let i=0;i<12;i++)step();
@@ -56,7 +56,7 @@ const exactSave=()=>{const raw=Buffer.from(p.save());assert(PlayerLoading.verify
 let details={};
 if(scenario.startsWith('death')){
  let equipmentProof;
- if(scenario==='death'||scenario==='death-event'){
+ if(scenario==='death'||scenario==='death-event'||scenario==='death-event-held'){
   // Controlled initial ownership, followed by the ordinary Wield handler.
   // The native death script must move this kept worn weapon back to inventory.
   const dagger=Obj.getId('bronze_dagger');p.invAdd(Inv.INV,dagger,1);
@@ -68,12 +68,23 @@ if(scenario.startsWith('death')){
  const goal=structuredClone(plan.goal),commitment=structuredClone(plan.session),bank=JSON.stringify(p.getInventory(Inv.getId('bank')).items),xp=[...p.stats];
  if(scenario==='death-pause')s.operatorPaused=true;
  if(scenario==='death-limit'){s.recoveryRecord.attempts=2;s.recoveryRecord.windowAt=now;}
- if(scenario==='death-unsafe')s.events.restoreHold({kind:'maze',id:8,reason:'UNSUPPORTED_NATIVE_EVENT_MAZE'});
- if(scenario==='death-event'){
+ if(scenario==='death-stale-proof'){s.deathRecovery.validated=true;s.deathRecovery.completed=true;}
+ if(['death-unsafe','death-stale-proof'].includes(scenario))s.events.restoreHold({kind:'maze',id:8,reason:'UNSUPPORTED_NATIVE_EVENT_MAZE'});
+ if(scenario==='death-restored-hold')s.events.restoreHold({kind:'genie',id:2,reason:'OWNED_EVENT_NPC_UNAVAILABLE'});
+ if(['death-event-live','death-event-dwarf-live','death-event-unverified','death-event-limit-held','death-event-bank-after-handoff'].includes(scenario)){
+  native('[proc,macro_event_general_spawn]',[scenario.includes('dwarf')?3:2]);s.events.tick(p,World.currentTick);
+  s.events.wait(scenario==='death-event-limit-held'?'NATIVE_EVENT_INTERACTION_LIMIT':'OWNED_EVENT_NPC_UNAVAILABLE');
+  if(scenario==='death-event-limit-held')s.events.attempts=4;
+  if(scenario==='death-event-unverified'){World.removeNpc(s.events.current.npc,-1);p.vars[Vars.getId('macro_event')]=0;}
+ }
+ if(scenario==='death-event-mutation'){native('[proc,macro_event_general_spawn]',[1]);s.events.tick(p,World.currentTick);p.invAdd(Inv.INV,Obj.getId('coins'),1);}
+ if(['death-event','death-event-held'].includes(scenario)){
   p.levels[3]=1;native('[proc,macro_event_general_spawn]',[1]);s.events.budget=()=>false;
+  if(scenario==='death-event-held'){s.events.tick(p,World.currentTick);s.events.wait('OWNED_EVENT_NPC_UNAVAILABLE');}
   for(let i=0;i<350&&s.deathRecovery.state==='idle';i++)step(()=>s.events.tick(p,World.currentTick));
  }else p.applyDamage(999,0);
  assert.notEqual(s.deathRecovery.state,'idle');
+ if(scenario==='death-stale-proof'){assert(!s.deathRecovery.snapshot().nativeStateVerified);assert(!s.deathRecovery.snapshot().nativeScriptCompleted);}
  const pending=rt.recoveryRecords.read(id);
  if(scenario==='death-restart'){
   const restored=new DeathRecovery(pending,()=>{},()=>{},()=>now);
@@ -81,7 +92,7 @@ if(scenario.startsWith('death')){
  }else if(scenario==='death-timeout'){
   rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'NATIVE_RESPAWN_TIMEOUT');
  }else{
-  if(scenario!=='death-event')p.enqueueScript(Scripts.getByName('[queue,player_death]'),PlayerQueueType.ENGINE);
+  if(!['death-event','death-event-held'].includes(scenario))p.enqueueScript(Scripts.getByName('[queue,player_death]'),PlayerQueueType.ENGINE);
   for(let i=0;i<30;i++)step();
   assert(p.levels[3]>0);assert.equal(p.vars[Vars.getId('death')],0);
   assert.equal(JSON.stringify(p.getInventory(Inv.getId('bank')).items),bank);assert.deepEqual([...p.stats],xp);
@@ -91,7 +102,24 @@ if(scenario.startsWith('death')){
   if(scenario==='death-location')Object.assign(p,{x:3228,z:3228});
   if(scenario==='death-no-receipt')s.deathRecovery.completed=false;
   rt.deathRecoveryTick(s,p,World.currentTick);
-  if(['death','death-pause','death-event'].includes(scenario)){
+  if(scenario==='death-event-unverified'){assert.equal(s.deathRecovery.state,'waiting');assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'UNRESOLVED_EVENT_AFTER_RESPAWN');assert(s.events.current);assert.equal(rt.enduranceMetrics.verifiedRespawns,0);}
+  else if(['death-event-live','death-event-dwarf-live','death-event-limit-held','death-event-bank-after-handoff'].includes(scenario)){
+   assert.equal(s.deathRecovery.state,'idle',JSON.stringify(s.deathRecovery.snapshot()));assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);assert.equal(rt.enduranceMetrics.verifiedRespawns,0,'event handoff is not a completed recovery');assert.equal(s.pendingEventDeathRecoveries,1);assert(s.events.current);assert(rt.recoveryRecords.read(id).event,'unresolved event intent must survive restart');
+   assert.deepEqual(plan.goal,goal);assert.deepEqual(plan.session,commitment);
+   if(scenario==='death-event-limit-held'){
+    for(let i=0;i<10;i++)s.events.tick(p,World.currentTick);assert.equal(s.events.reason,'NATIVE_EVENT_INTERACTION_LIMIT');assert.equal(s.events.attempts,4);assert.equal(rt.enduranceMetrics.verifiedRespawns,0);
+   }else{
+    if(scenario==='death-event-bank-after-handoff')p.invAdd(Inv.getId('bank'),Obj.getId('feather'),1);
+    for(let i=0;i<220&&s.events.metrics.resumptions===0&&s.events.reason!=='UNEXPLAINED_EVENT_BANK_CHANGE';i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;s.events.tick(p,World.currentTick);});
+    if(scenario==='death-event-bank-after-handoff'){assert.equal(s.events.reason,'UNEXPLAINED_EVENT_BANK_CHANGE');assert.equal(rt.enduranceMetrics.verifiedRespawns,0);assert(!s.events.deathEvidenceSafe(p));}
+    else {
+     assert.equal(s.events.metrics.resumptions,1,JSON.stringify(s.events.snapshot(World.currentTick)));assert.equal(rt.enduranceMetrics.verifiedRespawns,1);assert.equal(rt.enduranceMetrics.eventCompletedRespawns,1);assert.equal(s.pendingEventDeathRecoveries,0);assert(!rt.recoveryRecords.read(id).event);
+     const before=p.stats[8];for(let i=0;i<900&&p.stats[8]===before;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
+     assert(p.stats[8]>before,JSON.stringify({activity:s.controller.snapshot(p),event:s.events.snapshot(World.currentTick)}));details.nativeXpTenthsAfterEventDeath=p.stats[8]-before;
+    }
+   }
+  }
+  else if(['death','death-pause','death-event','death-event-held'].includes(scenario)){
    assert.equal(s.deathRecovery.state,'idle',JSON.stringify(s.deathRecovery.snapshot()));assert.equal(rt.enduranceMetrics.verifiedRespawns,1);
    assert.deepEqual(plan.goal,goal);assert.deepEqual(plan.session,commitment);assert.equal(plan.reason,'NATIVE_RESPAWN_REVIEW');
    assert(s.controller instanceof PlanningWait);assert.equal(s.controller.paused,scenario==='death-pause');
@@ -101,7 +129,7 @@ if(scenario.startsWith('death')){
     const lost=quantity(ownedBefore)-quantity(eventItems(p));assert(lost>0,'native death must actually lose carried items');
     details.nativeItemLoss=lost;details.nativeKeptEquipmentReturnedToInventory=true;
    }
-   if(scenario==='death'||scenario==='death-event'){
+   if(scenario==='death'||scenario==='death-event'||scenario==='death-event-held'){
     rt.discoveriesLeft=4;rt.routesLeft=8;rt.reviewGoal(s,p,World.currentTick+1);
     assert.equal(plan.goal.activity,'woodcutting');assert.notEqual(plan.stage,'blocked',plan.reason);
     // Real collision, navigation and tree actions must produce native XP.
@@ -117,10 +145,11 @@ if(scenario.startsWith('death')){
    assert.equal(s.deathRecovery.state,'waiting');rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'NATIVE_RESPAWN_TIMEOUT');
   }else assert.equal(s.deathRecovery.state,'manual',scenario);
  }
- details={...details,recovery:s.deathRecovery.snapshot(),nativeDeathQueue:true};exactSave();
+ details={...details,recovery:s.deathRecovery.snapshot(),event:s.events.snapshot(World.currentTick),recoveryMetrics:{...rt.enduranceMetrics},pendingEventDeathRecoveries:s.pendingEventDeathRecoveries??0,nativeDeathQueue:true};exactSave();
 }else if(scenario.startsWith('event')){
- const kind=scenario.includes('dwarf')?'dwarf':'genie',spawn=kind==='genie'?2:3;
- const inNavigation=scenario.includes('in-navigation');
+ const kind=scenario.includes('plant')?'plant':scenario.includes('dwarf')?'dwarf':'genie',spawn=kind==='plant'?5:kind==='genie'?2:3;
+ const inNavigation=scenario.includes('in-navigation'),full=scenario.endsWith('-full'),penalty=scenario.endsWith('-native-penalty');
+ if(full)p.invAdd(Inv.INV,Obj.getId('logs'),p.invFreeSpace(Inv.INV));
  let activity=inNavigation?s.controller:{activity:'woodcutting',state:'FIND_RESOURCE',locationSupported:()=>true};
  if(inNavigation&&kind==='dwarf')activity=new Fishing(p,rt.activities.fishing,()=>true,()=>true,()=>{},()=>0,World.currentTick);
  if(inNavigation){
@@ -132,7 +161,9 @@ if(scenario.startsWith('death')){
  // Recreate only the observer to use a simple location policy while retaining
  // real native NPCs, interaction handlers, rewards and dialogues.
  s.events=new RandomEvents(p,activity,()=>true,()=>true,(name,extra)=>rt.controllerEvent(s,name,extra));
- s.events.tick(p,World.currentTick);if(inNavigation)activity.suspendNavigation(p);
+ if(scenario==='event-genie-restored-resolution'){s.events.restoreHold({kind:'genie',id:2,reason:'OWNED_EVENT_NPC_UNAVAILABLE'});assert(!s.events.deathEvidenceSafe(p));assert(rt.control({command:'event-retry',id}).ok);}
+ if(penalty)s.events.budget=()=>false;
+ s.events.tick(p,World.currentTick);if(penalty)s.events.wait('NATIVE_EVENT_INTERACTION_LIMIT');if(inNavigation)activity.suspendNavigation(p);
  const eventStep=()=>{rt.routesLeft=8;rt.discoveriesLeft=4;const held=s.events.tick(p,World.currentTick);if(held)activity.suspendNavigation?.(p);else {activity.tick?.(p,World.currentTick);s.events.capture(p);}};
  if(scenario.includes('unverified')){
   const npc=s.events.current.npc;assert(npc);World.removeNpc(npc,-1);
@@ -141,6 +172,11 @@ if(scenario.startsWith('death')){
   assert.equal(s.events.reason,'OWNED_EVENT_NPC_UNAVAILABLE');assert.equal(s.events.metrics.resumptions,0);
   const hold=rt.recoveryRecords.read(id).event;assert.equal(hold.kind,kind);
   const restored=new RandomEvents(p,activity,()=>true,()=>true,()=>{});restored.restoreHold(hold);assert.equal(restored.state,'MANUAL_INTERVENTION_REQUIRED');
+ }else if(penalty){
+  for(let i=0;i<400&&!s.events.terminalConfirmed;i++)step(()=>s.events.tick(p,World.currentTick));
+  assert(s.events.terminalConfirmed,'native expiry and completed native penalty required');
+  assert.equal(p.vars[Vars.getId('macro_event')],0);assert.equal(s.events.metrics.solved,0);
+  assert(events.some(e=>e.name==='random_event_native_penalty_completed'));
  }else if(scenario==='event-interrupted'){
   cancelAction(p);
   for(let i=0;i<200&&s.events.state!=='MANUAL_INTERVENTION_REQUIRED';i++){
@@ -150,7 +186,11 @@ if(scenario.startsWith('death')){
  }else{
   for(let i=0;i<150&&s.events.metrics.resumptions===0;i++)step(eventStep);
   assert.equal(s.events.metrics.resumptions,1,JSON.stringify(s.events.snapshot(World.currentTick)));
-  assert.equal(p.invTotal(Inv.INV,Obj.getId(kind==='genie'?'macro_genilamp':'kebab')),1);
+  const reward=Obj.getId(kind==='plant'?'macro_triffidfruit':kind==='genie'?'macro_genilamp':'kebab');
+  assert.equal(p.invTotal(Inv.INV,reward),full?0:1);
+  if(full){assert.equal(p.invFreeSpace(Inv.INV),0);assert([...World.gameMap.getZone(p.x,p.z,p.level).getAllObjsSafe()].some(o=>o.type===reward),'native full-inventory reward must remain on ground');}
+  assert.equal(s.events.metrics.solved,1);
+  if(scenario==='event-genie-restored-resolution'){assert(s.events.deathEvidenceSafe(p),'completed native event retires its restored-hold context');p.applyDamage(999,0);p.enqueueScript(Scripts.getByName('[queue,player_death]'),PlayerQueueType.ENGINE);for(let i=0;i<30;i++)step();rt.deathRecoveryTick(s,p,World.currentTick);assert.equal(s.deathRecovery.state,'idle',JSON.stringify(s.deathRecovery.snapshot()));assert.equal(rt.enduranceMetrics.verifiedRespawns,1);}
  }
  details=s.events.snapshot(World.currentTick);
  if(inNavigation){
@@ -191,6 +231,20 @@ if(scenario.startsWith('death')){
  if(scenario!=='bank-protected-full')assert.equal(p.invTotal(Inv.INV,ore)+p.invTotal(Inv.getId('bank'),ore),owned);
  if(scenario==='bank-interrupted')assert(events.some(e=>e.name==='bank_retry'));
  details={result:r,bankRetries:events.filter(e=>e.name==='bank_retry').length,oreConserved:true};exactSave();
+}else if(scenario==='resource-alternate'){
+ const goal=structuredClone(plan.goal),commitment=structuredClone(plan.session),oldSite=plan.site;
+ s.controller.resume(World.currentTick,p);s.events.capture(p);
+ for(let i=0;i<610;i++)step();
+ for(let i=0;i<3;i++)s.productivity.failure('NO_REACHABLE_TREE');
+ rt.discoveriesLeft=0;rt.reviewGoal(s,p,World.currentTick);
+ assert.equal(s.productivity.recovery.attempts,0,'budget contention must not spend recovery attempts');assert.deepEqual(plan.failedSites,{});
+ rt.discoveriesLeft=4;rt.routesLeft=8;rt.reviewGoal(s,p,World.currentTick+1);
+ assert.notEqual(plan.site,oldSite,'blocked resource site must be excluded');assert.deepEqual(plan.goal,goal);assert.deepEqual(plan.session,commitment);
+ assert(plan.failedSites[oldSite].until>now);assert.equal(rt.planMetrics.recoverySelections,1);assert.equal(rt.planMetrics.productiveRecoveries,0);
+ const before=p.stats[8];
+ for(let i=0;i<1600&&rt.planMetrics.productiveRecoveries===0;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
+ assert(p.stats[8]>before,JSON.stringify(s.controller.snapshot(p)));assert.equal(rt.planMetrics.productiveRecoveries,1);assert.equal(s.productivity.recovery.switches,0,'same-activity site recovery is not an activity switch');
+ details={nativeXpTenths:p.stats[8]-before,from:oldSite,to:plan.site,goalPreserved:true,budgetPreserved:true};exactSave();
 }else if(scenario==='resource'){
  for(const reason of ['NO_SUITABLE_RESOURCE','NO_REACHABLE_RESOURCE','NO_REACHABLE_TREE']){
   const observation=new Productivity(0);for(let i=0;i<3;i++)observation.failure(reason);
@@ -199,5 +253,5 @@ if(scenario.startsWith('death')){
  }
  details={boundedExhaustion:true};
 }else throw Error('unknown scenario '+scenario);
-console.log('HALLUMINA_ENDURANCE='+JSON.stringify({result:'PASS',scenario,syntheticInitialPrerequisites:true,details}));
+console.log('HALLUMINA_ENDURANCE='+JSON.stringify({result:'PASS',scenario,syntheticInitialPrerequisites:true,sourceHashes:Object.fromEntries(['EnduranceRecovery.ts','RandomEvents.ts','PlayerbotRuntime.ts','NativeObservation.ts','EnduranceTimeline.ts'].map(f=>[f,createHash('sha256').update(fs.readFileSync('src/hallumina/'+f)).digest('hex')])),details}));
 fs.rmSync(directory,{recursive:true});process.exit(0);

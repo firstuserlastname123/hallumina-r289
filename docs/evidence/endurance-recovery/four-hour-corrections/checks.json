@@ -1,0 +1,96 @@
+{
+  "validatedAt": "2026-12-15T18:08:30.753885+00:00",
+  "upstreams": {
+    "engine": "ddd01b3f32f0a04a18f05a468da962f57d0a1708",
+    "content": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe",
+    "rs2b0t": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+  },
+  "checks": {
+    "parentAndObservationTests": {
+      "pass": 60,
+      "fail": 0
+    },
+    "nativeRecoveryCookingRegionalActivities": {
+      "pass": 55,
+      "fail": 0,
+      "seededRecoveryCases": 42
+    },
+    "registeredNativeEventsRegionalRestartLegacyRecoveryOwnership": {
+      "pass": 38,
+      "fail": 0
+    },
+    "upstreamEngineTypecheck": "PASS",
+    "stagedEngineTypecheck": "PASS",
+    "upstreamEngineLint": {
+      "errors": 0,
+      "warnings": 13
+    },
+    "rs2b0tTypecheck": "PASS",
+    "rs2b0tFullSuite": {
+      "pass": 12448,
+      "skip": 355,
+      "fail": 2,
+      "files": 853,
+      "knownFailureFile": "test/client/config/loginKey.test.ts"
+    },
+    "rs2b0tIsolatedLoginKey": {
+      "pass": 12,
+      "fail": 0
+    },
+    "sourcePinsAndNativeEventAudit": "PASS",
+    "nativeBuildAndServiceSmoke": "PASS"
+  },
+  "stagedLint": {
+    "result": "FAIL: existing Hallumina findings retained",
+    "errors": 662,
+    "warnings": 15,
+    "baselineSupportErrors": 662,
+    "samePerFileCountsAsBed5b44": true,
+    "changedRecoveryFileComparison": [
+      {
+        "file": "EnduranceRecovery.ts",
+        "baselineErrors": 0,
+        "currentErrors": 0,
+        "rules": []
+      },
+      {
+        "file": "EnduranceTimeline.ts",
+        "baselineErrors": 0,
+        "currentErrors": 0,
+        "rules": []
+      },
+      {
+        "file": "NativeObservation.ts",
+        "baselineErrors": 0,
+        "currentErrors": 0,
+        "rules": []
+      },
+      {
+        "file": "PlanObservation.ts",
+        "baselineErrors": 39,
+        "currentErrors": 39,
+        "rules": [
+          "@typescript-eslint/no-unused-vars",
+          "indent"
+        ]
+      },
+      {
+        "file": "PlayerbotRuntime.ts",
+        "baselineErrors": 52,
+        "currentErrors": 52,
+        "rules": [
+          "indent",
+          "@typescript-eslint/no-unused-vars"
+        ]
+      },
+      {
+        "file": "RandomEvents.ts",
+        "baselineErrors": 0,
+        "currentErrors": 0,
+        "rules": []
+      }
+    ]
+  },
+  "retainedNativeTrialFailure": "The unseeded all-sites fixture once exhausted eight native goblin interactions without damage or a kill; unchanged rerun and final complete native suite passed. See retained-native-site-failure.json.",
+  "fourHourAcceptance": "Not yet run at this checkpoint; no population campaign was run during preliminary corrections."
+}
