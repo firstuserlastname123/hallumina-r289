@@ -1,3 +1,4 @@
+import {interventionReason} from '../hallumina/playerbots/autonomous/EnduranceState.ts';
 import assert from 'node:assert/strict';
 
 // Poll measurements are labelled sampled. Native tick-level coverage and hold
@@ -25,9 +26,10 @@ export class CampaignObservations {
    if(prior){const delta=s.nativeXpTenths.reduce((n,x,i)=>n+Math.max(0,x-prior[i]),0);if(delta){const p=this.activityProgress[activity]??={xpTenths:0,observationsWithXp:0};p.xpTenths+=delta;p.observationsWithXp++;}}
    this.lastXp.set(s.id,[...s.nativeXpTenths]);
   }
-  const held=status.sessions.filter(s=>s.active&&(s.deathRecovery?.state==='manual'||s.phase==='MANUAL_INTERVENTION_REQUIRED'||['INVENTORY_CHANGED','INVENTORY_BLOCKED','NATIVE_SCRIPT_ERROR','BANK_FULL_OR_REJECTED','BANK_REJECTED'].includes(s.randomEvent?.reason??s.activity?.reason)));
+  const held=status.sessions.filter(s=>s.active&&interventionReason(s)!==null);
   const reasons={},events={},geography={};
-  for(const s of held){const reason=s.deathRecovery?.reason??s.randomEvent?.reason??s.activity?.reason??s.phase;reasons[reason]=(reasons[reason]??0)+1;}
+  for(const s of held){const reason=interventionReason(s);reasons[reason]=(reasons[reason]??0)+1;}
+  if(status.endurance?.categories)assert.equal(held.length,status.endurance.categories.intervention,'inconsistent_intervention_observation');
   for(const s of status.sessions.filter(s=>s.active)){
    if(s.randomEvent?.kind)events[s.randomEvent.kind]=(events[s.randomEvent.kind]??0)+1;
    const key=s.geography?.nativeEvent?'native-event':s.geography?.journey?'journey':s.geography?.mapped?'mapped':'unclassified';geography[key]=(geography[key]??0)+1;

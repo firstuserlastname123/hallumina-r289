@@ -50,3 +50,5 @@ test('native style goals and risk preferences persist and reject unknown risk mo
  const s=intent('fighter'),f=facts();f.combatSkill='strength';beginPlan(s,'varrock-melee-guards',f,'fighter',config);assert.equal(s.goal.skill,'strength');assert.deepEqual(validateIntent(JSON.parse(JSON.stringify(s))).training,s.training);
  assert.throws(()=>validateIntent({...s,training:{...s.training,risk:'reckless'}}),/invalid_training/);
 });
+
+test('resource and training-route failures never consume an unattempted native withdrawal',()=>{const s=intent(),f=facts();f.supplies.woodcutting={carried:false,banked:true};beginPlan(s,'draynor-trees',f,'one',config);for(const reason of ['NO_REACHABLE_TREE','NO_SUPPORTED_PATH','NO_CURRENT_NATIVE_RESOURCE'])failSite(s,reason,1,config);assert.equal(s.dependencies[0].attempts,0);assert.equal(s.dependencies[0].state,'pending');assert(selectSite([observation('edgeville-trees')],s,f,'one',config,999999));});

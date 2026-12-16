@@ -34,3 +34,14 @@ test('bounded recovery history survives serialization and confirmation requires 
     assert.equal(restored.recovery.pendingActivity,undefined);
     assert(restored.attempt(601001));
 });
+
+test('24000 simulated ticks retain bounded recovery windows and distinguish persistent inactivity',()=>{
+ const p=new Productivity(0),epoch=1800000000000;let successful=0;
+ for(let tick=1;tick<=24000;tick++){
+  const now=epoch+tick*600;
+  if(tick%2000===1){assert(p.attempt(now));assert(p.attempt(now));assert(!p.attempt(now));p.beginActivity(tick);}
+  if(tick<16000&&tick%2000===20){p.progress(tick,now);successful++;}
+  if(tick===16000)p.beginActivity(tick);
+ }
+ assert.equal(successful,8);assert(p.snapshot(24000).sustainedInactivity);assert(!p.snapshot(24000).progressWithinWindow);assert(p.attempt(epoch+24001*600),'a fresh window must eventually become eligible');
+});

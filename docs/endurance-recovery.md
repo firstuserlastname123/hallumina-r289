@@ -1,5 +1,7 @@
 # PR #17: Autonomous Endurance Recovery and Resilience
 
+Current follow-up: [native recovery hardening, targeted validation and independent acceptance commands](endurance-native-hardening.md). Earlier measurements below remain historical; four-hour acceptance of the latest code is pending.
+
 The four-hour campaign correction, current acceptance procedure and remaining limits are in [four-hour corrections](endurance-four-hour-corrections.md). Earlier short campaigns below are historical validation; current population acceptance uses only a full four-hour observation.
 
 PR #16 merged to `main` on 2026-12-13 as `f23b78f829ca2313c9ea3c3c6b912b27f80ec19a` (head `6d827c478a4a49ee314d2e82f4bebc3df45aad93`). PR #17 branches from that merge. Engine, Content and rs2b0t pins remain unchanged. The existing VM and its 100 characters are outside this development runtime.

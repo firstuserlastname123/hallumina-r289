@@ -97,7 +97,9 @@ export function failSite(state:PlanIntent,reason:string,now:number,config:PlanCo
  if(state.site){const old=state.failedSites[state.site];state.failedSites[state.site]={until:now+config.failureCooldownMs,attempts:(old?.attempts??0)+1,reason};}
  state.failedSites=Object.fromEntries(Object.entries(state.failedSites).slice(-32));state.failedPlans++;state.reason=reason;
  state.history.push({at:now,reason,site:state.site});state.history=state.history.slice(-12);state.stage='blocked';
- for(const d of state.dependencies)if(d.state==='pending'){d.attempts++;if(d.attempts>=config.maxDependencyAttempts){d.state='blocked';d.failure=reason;}}
+    // Resource absence and travel failure are not attempts to withdraw supplies.
+    // Keep the bounded dependency policy for actual bank/supply failures.
+ if(['BANK_UNREACHABLE','BANK_REJECTED','BANK_FULL_OR_REJECTED','MISSING_TOOL','NO_FOOD','NO_SUPPLIES'].includes(reason))for(const d of state.dependencies)if(d.state==='pending'){d.attempts++;if(d.attempts>=config.maxDependencyAttempts){d.state='blocked';d.failure=reason;}}
 }
 export function validateIntent(v:unknown):PlanIntent{
  assert(v&&typeof v==='object'&&!Array.isArray(v),'invalid_plan');const s=v as PlanIntent;

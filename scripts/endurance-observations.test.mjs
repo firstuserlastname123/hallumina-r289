@@ -23,3 +23,12 @@ test('selections and walking cannot create native XP observations',()=>{
  c.sample(s,0);s.sessions[0].assignedActivity='mining';c.sample(s,600);assert.deepEqual(c.activityProgress,{});
  s.sessions[0].nativeXpTenths[1]+=75;c.sample(s,1200);assert.deepEqual(c.activityProgress,{mining:{xpTenths:75,observationsWithXp:1}});
 });
+
+test('native event state and protected activity reasons agree across sampled reporting',()=>{
+ const c=new CampaignObservations(['x']);
+ const s={tick:1,active:1,productivity:{progressWithinWindow:1,sustainedInactivity:0},endurance:{categories:{intervention:1}},sessions:[{id:'x',active:true,phase:'WAITING_FOR_NATIVE_ACTION',randomEvent:{state:'MANUAL_INTERVENTION_REQUIRED',reason:'OWNED_EVENT_NPC_UNAVAILABLE',kind:'genie'},activity:{reason:'PAUSED'},productivity:{progressWithinWindow:true}}]};
+ let row=c.sample(s,0);assert.equal(row.intervention,1);assert.deepEqual(row.reasons,{OWNED_EVENT_NPC_UNAVAILABLE:1});assert.equal(row.productive,1,'recent progress can precede a current intervention');
+ s.sessions[0].randomEvent={state:'WAITING_FOR_NATIVE_ACTION',reason:'TEMPORARY',kind:'genie'};s.sessions[0].activity.reason='INVENTORY_CHANGED';row=c.sample(s,600);assert.deepEqual(row.reasons,{INVENTORY_CHANGED:1},'a soft event reason cannot mask protected inventory failure');
+ s.sessions[0].activity.reason=null;s.endurance.categories.intervention=0;assert.equal(c.sample(s,1200).intervention,0);
+ s.endurance.categories.intervention=1;assert.throws(()=>c.sample(s,1800),/inconsistent_intervention/);
+});

@@ -57,7 +57,7 @@ export class DeathRecovery {
         this.record.attempts++;this.started=tick;this.before=eventItems(p);this.bank=bankItems(p);this.xp=[...p.stats];
         this.validated=false;this.state='waiting';this.record.death='VERIFYING_NATIVE_RESPAWN';this.persist();this.event('death_recovery_started');
     }
-    beforeScript(p:Player){if(this.state==='waiting')this.frames.push(eventItems(p));}
+    beforeScript(p:Player){if(this.state==='waiting'&&this.completed&&nativeDead(p)){this.block('REPEATED_DEATH_DURING_RECOVERY');return;}if(this.state==='waiting')this.frames.push(eventItems(p));}
     script(p:Player,name:string,aborted:boolean,source?:string,completed=false){
         const before=this.frames.pop();if(this.state!=='waiting'||!before)return;
         if(source!=='death.rs2'||name!=='[queue,player_death]')return;
@@ -70,6 +70,7 @@ export class DeathRecovery {
     tick(p:Player,tick:number):'idle'|'waiting'|'manual'|'verified'{
         if(this.state!=='waiting')return this.state;
         if(tick-this.started>120){this.block(this.validated?'UNRESOLVED_EVENT_AFTER_RESPAWN':'NATIVE_RESPAWN_TIMEOUT');return 'manual';}
+        if(this.completed&&nativeDead(p)){this.block('REPEATED_DEATH_DURING_RECOVERY');return 'manual';}
         if(nativeDead(p)||p.activeScript||p.delayed||p.protect||!this.completed)return 'waiting';
         if(!p.isActive||p.loggingOut||!p.canAccess()||p.level!==0||Math.max(Math.abs(p.x-3221),Math.abs(p.z-3218))>2||p.levels[3]!==p.baseLevels[3]){this.block('INVALID_NATIVE_RESPAWN');return 'manual';}
         if(!reconcileItemReceipts(this.before!,eventItems(p),this.receipts)||!reconcileItemReceipts(this.bank!,bankItems(p),[])||p.stats.some((n,i)=>n!==this.xp[i])){this.block('UNEXPLAINED_RESPAWN_STATE');return 'manual';}
