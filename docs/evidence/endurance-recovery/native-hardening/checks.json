@@ -1,0 +1,90 @@
+{
+  "validatedAt": "2026-12-16T14:08:01.530592+00:00",
+  "startingReference": "fe2a0e00cdb44466cca51ab4bf56c3a109c877b7",
+  "newerRemoteCommitAtStart": false,
+  "tests": {
+    "parentOverlayReporting": {
+      "pass": 73,
+      "fail": 0
+    },
+    "registeredNativeGroups": {
+      "pass": 38,
+      "fail": 0
+    },
+    "initialRecoveryCookingRegionalGroup": {
+      "pass": 85,
+      "fail": 1,
+      "failure": "24000-native-tick child deadline; retained-simulation-timeout.json"
+    },
+    "finalAffectedResourceRechecks": {
+      "pass": 4,
+      "fail": 0
+    },
+    "finalFocusedNativeWindows": {
+      "pass": 1,
+      "fail": 0
+    },
+    "acceptedUniqueNativeCasesIncludingCookingAndRegional": 86,
+    "acceptedUniqueCasesTotal": 197
+  },
+  "checks": {
+    "pinsAndNativeSourceAudit": "PASS: 89 files including 39 macro-event files",
+    "upstreamEngineTypecheck": "PASS",
+    "finalStagedTypecheck": "PASS",
+    "clientTypecheck": "PASS",
+    "clientIsolatedLoginKey": {
+      "pass": 12,
+      "fail": 0
+    },
+    "freshBuildAndServiceSmoke": "PASS: normal exit; unprovisioned fixture"
+  },
+  "stagedLint": {
+    "result": "FAIL: existing baseline findings retained",
+    "initialFullErrors": 664,
+    "initialFullWarnings": 15,
+    "twoNewCommentIndentErrorsCorrected": true,
+    "finalChangedFileErrors": {
+      "AutonomousPlans.ts": 86,
+      "EnduranceRecovery.ts": 0,
+      "EnduranceState.ts": 0,
+      "PlayerbotRuntime.ts": 52,
+      "RandomEvents.ts": 0
+    },
+    "remainingErrorFootprint": 662,
+    "footprintMethod": "Initial full results with five changed files replaced by final focused lint results; no additional full sweep",
+    "baselineErrors": 662
+  },
+  "knownClientFullSuiteFailures": {
+    "rerunThisFollowup": false,
+    "previouslyObservedFailures": 2,
+    "file": "test/client/config/loginKey.test.ts",
+    "disposition": "Pinned client untouched; 12 isolated login-key tests pass. Prior full-suite failures remain documented."
+  },
+  "simulation": {
+    "coordinatorOnlyTicks": 24000,
+    "coordinatorOnlySimulatedSeconds": 14400,
+    "nativeTickWindows": 5200,
+    "nativeSimulatedSeconds": 3120,
+    "nativeRealElapsedMs": 62982.101321,
+    "nativeActors": 1,
+    "noRealTimePopulationAcceptanceClaim": true,
+    "retainedDevelopmentFailures": [
+      "Full 24000-native-tick attempt exceeded its 200-second fixture deadline.",
+      "Shortened fixture had an incorrect time constant and duplicated death trigger; corrected without relaxing native assertions.",
+      "Direct zone entry interrupted the native Maze introduction and paused timers; final fixture waits for native continuation."
+    ]
+  },
+  "fourHourAcceptance": {
+    "status": "PENDING: independent VirtualBox run by user",
+    "campaignsRunThisFollowup": 0,
+    "scriptUnchangedFromStartingReference": true,
+    "scriptSha256": "f251dfff910fa03da6a0c290330647d672d67afa3ffe96658bebd1c99825668a"
+  },
+  "preservation": {
+    "upstreamPinsUnchanged": true,
+    "existingRuntimeAndEvidenceOverwrites": false,
+    "persistentVirtualBoxWorldAccessed": false,
+    "merged": false,
+    "deployed": false
+  }
+}

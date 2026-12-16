@@ -1,0 +1,15 @@
+{
+  "result": "CANCELLED_BY_USER",
+  "rawHarnessResult": "FAIL",
+  "completeFourHourObservation": false,
+  "sourceCommit": "c271cdf1ef2c0ce520b3c177a13739004cef817d",
+  "sourceDirty": false,
+  "requestedObservationSeconds": 14400,
+  "fullPopulationTimerStarted": false,
+  "observedHoldSeconds": null,
+  "totalWallClockSecondsIncludingAdmissionAndShutdown": 43.278020137,
+  "nativeShutdownExit": 0,
+  "exactNativeSavesAfterShutdown": 100,
+  "unreleasedOwnersAfterShutdown": 0,
+  "reason": "The user elected to run the four-hour acceptance campaign themselves. Native shutdown was requested during admission before the first full target population. The closed control socket makes the raw harness result FAIL; it is not a completed acceptance result."
+}

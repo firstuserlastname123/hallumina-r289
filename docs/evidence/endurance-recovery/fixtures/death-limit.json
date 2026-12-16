@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "scenario": "death-limit",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "recovery": {
+      "state": "manual",
+      "reason": "DEATH_RECOVERY_LIMIT",
+      "attempts": 2,
+      "windowAt": 1800000007200,
+      "nativeScriptCompleted": false
+    },
+    "nativeDeathQueue": true
+  }
+}

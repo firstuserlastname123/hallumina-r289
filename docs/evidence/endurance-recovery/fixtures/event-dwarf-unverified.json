@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "scenario": "event-dwarf-unverified",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "kind": "dwarf",
+    "nativeId": 3,
+    "npc": {
+      "type": "macro_dwarf",
+      "uid": -1
+    },
+    "state": "MANUAL_INTERVENTION_REQUIRED",
+    "reason": "OWNED_EVENT_NPC_UNAVAILABLE",
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 130,
+    "attempts": 1,
+    "lastInteraction": "Talk/Pick dwarf",
+    "outcome": null,
+    "health": {
+      "current": 30,
+      "maximum": 30,
+      "percent": 100
+    },
+    "xpTenthsGained": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "damageReceived": 0,
+    "teleportDestination": null,
+    "threat": null,
+    "items": [],
+    "metrics": {
+      "encountered": 1,
+      "solved": 0,
+      "failed": 0,
+      "escaped": 0,
+      "interventions": 1,
+      "deaths": 0,
+      "teleports": 0,
+      "itemChanges": 0,
+      "resumptions": 0,
+      "boxesSolved": 0
+    },
+    "history": []
+  }
+}

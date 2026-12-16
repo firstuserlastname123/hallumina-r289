@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scenario": "bank-missing-tool",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "result": "MISSING_TOOL",
+    "bankRetries": 0,
+    "oreConserved": true
+  }
+}

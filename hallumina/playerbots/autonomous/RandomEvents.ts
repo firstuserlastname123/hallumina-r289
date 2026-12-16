@@ -10,6 +10,7 @@ import {ParamHelper} from '#/cache/config/ParamHelper.js';
 import type Obj from '#/engine/entity/Obj.js';
 import World from '#/engine/World.js';
 import type Player from '#/engine/entity/Player.js';
+import type Npc from '#/engine/entity/Npc.js';
 import type ServerGameMessage from '#/network/game/server/ServerGameMessage.js';
 import MessageGame from '#/network/game/server/model/MessageGame.js';
 import type {BehaviorController,BehaviorState} from './Behavior.js';
@@ -37,13 +38,18 @@ export class RandomEvents {
     private attempts=0;
     private retryPending=false;
     private receipts:ItemChange[]=[];
-    private frames:{items:Items;box:number}[]=[];
+    private frames:{items:Items;ground:Map<number,number>;box:number;owned?:{npc:Npc;uid:number;kind:string;macro:number}}[]=[];
     private baseline:Items;
     private view=new EventInterfaceView();
     private gift=false;
     private interacted=false;
+    private interactionAt=0;
     private suspended=false;
     private rewardConfirmed=false;
+    private terminalConfirmed=false;
+    private penaltyPending=false;
+    private restoredHold=false;
+    private deathBank?:Items;
     private nativeReturn=false;
     private outcome:string|null=null;
     private suspendedBox=false;
@@ -66,22 +72,110 @@ export class RandomEvents {
     setActivity(activity: BehaviorController) { this.activity = activity; }
     constructor(p:Player,private activity:BehaviorController,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
     damage(p:Player,damage:number){if(this.current)this.damageReceived+=damage;if(p.levels[3]===0)this.deathAt=World.currentTick;}
-    retry(tick:number){if(!this.current)return;this.retryPending=true;this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;}
+    retry(tick:number){if(!this.current)return;this.retryPending=true;this.reason=null;this.state='EVENT_DETECTED';this.attempts=0;this.next=tick;this.detectedAt=tick;this.event('random_event_retry',{kind:this.current.kind});}
+    restoreHold(hold:{kind:Detection['kind'];id:number;reason:string}){
+        this.restoredHold=true;
+        this.current={kind:hold.kind,id:hold.id};this.reason=hold.reason;this.state='MANUAL_INTERVENTION_REQUIRED';this.detectedAt=World.currentTick;
+    }
+    deathEvidenceSafe(p:Player){
+        return !this.restoredHold&&(!this.deathBank||reconcileItemReceipts(this.deathBank,this.bankItems(p),[]))&&(!this.current||!['maze','mime','unknown'].includes(this.current.kind)&&
+            !['NATIVE_EVENT_SCRIPT_ERROR','UNEXPLAINED_EVENT_INVENTORY_CHANGE','EVENT_RECEIPT_LIMIT'].includes(this.reason??'')&&
+            reconcileItemReceipts(this.baseline,eventItems(p),this.receipts));
+    }
+    private bankItems(p:Player):Items{return new Map((p.getInventory(InvType.getId('bank'))?.items??[]).flatMap((i,slot)=>i?[[`${slot}:${i.id}`,i.count] as const]:[]));}
+    canHandoffDeath(p:Player){
+        const c=this.current,n=c?.npc;
+        return !this.restoredHold&&Boolean(c&&['genie','dwarf'].includes(c.kind)&&n&&n.isActive&&c.uid===n.uid&&World.getNpc(n.nid)===n&&eventOwner(p,n)&&playerVar(p,'macro_event')===c.id);
+    }
+    handoffDeath(p:Player,tick:number,activity:BehaviorController,changes:readonly ItemChange[]){
+        if(!this.canHandoffDeath(p)||!reconcileItemReceipts(this.baseline,eventItems(p),[...this.receipts,...changes]))return false;
+        this.receipt([...changes]);this.deathBank??=this.bankItems(p);this.metrics.deaths++;
+        this.activity=activity;this.previousPosition={x:p.x,z:p.z,level:p.level};this.suspended=false;this.next=tick+1;
+        if(this.reason==='NATIVE_EVENT_DEATH'){this.reason=null;this.state='EVENT_DETECTED';}
+        return true;
+    }
+    canRecoverDeath(p:Player){
+        if(this.restoredHold||this.current&&(!this.terminalConfirmed&&!this.rewardConfirmed||['maze','mime','unknown'].includes(this.current.kind))||playerVar(p,'macro_event')>0)return false;
+        const detected=detectEvent(p,()=>false);
+        return !detected||detected.kind==='box'||Boolean(this.current?.npc===detected.npc&&(this.terminalConfirmed||this.rewardConfirmed));
+    }
+    // Death completion and event termination are independent proofs. In
+    // particular a far-away live hostile NPC does not certify termination.
+    beforeNpcScript(n:Npc,name:string,source:string){
+        const c=this.current,uid=c?.uid;
+        if(!c||c.npc!==n||uid!==n.uid||!eventOwner(this.player,n))return ()=>{};
+        const type=NpcType.get(n.type).debugname??'';
+        const file:Record<string,string>={genie:'macro_event_genie.rs2',dwarf:'macro_event_drunken_dwarf.rs2',old_man:'macro_event_mysterious_old_man.rs2',swarm:'macro_event_swarm.rs2',shade:'macro_event_shade.rs2',zombie:'macro_event_zombie.rs2',dryad:'macro_event_dryad.rs2',troll:'macro_event_river_troll.rs2',golem:'macro_event_rock_golem.rs2',watchman:'macro_event_watchman.rs2'};
+        const hostileTimer:Record<string,string>={swarm:'macro_swarm',shade:'_macro_event_shade',zombie:'_macro_event_zombie',dryad:'_macro_event_dryad',troll:'_macro_event_river_troll',golem:'_macro_event_rock_golem',watchman:'_macro_event_watchman'};
+        const penalty=['genie','old_man'].includes(c.kind)&&name===`[ai_timer,${type}]`;
+        const allowed=source===file[c.kind]&&(name===`[ai_queue5,${type}]`||name===`[ai_queue6,${type}]`||hostileTimer[c.kind]!==undefined&&name===`[ai_timer,${hostileTimer[c.kind]}]`||penalty);
+        return (completed:boolean)=>{
+            if(allowed&&completed&&this.current===c&&(!n.isActive||World.getNpc(n.nid)!==n)){
+                if(penalty)this.penaltyPending=true;
+                else {this.terminalConfirmed=true;if(!this.rewardConfirmed)this.outcome??='NATIVE_EVENT_LIFETIME_ENDED';}
+                this.event('random_event_native_termination',{kind:c.kind,script:name});
+            }
+        };
+    }
+    recoveredDeath(p:Player,tick:number,activity:BehaviorController){
+        if(this.current){
+            this.metrics.deaths++;this.metrics.failed++;
+            this.history.push({...this.snapshot(tick),history:undefined,outcome:'NATIVE_DEATH_RECOVERED',activityResumed:false});
+            if(this.history.length>16)this.history.shift();
+        }
+        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.deathBank=undefined;this.restoredHold=false;this.escape=undefined;this.head=undefined;this.mime=undefined;this.threat=null;
+        this.activity=activity;this.capture(p);this.state='RESUMING_ACTIVITY';
+    }
     capture(p:Player){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
     snapshot(tick:number){return {kind:this.current?.kind??null,nativeId:this.current?.id??null,npc:this.current?.npc?{type:NpcType.get(this.current.npc.type).debugname,uid:this.current.npc.uid}:null,state:this.current?this.state:null,reason:this.reason,triggeringActivity:this.activity.activity??'wander',ageTicks:this.current?tick-this.detectedAt:0,attempts:this.attempts,lastInteraction:this.lastInteraction,outcome:this.outcome,health:health(this.player),xpTenthsGained:this.current?Array.from(this.player.stats,(n,i)=>n-(this.xp[i]??n)):[],damageReceived:this.damageReceived,teleportDestination:this.lastTeleport,threat:this.threat,items:this.receipts.map(c=>({inventory:c.inventory,item:ObjType.get(c.id).debugname,count:c.count})),metrics:{...this.metrics},history:this.history};}
-    message(message:ServerGameMessage){this.view.message(message);if(message instanceof MessageGame&&message.msg.startsWith('You have been given a Mysterious box!'))this.gift=true;}
-    beforeScript(p:Player){this.frames.push({items:eventItems(p),box:p.invTotal(InvType.INV,ObjType.getId('macro_cube'))});}
-    nativeScript(p:Player,name:string,aborted:boolean,source?:string){
+    message(message:ServerGameMessage){
+        this.view.message(message);
+        if(message instanceof MessageGame&&message.msg.startsWith('You have been given a Mysterious box!'))this.gift=true;
+        // The public native rejection describes a growing plant, not a failed
+        // route. Retain the four-input limit while allowing its 45-tick timer.
+        if(this.current?.kind==='plant'&&message instanceof MessageGame&&message.msg==="The fruit isn't ready to be picked yet...")this.next=Math.max(this.next,World.currentTick+30);
+    }
+    private groundRewards(p:Player){
+        const totals=new Map<number,number>();
+        if(this.current&&['genie','dwarf','old_man','plant'].includes(this.current.kind))for(const o of World.gameMap.getZone(p.x,p.z,p.level).getAllObjsSafe()){
+            if(o.x===p.x&&o.z===p.z&&visibleDrop(p,o,false))totals.set(o.type,(totals.get(o.type)??0)+o.count);
+        }
+        return totals;
+    }
+    beforeScript(p:Player){
+        const c=this.current,n=c?.npc;
+        this.frames.push({items:eventItems(p),ground:this.groundRewards(p),box:p.invTotal(InvType.INV,ObjType.getId('macro_cube')),owned:n&&c.uid===n.uid&&World.getNpc(n.nid)===n&&eventOwner(p,n)?{npc:n,uid:n.uid,kind:c.kind,macro:playerVar(p,'macro_event')}:undefined});
+    }
+    nativeScript(p:Player,name:string,aborted:boolean,source?:string,completed=false){
         const before=this.frames.pop();
         if(aborted){if(this.current)this.wait('NATIVE_EVENT_SCRIPT_ERROR');return;}
         if(name.includes('macro_event_fail_teleport')){if(World.currentTick-this.penaltyAt>10)this.metrics.failed++;this.penaltyAt=World.currentTick;this.outcome='NATIVE_PENALTY_TELEPORT';}
+        if(this.penaltyPending&&completed&&source==='macro_events.rs2'&&name==='[queue,macro_event_fail_teleport]'&&playerVar(p,'macro_event')===0){this.terminalConfirmed=true;this.penaltyPending=false;this.event('random_event_native_penalty_completed',{kind:this.current?.kind});}
         if(!before)return;
         const changes=itemChanges(before.items,eventItems(p));
         if(this.current?.kind==='mime'&&/mime/.test(name)&&((p.x>>6)!==31||(p.z>>6)!==74))this.nativeReturn=true;
+        // Ownership must be captured before execution: a native dialogue can
+        // yield while its goodbye queue deletes the NPC. Full inventories can
+        // also make inv_add deliver a ground reward, with no carried delta.
+        const owned=before.owned;
+        if(owned&&this.current?.npc===owned.npc&&this.current.uid===owned.uid&&this.interacted&&
+            /^\[opnpc1,macro_(geni|dwarf|mage|triffidseed)\]$/.test(name)&&
+            source===({genie:'macro_event_genie.rs2',dwarf:'macro_event_drunken_dwarf.rs2',old_man:'macro_event_mysterious_old_man.rs2',plant:'macro_event_triffid.rs2'} as Record<string,string>)[owned.kind]){
+            const expected:Record<string,number>=owned.kind==='genie'?{macro_genilamp:1}:owned.kind==='dwarf'?{kebab:1,beer:1}:owned.kind==='plant'?{macro_triffidfruit:1}:{coins:240,kebab:1,spinach_roll:1,casket:1};
+            const ground=this.groundRewards(p),delivered=new Map<number,number>();
+            for(const c of changes)if(c.inventory===InvType.INV)delivered.set(c.id,(delivered.get(c.id)??0)+c.count);
+            for(const [id,count] of ground){const delta=count-(before.ground.get(id)??0);if(delta>0)delivered.set(id,(delivered.get(id)??0)+delta);}
+            const valid=changes.every(c=>c.inventory===InvType.INV&&expected[ObjType.get(c.id).debugname??'']===c.count)&&
+                [...delivered].every(([id,count])=>expected[ObjType.get(id).debugname??'']===count)&&
+                delivered.size===(owned.kind==='old_man'?1:Object.keys(expected).length);
+            if(valid&&owned.macro>0&&playerVar(p,'macro_event')===0){this.receipt(changes);this.rewardConfirmed=true;this.event('random_event_native_completion',{kind:owned.kind,carriedRewardChanges:changes.length});return;}
+        }
         if(!changes.length)return;
         let accepted=false;
         if(this.current&&World.currentTick-this.deathAt<=10&&/^\[(queue|proc),player_death\]$/.test(name)&&source==='death.rs2'&&deathReceipt(changes)){
-            accepted=true; // telemetry receipt; NATIVE_EVENT_DEATH still waits
+            // DeathRecovery alone validates the complete script, bank and XP.
+            // Its verified handoff supplies these receipts exactly once.
+            return;
         }else if(/macro_event_lost_(axe|pickaxe)/.test(source??name)){
             const removed=changes.find(c=>c.count===-1&&itemParam(c.id,'axe_head')>=0||c.count===-1&&itemParam(c.id,'pickaxe_head')>=0);
             const handle=changes.find(c=>c.count===1&&['macro_hatchethandle','macro_pickaxehandle'].includes(ObjType.get(c.id).debugname??''));
@@ -103,13 +197,8 @@ export class RandomEvents {
         }else if(this.current?.kind==='mime'&&/mime/.test(name)){
             const outfit=['macro_mime_mask','macro_mime_top','macro_mime_legs','macro_mime_gloves','macro_mime_boots'];
             accepted=changes.length<=2&&changes.every(c=>c.inventory===InvType.INV&&(outfit.includes(ObjType.get(c.id).debugname??'')&&c.count===1||ObjType.get(c.id).debugname==='coins'&&c.count===500));
-        }else if(this.current?.npc&&this.current.uid===this.current.npc.uid&&World.getNpc(this.current.npc.nid)===this.current.npc&&eventOwner(p,this.current.npc)&&this.interacted&&/^\[opnpc1,macro_(geni|dwarf|mage|triffidseed)\]$/.test(name)){
-            const kind=this.current.kind;
-            const expected:Record<string,number>=kind==='genie'?{macro_genilamp:1}:kind==='dwarf'?{kebab:1,beer:1}:kind==='plant'?{macro_triffidfruit:1}:{};
-            if(Object.keys(expected).length&&Object.keys(expected).length===changes.length&&changes.every(c=>c.inventory===InvType.INV&&expected[ObjType.get(c.id).debugname??'']===c.count))accepted=true;
-            if(kind==='old_man'&&changes.length===1){const c=changes[0],n=ObjType.get(c.id).debugname;accepted=c.inventory===InvType.INV&&((n==='coins'&&c.count===240)||(['kebab','spinach_roll','casket'].includes(n??'')&&c.count===1));}
         }
-        if(accepted){this.receipt(changes);if(this.current&&/opnpc1/.test(name)&&['genie','dwarf','old_man','plant'].includes(this.current.kind))this.rewardConfirmed=true;}
+        if(accepted)this.receipt(changes);
     }
     private receipt(changes:ItemChange[]){
         for(const c of changes){const prior=this.receipts.find(v=>v.inventory===c.inventory&&v.id===c.id);if(prior)prior.count+=c.count;else if(this.receipts.length<64)this.receipts.push({...c});else this.wait('EVENT_RECEIPT_LIMIT');}
@@ -118,6 +207,11 @@ export class RandomEvents {
     private wait(reason:string){if(this.reason!==reason){this.metrics.interventions++;this.event('random_event_waiting',{kind:this.current?.kind,reason});}this.reason=reason;this.state='MANUAL_INTERVENTION_REQUIRED';}
     private finish(p:Player,tick:number){
         if(p.activeScript||p.delayed||p.protect)return;
+        const kind=this.current?.kind;
+        if(kind&&['genie','dwarf','old_man','plant'].includes(kind)&&(!(this.rewardConfirmed||this.terminalConfirmed)||playerVar(p,'macro_event')!==0)){this.wait('NATIVE_EVENT_COMPLETION_UNVERIFIED');return;}
+        const other=detectEvent(p,()=>false,new Set(this.completedNpcs.keys()));
+        if(other&&other.kind!=='box'&&!(other.npc&&other.npc===this.current?.npc&&other.uid===this.current.uid)){this.wait('OVERLAPPING_NATIVE_EVENT');return;}
+        if(this.deathBank&&!reconcileItemReceipts(this.deathBank,this.bankItems(p),[])){this.wait('UNEXPLAINED_EVENT_BANK_CHANGE');return;}
         if(this.activity.locationSupported&&!this.activity.locationSupported(p)){this.wait('UNSUPPORTED_EVENT_DESTINATION');return;}
         if(this.activity.reconcileEvent&&!this.activity.reconcileEvent(p,tick,this.receipts)){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return;}
         // Wander has no inventory-integrity exception. Verify every item itself.
@@ -129,7 +223,7 @@ export class RandomEvents {
         this.event('random_event_completed',{kind:this.current?.kind,outcome:this.outcome,activityResumed:resumed});
         if(this.current?.npc&&this.current.uid!==undefined)this.completedNpcs.set(this.current.uid,this.current.npc);
         this.escape=undefined;this.mime=undefined;this.threat=null;this.originalTool=undefined;this.head=undefined;
-        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.capture(p);
+        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.restoredHold=false;this.deathBank=undefined;this.capture(p);
     }
     tick(p:Player,tick:number):boolean {
         for(const [uid,previous] of this.completedNpcs){const n=World.getNpc(uid&0xffff);if(!n?.isActive||n.uid!==uid||n!==previous)this.completedNpcs.delete(uid);}
@@ -141,12 +235,22 @@ export class RandomEvents {
         if(!this.current){
             const found=detectEvent(p,()=>{if(tick<this.nextScan||!this.discover())return false;this.nextScan=tick+50;return true;},new Set(this.completedNpcs.keys()));
             if(!found&&!displaced&&(!this.activity.locationSupported||this.activity.locationSupported(p)))return false;
-            this.current=found??{kind:'unknown',id:0,reason:tick-this.deathAt<30?'NATIVE_DEATH_RESPAWN':'UNSUPPORTED_EVENT_DESTINATION'};this.detectedAt=tick;if(found?.kind==='box'&&this.suspendedBox)this.suspendedBox=false;else this.metrics.encountered++;this.lastInteraction=null;this.xp=[...p.stats];this.damageReceived=0;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.nativeReturn=false;this.attempts=0;this.next=tick;this.outcome=tick-this.penaltyAt<=10?'NATIVE_PENALTY_TELEPORT':null;this.state='EVENT_DETECTED';this.reason=null;
+            this.current=found??{kind:'unknown',id:0,reason:tick-this.deathAt<30?'NATIVE_DEATH_RESPAWN':'UNSUPPORTED_EVENT_DESTINATION'};this.detectedAt=tick;if(found?.kind==='box'&&this.suspendedBox)this.suspendedBox=false;else this.metrics.encountered++;this.lastInteraction=null;this.xp=[...p.stats];this.damageReceived=0;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.terminalConfirmed=false;this.penaltyPending=false;this.nativeReturn=false;this.attempts=0;this.next=tick;this.outcome=tick-this.penaltyAt<=10?'NATIVE_PENALTY_TELEPORT':null;this.state='EVENT_DETECTED';this.reason=null;
             this.event('random_event_detected',this.snapshot(tick));
         }
-        if(this.current.kind==='box'){const urgent=detectEvent(p,()=>false,new Set(this.completedNpcs.keys()));if(urgent&&urgent.kind!=='box'&&urgent.kind!=='unknown'){this.suspendedBox=true;this.current=urgent;this.detectedAt=tick;this.metrics.encountered++;this.attempts=0;this.next=tick;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.outcome=null;this.event('random_event_preempted_box',{kind:urgent.kind});}}
+        if(this.current.kind==='box'){const urgent=detectEvent(p,()=>false,new Set(this.completedNpcs.keys()));if(urgent&&urgent.kind!=='box'&&urgent.kind!=='unknown'){this.suspendedBox=true;this.current=urgent;this.detectedAt=tick;this.metrics.encountered++;this.attempts=0;this.next=tick;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.terminalConfirmed=false;this.penaltyPending=false;this.outcome=null;this.event('random_event_preempted_box',{kind:urgent.kind});}}
         if(playerVar(p,'death')===1||p.levels[3]<=0){if(this.reason!=='NATIVE_EVENT_DEATH'){this.metrics.deaths++;this.metrics.failed++;}this.wait('NATIVE_EVENT_DEATH');return true;}
-        if(this.reason&&this.state==='MANUAL_INTERVENTION_REQUIRED')return true;
+        if(this.reason&&this.state==='MANUAL_INTERVENTION_REQUIRED'){
+            const n=this.current.npc;
+            if(this.deathBank&&this.reason==='OWNED_EVENT_NPC_UNAVAILABLE'&&this.attempts<4&&tick-this.detectedAt<=1200&&n?.isActive&&this.current.uid===n.uid&&World.getNpc(n.nid)===n&&eventOwner(p,n)&&n.level===p.level&&Math.max(Math.abs(n.x-p.x),Math.abs(n.z-p.z))<=15){
+                this.reason=null;this.state='EVENT_DETECTED';this.event('random_event_native_reappeared_after_respawn',{kind:this.current.kind});return true;
+            }
+            // A late authoritative receipt may retire a transient interaction
+            // hold. Restored holds and integrity/unsupported holds stay closed.
+            if(!this.restoredHold&&(this.rewardConfirmed||this.terminalConfirmed)&&playerVar(p,'macro_event')===0&&
+                ['OWNED_EVENT_NPC_UNAVAILABLE','NATIVE_EVENT_INTERACTION_LIMIT','NATIVE_EVENT_NPC_REFUSED','OWNED_EVENT_THREAT_UNAVAILABLE'].includes(this.reason))this.finish(p,tick);
+            return true;
+        }
         const kind=this.current.kind;
         if(kind==='mime'){
             // Observe the public animation while it is actually in the scene.
@@ -245,7 +349,7 @@ export class RandomEvents {
         }
         if(['swarm','dryad','troll','golem','zombie','shade','watchman'].includes(kind)||kind==='plant'&&this.current.npc&&NpcType.get(this.current.npc.type).debugname==='macro_triffidseed_angry'){
             const n=this.current.npc;
-            if(!n||!n.isActive||!eventOwner(p,n)){if(this.escape){this.outcome='NATIVE_ESCAPE';this.metrics.escaped++;this.finish(p,tick);}else this.wait('OWNED_EVENT_THREAT_UNAVAILABLE');return true;}
+            if(!n||!n.isActive||!eventOwner(p,n)){if(this.escape&&this.terminalConfirmed&&playerVar(p,'macro_event')===0){this.outcome='NATIVE_ESCAPE';this.metrics.escaped++;this.finish(p,tick);}else this.wait('OWNED_EVENT_THREAT_UNAVAILABLE');return true;}
             if(!this.escape){this.threat={policy:'escape',hitpoints:health(p),food:foodCount(p),combatLevel:p.getCombatLevel(),npcLevel:NpcType.get(n.type).vislevel,equipment:p.getInventory(InvType.WORN)?.items.flatMap(i=>i?[ObjType.get(i.id).debugname]:[])};this.escape=new EventEscape(p,n,tick,this.budget,tile=>Boolean(this.activity.locationSupported?.(tile)));}
             this.state='EVADING_EVENT_THREAT';
             if(health(p).percent<=60&&foodCount(p)>0){
@@ -263,19 +367,24 @@ export class RandomEvents {
             this.attempts++;this.lastInteraction='Open macro_cube';if(!heldAction(p,slot,id))this.wait('NATIVE_EVENT_ITEM_REFUSED');return true;
         }
         if(['genie','dwarf','old_man','plant'].includes(kind)){
-            if(this.interacted&&this.rewardConfirmed&&playerVar(p,'macro_event')===0){this.finish(p,tick);return true;}
+            if((this.rewardConfirmed||this.terminalConfirmed)&&playerVar(p,'macro_event')===0){this.finish(p,tick);return true;}
             const n=this.current.npc;
             if(!n||!n.isActive||!eventOwner(p,n)){
                 const found=detectEvent(p,()=>this.discover());
-                if(found?.kind===kind&&found.npc){this.current=found;return true;}
-                if(playerVar(p,'macro_event')===0&&this.outcome){this.finish(p,tick);return true;}
+                if(found?.kind===kind&&found.npc&&(!this.current.uid||found.uid===this.current.uid)){this.current=found;return true;}
                 this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>120)this.wait('OWNED_EVENT_NPC_UNAVAILABLE');return true;
             }
-            if(p.target===n||p.hasWaypoints())return true;
+            if(n.level!==p.level||Math.max(Math.abs(n.x-p.x),Math.abs(n.z-p.z))>15){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>120)this.wait('OWNED_EVENT_NPC_UNAVAILABLE');return true;}
+            if(p.target===n||p.hasWaypoints()){
+                if(tick-this.interactionAt<=30)return true;
+                p.clearPendingAction();p.clearWaypoints();this.event('random_event_interaction_interrupted',{kind,reason:'EVENT_NPC_ACTION_TIMEOUT'});
+            }
+            if(this.attempts>=4){this.wait('NATIVE_EVENT_INTERACTION_LIMIT');return true;}
             if(!this.budget())return true;
             const route=findPathToEntity(p.level,p.x,p.z,n.x,n.z,p.width,n.width,n.length);
             if(!routePermitted(p,route,false,tile=>Boolean(this.activity.locationSupported?.(tile)))){this.wait('EVENT_NPC_OUTSIDE_APPROVED_ROUTE');return true;}
-            this.interacted=true;this.attempts++;this.lastInteraction=`Talk/Pick ${kind}`;
+            this.interacted=true;this.interactionAt=tick;this.attempts++;this.lastInteraction=`Talk/Pick ${kind}`;
+            this.next=tick+3;
             if(!npcAction(p,n,1)){this.next=tick+3;if(this.attempts>=4)this.wait('NATIVE_EVENT_NPC_REFUSED');}
             return true;
         }

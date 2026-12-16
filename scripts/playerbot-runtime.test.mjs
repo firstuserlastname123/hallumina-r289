@@ -164,3 +164,44 @@ test('reviewed PR14 installation upgrades without changing private persistence',
         assert(!fs.readFileSync(file).equals(old));
     }finally{fs.rmSync(runtime,{recursive:true});}
 });
+
+test('merged PR16 staged code upgrades while native persistence and unknown-edit protection survive',()=>{
+    const runtime=fixture(),previous=JSON.parse(fs.readFileSync(path.join(root,'hallumina/playerbot-overlay-pr16-merged.json')));
+    try{
+        applyPlayerbotOverlay(runtime);
+        const player='src/engine/entity/Player.ts';
+        const old=overlaySources[player].patched.replace(
+            'const entryName = script.fp > 0 ? script.frames[0].script.name : script.script.name;\n        const entrySource = script.fp > 0 ? script.frames[0].script.fileName : script.script.fileName;',
+            'const entryName = script.script.name;'
+        ).replace('entrySource, state === ScriptState.FINISHED','script.script.fileName');
+        assert.equal(createHash('sha256').update(old).digest('hex'),previous.engine[player]);
+        fs.writeFileSync(path.join(runtime,'engine',player),old);
+        for(const name of ['PlayerbotRuntime.ts','RandomEvents.ts','Banking.ts','NativeObservation.ts','Productivity.ts']){
+            const bytes=execFileSync('git',['show','f23b78f829ca2313c9ea3c3c6b912b27f80ec19a:hallumina/playerbots/autonomous/'+name],{cwd:root});
+            assert.equal(createHash('sha256').update(bytes).digest('hex'),previous.support[name]);
+            fs.writeFileSync(path.join(runtime,'engine/src/hallumina',name),bytes);
+        }
+        const persistence=path.join(runtime,'engine/data/players/main/retained.sav');
+        fs.mkdirSync(path.dirname(persistence),{recursive:true});fs.writeFileSync(persistence,'byte-preservation fixture');
+        applyPlayerbotOverlay(runtime);verifyPlayerbotOverlay(runtime);
+        assert.equal(fs.readFileSync(persistence,'utf8'),'byte-preservation fixture');
+        fs.appendFileSync(path.join(runtime,'engine/src/hallumina/EnduranceRecovery.ts'),'\n// unreviewed edit\n');
+        assert.throws(()=>applyPlayerbotOverlay(runtime),/Unexpected staged support/);
+    }finally{fs.rmSync(runtime,{recursive:true});}
+});
+
+for(const [revision,receipt] of [['bed5b44a6a03b3feca2e39e24b2b70df2046823f','bed5b44'],['1769c39522ef203dc83fde3fd58ccae760a599a6','1769c39'],['fe2a0e00cdb44466cca51ab4bf56c3a109c877b7','fe2a0e0']])test('published PR17 '+receipt+' upgrades without changing saves or accepting unknown NPC edits',()=>{
+    const runtime=fixture(),previous=JSON.parse(fs.readFileSync(path.join(root,'hallumina/playerbot-overlay-pr17-'+receipt+'.json')));
+    try{
+        applyPlayerbotOverlay(runtime);
+        for(const [name,hash] of Object.entries(previous.support)){
+            const relative=name==='paths.mjs'?'hallumina/playerbots/paths.mjs':'hallumina/playerbots/autonomous/'+name;
+            const bytes=execFileSync('git',['show',revision+':'+relative],{cwd:root,maxBuffer:16*1024*1024});
+            assert.equal(createHash('sha256').update(bytes).digest('hex'),hash);fs.writeFileSync(path.join(runtime,'engine/src/hallumina',name),bytes);
+        }
+        const npc=path.join(runtime,'engine/src/engine/entity/Npc.ts');fs.writeFileSync(npc,overlaySources['src/engine/entity/Npc.ts'].original);
+        const save=path.join(runtime,'engine/data/players/main/retained.sav');fs.mkdirSync(path.dirname(save),{recursive:true});fs.writeFileSync(save,'exact private save fixture');
+        applyPlayerbotOverlay(runtime);verifyPlayerbotOverlay(runtime);assert.equal(fs.readFileSync(save,'utf8'),'exact private save fixture');
+        fs.appendFileSync(npc,'\n// unknown NPC change\n');assert.throws(()=>applyPlayerbotOverlay(runtime),/Unexpected staged source/);
+    }finally{fs.rmSync(runtime,{recursive:true});}
+});

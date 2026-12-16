@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "scenario": "resource",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "boundedExhaustion": true
+  }
+}

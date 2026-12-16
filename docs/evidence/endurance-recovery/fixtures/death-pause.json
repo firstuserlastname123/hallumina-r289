@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "scenario": "death-pause",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "recovery": {
+      "state": "idle",
+      "reason": null,
+      "attempts": 1,
+      "windowAt": 1800000007200,
+      "nativeScriptCompleted": false
+    },
+    "nativeDeathQueue": true
+  }
+}
