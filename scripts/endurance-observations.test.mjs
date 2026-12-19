@@ -32,3 +32,11 @@ test('native event state and protected activity reasons agree across sampled rep
  s.sessions[0].activity.reason=null;s.endurance.categories.intervention=0;assert.equal(c.sample(s,1200).intervention,0);
  s.endurance.categories.intervention=1;assert.throws(()=>c.sample(s,1800),/inconsistent_intervention/);
 });
+
+// Synthetic observations verify export shape, not gameplay or population results.
+test('geographic contexts and recovery outcomes survive anonymous sampling',()=>{
+ const c=new CampaignObservations(['a','b']);
+ const recoveryOutcomes={unproductiveAttempts:3,siteSelections:2,confirmedNativeRecoveries:1,sameActivityRecoveries:1,crossActivitySelections:0,confirmedCrossActivityRecoveries:0,pendingNativeProgress:1};
+ const row=c.sample({tick:1,active:2,productivity:{progressWithinWindow:1,recoveryOutcomes},endurance:{categories:{intervention:0}},sessions:[{id:'a',active:true,geography:{context:'assigned-training-site'}},{id:'b',active:true,geography:{context:'native-event-area'},randomEvent:{kind:'maze',state:'SOLVING_EVENT'}}]},0);
+ assert.deepEqual(row.geography,{'assigned-training-site':1,'native-event-area':1});assert.deepEqual(row.recoveryOutcomes,recoveryOutcomes);assert.deepEqual(row.unresolvedEvents,{maze:1});assert.equal(row.intervention,0);
+});

@@ -109,7 +109,7 @@ for(let i=0;i<1600;i++){
  if(scenario==='wrong'&&!wrongAnswerConfirmed){const answer=s.events.view.boxAnswer(p);if(answer!==null){const before=p.invTotal(Inv.INV,Obj.getId('macro_cube'));assert(eventButton(p,`macro_cube:answer_button${(answer+1)%3+1}`));assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),before+1);wrongAnswerConfirmed=true;}}
  tick();const event=s.events.snapshot(World.currentTick);
  if(process.env.HALLUMINA_FIXTURE_TRACE==='1'&&i%25===0)console.log(JSON.stringify({trace:i,position:[p.x,p.z],script:p.activeScript?.script.name,protect:p.protect,delayed:p.delayed,event}));
- if(event.state==='MANUAL_INTERVENTION_REQUIRED'){if(scenario==='maze'||['big_fish','lost_pickaxe','lost_axe'].includes(scenario)&&/OUTSIDE_APPROVED_ROUTE|UNAVAILABLE/.test(event.reason??'')){safeWait=true;result=event;for(let n=0;n<200;n++)tick();assert.equal(s.events.metrics.resumptions,0);break;}throw new Error(JSON.stringify(event));}
+ if(event.state==='MANUAL_INTERVENTION_REQUIRED'){if(['big_fish','lost_pickaxe','lost_axe'].includes(scenario)&&/OUTSIDE_APPROVED_ROUTE|UNAVAILABLE/.test(event.reason??'')){safeWait=true;result=event;for(let n=0;n<200;n++)tick();assert.equal(s.events.metrics.resumptions,0);break;}throw new Error(JSON.stringify(event));}
  if(skill==='wander'&&event.metrics.resumptions>0){resumedPosition??={x:p.x,z:p.z};wanderMoved=p.x!==resumedPosition.x||p.z!==resumedPosition.z;}
  if(event.metrics.resumptions>0&&(p.stats[stat]>xp||scenario==='injured_swarm'||wanderMoved)){result=event;break;}
 }

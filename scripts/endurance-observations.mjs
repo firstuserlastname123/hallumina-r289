@@ -32,9 +32,9 @@ export class CampaignObservations {
   if(status.endurance?.categories)assert.equal(held.length,status.endurance.categories.intervention,'inconsistent_intervention_observation');
   for(const s of status.sessions.filter(s=>s.active)){
    if(s.randomEvent?.kind)events[s.randomEvent.kind]=(events[s.randomEvent.kind]??0)+1;
-   const key=s.geography?.nativeEvent?'native-event':s.geography?.journey?'journey':s.geography?.mapped?'mapped':'unclassified';geography[key]=(geography[key]??0)+1;
+   const key=s.geography?.context??(s.geography?.nativeEvent?'native-event':s.geography?.journey?'journey':s.geography?.mapped?'mapped':'unclassified');geography[key]=(geography[key]??0)+1;
   }
-  return {at:new Date(at).toISOString(),tick:status.tick,active:status.active,productive:status.productivity.progressWithinWindow,intervention:held.length,reasons,unresolvedEvents:events,geography,activityProgress:structuredClone(this.activityProgress),nativeHoldings:status.nativeHoldings};
+  return {at:new Date(at).toISOString(),tick:status.tick,active:status.active,productive:status.productivity.progressWithinWindow,intervention:held.length,reasons,unresolvedEvents:events,geography,activityProgress:structuredClone(this.activityProgress),nativeHoldings:status.nativeHoldings,recoveryOutcomes:status.productivity?.recoveryOutcomes??null};
  }
  result(){return {schemaVersion:1,polls:this.polls,minimumSampledActive:this.minimumSampledActive,peakSampledRss:this.peakSampledRss,nativeCoverage:this.coverage,transitions:this.transitions,activityProgress:this.activityProgress};}
 }

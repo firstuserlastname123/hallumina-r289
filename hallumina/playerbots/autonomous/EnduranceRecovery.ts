@@ -9,7 +9,8 @@ import {playerVar} from './CombatTargets.js';
 import {eventItems,itemChanges,deathReceipt,reconcileItemReceipts,type Items,type ItemChange} from './RandomEventRecovery.js';
 import type {EventKind} from './RandomEventRegistry.js';
 
-export type RecoveryRecord={schemaVersion:1;windowAt:number;attempts:number;death?:string;event?:{kind:EventKind;id:number;reason:string}};
+export type EventHold={kind:EventKind;id:number;reason:string;maze?:{ticks:number;inputs:number}};
+export type RecoveryRecord={schemaVersion:1;windowAt:number;attempts:number;death?:string;event?:EventHold};
 // Private control intent only. Native saves remain the sole owner of gameplay
 // state. An interrupted verification cannot acquire trust by restarting.
 export class RecoveryRecords {
@@ -23,6 +24,7 @@ export class RecoveryRecords {
         assert(r.schemaVersion===1&&Number.isSafeInteger(r.windowAt)&&r.windowAt>=0&&Number.isSafeInteger(r.attempts)&&r.attempts>=0&&r.attempts<=2,'invalid_recovery_record');
         assert(!r.death||typeof r.death==='string'&&r.death.length<=100,'invalid_death_hold');
         assert(!r.event||typeof r.event.kind==='string'&&Number.isSafeInteger(r.event.id)&&typeof r.event.reason==='string'&&r.event.reason.length<=100,'invalid_event_hold');
+        if(r.event?.maze){const m=r.event.maze;assert(r.event.kind==='maze'&&Number.isSafeInteger(m.ticks)&&m.ticks>=0&&m.ticks<=1201&&Number.isSafeInteger(m.inputs)&&m.inputs>=0&&m.inputs<=64,'invalid_maze_retry_budget');}
         return r;
     }
     write(id:string,r:RecoveryRecord){

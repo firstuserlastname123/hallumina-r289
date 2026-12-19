@@ -102,6 +102,9 @@ if(scenario==='death-two-native'){
    // Zone entry follows the native introduction rather than interrupting its
    // suspended dialogue. No client/network map dispatcher runs in this fixture.
    native('[mapzone,0_45_71]');mazeZoneObserved=true;
+   // Controlled missing-evidence fault, not an unsupported Maze claim: this
+   // coordinator fixture deliberately retains a critical hold through expiry.
+   s.events.wait('NATIVE_MAZE_COMPLETION_UNVERIFIED');
   }
   if(n%1000===0){checkpoints.push({ticks:n,xpTenths:p.stats[8]-initialXp,productiveRecoveries:rt.planMetrics.productiveRecoveries,verifiedRespawns:rt.enduranceMetrics.verifiedRespawns,held:s.events.reason});}
   if(n>=4400&&s.events.state==='MANUAL_INTERVENTION_REQUIRED'){
@@ -116,7 +119,7 @@ if(scenario==='death-two-native'){
  assert(mazeZoneObserved,'native introduction must finish before zone entry');
  assert.equal(p.vars[Vars.getId('xplamp')],0,'native Maze reward timer must expire while the hold remains');
  assert(s.events.metrics.solved>=2);assert(interruptedBank);assert(rt.enduranceMetrics.bankRetries>=1);
- assert.equal(s.events.current.kind,'maze');assert.equal(heldReason,'UNSUPPORTED_NATIVE_EVENT_MAZE');
+ assert.equal(s.events.current.kind,'maze');assert.equal(heldReason,'NATIVE_MAZE_COMPLETION_UNVERIFIED');
  assert(World.currentTick-heldAt>600);assert.equal(p.stats[8],xpAtHold);assert(s.productivity.snapshot(World.currentTick).sustainedInactivity);
  assert.equal(rt.enduranceCategories().intervention,1);assert.equal(rt.metrics.controllerErrors,0);
  assert.equal(World.loginRequests.size,0);assert.equal(World.logoutRequests.size,0);

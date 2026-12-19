@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "validatedAt": "2026-12-19T19:50:36.375571+00:00",
+  "startingReference": "c23abb4de99b89e1299e5bc8433a152bd7b649c4",
+  "newerRemoteCommitAtStart": false,
+  "tests": {
+    "initialParent": {
+      "tests": 75,
+      "pass": 74,
+      "fail": 1
+    },
+    "parentFingerprintRecheck": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "additionalReportingAndExportRecheck": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "acceptedUniqueParent": 76,
+    "initialRegisteredGroups": {
+      "tests": 38,
+      "pass": 37,
+      "fail": 1
+    },
+    "criticalHoldRestartRecheck": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "acceptedUniqueRegisteredGroups": 38,
+    "initialRecoveryCookingRegional": {
+      "tests": 86,
+      "pass": 85,
+      "fail": 1
+    },
+    "seededGuardRecheck": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "acceptedUniqueRecoveryCookingRegional": 86,
+    "newMazeFishingRelocation": {
+      "tests": 22,
+      "pass": 22,
+      "fail": 0
+    },
+    "bankReportRecheck": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "acceptedUniqueCasesTotal": 222,
+    "isolatedClientLoginKey": {
+      "pass": 12,
+      "fail": 0
+    }
+  },
+  "initialFailuresRetained": [
+    {
+      "group": "parent",
+      "case": "merged PR16 source fingerprint",
+      "cause": "fixture reconstruction retained new observational context; corrected reconstruction still asserts the exact published old fingerprint"
+    },
+    {
+      "group": "registered restart",
+      "case": "unresolved-event",
+      "cause": "old fixture assumed Maze unsupported; now persists a critical missing-completion hold and keeps every zero-input/cooldown/persistence assertion"
+    },
+    {
+      "group": "native regional",
+      "case": "varrock-melee-guards level 35",
+      "observed": "unseeded native TARGET_INTERRUPTED retreat without a kill",
+      "correction": "fixed native script/NPC movement seed 289 for this positive scenario only; no production combat/food/kill rule changed; arbitrary combat outcomes can legitimately retreat"
+    }
+  ],
+  "checks": {
+    "freshNativeBuild": "PASS",
+    "nativeServiceProtocolSmokeAndGracefulShutdown": "PASS",
+    "finalStagedTypecheck": "PASS",
+    "upstreamEngineTypecheck": "PASS",
+    "clientTypecheck": "PASS",
+    "upstreamEngineLint": {
+      "errors": 0,
+      "warnings": 13
+    },
+    "finalFullStagedLint": {
+      "result": "FAIL",
+      "errors": 662,
+      "warnings": 15,
+      "note": "existing baseline retained; four newly introduced indentation errors corrected before final full check"
+    },
+    "upstreamPinsAndNativeSourceAudit": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "baselineClientFullSuite": {
+    "rerun": false,
+    "previouslyDocumentedFailures": 2,
+    "scope": "unchanged rs2b0t login-key full-suite failures; isolated 12 tests pass"
+  },
+  "sourceHashes": {
+    "MazeRecovery.ts": "d1154f3f10093d7d8296eb5c243c2291308fb18c2f291aae558e30a4563385c3",
+    "RandomEvents.ts": "451934579082e2ae6a99f2870eedd236aa2521e33ce59ace8174ef2d8ffa5d81",
+    "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+    "PlayerbotRuntime.ts": "5f9845f2acdadffd56f2a7669cc520f19c1963a041eb263f31cf320bbd18e4d0",
+    "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+    "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+  },
+  "sourceScopeNote": "Initial registered/recovery groups use the same gameplay modules, except TrainingSites.ts differs only in whitespace. Final typecheck/build/smoke and 22 new scenarios use final bytes. Later test-only refinements rechecked selectively.",
+  "populationCampaignExecuted": false,
+  "fourHourAcceptanceOfCorrectedRevision": "PENDING_USER_INDEPENDENT_EXECUTION",
+  "merged": false,
+  "productionWorldAccessed": false,
+  "productionDeployed": false
+}

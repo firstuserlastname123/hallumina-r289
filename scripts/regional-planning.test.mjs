@@ -10,7 +10,7 @@ fs.writeFileSync(path.join(modules,'package.json'),'{"type":"module"}');
 for(const name of ['AutonomousPlans','TrainingSites','Regions','Population','Cooperation'])fs.copyFileSync(new URL('../hallumina/playerbots/autonomous/'+name+'.ts',import.meta.url),path.join(modules,name+'.ts'));
 fs.copyFileSync(new URL('../hallumina/playerbots/paths.mjs',import.meta.url),path.join(modules,'paths.mjs'));
 const {createIntent,validatePlanning,siteEligibility,scoreSite,selectSite,beginPlan,continueSession,goalComplete,sessionReviewDue,failSite,dependencyOrder,AutonomousPlans,validateIntent}=await import(pathToFileURL(path.join(modules,'AutonomousPlans.ts')));
-const {trainingSites,trainingSite,physicalRegion}=await import(pathToFileURL(path.join(modules,'TrainingSites.ts')));
+const {trainingSites,trainingSite,physicalRegion,geographicContext}=await import(pathToFileURL(path.join(modules,'TrainingSites.ts')));
 test.after(()=>fs.rmSync(modules,{recursive:true,force:true}));
 const config=validatePlanning({enabled:true}),activities=['woodcutting','fishing','mining','combat'];
 const facts=()=>({levels:Object.fromEntries(activities.map(a=>[a,70])),xp:Object.fromEntries(activities.map(a=>[a,100000])),members:true,quests:{},supplies:Object.fromEntries(activities.map(a=>[a,{carried:true,banked:false}])),resources:Object.fromEntries(activities.map(a=>[a,0]))});
@@ -52,3 +52,11 @@ test('native style goals and risk preferences persist and reject unknown risk mo
 });
 
 test('resource and training-route failures never consume an unattempted native withdrawal',()=>{const s=intent(),f=facts();f.supplies.woodcutting={carried:false,banked:true};beginPlan(s,'draynor-trees',f,'one',config);for(const reason of ['NO_REACHABLE_TREE','NO_SUPPORTED_PATH','NO_CURRENT_NATIVE_RESOURCE'])failSite(s,reason,1,config);assert.equal(s.dependencies[0].attempts,0);assert.equal(s.dependencies[0].state,'pending');assert(selectSite([observation('edgeville-trees')],s,f,'one',config,999999));});
+
+test('geographic reporting distinguishes assigned training, native events and mapped journeys',()=>{
+ assert.equal(geographicContext({x:3277,z:3427,level:0},'varrock-east-trees',false,null,true).context,'assigned-training-site');
+ assert.equal(geographicContext({x:2933,z:4555,level:0},'varrock-east-trees',false,'maze',true).context,'native-event-area');
+ assert.equal(geographicContext({x:3000,z:3300,level:0},undefined,true,null,true).context,'supported-journey');
+ assert.equal(geographicContext({x:3000,z:3300,level:0},undefined,false,null,true).context,'mapped-world');
+ assert.equal(geographicContext({x:3000,z:3300,level:1},undefined,false,null,false).context,'unclassified');
+});

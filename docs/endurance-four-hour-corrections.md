@@ -1,5 +1,7 @@
 # PR #17 four-hour corrections
 
+Latest follow-up: [native Maze, Big Fish, recovery metrics and independent acceptance](endurance-maze-fishing.md). The user reports a successful four-hour campaign at `c23abb4`; acceptance of the subsequent corrections remains pending.
+
 Current follow-up: [native recovery hardening, targeted validation and independent acceptance commands](endurance-native-hardening.md). Earlier measurements below remain historical; four-hour acceptance of the latest code is pending.
 
 The user supplied aggregate measurements for `bed5b44a6a03b3feca2e39e24b2b70df2046823f`: a 14,400.046-second authenticated 100-character campaign, 607,262.8 native XP, 100 exact saves, no failed saves, retained owners or tick overruns, P99 66 ms and peak sampled RSS 1,104.5 MiB. Recently productive population fell from 88 to 31; 66 characters were intervention-held. These are user-supplied results, not a campaign independently executed or audited in this workspace. The private VM evidence was not accessed. Historical validation records remain unchanged.

@@ -22,6 +22,7 @@ const {default:ServerTriggerType}=await at('engine/script/ServerTriggerType');
 const {PlayerLoading}=await at('engine/entity/PlayerLoading');
 const {default:rt,PlayerbotRuntime}=await at('hallumina/PlayerbotRuntime');
 const {AutonomousPlans,createIntent,beginPlan,siteEligibility,validatePlanning}=await at('hallumina/AutonomousPlans');
+const {RecoveryRecords}=await at('hallumina/EnduranceRecovery');
 const {ActivityAssignments}=await at('hallumina/ActivityAssignments');
 const {characterFacts}=await at('hallumina/PlanObservation');
 const {validateActivities}=await at('hallumina/ActivityConfig');
@@ -38,7 +39,7 @@ function resetRuntime(t,planning=true){
     // keeping World's patched singleton hooks bound to the new runtime state.
     Object.assign(rt,new PlayerbotRuntime(()=>now));rt.world=World;rt.ready=true;
     rt.config.localDensityLimit=1000;rt.planning=validatePlanning({enabled:planning});
-    rt.plans=t.plans;rt.assignments=t.assignments;
+    rt.plans=t.plans;rt.assignments=t.assignments;rt.recoveryRecords=t.holds;
     rt.inventory=[{...row,id:t.id,preferences:['woodcutting','combat']}];
     rt.activities=validateActivities({enabled:true,woodcutting:{enabled:true,maxActive:100},fishing:{enabled:true,maxActive:100},mining:{enabled:true,maxActive:100},combat:{enabled:true,maxActive:100}});
 }
@@ -81,7 +82,7 @@ const total=counts=>Object.values(counts).reduce((a,b)=>a+b,0);
 function setup(name){
     now=1800000000000;
     const dir=path.join(directory,name);fs.mkdirSync(dir,{mode:0o700});
-    const t={id:randomUUID(),directory:dir,plans:new AutonomousPlans(path.join(dir,'plans')),assignments:new ActivityAssignments(path.join(dir,'assignments'))};
+    const t={id:randomUUID(),directory:dir,plans:new AutonomousPlans(path.join(dir,'plans')),assignments:new ActivityAssignments(path.join(dir,'assignments')),holds:new RecoveryRecords(path.join(dir,'holds'))};
     const template=PlayerLoading.load(row.username,new Packet(original),null);
     template.teleport(3174,3416,0);for(const stat of [0,1,2,3,8])template.setLevel(stat,70);
     for(const inv of [Inv.INV,Inv.WORN,Inv.getId('bank')])template.invClear(inv);
@@ -126,6 +127,9 @@ try{
         if(name==='recovery-limit')first.productivity.recovery={windowAt:now,attempts:2,switches:1,confirmed:0}; // Deliberately no stalled flag.
         t.plans.write(t.id,first.plan);t.assignments.replace(t.id,rt.assignment(first));
         const oldToken=first.token,save=logout(t,first),persisted=t.plans.read(t.id),savedAssignment=t.assignments.read(t.id);
+        // Maze is now supported. This case represents interrupted completion
+        // evidence, which must remain a critical hold even inside its room.
+        if(name==='unresolved-event')t.holds.write(t.id,{schemaVersion:1,windowAt:0,attempts:0,event:{kind:'maze',id:8,reason:'NATIVE_MAZE_COMPLETION_UNVERIFIED'}});
         const s=login(t,save,name!=='planning-disabled'),oldController=s.controller;
         assert.notEqual(s.token,oldToken);assert(PlayerLoading.verify(new Packet(save)));
         World.onLoginMessage({type:'player_logout',username:row.username,headlessSession:oldToken,success:true});

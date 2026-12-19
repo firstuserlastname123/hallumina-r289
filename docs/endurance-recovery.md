@@ -1,5 +1,7 @@
 # PR #17: Autonomous Endurance Recovery and Resilience
 
+Latest follow-up: [native Maze, Big Fish, recovery metrics and independent acceptance](endurance-maze-fishing.md). The user reports a successful four-hour campaign at `c23abb4`; acceptance of the subsequent corrections remains pending.
+
 Current follow-up: [native recovery hardening, targeted validation and independent acceptance commands](endurance-native-hardening.md). Earlier measurements below remain historical; four-hour acceptance of the latest code is pending.
 
 The four-hour campaign correction, current acceptance procedure and remaining limits are in [four-hour corrections](endurance-four-hour-corrections.md). Earlier short campaigns below are historical validation; current population acceptance uses only a full four-hour observation.

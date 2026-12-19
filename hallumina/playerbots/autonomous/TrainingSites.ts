@@ -47,3 +47,11 @@ export function physicalRegion(p:WorldTile){
  if(p.x>=3180&&p.x<3270&&p.z>=3200&&p.z<=3330)return 'lumbridge';
  return 'journey-or-unregistered';
 }
+
+// Reporting only. Wander admission boxes never define regional gameplay access.
+export function geographicContext(p:WorldTile,assignedSite:string|undefined,journey:boolean,nativeEvent:string|null,mapped:boolean){
+    const sites=trainingSites.filter(s=>s.enabled&&atSite(s,p)).map(s=>s.id);
+    const eventArea=p.level===0&&((p.x>>6)===45&&(p.z>>6)===71||(p.x>>6)===31&&(p.z>>6)===74);
+    return {physicalRegion:physicalRegion(p),mapped,journey,nativeEvent,assignedSite:assignedSite??null,atAssignedTrainingSite:Boolean(assignedSite&&sites.includes(assignedSite)),observedTrainingSites:sites,
+        context:eventArea?'native-event-area':assignedSite&&sites.includes(assignedSite)?'assigned-training-site':sites.length?'registered-training-area':journey?'supported-journey':mapped?'mapped-world':'unclassified'};
+}
