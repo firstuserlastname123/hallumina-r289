@@ -12,15 +12,32 @@ const {default:World}=await at('engine/World'),{default:Font}=await at('cache/co
 const {default:Inv}=await at('cache/config/InvType'),{default:Obj}=await at('cache/config/ObjType'),{default:Vars}=await at('cache/config/VarPlayerType');
 const {Travel,distance,routePermitted}=await at('hallumina/Travel'),{safeTile}=await at('hallumina/Safety');
 const {default:Component}=await at('cache/config/Component'),{default:NpcType}=await at('cache/config/NpcType');
-const {findPath,canTravel,reachedLoc}=await at('engine/GameMap'),{CoordGrid}=await at('engine/CoordGrid');
+const {findPath,canTravel,reachedLoc,isMapBlocked,isLineOfWalk}=await at('engine/GameMap'),{CoordGrid}=await at('engine/CoordGrid');
+const {navigationAccess}=await at('hallumina/NavigationSafety'),{worldGraph}=await at('hallumina/WorldGraph'),{default:Environment}=await at('util/Environment');
 const {CollisionType}=await at('engine/routefinder/index');
 const {default:LocType}=await at('cache/config/LocType');
 const {default:Scripts}=await at('engine/script/ScriptProvider'),{default:Runner}=await at('engine/script/ScriptRunner'),{default:JavaRandom}=await at('util/JavaRandom');
 const {default:rt,PlayerbotRuntime}=await at('hallumina/PlayerbotRuntime'),{RecoveryRecords}=await at('hallumina/EnduranceRecovery'),{ActivityAssignments}=await at('hallumina/ActivityAssignments');
 const {createIntent,beginPlan,validatePlanning,AutonomousPlans}=await at('hallumina/AutonomousPlans'),{characterFacts}=await at('hallumina/PlanObservation'),{validateActivities}=await at('hallumina/ActivityConfig');
 const {RandomEvents}=await at('hallumina/RandomEvents'),{inMaze}=await at('hallumina/MazeRecovery'),{eventItems}=await at('hallumina/RandomEventRecovery'),{updateNativeScene}=await at('hallumina/NativeScene');
+const {eventContinue}=await at('hallumina/RandomEventInteractions');
 const {cancelAction,npcAction,locationAction,inventoryAction,bankVisible}=await at('hallumina/NativeActions');const observation=await at('hallumina/NativeObservation'),rsbuf=await at('network/rsbuf/index');
 let nestedFishSource=null;
+function nativeThrowRoll(){
+ // Test-only control of one possible native random outcome. The unchanged
+ // MAP_FINDSQUARE opcode still validates collision/line of walk and creates
+ // the actual drop; no item, position or script result is injected.
+ const candidates=[],origin={x:p.x,z:p.z,level:p.level};
+ outer:for(let x=p.x-7;x<=p.x+7;x++)for(let z=p.z-7;z<=p.z+7;z++){
+  if(x===p.x&&z===p.z||!Environment.node.members&&!World.gameMap.isFreeToPlay(x,z)||isMapBlocked(x,z,p.level)||!isLineOfWalk(p.level,x,z,p.x,p.z))continue;
+  candidates.push({x,z,level:p.level});if(candidates.length===100)break outer;
+ }
+ const permitted=t=>distance(t,origin)<=15&&navigationAccess(worldGraph(),p).tile(t)&&safeTile(t,p);
+ const safe=t=>{const path=findPath(p.level,p.x,p.z,t.x,t.z),end=path.length?CoordGrid.unpackCoord(path.at(-1)):p;return end.x===t.x&&end.z===t.z&&routePermitted(p,path,false,permitted);};
+ const index=candidates.findIndex(t=>safe(t)!==(scenario==='fish-unsafe-drop'));assert(index>=0,'required native safe/unsafe throw candidate must exist');
+ return (index+.5)/candidates.length;
+}
+
 const scenario=process.argv[2]??'maze',start=Number(process.argv[3]??0),started=performance.now();
 JavaRandom.setSeed(28917);let entropy=28917;Math.random=()=>{entropy=(Math.imul(entropy,1664525)+1013904223)>>>0;return entropy/2**32;};
 const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true}),identity=db.prepare("SELECT id,username,save_ref FROM playerbot WHERE provisioning_state='ready' ORDER BY id LIMIT 1").get();db.close();assert(identity);
@@ -37,8 +54,8 @@ let s={id:identity.id,token:randomUUID(),username:p.username,phase:'IDLE',player
 rt.sessions.set(s.id,s);rt.tokens.set(s.token,s);rt.players.set(p,s);rt.inventory=[{id:s.id,username:p.username,archetype:'skiller',preferences:s.preferences}];rt.entered(p);
 const emit=rt.controllerEvent.bind(rt);rt.controllerEvent=(session,name,extra)=>{events.push({name,...extra});emit(session,name,extra);};
 observation.observeBeforeWith((p,c)=>rt.beforeScript(p,c));observation.observeWith((...args)=>{if(args[5]?.calls.some(c=>c.name==='[proc,macro_event_bigfish_spawn]'&&c.source==='macro_event_big_fish.rs2'))nestedFishSource={name:args[1],source:args[3]};if(scenario==='maze-missing-root'&&args[1]==='[oploc1,macro_maze_complete]')args[4]=false;if(scenario==='maze-missing-exit'&&args[1]==='[mapzoneexit,0_45_71]')args[4]=false;if(scenario==='fish-missing-termination'&&args[4]&&s.events.originalTool!==undefined)args[4]=false;rt.nativeScript(...args);});observation.observeDamageWith((...args)=>rt.nativeDamage(...args));observation.observeMessagesWith((...args)=>rt.nativeMessage(...args));observation.observeNpcsWith((...args)=>rt.beforeNpcScript(...args));observation.observeInventoryWith((p,o)=>{if(scenario==='maze-missing-reward'&&o.operation==='add')return;if(scenario==='fish-unobserved'&&o.operation==='del')return;if(scenario==='fish-wrong-source'&&o.operation==='del')o={...o,context:{calls:[{name:'[proc,macro_event_bigfish_spawn]',source:'foreign.rs2'}]}};rt.nativeInventory(p,o);});
-function native(name,args=[]){const script=Scripts.getByName(name);assert(script,name);p.executeScript(Runner.init(script,p,null,args),true);}
-let afterController=()=>{};function step(drive=true){World.currentTick++;now+=600;p.resetEntity(false);World.processWorld();World.processNpcEventQueue();World.processNpcs();if(drive)rt.tick(World);afterController();World.processPlayers();World.processZones();World.processInfo();updateNativeScene(p);World.processCleanup();}
+function native(name,args=[],actor=p){const script=Scripts.getByName(name);assert(script,name);actor.executeScript(Runner.init(script,actor,null,args),true);}
+let afterController=()=>{};function step(drive=true){World.currentTick++;now+=600;for(const actor of World.playerLoop.all())actor.resetEntity(false);World.processWorld();World.processNpcEventQueue();World.processNpcs();if(drive)rt.tick(World);afterController();World.processPlayers();World.processZones();World.processInfo();for(const actor of World.playerLoop.all())updateNativeScene(actor);World.processCleanup();}
 function walk(target,opened=0){
  const key=t=>t.x*16384+t.z,start=key(p),dest=key(target),queue=[{x:p.x,z:p.z,level:p.level}],parent=new Map([[start,null]]),tiles=new Map([[start,queue[0]]]);
  for(let i=0;i<queue.length&&!parent.has(dest);i++)for(const [dx,dz] of [[-1,0],[0,1],[1,0],[0,-1]]){const a=queue[i],t={x:a.x+dx,z:a.z+dz,level:0},k=key(t);if(parent.has(k)||t.x<3000||t.x>3120||t.z<3200||t.z>3300||!safeTile(t,p)||!canTravel(0,a.x,a.z,dx,dz,1,0,CollisionType.NORMAL))continue;parent.set(k,key(a));tiles.set(k,t);queue.push(t);}
@@ -87,26 +104,41 @@ function restart(){
  return {nativeLogout:true,capturedSaveAcknowledgement:true,newRuntimeAndNativeLoad:true,goalPreserved:true,budgetPreserved:Boolean(used?.maze)};
 }
 for(let i=0;i<12;i++)step(false);
+let other,otherIdentity,otherOriginal;
+if(['maze-concurrent','maze-with-genie'].includes(scenario)){
+ const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true});otherIdentity=db.prepare("SELECT id,username,save_ref FROM playerbot WHERE provisioning_state='ready' AND id<>? ORDER BY id LIMIT 1").get(identity.id);db.close();assert(otherIdentity,'requires two fresh native saves');otherOriginal=fs.readFileSync(otherIdentity.save_ref);
+ const q=PlayerLoading.load(otherIdentity.username,new Packet(otherOriginal),null);q.slot=2;q.uid=((Number(q.username37&0x1fffffn)<<11)|2)>>>0;q.isActive=true;World.players[2]=q;World.playerLoop.add(q.username37,q);World.gameMap.getZone(q.x,q.z,q.level).enter(q);rsbuf.addPlayer(2);q.onLogin();
+ const intent=createIntent(otherIdentity.id,['woodcutting'],rt.planning);beginPlan(intent,'lumbridge-trees',characterFacts(q,2),otherIdentity.id,rt.planning);intent.session.minimumMs=7200000;intent.session.durationMs=7200000;
+ other={...s,id:otherIdentity.id,username:q.username,player:q,token:randomUUID(),plan:intent,controller:undefined,events:undefined,deathRecovery:undefined,activity:'woodcutting',approach:true};rt.sessions.set(other.id,other);rt.tokens.set(other.token,other);rt.players.set(q,other);rt.inventory.push({id:other.id,username:q.username,archetype:'skiller',preferences:['woodcutting']});rt.target=2;for(const a of ['woodcutting','fishing','mining','combat'])rt.activities[a].maxActive=2;rt.entered(q);
+ for(let i=0;i<8;i++)step(false);other.controller.stop?.(q);other.events.capture(q);
+}
 let details;
 if(scenario.startsWith('maze')){
  const repetitions=[];for(let round=0;round<(scenario==='maze-repeat'?2:1);round++){
+ if(process.env.HALLUMINA_MAZE_BASELINE==='1'){const {RandomEvents:Baseline}=await at('hallumina/BaselineRandomEvents');s.events=new Baseline(p,s.controller,()=>rt.routesLeft>0&&!!rt.routesLeft--,()=>rt.discoveriesLeft>0&&!!rt.discoveriesLeft--,(name,extra)=>rt.controllerEvent(s,name,extra));}
  s.controller.stop?.(p);for(let i=0;i<8;i++)step(false);s.events.capture(p);
  const goal=structuredClone(plan.goal),bank=JSON.stringify(p.getInventory(Inv.getId('bank')).items),xp=[...p.stats],origin={x:p.x,z:p.z,level:p.level};
  const rng=JavaRandom.nextDouble;JavaRandom.nextDouble=()=>[.125,.375,.625,.875][start];
- native('[proc,macro_event_general_spawn]',[8]);
+ native('[proc,macro_event_general_spawn]',[8]);if(other)native('[proc,macro_event_general_spawn]',[scenario==='maze-concurrent'?8:2],other.player);
  for(let i=0;i<30&&!inMaze(p);i++)step();JavaRandom.nextDouble=rng;assert(inMaze(p),'native event entry required');
  const entered={x:p.x,z:p.z,level:p.level};let interrupted=false,restarted=false,restartReceipt,reverseIssued=false;
  if(scenario==='maze-restored-legacy')s.events.restoreHold({kind:'maze',id:8,reason:'UNSUPPORTED_NATIVE_EVENT_MAZE'});
  if(scenario==='maze-retry-limit'){s.events.restoreHold({kind:'maze',id:8,reason:'NATIVE_EVENT_INTERRUPTED_ON_LOGOUT',maze:{ticks:1201,inputs:64}});}
- let previousCross;
+ let previousCross,desynced=false,overlap=false;
+ const originalBudget=s.events.budget,originalDiscovery=s.events.discover;
+ if(scenario==='maze-aged-dialogue'){let gate=false;s.events.budget=()=>gate&&originalBudget();s.events.discover=()=>gate&&originalDiscovery();for(let i=0;i<650;i++)step();assert.notEqual(s.events.state,'MANUAL_INTERVENTION_REQUIRED');gate=true;}
  afterController=()=>{
   const maze=s.events.maze,q=maze?.pending;
   if(scenario==='maze-cancel-door'&&!interrupted&&q?.door&&!q.done){cancelAction(p);interrupted=true;}
-  if(scenario==='maze-wrong-way'&&!reverseIssued&&previousCross&&World.currentTick-previousCross.at>=4){
+  if(['maze-wrong-way','maze-backtrack','maze-backtrack-route'].includes(scenario)&&!reverseIssued&&previousCross&&World.currentTick-previousCross.at>=4){
    const d=previousCross.door,loc=World.getLoc(d.loc.x,d.loc.z,0,d.type);
-   if(loc){const route=maze.route.bind(maze);maze.route=()=>{maze.route=route;reverseIssued=true;return [{to:previousCross.from,door:d}];};}
+   if(loc){reverseIssued=true;const route=maze.route.bind(maze);maze.route=()=>{maze.route=route;reverseIssued=true;return scenario==='maze-backtrack-route'?null:[{to:previousCross.from,door:d}];};}
   }
-  if(q?.door&&q.done&&!previousCross&&(LocType.get(q.door.type).debugname??'').includes('safe'))previousCross={...q,at:World.currentTick};
+  if(['maze-shrine-cancel','maze-shrine-never'].includes(scenario)&&q&&!q.door&&!q.done&&!q.started&&(!interrupted||scenario==='maze-shrine-never')){cancelAction(p);interrupted=true;}
+  if(scenario==='maze-desync'&&!desynced&&maze?.moving&&!p.activeScript&&!p.delayed){const side=[[-1,0],[0,1],[1,0],[0,-1]].find(([dx,dz])=>canTravel(0,p.x,p.z,dx,dz,1,0,CollisionType.NORMAL)&&inMaze({x:p.x+dx,z:p.z+dz,level:0}));assert(side);cancelAction(p);p.queueWaypoints([CoordGrid.packCoord(0,p.x+side[0],p.z+side[1])]);desynced=true;}
+  if(scenario==='maze-unrelated-dialogue'&&!overlap&&maze?.metrics.doorCrossings>1&&!p.activeScript&&!p.delayed&&!p.protect){native('[proc,mesbox]',['Unrelated native dialogue must not be continued.']);overlap=true;}
+  if(scenario==='maze-overlap'&&!overlap&&maze?.metrics.doorCrossings>1&&!p.activeScript&&!p.delayed&&!p.protect){native('[proc,macro_event_general_spawn]',[2]);assert.equal(p.vars[Vars.getId('macro_event')],8,'native content must reject overlapping general events');overlap=true;}
+  if(q?.door&&q.done&&!previousCross&&(['maze-backtrack','maze-backtrack-route'].includes(scenario)?LocType.get(q.door.type).debugname==='macro_maze_walllow':(LocType.get(q.door.type).debugname??'').includes('safe')))previousCross={...q,at:World.currentTick};
  };
 
  for(let i=0;i<1300&&s.events.metrics.resumptions===round&&s.events.state!=='MANUAL_INTERVENTION_REQUIRED';i++){
@@ -115,16 +147,24 @@ if(scenario.startsWith('maze')){
   if(process.env.HALLUMINA_FIXTURE_TRACE==='1'&&i%20===0)console.log('TRACE='+JSON.stringify({tick:World.currentTick,x:p.x,z:p.z,script:p.activeScript?.script.name,event:s.events.snapshot(World.currentTick)}));
  }
  afterController=()=>{};
- if(['maze-missing-root','maze-missing-exit','maze-missing-reward','maze-retry-limit'].includes(scenario)){
+ if(process.env.HALLUMINA_MAZE_BASELINE==='1'){assert.equal(s.events.reason,'NATIVE_EVENT_SCRIPT_TIMEOUT');assert.equal(s.events.metrics.resumptions,0);assert.deepEqual([...p.stats],xp);assert.deepEqual(plan.goal,goal);exactSave();console.log('HALLUMINA_MAZE_BASELINE='+JSON.stringify({baseline:'db9b1e4',result:'REPRODUCED',reason:s.events.reason,ageTicks:s.events.snapshot(World.currentTick).ageTicks,attempts:s.events.snapshot(World.currentTick).attempts,saveRoundTrip:true}));process.exit(0);}
+ if(['maze-missing-root','maze-missing-exit','maze-missing-reward','maze-retry-limit','maze-shrine-never','maze-unrelated-dialogue'].includes(scenario)){
   assert.equal(s.events.metrics.resumptions,0);assert.equal(s.events.state,'MANUAL_INTERVENTION_REQUIRED');
-  assert(['NATIVE_MAZE_COMPLETION_UNVERIFIED','NATIVE_MAZE_REWARD_UNVERIFIED','UNEXPLAINED_EVENT_INVENTORY_CHANGE','NATIVE_EVENT_RETRY_LIMIT','NATIVE_MAZE_DEADLINE'].includes(s.events.reason));const reason=s.events.reason;
-  for(let i=0;i<100;i++)step();assert.equal(s.events.reason,reason);exactSave();details={held:true,reason,nativeProgressNeverFabricated:true,saveRoundTrip:true};
+  assert(['NATIVE_MAZE_COMPLETION_UNVERIFIED','NATIVE_MAZE_REWARD_UNVERIFIED','UNEXPLAINED_EVENT_INVENTORY_CHANGE','NATIVE_EVENT_RETRY_LIMIT','NATIVE_MAZE_DEADLINE','NATIVE_MAZE_INTERACTION_LIMIT','OVERLAPPING_NATIVE_EVENT','NATIVE_MAZE_UNRELATED_DIALOGUE','NATIVE_MAZE_RESYNC_LIMIT','NO_OBSERVED_MAZE_ROUTE'].includes(s.events.reason));const reason=s.events.reason;assert(s.events.snapshot(World.currentTick).attempts<=64);if(scenario==='maze-shrine-never'){assert(interrupted,'the native shrine input must actually be canceled');assert(s.events.maze.metrics.shrineInputs>0&&s.events.maze.metrics.shrineInputs<=6);assert.equal(s.events.maze.snapshot().nativeShrineCompleted,false);}if(scenario==='maze-unrelated-dialogue'){assert(overlap,'the unrelated native dialogue must actually be presented');assert.equal(reason,'NATIVE_MAZE_UNRELATED_DIALOGUE');}
+  for(let i=0;i<100;i++)step();assert.equal(s.events.reason,reason);exactSave();details={held:true,reason,nativeProgressNeverFabricated:true,saveRoundTrip:true,shrineInputs:s.events.maze?.metrics.shrineInputs??0,shrineInputCanceled:interrupted,unrelatedDialoguePresented:overlap,nativeShrineCompleted:s.events.maze?.snapshot().nativeShrineCompleted??false};
  }else{
  assert.equal(s.events.metrics.resumptions,round+1,JSON.stringify({position:{x:p.x,z:p.z,level:p.level},event:s.events.snapshot(World.currentTick)}));
  assert.deepEqual({x:p.x,z:p.z,level:p.level},origin);assert.equal(p.vars[Vars.getId('macro_event')],0);assert.deepEqual([...p.stats],xp);assert.equal(JSON.stringify(p.getInventory(Inv.getId('bank')).items),bank);assert.deepEqual(plan.goal,goal);
  const history=s.events.history.at(-1);assert(history.maze.nativeShrineCompleted&&history.maze.nativeExitCompleted);assert(history.maze.doorCrossings>0);if(scenario==='maze-cancel-door'){assert(interrupted);assert(history.maze.interruptedInputs>0);}if(scenario==='maze-wrong-way'){assert(reverseIssued);assert(history.maze.rejections>0);}if(scenario==='maze-restart')assert(restarted);
+ if(scenario==='maze-overlap')assert(overlap);
+ if(scenario==='maze-aged-dialogue'){assert(history.ageTicks>=650);assert(history.maze.budgetWaits>0);}
+ if(['maze-backtrack','maze-backtrack-route'].includes(scenario)){assert(reverseIssued);assert(history.maze.backtracks>0);if(scenario==='maze-backtrack-route')assert(history.maze.backtrackAttempts>0);}
+ if(scenario==='maze-desync'){assert(desynced);assert(history.maze.walkRetries>0);}
+ if(scenario==='maze-shrine-cancel'){assert(interrupted);assert(history.maze.shrineRetries>0);assert(history.maze.shrineInputs>1);}
+ if(other){for(let i=0;i<1200&&other.events.metrics.resumptions===0&&other.events.state!=='MANUAL_INTERVENTION_REQUIRED';i++)step();assert.equal(other.events.metrics.resumptions,1,JSON.stringify(other.events.snapshot(World.currentTick)));const xp=other.player.stats[8];for(let i=0;i<1200&&other.player.stats[8]===xp;i++)step();assert(other.player.stats[8]>xp);const bytes=Buffer.from(other.player.save()),loaded=PlayerLoading.load(otherIdentity.username,new Packet(bytes),null);assert(Buffer.from(loaded.save()).equals(bytes));assert(fs.readFileSync(otherIdentity.save_ref).equals(otherOriginal));}
+
  const before=p.stats[8];for(let i=0;i<1600&&p.stats[8]===before;i++)step();assert(p.stats[8]>before,JSON.stringify(s.controller.snapshot(p)));
- exactSave();details={entered,nativeMaze:history.maze,nativeReturn:true,goalPreserved:true,nativeXpTenthsAfter:p.stats[8]-before,saveRoundTrip:true,restart:restartReceipt??null};
+ exactSave();details={entered,nativeMaze:history.maze,nativeReturn:true,goalPreserved:true,nativeXpTenthsAfter:p.stats[8]-before,saveRoundTrip:true,restart:restartReceipt??null,concurrent:other?{actors:2,otherEvent:scenario==='maze-concurrent'?'maze':'genie',nativeCompletion:true,subsequentNativeXp:true,saveRoundTrip:true}:null};
  }
  repetitions.push(details);
  }
@@ -136,19 +176,24 @@ if(scenario.startsWith('maze')){
  const acquisition=scenario==='fish-banked'?await bankedSpare():null;
  if(acquisition){for(let i=0;i<600&&(!p.target||!('nid' in p.target));i++)step();assert(p.target&&'nid' in p.target);}
  const goal=structuredClone(plan.goal),bank=JSON.stringify(p.getInventory(Inv.getId('bank')).items),solved=s.events.metrics.resumptions;
+ const executeFish=p.executeScript.bind(p);p.executeScript=(state,...args)=>{
+  const calls=[state.script,...state.frames.slice(0,state.fp).map(f=>f.script)],random=Math.random;
+  if(calls.some(s=>s.name==='[proc,macro_event_bigfish_spawn]'&&s.fileName==='macro_event_big_fish.rs2'))Math.random=()=>nativeThrowRoll();
+  try{return executeFish(state,...args);}finally{Math.random=random;}
+ };
  const rng=JavaRandom.nextDouble;JavaRandom.nextDouble=()=>0;
  const spot=p.target;cancelAction(p);assert(npcAction(p,spot,1),'ordinary Net click required');
  for(let i=0;i<40&&!nestedFishSource;i++){const timer=p.timers.get(Scripts.getByName('[timer,general_macro_events]').id);p.afkEventReady=!(timer&&World.currentTick+1>=timer.clock+timer.interval);step();}
  JavaRandom.nextDouble=rng;p.afkEventReady=false;assert(nestedFishSource,'nested native Big Fish procedure must execute');
  let cancelled=false,restartReceipt;
  if(['fish-expired','fish-banked'].includes(scenario)){for(let i=0;i<180;i++)step(false);}
- if(scenario==='fish-restart'){for(let i=0;i<10&&(p.activeScript||p.delayed||p.protect);i++)step(false);restartReceipt=restart();}
+ if(scenario==='fish-restart'){for(let i=0;i<40&&(p.activeScript||p.delayed||p.protect);i++){eventContinue(p,true);step(false);}restartReceipt=restart();}
  afterController=()=>{if(scenario==='fish-cancel-pickup'&&!cancelled&&s.events.head){cancelAction(p);s.events.head.deadline=World.currentTick;cancelled=true;}};
  for(let i=0;i<180&&s.events.metrics.resumptions===solved&&s.events.state!=='MANUAL_INTERVENTION_REQUIRED';i++)step();
  afterController=()=>{};
- if(['fish-expired','fish-unobserved','fish-wrong-source','fish-missing-termination','fish-restart'].includes(scenario)){
+ if(['fish-expired','fish-unobserved','fish-wrong-source','fish-missing-termination','fish-restart','fish-unsafe-drop'].includes(scenario)){
   assert.equal(s.events.metrics.resumptions,0);assert.equal(s.events.state,'MANUAL_INTERVENTION_REQUIRED',JSON.stringify(s.events.snapshot(World.currentTick)));
-  const reason=s.events.reason;assert(['OWNED_FISHING_TOOL_UNAVAILABLE','NATIVE_FISHING_TOOL_LOSS_UNOBSERVED','UNEXPLAINED_EVENT_INVENTORY_CHANGE','NATIVE_FISHING_EVENT_COMPLETION_UNVERIFIED','NATIVE_EVENT_INTERRUPTED_ON_LOGOUT'].includes(reason));for(let i=0;i<100;i++)step();assert.equal(s.events.reason,reason);exactSave();details={held:true,reason,nestedFishSource,saveRoundTrip:true,restart:restartReceipt??null};
+  const reason=s.events.reason;if(scenario==='fish-unsafe-drop')assert.equal(reason,'FISHING_TOOL_OUTSIDE_APPROVED_ROUTE');assert(['OWNED_FISHING_TOOL_UNAVAILABLE','NATIVE_FISHING_TOOL_LOSS_UNOBSERVED','UNEXPLAINED_EVENT_INVENTORY_CHANGE','NATIVE_FISHING_EVENT_COMPLETION_UNVERIFIED','NATIVE_EVENT_INTERRUPTED_ON_LOGOUT','FISHING_TOOL_OUTSIDE_APPROVED_ROUTE'].includes(reason));for(let i=0;i<100;i++)step();assert.equal(s.events.reason,reason);exactSave();details={held:true,reason,nestedFishSource,saveRoundTrip:true,restart:restartReceipt??null};
  }else{
  assert.equal(s.events.metrics.resumptions,solved+1,JSON.stringify({position:{x:p.x,z:p.z},event:s.events.snapshot(World.currentTick)}));
  if(scenario!=='fish-banked')assert.equal(p.invTotal(Inv.INV,Obj.getId('net')),1);assert(events.some(e=>e.name==='native_big_fish_tool_loss'));assert.deepEqual(plan.goal,goal);if(scenario!=='fish-banked')assert.equal(JSON.stringify(p.getInventory(Inv.getId('bank')).items),bank);

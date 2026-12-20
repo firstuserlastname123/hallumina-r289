@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Independent December 20 authenticated four-hour VirtualBox campaign reported by user; private evidence not accessed and per-character state not inferred.",
+  "commit": "db9b1e4c4ffbd1332caeb5d1d9dfdb5a46e438b4",
+  "activePopulation": 100,
+  "uninterrupted": true,
+  "nativeXp": 959814.1,
+  "exactNativeSaves": 100,
+  "completedLogouts": 100,
+  "tickOverruns": 0,
+  "controllerErrors": 0,
+  "failedSaves": 0,
+  "recentlyProductive": 79,
+  "sustainedInactive": 14,
+  "interventionHeld": 11,
+  "unresolvedMazeEvents": 11,
+  "finalReasons": {
+    "NATIVE_EVENT_SCRIPT_TIMEOUT": 6,
+    "NATIVE_EVENT_RETRY_LIMIT": 3,
+    "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+  }
+}

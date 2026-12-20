@@ -190,7 +190,7 @@ test('merged PR16 staged code upgrades while native persistence and unknown-edit
     }finally{fs.rmSync(runtime,{recursive:true});}
 });
 
-for(const [revision,receipt] of [['bed5b44a6a03b3feca2e39e24b2b70df2046823f','bed5b44'],['1769c39522ef203dc83fde3fd58ccae760a599a6','1769c39'],['fe2a0e00cdb44466cca51ab4bf56c3a109c877b7','fe2a0e0'],['c23abb4de99b89e1299e5bc8433a152bd7b649c4','c23abb4']])test('published PR17 '+receipt+' upgrades without changing saves or accepting unknown NPC edits',()=>{
+for(const [revision,receipt] of [['bed5b44a6a03b3feca2e39e24b2b70df2046823f','bed5b44'],['1769c39522ef203dc83fde3fd58ccae760a599a6','1769c39'],['fe2a0e00cdb44466cca51ab4bf56c3a109c877b7','fe2a0e0'],['c23abb4de99b89e1299e5bc8433a152bd7b649c4','c23abb4'],['db9b1e4c4ffbd1332caeb5d1d9dfdb5a46e438b4','db9b1e4']])test('published PR17 '+receipt+' upgrades without changing saves or accepting unknown NPC edits',()=>{
     const runtime=fixture(),previous=JSON.parse(fs.readFileSync(path.join(root,'hallumina/playerbot-overlay-pr17-'+receipt+'.json')));
     try{
         applyPlayerbotOverlay(runtime);

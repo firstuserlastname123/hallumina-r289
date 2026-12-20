@@ -1,5 +1,7 @@
 # PR #17: native Maze and Big Fish follow-up
 
+Latest Maze follow-up: [pinned rs2b0t algorithm reuse, native watchdog correction and validation](maze-rs2b0t-resilience.md). The December 20 four-hour result at `db9b1e4` is user-reported; acceptance of the subsequent corrections remains independent.
+
 This follow-up starts at `c23abb4de99b89e1299e5bc8433a152bd7b649c4`. The remote PR head matched that revision before development. PR #17 remains open; no persistent VirtualBox world is accessed or deployed.
 
 ## Evidence and causes

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "validatedAt": "2026-12-20T23:02:02.143625+00:00",
+  "startingReference": "db9b1e4c4ffbd1332caeb5d1d9dfdb5a46e438b4",
+  "newerRemoteCommitAtStart": false,
+  "tests": {
+    "parentIncludingNinePureMazeTests": {
+      "tests": 86,
+      "pass": 86,
+      "fail": 0
+    },
+    "upstreamMazeAndGuardian": {
+      "pass": 31,
+      "fail": 0,
+      "files": 5
+    },
+    "acceptedUniqueExpandedNativeScenarios": 33,
+    "completedExistingRecoveryScenarios": 48,
+    "cooking": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    "nativeOwnershipAndPlanningGroups": {
+      "tests": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "legacyMazeMimeBoxGenie": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0
+    },
+    "finalPublishedOverlayRecheck": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0
+    },
+    "acceptedUniqueParentAndNativeCases": 180,
+    "finalAdversarialAssertionsRecheck": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "note": "Repeated only two cases after adding assertions that the canceled shrine request and unrelated native dialogue actually occurred; included in the 33 unique cases."
+    }
+  },
+  "initialAttemptsRetained": {
+    "preliminaryNativeProbe": {
+      "pass": 3,
+      "fail": 1,
+      "issue": "test callback captured permanent false budget instead of a live gate"
+    },
+    "firstExpandedBatch": {
+      "endedEarly": true,
+      "retainedPassReceipts": 12,
+      "issues": [
+        "two 90-second wall-clock child deadlines; one snapshot already showed completed native Maze and an ongoing journey",
+        "negative shrine hold reason expectation omitted safe route/resync holds",
+        "batch superseded by persistent backtrack-intent correction"
+      ]
+    },
+    "secondSelectedNativeBatch": {
+      "tests": 21,
+      "pass": 15,
+      "fail": 6
+    },
+    "rechecks": {
+      "singleRouteFaultAndNativeOverlapRefusal": {
+        "tests": 5,
+        "pass": 4,
+        "fail": 1
+      },
+      "deterministicNativeThrowAndRestartBoundary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "bankedAndExpiredNativeThrows": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      }
+    },
+    "fixtureIssuesCorrected": [
+      "install route corruption once instead of stacking callbacks every tick",
+      "pinned content refuses a second general event while macro_event is active; assert native refusal and Maze completion",
+      "global RNG stream varies with identity-specific activity timing and can choose a legitimately unsafe Big Fish throw; scope possible native draw selection for safe/unsafe fixtures separately",
+      "acknowledge the ordinary native missing-tool dialogue before testing a settled logout boundary",
+      "interrupted broad batch left a zombie-owned fixture lock; verified zombie/empty command and stopped listeners before removing only that lock; Cooking then passed"
+    ]
+  },
+  "sourceScope": "Final source hashes below match the final tested staging byte for byte. Earlier accepted Maze cases precede only persistent fallback-intent state; their metrics confirm no fallback attempt. Parent overlay was rechecked against final source. Existing recovery/Cooking runtime uses the prior helper; those cases do not execute the corrected multi-leg fallback.",
+  "finalSourceHashes": {
+    "MazeRecovery.ts": "86956c3dce3e8b179e4ce8bff2f45cec368dde5c703008938c47e85792b60843",
+    "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+    "RandomEvents.ts": "a340dea2916208a0b96f5e439f2073c0f96ed862c85ac22c67481e880d02af08",
+    "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+    "PlayerbotRuntime.ts": "5f9845f2acdadffd56f2a7669cc520f19c1963a041eb263f31cf320bbd18e4d0",
+    "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+    "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+  },
+  "checks": {
+    "freshBuildAndNativeServiceSmoke": "PASS",
+    "finalStagedTypecheck": "PASS",
+    "upstreamEngineTypecheck": "PASS",
+    "clientTypecheck": "PASS",
+    "upstreamEngineLint": {
+      "errors": 0,
+      "warnings": 13
+    },
+    "stagedLint": {
+      "result": "FAIL",
+      "errors": 662,
+      "warnings": 15,
+      "note": "unchanged existing baseline; no rule changes"
+    },
+    "nativeSourceAndPinsAudit": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "previousClientFullSuiteFailures": {
+    "rerun": false,
+    "previouslyDocumentedLoginKeyFailures": 2
+  },
+  "populationCampaignExecuted": false,
+  "fourHourAcceptanceOfCorrectedSource": "PENDING_INDEPENDENT_EXECUTION",
+  "merged": false,
+  "deployed": false,
+  "persistentWorldAccessed": false
+}

@@ -1,5 +1,7 @@
 # PR #17: Autonomous Endurance Recovery and Resilience
 
+Latest Maze follow-up: [pinned rs2b0t algorithm reuse, native watchdog correction and validation](maze-rs2b0t-resilience.md). The December 20 four-hour result at `db9b1e4` is user-reported; acceptance of the subsequent corrections remains independent.
+
 Latest follow-up: [native Maze, Big Fish, recovery metrics and independent acceptance](endurance-maze-fishing.md). The user reports a successful four-hour campaign at `c23abb4`; acceptance of the subsequent corrections remains pending.
 
 Current follow-up: [native recovery hardening, targeted validation and independent acceptance commands](endurance-native-hardening.md). Earlier measurements below remain historical; four-hour acceptance of the latest code is pending.

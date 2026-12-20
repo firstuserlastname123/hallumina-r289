@@ -314,8 +314,8 @@ export class RandomEvents {
                 const button=emotes.findIndex(name=>SeqType.getId(name)===n.animId);if(button>=0)this.mime={button,at:tick};
             }
         }
-        if(eventContinue(p,['lost_axe','lost_pickaxe','big_fish'].includes(kind))||acknowledgeWoodcuttingLevel(p)){this.next=tick+2;return true;}
-        if(p.activeScript||p.delayed||p.protect){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>600)this.wait('NATIVE_EVENT_SCRIPT_TIMEOUT');return true;}
+        if(kind!=='maze'&&(eventContinue(p,['lost_axe','lost_pickaxe','big_fish'].includes(kind))||acknowledgeWoodcuttingLevel(p))){this.next=tick+2;return true;}
+        if(kind!=='maze'&&(p.activeScript||p.delayed||p.protect)){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>600)this.wait('NATIVE_EVENT_SCRIPT_TIMEOUT');return true;}
         if(this.retryPending){
             // Reobserve only after native actions finish. A denied discovery
             // budget is not evidence that an owned event has disappeared.
@@ -404,6 +404,7 @@ export class RandomEvents {
             return true;
         }
         if(kind==='maze'){
+            if(![0,8].includes(playerVar(p,'macro_event'))){this.wait('OVERLAPPING_NATIVE_EVENT');return true;}
             if(!this.maze){if(!inMaze(p)){this.state='WAITING_FOR_NATIVE_ACTION';if(tick-this.detectedAt>120)this.wait('NATIVE_MAZE_ENTRY_UNVERIFIED');return true;}this.maze=new MazeRecovery(p,this.detectedAt,this.budget,this.discover,()=>{this.attempts++;});}
             this.state='SOLVING_EVENT';const result=this.maze.tick(p,tick);
             if(result==='failed')this.wait(this.maze.reason??'NATIVE_MAZE_RECOVERY_FAILED');else if(result==='complete')this.finish(p,tick);return true;

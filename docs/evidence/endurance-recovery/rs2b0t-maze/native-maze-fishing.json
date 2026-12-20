@@ -1,0 +1,1152 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native single-/two-actor accelerated fixtures with captured transport. Not population authentication, performance or four-hour acceptance.",
+  "sourceSets": [
+    {
+      "MazeRecovery.ts": "2cd8e66566aa14a21e3ace289efc8624b48ec630b2043069da4dc781b35d6950",
+      "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+      "RandomEvents.ts": "a340dea2916208a0b96f5e439f2073c0f96ed862c85ac22c67481e880d02af08",
+      "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+      "PlayerbotRuntime.ts": "5f9845f2acdadffd56f2a7669cc520f19c1963a041eb263f31cf320bbd18e4d0",
+      "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+      "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+    },
+    {
+      "MazeRecovery.ts": "86956c3dce3e8b179e4ce8bff2f45cec368dde5c703008938c47e85792b60843",
+      "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+      "RandomEvents.ts": "a340dea2916208a0b96f5e439f2073c0f96ed862c85ac22c67481e880d02af08",
+      "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+      "PlayerbotRuntime.ts": "5f9845f2acdadffd56f2a7669cc520f19c1963a041eb263f31cf320bbd18e4d0",
+      "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+      "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+    }
+  ],
+  "fixtureRevisions": [
+    "4f1c871a6e5a6667055e9f545ffd8ef392763e2b736bc860c49ba11874004d79",
+    "1e6e2c9d8f8cba4a383217d0e0d2d58bdb927a85a135a511b658966ae95880ae",
+    "268bbcc4338cad596a01ee0cc29644f08167d0f9dc99bae02a907818f98ba972",
+    "2670e9f08c578e2d7349dee7f8151b7ddc8bc7faebc8b37764ce44ab47d20410",
+    "6ac9fbb7406bfa23452579bacb4320945dab1399e4de678a1ea47d0d73457a3b"
+  ],
+  "finalFixtureSha256": "6ac9fbb7406bfa23452579bacb4320945dab1399e4de678a1ea47d0d73457a3b",
+  "sourceNotes": [
+    "Set 0 precedes the persistent multi-leg backtrack-intent correction. Accepted cases from that set do not exercise its fallback (the backtrack case was rechecked on final source).",
+    "Final source sets bind the actual staged gameplay bytes. Test-only fault/RNG/refusal refinements were rechecked selectively."
+  ],
+  "cases": [
+    {
+      "result": "PASS",
+      "scenario": "fish",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 19024.859175,
+      "details": {
+        "acquisition": null,
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "nativeLossObserved": true,
+        "ownedDropRecovered": true,
+        "bankedSpareWithdrawn": false,
+        "nativeXpTenthsAfter": 100,
+        "goalPreserved": true,
+        "saveRoundTrip": true,
+        "cancelled": false
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-banked",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 30138.601035,
+      "details": {
+        "acquisition": {
+          "nativeMazeFunded": true,
+          "nativeShopPurchase": true,
+          "nativeBankDeposit": true
+        },
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "nativeLossObserved": true,
+        "ownedDropRecovered": false,
+        "bankedSpareWithdrawn": true,
+        "nativeXpTenthsAfter": 100,
+        "goalPreserved": true,
+        "saveRoundTrip": true,
+        "cancelled": false
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-cancel-pickup",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 15828.329442999999,
+      "details": {
+        "acquisition": null,
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "nativeLossObserved": true,
+        "ownedDropRecovered": true,
+        "bankedSpareWithdrawn": false,
+        "nativeXpTenthsAfter": 100,
+        "goalPreserved": true,
+        "saveRoundTrip": true,
+        "cancelled": true
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-expired",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 16037.347469,
+      "details": {
+        "held": true,
+        "reason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "saveRoundTrip": true,
+        "restart": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-missing-termination",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 14767.628119999998,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_FISHING_EVENT_COMPLETION_UNVERIFIED",
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "saveRoundTrip": true,
+        "restart": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-restart",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 15470.854285000001,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_EVENT_INTERRUPTED_ON_LOGOUT",
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "saveRoundTrip": true,
+        "restart": {
+          "nativeLogout": true,
+          "capturedSaveAcknowledgement": true,
+          "newRuntimeAndNativeLoad": true,
+          "goalPreserved": true,
+          "budgetPreserved": false
+        }
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-unobserved",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 12743.190451999999,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "saveRoundTrip": true,
+        "restart": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-unsafe-drop",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 16295.92035,
+      "details": {
+        "held": true,
+        "reason": "FISHING_TOOL_OUTSIDE_APPROVED_ROUTE",
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "saveRoundTrip": true,
+        "restart": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 3
+    },
+    {
+      "result": "PASS",
+      "scenario": "fish-wrong-source",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 14219.788961,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+        "nestedFishSource": {
+          "name": "[label,macro_event_fishing]",
+          "source": "macro_event_fishing.rs2"
+        },
+        "saveRoundTrip": true,
+        "restart": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 18545.394814,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze",
+      "start": 1,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 80452.48058,
+      "details": {
+        "entered": {
+          "x": 2933,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 51,
+          "walks": 30,
+          "doorInputs": 20,
+          "doorCrossings": 20,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 2,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2774,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze",
+      "start": 2,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 59902.635071,
+      "details": {
+        "entered": {
+          "x": 2933,
+          "z": 4555,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2792,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze",
+      "start": 3,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 13626.13553,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4555,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 55,
+          "walks": 36,
+          "doorInputs": 18,
+          "doorCrossings": 18,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 3268,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-aged-dialogue",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 60071.877766000005,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 325,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-backtrack",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 10615.624222,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 48,
+          "walks": 28,
+          "doorInputs": 18,
+          "doorCrossings": 18,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 1,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 2
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-backtrack-route",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 13331.354142,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 49,
+          "walks": 29,
+          "doorInputs": 18,
+          "doorCrossings": 18,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 1,
+          "backtracks": 2,
+          "backtrackAttempts": 1,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 2
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-cancel-door",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 49461.327443,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 45,
+          "walks": 27,
+          "doorInputs": 17,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 1,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 1,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-concurrent",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 69696.42117300001,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": {
+          "actors": 2,
+          "otherEvent": "maze",
+          "nativeCompletion": true,
+          "subsequentNativeXp": true,
+          "saveRoundTrip": true
+        }
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-desync",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 27644.66838,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 45,
+          "walks": 28,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 1,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-missing-exit",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 27667.041703000003,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_EVENT_RETRY_LIMIT",
+        "nativeProgressNeverFabricated": true,
+        "saveRoundTrip": true
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-missing-reward",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 12646.234991,
+      "details": {
+        "held": true,
+        "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+        "nativeProgressNeverFabricated": true,
+        "saveRoundTrip": true
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-missing-root",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 42503.753613999994,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_MAZE_COMPLETION_UNVERIFIED",
+        "nativeProgressNeverFabricated": true,
+        "saveRoundTrip": true
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-overlap",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 10545.063019,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 2
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-repeat",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 66028.870537,
+      "details": {
+        "repetitions": [
+          {
+            "entered": {
+              "x": 2891,
+              "z": 4597,
+              "level": 0
+            },
+            "nativeMaze": {
+              "observations": 44,
+              "walks": 27,
+              "doorInputs": 16,
+              "doorCrossings": 16,
+              "rejections": 0,
+              "interruptedInputs": 0,
+              "shrineInputs": 1,
+              "rewardOperations": 3,
+              "dialogues": 1,
+              "budgetWaits": 0,
+              "resyncs": 0,
+              "backtracks": 0,
+              "backtrackAttempts": 0,
+              "walkRetries": 0,
+              "shrineRetries": 0,
+              "observedTiles": 2821,
+              "rejectedSides": 0,
+              "nativeShrineCompleted": true,
+              "nativeExitCompleted": true,
+              "reason": null
+            },
+            "nativeReturn": true,
+            "goalPreserved": true,
+            "nativeXpTenthsAfter": 250,
+            "saveRoundTrip": true,
+            "restart": null,
+            "concurrent": null
+          },
+          {
+            "entered": {
+              "x": 2891,
+              "z": 4597,
+              "level": 0
+            },
+            "nativeMaze": {
+              "observations": 35,
+              "walks": 22,
+              "doorInputs": 12,
+              "doorCrossings": 12,
+              "rejections": 0,
+              "interruptedInputs": 0,
+              "shrineInputs": 1,
+              "rewardOperations": 3,
+              "dialogues": 1,
+              "budgetWaits": 0,
+              "resyncs": 0,
+              "backtracks": 0,
+              "backtrackAttempts": 0,
+              "walkRetries": 0,
+              "shrineRetries": 0,
+              "observedTiles": 2821,
+              "rejectedSides": 0,
+              "nativeShrineCompleted": true,
+              "nativeExitCompleted": true,
+              "reason": null
+            },
+            "nativeReturn": true,
+            "goalPreserved": true,
+            "nativeXpTenthsAfter": 250,
+            "saveRoundTrip": true,
+            "restart": null,
+            "concurrent": null
+          }
+        ],
+        "saveRoundTrip": true
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-restart",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 24560.737366,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 37,
+          "walks": 23,
+          "doorInputs": 13,
+          "doorCrossings": 13,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 0,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 1,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": {
+          "nativeLogout": true,
+          "capturedSaveAcknowledgement": true,
+          "newRuntimeAndNativeLoad": true,
+          "goalPreserved": true,
+          "budgetPreserved": true
+        },
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-restored-legacy",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 11383.948557,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-retry-limit",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 15717.976287999998,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_EVENT_RETRY_LIMIT",
+        "nativeProgressNeverFabricated": true,
+        "saveRoundTrip": true
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-shrine-cancel",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 14792.945882,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 80,
+          "walks": 46,
+          "doorInputs": 30,
+          "doorCrossings": 28,
+          "rejections": 2,
+          "interruptedInputs": 0,
+          "shrineInputs": 2,
+          "rewardOperations": 3,
+          "dialogues": 3,
+          "budgetWaits": 0,
+          "resyncs": 2,
+          "backtracks": 4,
+          "backtrackAttempts": 2,
+          "walkRetries": 0,
+          "shrineRetries": 1,
+          "observedTiles": 2996,
+          "rejectedSides": 2,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-shrine-never",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 17960.217083,
+      "details": {
+        "held": true,
+        "reason": "NO_OBSERVED_MAZE_ROUTE",
+        "nativeProgressNeverFabricated": true,
+        "saveRoundTrip": true,
+        "shrineInputs": 6,
+        "shrineInputCanceled": true,
+        "unrelatedDialoguePresented": false,
+        "nativeShrineCompleted": false
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 4
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-unrelated-dialogue",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 10791.156769000001,
+      "details": {
+        "held": true,
+        "reason": "NATIVE_MAZE_UNRELATED_DIALOGUE",
+        "nativeProgressNeverFabricated": true,
+        "saveRoundTrip": true,
+        "shrineInputs": 0,
+        "shrineInputCanceled": false,
+        "unrelatedDialoguePresented": true,
+        "nativeShrineCompleted": false
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 4
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-with-genie",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 36184.344968000005,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 1,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": {
+          "actors": 2,
+          "otherEvent": "genie",
+          "nativeCompletion": true,
+          "subsequentNativeXp": true,
+          "saveRoundTrip": true
+        }
+      },
+      "sourceSet": 0,
+      "fixtureRevision": 0
+    },
+    {
+      "result": "PASS",
+      "scenario": "maze-wrong-way",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 10740.971594,
+      "details": {
+        "entered": {
+          "x": 2891,
+          "z": 4597,
+          "level": 0
+        },
+        "nativeMaze": {
+          "observations": 46,
+          "walks": 28,
+          "doorInputs": 17,
+          "doorCrossings": 16,
+          "rejections": 1,
+          "interruptedInputs": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "dialogues": 2,
+          "budgetWaits": 0,
+          "resyncs": 0,
+          "backtracks": 0,
+          "backtrackAttempts": 0,
+          "walkRetries": 0,
+          "shrineRetries": 0,
+          "observedTiles": 2821,
+          "rejectedSides": 1,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true,
+          "reason": null
+        },
+        "nativeReturn": true,
+        "goalPreserved": true,
+        "nativeXpTenthsAfter": 250,
+        "saveRoundTrip": true,
+        "restart": null,
+        "concurrent": null
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 2
+    },
+    {
+      "result": "PASS",
+      "scenario": "recovery-cross",
+      "start": 0,
+      "transport": "in-memory native character loaded from fresh provisioned save; stored save unchanged",
+      "realElapsedMs": 16578.349876,
+      "details": {
+        "controlledCoordinatorExclusions": true,
+        "nativeFishingXpTenths": 100,
+        "selectedCrossActivity": 1,
+        "confirmedNativeRecovery": 1,
+        "bankAndReplayedLabelCannotConfirm": true,
+        "saveRoundTrip": true
+      },
+      "sourceSet": 1,
+      "fixtureRevision": 1
+    }
+  ]
+}

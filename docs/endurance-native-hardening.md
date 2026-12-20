@@ -1,5 +1,7 @@
 # PR #17 native recovery hardening
 
+Latest Maze follow-up: [pinned rs2b0t algorithm reuse, native watchdog correction and validation](maze-rs2b0t-resilience.md). The December 20 four-hour result at `db9b1e4` is user-reported; acceptance of the subsequent corrections remains independent.
+
 Latest follow-up: [native Maze, Big Fish, recovery metrics and independent acceptance](endurance-maze-fishing.md). The user reports a successful four-hour campaign at `c23abb4`; acceptance of the subsequent corrections remains pending.
 
 Starting reference: `fe2a0e00cdb44466cca51ab4bf56c3a109c877b7`. The remote branch had no newer commits when development began. The supplied four-hour results and the retained interrupted 79-minute diagnostic guided this work; neither provides missing per-character evidence. No real-time population campaign was started for this follow-up. The existing four-hour script is preserved for independent VirtualBox acceptance.
