@@ -1,12 +1,8 @@
 # PR #17: Autonomous Endurance Recovery and Resilience
 
-Latest Maze follow-up: [pinned rs2b0t algorithm reuse, native watchdog correction and validation](maze-rs2b0t-resilience.md). The December 20 four-hour result at `db9b1e4` is user-reported; acceptance of the subsequent corrections remains independent.
+Current status: [December 21 final acceptance and manual merge review](pr17-final-acceptance.md) at tested gameplay commit `898dbe5958b41bab24df1c943712b503ca3eb907`. The independent authenticated four-hour campaign passed infrastructure acceptance; 78/100 recent producers missed the recommended 80% target and ten intervention holds remain. [Prioritized PR #18 comparison backlog](pr18-autonomy-comparison-backlog.md).
 
-Latest follow-up: [native Maze, Big Fish, recovery metrics and independent acceptance](endurance-maze-fishing.md). The user reports a successful four-hour campaign at `c23abb4`; acceptance of the subsequent corrections remains pending.
-
-Current follow-up: [native recovery hardening, targeted validation and independent acceptance commands](endurance-native-hardening.md). Earlier measurements below remain historical; four-hour acceptance of the latest code is pending.
-
-The four-hour campaign correction, current acceptance procedure and remaining limits are in [four-hour corrections](endurance-four-hour-corrections.md). Earlier short campaigns below are historical validation; current population acceptance uses only a full four-hour observation.
+The implementation and validation record below is historical. Its pending-acceptance statements, limits and commands describe that stage; the final acceptance record above supersedes current-status claims. Original measurements and evidence files remain preserved.
 
 PR #16 merged to `main` on 2026-12-13 as `f23b78f829ca2313c9ea3c3c6b912b27f80ec19a` (head `6d827c478a4a49ee314d2e82f4bebc3df45aad93`). PR #17 branches from that merge. Engine, Content and rs2b0t pins remain unchanged. The existing VM and its 100 characters are outside this development runtime.
 

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "kind": "user-reported independent authenticated VirtualBox campaign",
+    "campaignDate": "2026-12-21",
+    "privateArtifactsInspectedByAgent": false,
+    "campaignExecutedByAgent": false,
+    "rawArtifactsCommitted": false
+  },
+  "testedCommit": "898dbe5958b41bab24df1c943712b503ca3eb907",
+  "campaign": {
+    "reportedResult": "PASS",
+    "observedHoldSeconds": 14400.6567,
+    "activeCharacters": 100,
+    "consecutiveNativeTickObservations": 24001,
+    "populationDips": 0
+  },
+  "nativeProgress": {
+    "xpEarned": 918629.2,
+    "confirmedProductiveTrainingSiteRecoveries": 49,
+    "nativeRespawns": 6,
+    "verifiedRecoveries": 5
+  },
+  "nativePersistence": {
+    "exactSaves": 100,
+    "completedLogouts": 100,
+    "expectedCharacters": 100,
+    "failedSaves": 0,
+    "unreleasedAccountOwners": 0
+  },
+  "performance": {
+    "controllerErrors": 0,
+    "tickOverruns": 0,
+    "averageTickMs": 39.007,
+    "p99TickMs": 65,
+    "maximumTickMs": 246,
+    "peakSampledRssMiB": 1044.43
+  },
+  "finalProductivity": {
+    "recentlyProductive": 78,
+    "sustainedInactive": 12,
+    "interventionHeld": 10,
+    "observationsAreNotAssumedDisjoint": true
+  },
+  "finalInterventionReasons": {
+    "NATIVE_EVENT_RETRY_LIMIT": 7,
+    "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED": 2,
+    "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+  },
+  "nativeEventScriptTimeoutFailuresReported": 0,
+  "assessment": {
+    "infrastructureAcceptance": "PASS_USER_REPORTED",
+    "recommendedRecentProductivityTarget": {
+      "percent": 80,
+      "characters": 80,
+      "observedPercent": 78,
+      "observedCharacters": 78,
+      "shortfallCharacters": 2,
+      "shortfallPercentagePoints": 2,
+      "met": false
+    },
+    "remainingAutonomyDeficiencies": true,
+    "finalHourProductivityEstablished": false,
+    "manualMergeApproval": "PENDING",
+    "deploymentApproved": false
+  },
+  "limitations": [
+    "Aggregate measurements supplied by user; private raw logs, saves and campaign artifacts were not independently audited by the agent.",
+    "UTC start/end timestamps, hourly productivity, recovery attempt counts and per-character histories were not supplied.",
+    "Final retry-limit event types and phases are unknown; seven retry-limit holds cannot all be assigned to Maze.",
+    "Forty-nine productive training-site recoveries are completion counts, not unique characters or cross-activity switches.",
+    "Six respawns and five verified recoveries do not identify the sixth outcome or prove a per-character mapping to the unresolved-event hold.",
+    "Endpoint counts do not establish final-hour target coverage or absence of long-term productivity deterioration.",
+    "No event script timeout failures were reported; this does not prove every timeout or interaction path is solved.",
+    "Previous endurance and regression receipts remain historical evidence and are not overwritten."
+  ]
+}

@@ -1,10 +1,8 @@
 # PR #17 validation
 
-Latest follow-up: [native Maze, Big Fish, recovery metrics and independent acceptance](endurance-maze-fishing.md). The user reports a successful four-hour campaign at `c23abb4`; acceptance of the subsequent corrections remains pending.
+Current status: [December 21 final acceptance and manual merge review](pr17-final-acceptance.md) at tested gameplay commit `898dbe5958b41bab24df1c943712b503ca3eb907`. The independent authenticated four-hour campaign passed infrastructure acceptance; 78/100 recent producers missed the recommended 80% target and ten intervention holds remain. [Prioritized PR #18 comparison backlog](pr18-autonomy-comparison-backlog.md).
 
-Current follow-up: [native recovery hardening, targeted validation and independent acceptance commands](endurance-native-hardening.md). Earlier measurements below remain historical; four-hour acceptance of the latest code is pending.
-
-The subsequent four-hour corrections and current acceptance record are documented in [four-hour corrections](endurance-four-hour-corrections.md). Results below retain the earlier PR #17 history; they are not the corrected four-hour acceptance result.
+The implementation and validation record below is historical. Its pending-acceptance statements, limits and commands describe that stage; the final acceptance record above supersedes current-status claims. Original measurements and evidence files remain preserved.
 
 Development started from merged PR #16 (`f23b78f`). Exact Engine, Content and rs2b0t pins are unchanged. Every runtime is new, marked disposable and external to the checkout. The persistent VM and its character saves were not accessed.
 

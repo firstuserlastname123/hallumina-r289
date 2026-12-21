@@ -1,5 +1,9 @@
 # PR #17: reuse the pinned rs2b0t Maze recovery logic
 
+Current status: [December 21 final acceptance and manual merge review](pr17-final-acceptance.md) at tested gameplay commit `898dbe5958b41bab24df1c943712b503ca3eb907`. The independent authenticated four-hour campaign passed infrastructure acceptance; 78/100 recent producers missed the recommended 80% target and ten intervention holds remain. [Prioritized PR #18 comparison backlog](pr18-autonomy-comparison-backlog.md).
+
+The implementation and validation record below is historical. Its pending-acceptance statements, limits and commands describe that stage; the final acceptance record above supersedes current-status claims. Original measurements and evidence files remain preserved.
+
 Starting revision: `db9b1e4c4ffbd1332caeb5d1d9dfdb5a46e438b4`; the remote branch matched before edits. All three upstream pins remain unchanged. The source adaptation is from rs2b0t `27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb`, with its full MIT notice and N64Jive copyright retained in both adapted modules.
 
 The user reported a December 20 authenticated four-hour campaign at that starting revision: 100 uninterrupted active bots, 959,814.1 native XP, 100 exact saves/logouts, zero overruns/controller errors/failed saves, 79 recently productive characters, 14 sustained inactive and 11 held in unresolved Maze events. The reasons were six `NATIVE_EVENT_SCRIPT_TIMEOUT`, three `NATIVE_EVENT_RETRY_LIMIT` and two `DEATH_WITH_UNRESOLVED_SAFETY_HOLD`. These are supplied measurements, not an audit of private per-character evidence. This task runs no population endurance campaign and never accesses the persistent VM world.

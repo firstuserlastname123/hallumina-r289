@@ -1,5 +1,12 @@
 # Hallumina r289
 
+PR #17's [final acceptance and manual merge review](docs/pr17-final-acceptance.md)
+records the December 21 independent four-hour campaign at `898dbe5`: infrastructure
+passed, while 78/100 recent producers missed the recommended 80% target and ten
+intervention holds remain. The [PR #18 comparison backlog](docs/pr18-autonomy-comparison-backlog.md)
+prioritizes those gaps against the pinned rs2b0t implementation. Merge and deployment
+remain separate manual decisions.
+
 The [native melee PvE activity](docs/combat.md) adds default-off chicken/cow
 combat, legitimate loot, bone burial, existing-food consumption and protected
 banking. See the [native design](docs/combat-design.md) and
@@ -90,8 +97,9 @@ Managed activities share the [native random-event controller](docs/random-events
 Review the [complete event inventory and coverage](docs/random-event-inventory.md),
 [interaction design](docs/random-event-design.md) and
 [event/restart/endurance validation](docs/random-event-validation.md) before enabling
-a cohort. Maze, unsupported repair routes and inaccessible tool recovery require
-explicit waiting and ordinary player intervention.
+a cohort. Native Maze recovery and its remaining safety boundaries are described
+in the [Maze follow-up](docs/maze-rs2b0t-resilience.md). Unsupported repair routes,
+inaccessible tool recovery and unverifiable event completion retain intervention.
 
 Opt-in [regional training and persistent goals](docs/regional-planning.md) extend
 the PR #13 controllers with verified site choice and longer sessions. Review the
