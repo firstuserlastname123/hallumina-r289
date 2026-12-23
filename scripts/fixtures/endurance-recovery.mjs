@@ -357,34 +357,66 @@ if(scenario==='death-two-native'){
  const protectedBefore=p.invTotal(Inv.INV,keep),owned=p.invTotal(Inv.INV,ore)+p.invTotal(Inv.getId('bank'),ore);
  if(scenario==='bank-protected-full'){p.invClear(Inv.INV);p.invAdd(Inv.INV,Obj.getId('logs'),28);}
  if(['bank-missing-tool','bank-stored-tool'].includes(scenario)){p.invDel(Inv.INV,keep,1);if(scenario==='bank-stored-tool')p.invAdd(Inv.getId('bank'),keep,1);}
- let area=fishingCircuit.bankArea;
- if(scenario==='bank-single-booth-interrupted'){
+ let area=fishingCircuit.bankArea,otherBooth;
+ if(['bank-single-booth-interrupted','bank-concurrent'].includes(scenario)){
   const {nearbyLocations}=await at('hallumina/Resources'),{default:LocType}=await at('cache/config/LocType');
-  const booth=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).find(l=>l.isValid()&&LocType.get(l.type).debugname==='bankbooth');assert(booth);
+  const booths=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).filter(l=>l.isValid()&&LocType.get(l.type).debugname==='bankbooth');
+  const [booth,alternate]=booths;assert(booth);otherBooth=alternate;
   area={minX:booth.x,maxX:booth.x,minZ:booth.z,maxZ:booth.z};
  }
- const bank=new Banking(()=>true,()=>true,(name,extra)=>events.push({name,...extra}),{resources:[ore],tools:()=>[keep],area,permitted:fishingCircuit.permitted});
+ let other,otherBank,otherResult='working',overlap=false;
+ const allowInput=actor=>!other||overlap||!bankVisible(actor);
+ const policy={resources:[ore],tools:()=>[keep],area,permitted:fishingCircuit.permitted};
+ const bank=new Banking(()=>allowInput(p),()=>true,(name,extra)=>events.push({name,...extra}),policy);
+ if(scenario==='bank-concurrent'){
+  assert(otherBooth);
+  const {default:LocType}=await at('cache/config/LocType'),{isMapBlocked,reachedLoc}=await at('engine/GameMap');
+  const {x,z,level,width,length,angle,shape,type}=otherBooth;
+  const firstStand=[[-1,0],[1,0],[0,-1],[0,1]].map(([dx,dz])=>({x:x+dx,z:z+dz,level})).find(t=>
+   !isMapBlocked(t.x,t.z,level)&&fishingCircuit.permitted(t)&&reachedLoc(level,t.x,t.z,x,z,width,length,1,angle,shape,LocType.get(type).forceapproach));assert(firstStand);
+  other=new Player('bank_other',2n,2n);
+  Object.assign(other,{slot:2,uid:4098,isActive:true,members:true,...firstStand});
+  // Match the first actor's initial eligibility for the Draynor hazard policy.
+  for(const stat of [0,1,2,3])other.setLevel(stat,p.baseLevels[stat]);
+  other.vars[Vars.getId('tutorial')]=1000;
+  other.invAdd(Inv.INV,ore,3);other.invAdd(Inv.INV,keep,1);
+  World.players[2]=other;World.playerLoop.add(other.username37,other);World.gameMap.getZone(other.x,other.z,other.level).enter(other);rsbuf.addPlayer(2);other.onLogin();
+  for(let i=0;i<12;i++)step(()=>{other.resetEntity(false);if(other.containsModalInterface())cancelAction(other);});
+  assert(other.canAccess(),'second native actor must have finished login before banking');
+  otherBank=new Banking(()=>allowInput(other),()=>true,()=>{},{...policy,area:{minX:x,maxX:x,minZ:z,maxZ:z}});
+ }
  let r,interrupted=false;
  for(let i=0;i<500;i++){
   r=step(()=>{
-   const result=bank.tick(p,World.currentTick,['bank-missing-tool','bank-stored-tool'].includes(scenario));
+   // Delay deposits at the shared input budget until both ordinary opens land.
+   overlap ||= Boolean(other&&bankVisible(p)&&bankVisible(other));
+   const result=r==='complete'?r:bank.tick(p,World.currentTick,['bank-missing-tool','bank-stored-tool'].includes(scenario));
+   if(other&&otherResult==='working'){other.resetEntity(false);otherResult=otherBank.tick(other,World.currentTick,false);}
    if(scenario==='bank-single-booth-interrupted'&&!interrupted&&events.some(e=>e.name==='bank_interaction')){cancelAction(p);interrupted=true;}
    return result;
   });
   if(scenario==='bank-interrupted'&&!interrupted&&bank.deposited>0){cancelAction(p);interrupted=true;}
   if(scenario==='bank-unreachable'&&!bankVisible(p))cancelAction(p);
   if(scenario==='bank-mutation'&&bank.deposited>0&&!interrupted){p.invAdd(Inv.INV,keep,1);interrupted=true;}
-  if(r!=='working')break;
+  if(r!=='working'&&(!other||otherResult!=='working'))break;
  }
  if(scenario==='bank-protected-full'){assert.equal(r,'INVENTORY_BLOCKED');assert.equal(p.invTotal(Inv.INV,Obj.getId('logs')),28);}
  else if(scenario==='bank-missing-tool')assert.equal(r,'MISSING_TOOL');
  else if(scenario==='bank-stored-tool'){assert.equal(r,'complete');assert.equal(p.invTotal(Inv.INV,keep),1);assert.equal(p.invTotal(Inv.getId('bank'),keep),0);}
  else if(scenario==='bank-unreachable')assert.equal(r,'BANK_UNREACHABLE');
  else if(scenario==='bank-mutation')assert.equal(r,'INVENTORY_CHANGED');
- else {assert.equal(r,'complete');assert.equal(p.invTotal(Inv.INV,ore),0);assert.equal(p.invTotal(Inv.INV,keep),protectedBefore);}
+ else {assert.equal(r,'complete',JSON.stringify({second:otherResult,overlap,secondPosition:other?[other.x,other.z]:null,secondBankVisible:other?bankVisible(other):null}));assert.equal(p.invTotal(Inv.INV,ore),0);assert.equal(p.invTotal(Inv.INV,keep),protectedBefore);}
  if(scenario!=='bank-protected-full')assert.equal(p.invTotal(Inv.INV,ore)+p.invTotal(Inv.getId('bank'),ore),owned);
  if(['bank-interrupted','bank-single-booth-interrupted'].includes(scenario)){assert(interrupted);assert(events.some(e=>e.name==='bank_retry'));}
- details={result:r,bankRetries:events.filter(e=>e.name==='bank_retry').length,oreConserved:true};exactSave();
+ let concurrent=null;
+ if(other){
+  assert(overlap,JSON.stringify({failure:'both native bank interfaces must be open on the same tick',first:r,second:otherResult,secondVisible:bankVisible(other)}));assert.equal(otherResult,'complete');
+  assert.equal(other.invTotal(Inv.INV,ore),0);assert.equal(other.invTotal(Inv.getId('bank'),ore),3);assert.equal(other.invTotal(Inv.INV,keep),1);
+  assert.equal(p.invTotal(Inv.getId('bank'),ore),owned);
+  const bytes=Buffer.from(other.save());assert(PlayerLoading.verify(new Packet(bytes)));assert(Buffer.from(PlayerLoading.load(other.username,new Packet(bytes),null).save()).equals(bytes));
+  concurrent={actors:2,overlappingBankInterfaces:true,independentNativeDeposits:true,saveRoundTrip:true};
+ }
+ details={result:r,bankRetries:events.filter(e=>e.name==='bank_retry').length,oreConserved:true,concurrent};exactSave();
 }else if(['resource-alternate','resource-expired-cooldown','resource-regeneration'].includes(scenario)){
  const goal=structuredClone(plan.goal),commitment=structuredClone(plan.session),oldSite=plan.site;
  s.controller.resume(World.currentTick,p);s.events.capture(p);
@@ -437,6 +469,31 @@ if(scenario==='death-two-native'){
  });
  assert(canceled&&waited>0);assert.equal(navigation.state,'ARRIVED',JSON.stringify(navigation.snapshot()));assert(sameTile(p,edge.entry));
  assert.equal(navigation.metrics.replans,1);exactSave();details={canceledNativeWaypoints:true,coolingTicksObserved:waited,arrivedViaNativeWalking:true,saveRoundTrip:true};
+}else if(scenario==='resource-site-rescan'){
+ const {trainingSites,atSite}=await at('hallumina/TrainingSites');
+ const {nearbyLocations,treeMetadata}=await at('hallumina/Resources');
+ const {liveSiteResources}=await at('hallumina/PlanObservation');
+ const {scoreSite}=await at('hallumina/AutonomousPlans');
+ const candidates=trainingSites.filter(site=>['draynor-trees','lumbridge-trees','varrock-west-trees'].includes(site.id));
+ for(const site of trainingSites)site.enabled=candidates.includes(site);
+ const goal=structuredClone(plan.goal),facts=characterFacts(p,2,plan.training?.risk);
+ delete plan.site;plan.stage='select';s.planReviewTick=0;
+ const estimates=candidates.map(site=>({site,score:scoreSite({siteId:site.id,travelCost:Math.max(Math.abs(p.x-site.anchor.x),Math.abs(p.z-site.anchor.z)),bankCost:30,resources:site.density,congestion:0,threat:0},plan,facts,p.username,rt.planning)}));
+ estimates.sort((a,b)=>b.score-a.score||a.site.id.localeCompare(b.site.id));
+ for(const {site} of estimates.slice(0,2)){
+  const {minX,maxX,minZ,maxZ}=site.area;
+  for(const loc of nearbyLocations(minX,maxX,minZ,maxZ))if(loc.isValid()&&treeMetadata().has(loc.type))World.removeLoc(loc,20);
+  assert.equal(liveSiteResources(site,p),0,'native depletion must remove the preferred resources');
+ }
+ rt.routesLeft=8;rt.discoveriesLeft=4;rt.reviewGoal(s,p,World.currentTick);
+ assert.equal(plan.reason,'WAITING_FOR_SITE_OBSERVATIONS');assert.equal(rt.planMetrics.observations,2);
+ step(()=>{rt.routesLeft=8;rt.discoveriesLeft=4;rt.reviewGoal(s,p,World.currentTick);});
+ const next=estimates[2].site;
+ assert.equal(plan.site,next.id,JSON.stringify(plan));assert.equal(rt.planMetrics.observations,3);assert.deepEqual(plan.goal,goal);
+ const before=p.stats[8];
+ for(let i=0;i<1800&&p.stats[8]===before;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
+ assert(p.stats[8]>before&&atSite(next,p),JSON.stringify({plan,state:s.controller.snapshot(p)}));
+ exactSave();details={sitesDepleted:2,observationsBeforeNextTick:2,selectedRemainingSite:next.id,goalPreserved:true,nativeXpTenths:p.stats[8]-before,saveRoundTrip:true};
 }else if(scenario==='resource'){
  for(const reason of ['NO_SUITABLE_RESOURCE','NO_REACHABLE_RESOURCE','NO_REACHABLE_TREE']){
   const observation=new Productivity(0);for(let i=0;i<3;i++)observation.failure(reason);
