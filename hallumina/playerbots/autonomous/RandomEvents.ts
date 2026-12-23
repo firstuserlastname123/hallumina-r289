@@ -78,6 +78,7 @@ export class RandomEvents {
     private fishOrigin?:Tile;
     private fishReturn?:Travel;
     private head?:{obj:Obj;deadline:number};
+    get kind(){return this.current?.kind??null;}
     metrics={encountered:0,solved:0,failed:0,escaped:0,interventions:0,deaths:0,teleports:0,itemChanges:0,resumptions:0,boxesSolved:0};
     setActivity(activity: BehaviorController) { this.activity = activity; }
     constructor(p:Player,private activity:BehaviorController,private budget:()=>boolean,private discover:()=>boolean,private event:(name:string,extra?:Record<string,unknown>)=>void){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
@@ -104,11 +105,13 @@ export class RandomEvents {
     private bankItems(p:Player):Items{return new Map((p.getInventory(InvType.getId('bank'))?.items??[]).flatMap((i,slot)=>i?[[`${slot}:${i.id}`,i.count] as const]:[]));}
     canHandoffDeath(p:Player){
         const c=this.current,n=c?.npc;
+        if(c?.kind==='box')return !this.restoredHold&&(!this.reason||this.reason==='NATIVE_EVENT_DEATH')&&playerVar(p,'macro_event')===0&&p.invTotal(InvType.INV,ObjType.getId('macro_cube'))>0;
         return !this.restoredHold&&Boolean(c&&['genie','dwarf'].includes(c.kind)&&n&&n.isActive&&c.uid===n.uid&&World.getNpc(n.nid)===n&&eventOwner(p,n)&&playerVar(p,'macro_event')===c.id);
     }
     handoffDeath(p:Player,tick:number,activity:BehaviorController,changes:readonly ItemChange[]){
         if(!this.canHandoffDeath(p)||!reconcileItemReceipts(this.baseline,eventItems(p),[...this.receipts,...changes]))return false;
         this.receipt([...changes]);this.deathBank??=this.bankItems(p);this.metrics.deaths++;
+        if(this.current?.kind==='box')this.view.reset();
         this.activity=activity;this.previousPosition={x:p.x,z:p.z,level:p.level};this.suspended=false;this.next=tick+1;
         if(this.reason==='NATIVE_EVENT_DEATH'){this.reason=null;this.state='EVENT_DETECTED';}
         return true;
@@ -257,7 +260,7 @@ export class RandomEvents {
         for(const c of changes){const prior=this.receipts.find(v=>v.inventory===c.inventory&&v.id===c.id);if(prior)prior.count+=c.count;else if(this.receipts.length<64)this.receipts.push({...c});else this.wait('EVENT_RECEIPT_LIMIT');}
         this.metrics.itemChanges+=changes.length;
     }
-    private wait(reason:string){if(this.reason!==reason){this.metrics.interventions++;this.event('random_event_waiting',{kind:this.current?.kind,reason});}this.reason=reason;this.state='MANUAL_INTERVENTION_REQUIRED';}
+    private wait(reason:string){const changed=this.reason!==reason;this.reason=reason;this.state='MANUAL_INTERVENTION_REQUIRED';if(changed){this.metrics.interventions++;this.event('random_event_waiting',{kind:this.current?.kind,reason});}}
     private finish(p:Player,tick:number){
         if(p.activeScript||p.delayed||p.protect)return;
         const kind=this.current?.kind;
@@ -274,7 +277,7 @@ export class RandomEvents {
         this.state=resumed?'RESUMING_ACTIVITY':'EVENT_COMPLETED';if(resumed)this.metrics.resumptions++;
         if(!this.outcome){this.outcome=this.current?.kind==='unknown'?'NATIVE_RECOVERY':'NATIVE_RESOLUTION';if(this.outcome==='NATIVE_RESOLUTION')this.metrics.solved++;}
         this.history.push({...this.snapshot(tick),history:undefined,xpTenthsGained:p.stats.map((n,i)=>n-(this.xp[i]??n)),damageTaken:this.damageReceived,destination:{x:p.x,z:p.z,level:p.level},activityResumed:resumed});if(this.history.length>16)this.history.shift();
-        this.event('random_event_completed',{kind:this.current?.kind,outcome:this.outcome,activityResumed:resumed});
+        this.event('random_event_completed',{kind:this.current?.kind,outcome:this.outcome,activityResumed:resumed,ageTicks:tick-this.detectedAt});
         if(this.current?.npc&&this.current.uid!==undefined)this.completedNpcs.set(this.current.uid,this.current.npc);
         this.escape=undefined;this.maze=undefined;this.mime=undefined;this.threat=null;this.originalTool=undefined;this.fishScriptComplete=false;this.fishOrigin=undefined;this.fishReturn=undefined;this.head=undefined;
         this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.restoredHold=false;this.deathBank=undefined;this.capture(p);
@@ -289,8 +292,9 @@ export class RandomEvents {
         if(!this.current){
             const found=detectEvent(p,()=>{if(tick<this.nextScan||!this.discover())return false;this.nextScan=tick+50;return true;},new Set(this.completedNpcs.keys()));
             if(!found&&!displaced&&(!this.activity.locationSupported||this.activity.locationSupported(p)))return false;
-            this.current=found??{kind:'unknown',id:0,reason:tick-this.deathAt<30?'NATIVE_DEATH_RESPAWN':'UNSUPPORTED_EVENT_DESTINATION'};this.detectedAt=tick;if(found?.kind==='box'&&this.suspendedBox)this.suspendedBox=false;else this.metrics.encountered++;this.lastInteraction=null;this.xp=[...p.stats];this.damageReceived=0;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.terminalConfirmed=false;this.fishScriptComplete=false;this.penaltyPending=false;this.nativeReturn=false;this.attempts=0;this.next=tick;this.outcome=tick-this.penaltyAt<=10?'NATIVE_PENALTY_TELEPORT':null;this.state='EVENT_DETECTED';this.reason=null;
-            this.event('random_event_detected',this.snapshot(tick));
+            const resumedExisting=found?.kind==='box'&&this.suspendedBox;
+            this.current=found??{kind:'unknown',id:0,reason:tick-this.deathAt<30?'NATIVE_DEATH_RESPAWN':'UNSUPPORTED_EVENT_DESTINATION'};this.detectedAt=tick;if(resumedExisting)this.suspendedBox=false;else this.metrics.encountered++;this.lastInteraction=null;this.xp=[...p.stats];this.damageReceived=0;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.terminalConfirmed=false;this.fishScriptComplete=false;this.penaltyPending=false;this.nativeReturn=false;this.attempts=0;this.next=tick;this.outcome=tick-this.penaltyAt<=10?'NATIVE_PENALTY_TELEPORT':null;this.state='EVENT_DETECTED';this.reason=null;
+            this.event('random_event_detected',{...this.snapshot(tick),resumedExisting});
         }
         if(this.current.kind==='box'){const urgent=detectEvent(p,()=>false,new Set(this.completedNpcs.keys()));if(urgent&&urgent.kind!=='box'&&urgent.kind!=='unknown'){this.suspendedBox=true;this.current=urgent;this.detectedAt=tick;this.metrics.encountered++;this.attempts=0;this.next=tick;this.interacted=false;this.suspended=false;this.rewardConfirmed=false;this.terminalConfirmed=false;this.penaltyPending=false;this.outcome=null;this.event('random_event_preempted_box',{kind:urgent.kind});}}
         if(playerVar(p,'death')===1||p.levels[3]<=0){if(this.reason!=='NATIVE_EVENT_DEATH'){this.metrics.deaths++;this.metrics.failed++;}this.wait('NATIVE_EVENT_DEATH');return true;}

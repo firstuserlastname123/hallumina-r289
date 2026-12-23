@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {runtimeInfo,assertStopped,lock} from './runtime-lib.mjs';
 import {root,manifest} from './verify-upstreams.mjs';
 const cases=[...Array.from({length:4},(_,i)=>['maze',i]),...['maze-backtrack-route','maze-unrelated-dialogue','maze-aged-dialogue','maze-desync','maze-backtrack','maze-shrine-cancel','maze-shrine-never','maze-concurrent','maze-with-genie','maze-overlap','maze-repeat','maze-cancel-door','maze-wrong-way','maze-missing-root','maze-missing-exit','maze-missing-reward','maze-restored-legacy','maze-retry-limit','maze-restart','fish','fish-unsafe-drop','fish-banked','fish-cancel-pickup','fish-expired','fish-unobserved','fish-wrong-source','fish-missing-termination','fish-restart','recovery-cross'].map(s=>[s,0])];
+cases.push(['maze-backtrack-cooldown',0],['fish-shared-spot',0],['fish-ended-after-progress',0]);
 for(const [scenario,start] of cases)test('native Maze/Fishing follow-up: '+scenario+'/'+start,{timeout:190000},async()=>{
  const info=runtimeInfo(),release=lock(info.runtime);
  try{

@@ -33,7 +33,7 @@ export function detectEvent(p:Player,discover:()=>boolean,ignored:ReadonlySet<nu
         const loc=World.getLoc(coord.x,coord.z,coord.level,LocType.getId('chest_macro_gas'));
         if(loc)return {kind:'chest_gas',id,loc};
     }
-    if(p.target&&'nid' in p.target){const n=p.target as Npc;const kind=npcEvent(NpcType.get(n.type).debugname??'');if(kind&&(['ent','big_fish','whirlpool'].includes(kind)||eventOwner(p,n)))return {kind,id,npc:n,uid:n.uid};}
+    if(p.target&&'nid' in p.target){const n=p.target as Npc;const kind=npcEvent(NpcType.get(n.type).debugname??'');if(kind&&(['ent','whirlpool'].includes(kind)||eventOwner(p,n)))return {kind,id,npc:n,uid:n.uid};}
     if(p.target&&'shape' in p.target&&LocType.get((p.target as Loc).type).category===CategoryType.getId('mining_rock_macro_gas'))return {kind:'mining_gas',id,loc:p.target as Loc};
     if(discover())for(let x=(p.x-15)&~7;x<=p.x+15;x+=8)for(let z=(p.z-15)&~7;z<=p.z+15;z+=8){
         for(const n of World.gameMap.getZone(x,z,p.level).getAllNpcsSafe()){

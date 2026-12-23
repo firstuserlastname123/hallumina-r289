@@ -29,24 +29,37 @@ const result=campaigns.map(e=>{
   const key=JSON.stringify(entry),prior=inactive.get(key);inactive.set(key,{...entry,count:(prior?.count??0)+1});
  }
  const randomEvents={};for(const s of e.final.sessions)for(const [key,n] of Object.entries(s.randomEvent?.metrics??{}))randomEvents[key]=(randomEvents[key]??0)+n;
+ const eventTypes={},workTicks={};
+ for(const trace of e.observations?.recoveryDiagnostics?.characters??[]){
+  for(const [work,ticks] of Object.entries(trace.workTicks))workTicks[work]=(workTicks[work]??0)+ticks;
+  for(const [kind,count] of Object.entries(trace.eventTypes)){
+   const total=eventTypes[kind]??={encounters:0,verifiedCompletions:0,duration:null};
+   total.encounters+=count.encounters;total.verifiedCompletions+=count.verifiedCompletions;
+   if(count.duration){
+    const d=total.duration??={minimum:count.duration.minimum,maximum:count.duration.maximum,total:0,histogram:count.duration.histogram.map(()=>0)};
+    d.minimum=Math.min(d.minimum,count.duration.minimum);d.maximum=Math.max(d.maximum,count.duration.maximum);d.total+=count.duration.total;
+    count.duration.histogram.forEach((n,i)=>d.histogram[i]+=n);
+   }
+  }
+ }
  const failures={};for(const s of e.final.sessions){const reason=s.deathRecovery?.reason??s.randomEvent?.reason??s.activity?.reason??(s.plan?.stage==='blocked'?s.plan.reason:null);if(reason)failures[reason]=(failures[reason]??0)+1;}
  const holdStart=Date.parse(e.holdStarted),hourly=[];
  if(e.observations)for(let hour=0;hour<Math.ceil(e.requestedHoldSeconds/3600);hour++){
   const samples=e.samples.filter(s=>Date.parse(s.at)>=holdStart+hour*3600000&&(Date.parse(s.at)<holdStart+(hour+1)*3600000||hour===Math.ceil(e.requestedHoldSeconds/3600)-1));
   if(!samples.length)continue;
   const productive=samples.map(s=>s.productivity.progressWithinWindow);
-  hourly.push({hour:hour+1,samples:samples.length,minimumSampledActive:Math.min(...samples.map(s=>s.active)),recentlyProductive:{minimum:Math.min(...productive),mean:productive.reduce((a,b)=>a+b,0)/samples.length,maximum:Math.max(...productive),last:productive.at(-1)},interventionAtLastSample:samples.at(-1).endurance.categories.intervention,lastReasons:samples.at(-1).reasons,recoveryOutcomes:samples.at(-1).recoveryOutcomes??null,geography:samples.at(-1).geography??null,unresolvedEvents:samples.at(-1).unresolvedEvents,activityProgress:samples.at(-1).activityProgress,nativeHoldings:samples.at(-1).nativeHoldings});
+  hourly.push({hour:hour+1,samples:samples.length,minimumSampledActive:Math.min(...samples.map(s=>s.active)),recentlyProductive:{minimum:Math.min(...productive),mean:productive.reduce((a,b)=>a+b,0)/samples.length,maximum:Math.max(...productive),last:productive.at(-1)},interventionAtLastSample:samples.at(-1).endurance.categories.intervention,lastReasons:samples.at(-1).reasons,recoveryOutcomes:samples.at(-1).recoveryOutcomes??null,geography:samples.at(-1).geography??null,unresolvedEvents:samples.at(-1).unresolvedEvents,activityProgress:samples.at(-1).activityProgress,productivityByActivity:samples.at(-1).productivityByActivity??null,productivityByRegion:samples.at(-1).productivityByRegion??null,nativeHoldings:samples.at(-1).nativeHoldings});
  }
  const finalHour=e.samples.filter(s=>Date.parse(s.at)>=Date.parse(e.final?e.holdStarted:e.started)+(e.observedHoldSeconds-3600)*1000);
  const bankTotals=rows=>{const m={};for(const s of rows)for(const i of s.inventories.bank)m[i.item]=(m[i.item]??0)+i.count;return m;},bankBefore=bankTotals(e.before),bankAfter=bankTotals(e.after);
  return {result:e.result,sourceCommit:e.sourceCommit,sourceDirty:e.sourceDirty,sources:e.sources,gameplay:e.gameplay??null,started:e.started,finished:e.finished,characters:e.count,observedHoldSeconds:e.observedHoldSeconds,wallClockSeconds:e.wallClockSeconds??null,utcElapsedSeconds:e.utcElapsedSeconds??null,
   populationCoverage:e.observations?{...e.observations.nativeCoverage,observedWallClockSeconds:(e.observations.nativeCoverage.lastAt-e.observations.nativeCoverage.startedAt)/1000,minimumSampledActiveIncludingActivation:e.observations.minimumSampledActive,uninterruptedAtNativeTickResolution:e.observations.nativeCoverage.minimumActive===e.count}:null,
-  observations:e.observations??null,hourly,targets:e.observations?{finalRecentlyProductive:e.final.productivity.progressWithinWindow,finalIntervention:e.final.endurance.categories.intervention,finalHourSamplesAtLeast70:finalHour.filter(s=>s.productivity.progressWithinWindow>=70).length,finalHourSamples:finalHour.length}:null,
+  observations:e.observations??null,hourly,targets:e.observations?{finalRecentlyProductive:e.final.productivity.progressWithinWindow,finalSustainedInactive:e.final.productivity.sustainedInactivity??null,finalIntervention:e.final.endurance.categories.intervention,finalHourSamplesAtLeast70:finalHour.filter(s=>s.productivity.progressWithinWindow>=70).length,finalHourSamples:finalHour.length}:null,
   bankItemChanges:Object.fromEntries([...new Set([...Object.keys(bankBefore),...Object.keys(bankAfter)])].map(k=>[k,(bankAfter[k]??0)-(bankBefore[k]??0)]).filter(([,n])=>n!==0)),
   nativeXpGained:e.xpTenthsGained/10,xpGainedBySkill:Object.fromEntries(skills.map((skill,i)=>[skill,e.after.reduce((sum,p,n)=>sum+p.xpTenths[i]-e.before[n].xpTenths[i],0)/10]).filter(([,xp])=>xp!==0)),
   nativeSaveDigestBefore:saveDigest(e.before),nativeSaveDigestAfter:saveDigest(e.after),exactNativeSaves:e.after.filter(s=>s.exactNativeRoundTrip).length,failedSaves:e.drain.metrics.failedSaves,unreleasedOwners:e.unreleasedOwners,controllerErrors:e.final.metrics.controllerErrors,completedLogouts:e.drain.metrics.completedLogouts,
   performance:{tick,wholeCampaignTicks,...(e.observations?{observationTicksAfterFirstFullPopulation:fullPopulationTicks}:{fullPopulationTicks}),overruns:(e.observations?e.drain:e.final).performance.overruns,peakSampledRssMiB:Math.max(e.observations?.peakSampledRss??0,...e.samples.map(s=>s.performance.memory.rss),e.final.performance.memory.rss)/2**20,cpuQuota:e.cgroupStart?.cpuMax},
-  productivity:e.final.productivity,endurance:e.final.endurance,randomEvents,nativeTotals:e.final.nativeTotals,simulation:e.final.simulation,cooking:e.final.cooking,finalFailureReasons:failures,
+  productivity:e.final.productivity,endurance:e.final.endurance,randomEvents,eventTypes:e.observations?.recoveryDiagnostics?eventTypes:null,workTicks:e.observations?.recoveryDiagnostics?workTicks:null,nativeTotals:e.final.nativeTotals,simulation:e.final.simulation,cooking:e.final.cooking,finalFailureReasons:failures,
   withoutRecentProgress:[...inactive.values()],stateCounts:e.final.sessions.reduce((m,s)=>(m[s.phase]=(m[s.phase]??0)+1,m),{}),
   productiveSites:[...new Set(e.final.sessions.filter(s=>s.productivity?.progressWithinWindow).map(s=>s.plan?.site).filter(Boolean))].length,
   productiveRegions:[...new Set(e.final.sessions.filter(s=>s.productivity?.progressWithinWindow).map(s=>s.physicalRegion).filter(Boolean))].length,
