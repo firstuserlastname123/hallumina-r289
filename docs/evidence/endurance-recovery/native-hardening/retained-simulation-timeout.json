@@ -1,0 +1,13 @@
+{
+  "result": "INCOMPLETE_TIMEOUT",
+  "scenario": "clock-24000",
+  "requestedNativeTicks": 24000,
+  "completedNativeTicks": null,
+  "configuredChildDeadlineMs": 200000,
+  "reportedTestElapsedMs": 200222.41705,
+  "childExitStatus": null,
+  "passingReceiptProduced": false,
+  "nativeSaveAuditCompleted": null,
+  "scope": "One in-memory fixture character; no authenticated population or real-time performance claim",
+  "disposition": "Retained. Replaced by bounded focused native windows and separate 24000-tick coordinator-clock regression; no longer included as an accepted full-native-clock test."
+}

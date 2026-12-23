@@ -1,0 +1,44 @@
+{
+  "result": "INTERRUPTED_FOR_CORRECTION",
+  "completeFourHourObservation": false,
+  "sourceCommit": "1769c39522ef203dc83fde3fd58ccae760a599a6",
+  "sourceDirty": false,
+  "requestedObservationSeconds": 14400,
+  "elapsedToLastSampleSeconds": 4747.971,
+  "lastSampleAt": "2026-12-15T19:33:27.118Z",
+  "activeAtLastSample": 100,
+  "recentlyProductiveAtLastSample": 70,
+  "lastHoldReasons": {
+    "UNSUPPORTED_NATIVE_EVENT_MAZE": 5,
+    "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+  },
+  "productiveSiteRecoveries": 18,
+  "nativeRespawnProofs": 1,
+  "verifiedDeathRecoveries": 0,
+  "normalNativeShutdownExit": 0,
+  "exactNativeSavesAfterShutdown": 100,
+  "unreleasedOwnersAfterShutdown": 0,
+  "nativeXpGainedIncludingStartupAndShutdown": 291479.9,
+  "sampledOverruns": 0,
+  "observedUnresolvedCase": {
+    "character": 98,
+    "nativeEvent": "shade",
+    "nativeNpcType": "macro_shade5",
+    "nativeNpcUidAtInspection": -1,
+    "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+    "nativeDeathScriptCompleted": true,
+    "nativeRespawnStateVerified": true,
+    "health": {
+      "current": 62,
+      "maximum": 62
+    },
+    "location": {
+      "x": 3222,
+      "z": 3218,
+      "level": 0
+    },
+    "terminationReceiptObserved": false
+  },
+  "finding": "The pinned Shade category timer was absent from the terminal-script recorder. Disappearance alone was correctly rejected. The exact live deletion trigger was not recorded and is not retroactively inferred. New deterministic tests exercise the native category cleanup and reject unverified deletion, wrong sources and incomplete scripts.",
+  "nativeSaveDigestAfter": "64613f38d0f9a97d13bd827513032de0ef861fd34f18ae6d5413991b848f000b"
+}

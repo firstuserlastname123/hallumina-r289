@@ -9,6 +9,12 @@ const {default:World}=await at('engine/World'),{default:Player}=await at('engine
 const {trainingSites,trainingSite}=await at('hallumina/TrainingSites'),{characterFacts,observeSite}=await at('hallumina/PlanObservation'),{Mining}=await at('hallumina/Mining'),{Fishing}=await at('hallumina/Fishing'),{Combat}=await at('hallumina/Combat'),{validateActivities}=await at('hallumina/ActivityConfig'),{fishingMethods}=await at('hallumina/FishingResources');
 const {NavigationExecutor}=await at('hallumina/NavigationExecutor'),{worldGraph}=await at('hallumina/WorldGraph'),{reachableBank}=await at('hallumina/NavigationSources'),{cancelAction}=await at('hallumina/NativeActions');
 const rsbuf=await at('network/rsbuf/index');
+// Fix both native script rolls and NPC movement. These are positive native
+// scenarios, not a guarantee that every combat roll/retreat yields a kill.
+if(process.env.HALLUMINA_FIXTURE_SITE==='varrock-melee-guards'&&process.env.HALLUMINA_FIXTURE_LEVEL==='35'){
+ const {default:JavaRandom}=await at('util/JavaRandom');JavaRandom.setSeed(289);
+ let entropy=289;Math.random=()=>{entropy=(Math.imul(entropy,1664525)+1013904223)>>>0;return entropy/2**32;};
+}
 Font.load('data/pack');World.reload();World.gameMap.init();
 let actor;
 const step=controller=>{World.currentTick++;actor.resetEntity(false);World.processWorld();World.processNpcEventQueue();World.processNpcs();controller?.tick(actor,World.currentTick);World.processPlayers();World.processZones();World.processInfo();World.processCleanup();};

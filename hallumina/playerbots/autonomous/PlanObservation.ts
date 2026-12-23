@@ -57,13 +57,14 @@ export function liveSiteResources(site:TrainingSite,p:Player){
  const tool=usableAxe(p),stored=axes().filter(id=>p.invTotal(InvType.getId('bank'),id)>0),metadata=treeMetadata();
  return nearbyLocations(site.area.minX,site.area.maxX,site.area.minZ,site.area.maxZ).filter(loc=>{const t=metadata.get(loc.type);return loc.isValid()&&t&&t.level<=p.levels[8]&&site.products.includes(ObjType.get(t.product).debugname??'')&&(!ObjType.get(t.product).members||p.members)&&(tool!==undefined?t.axes.has(tool):stored.some(id=>t.axes.has(id)))&&safeTile(loc,p);}).length;
 }
-export function observeSite(site:TrainingSite,p:Player,facts:CharacterFacts,congestion:number):SiteObservation|undefined{
- if(siteEligibility(site.id,facts))return;
- const resources=liveSiteResources(site,p);if(!resources)return;
+export function inspectSite(site:TrainingSite,p:Player,facts:CharacterFacts,congestion:number):{observation?:SiteObservation;reason?:string}{
+ if(siteEligibility(site.id,facts))return {reason:'SITE_INELIGIBLE'};
+ const resources=liveSiteResources(site,p);if(!resources)return {reason:'NO_CURRENT_NATIVE_RESOURCE'};
  const graph=worldGraph(),access=navigationAccess(graph,p);
- if(!access.tile(p)||!access.tile(site.anchor)||!safeTile(site.anchor,p))return;
- const travel=planNavigation(graph,p,site.anchor,access,new Set(),2048);if(!travel.plan)return;
- const bank=reachableBank(p,site.anchor,site.anchor,site.bankArea);if(!bank)return;
- return {siteId:site.id,travelCost:travel.plan.cost,bankCost:bank.bankCost+bank.returnCost,resources,congestion,threat:(graph.at(site.anchor)?.hazard??-1)>=p.getCombatLevel()?1:0};
+ if(!access.tile(p)||!access.tile(site.anchor)||!safeTile(site.anchor,p))return {reason:'SITE_ACCESS_OR_SAFETY_REJECTED'};
+ const travel=planNavigation(graph,p,site.anchor,access,new Set(),2048);if(!travel.plan)return {reason:'NO_VERIFIED_TRAINING_ROUTE'};
+ const bank=reachableBank(p,site.anchor,site.anchor,site.bankArea);if(!bank)return {reason:'NO_VERIFIED_BANK_ROUTE'};
+ return {observation:{siteId:site.id,travelCost:travel.plan.cost,bankCost:bank.bankCost+bank.returnCost,resources,congestion,threat:(graph.at(site.anchor)?.hazard??-1)>=p.getCombatLevel()?1:0}};
 }
+export function observeSite(site:TrainingSite,p:Player,facts:CharacterFacts,congestion:number):SiteObservation|undefined{return inspectSite(site,p,facts,congestion).observation;}
 

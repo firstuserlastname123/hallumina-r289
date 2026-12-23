@@ -1,0 +1,13 @@
+{
+  "baseline": "db9b1e4",
+  "result": "REPRODUCED",
+  "reason": "NATIVE_EVENT_SCRIPT_TIMEOUT",
+  "ageTicks": 667,
+  "attempts": 2,
+  "saveRoundTrip": true,
+  "scope": "Expected hold reproduced using original db9b1e4 event/Maze classes; import paths adapted only for test isolation.",
+  "originalSourceHashes": {
+    "MazeRecovery.ts": "d1154f3f10093d7d8296eb5c243c2291308fb18c2f291aae558e30a4563385c3",
+    "RandomEvents.ts": "451934579082e2ae6a99f2870eedd236aa2521e33ce59ace8174ef2d8ffa5d81"
+  }
+}

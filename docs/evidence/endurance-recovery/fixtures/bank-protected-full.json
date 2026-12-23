@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "scenario": "bank-protected-full",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "result": "INVENTORY_BLOCKED",
+    "bankRetries": 0,
+    "oreConserved": true
+  }
+}

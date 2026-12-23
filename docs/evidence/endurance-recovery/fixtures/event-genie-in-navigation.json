@@ -1,0 +1,114 @@
+{
+  "result": "PASS",
+  "scenario": "event-genie-in-navigation",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "kind": null,
+    "nativeId": null,
+    "npc": null,
+    "state": null,
+    "reason": null,
+    "triggeringActivity": "woodcutting",
+    "ageTicks": 0,
+    "attempts": 2,
+    "lastInteraction": "Talk/Pick genie",
+    "outcome": "NATIVE_RESOLUTION",
+    "health": {
+      "current": 30,
+      "maximum": 30,
+      "percent": 100
+    },
+    "xpTenthsGained": [],
+    "damageReceived": 0,
+    "teleportDestination": null,
+    "threat": null,
+    "items": [],
+    "metrics": {
+      "encountered": 1,
+      "solved": 1,
+      "failed": 0,
+      "escaped": 0,
+      "interventions": 0,
+      "deaths": 0,
+      "teleports": 0,
+      "itemChanges": 1,
+      "resumptions": 1,
+      "boxesSolved": 0
+    },
+    "history": [
+      {
+        "kind": "genie",
+        "nativeId": 2,
+        "npc": {
+          "type": "macro_geni",
+          "uid": 26812366
+        },
+        "state": "RESUMING_ACTIVITY",
+        "reason": null,
+        "triggeringActivity": "woodcutting",
+        "ageTicks": 6,
+        "attempts": 2,
+        "lastInteraction": "Talk/Pick genie",
+        "outcome": "NATIVE_RESOLUTION",
+        "health": {
+          "current": 30,
+          "maximum": 30,
+          "percent": 100
+        },
+        "xpTenthsGained": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0,
+          "11": 0,
+          "12": 0,
+          "13": 0,
+          "14": 0,
+          "15": 0,
+          "16": 0,
+          "17": 0,
+          "18": 0,
+          "19": 0,
+          "20": 0
+        },
+        "damageReceived": 0,
+        "teleportDestination": null,
+        "threat": null,
+        "items": [
+          {
+            "inventory": 93,
+            "item": "macro_genilamp",
+            "count": 1
+          }
+        ],
+        "metrics": {
+          "encountered": 1,
+          "solved": 1,
+          "failed": 0,
+          "escaped": 0,
+          "interventions": 0,
+          "deaths": 0,
+          "teleports": 0,
+          "itemChanges": 1,
+          "resumptions": 1,
+          "boxesSolved": 0
+        },
+        "damageTaken": 0,
+        "destination": {
+          "x": 3100,
+          "z": 3253,
+          "level": 0
+        },
+        "activityResumed": true
+      }
+    ],
+    "nativeXpTenthsAfterEvent": 675
+  }
+}

@@ -1,0 +1,4585 @@
+{
+  "schemaVersion": 1,
+  "campaigns": [
+    {
+      "result": "PASS",
+      "sourceCommit": "50296f3f1939731143ef4a94ec5cdbc5a0556ac9",
+      "sourceDirty": false,
+      "sources": {
+        "Accounts.ts": "131582171324609a798087c39a2786b29ac2966c3eecb48bac068ae3524bcc7a",
+        "ActivityAssignments.ts": "dda09db7d47d5462410179038e3bbf946ff087e1ada50f4111359a1e82708684",
+        "ActivityConfig.ts": "2e12802fc289fc0d6027abd8257c8ad9be21b52089813972c5852083becbf7d1",
+        "AutonomousPlans.ts": "fc0460b2b76ed05e60615c0edb5ce712891eaa1de22f037e6453dfb1e57b2480",
+        "Banking.ts": "f0e430611d660fd12f55c02460fbc3d30355f7afba15cec83cb7aa9ddf93d215",
+        "Behavior.ts": "cb2610bcb4ff3f7dcfc3067e751fe0a8b92fb0eb654842e32c67edd77f451701",
+        "Combat.ts": "126e90a70fee76d6c6c5f4e8ab88ce53e5175006ee54128bfeae6cec1ca9b17a",
+        "CombatRecovery.ts": "1a0550c6f6e8dc19a94d8bb26d5eb131d99c08a4ef3adb9a31125b7542498817",
+        "CombatSuitability.ts": "28cdfba860d50714c909cb9305645228e3cf80bfeca6d7dd21e825f2fb6aea35",
+        "CombatSupplies.ts": "64ec3c65799fb2e90d20dac3ef273187ef2d64e11d2ee228df44691bebcabf9a",
+        "CombatTargets.ts": "dbd8841bd3cde33e398f6e7cff016d2bcdfc8efc3bf5c2c0bbc39dba335b3576",
+        "CombatTravel.ts": "7d8ab8e126b5613846f7dd8f2f0a4e26bfcef737954aed8a4effefd31ccd7aed",
+        "Cooking.ts": "548e186054a358bad8036b2de37558a555085a2d2898fb6095e748ede8baead6",
+        "Cooperation.ts": "86f920251d24a826125359d05d8c2454b3689f16e844fe7762438087ea3f4348",
+        "EnduranceRecovery.ts": "9e8fa07224bde88cae1ecb1b5d845eebac37b91e1b6460b1d9e062a5548a20d5",
+        "Fishing.ts": "053b6b81c5f3fdf1ef8b38f097540b2a98d4d883f46b1ff90eb27cea97764565",
+        "FishingResources.ts": "73fa57afa1bdd3c1c944009d97a14689d542fba69c3baa224efe86b8c7831eb9",
+        "FoodSupply.ts": "9b3b76ac9cdcfc377f4408479f0d3cce9015587ce0743844b854e953de4adb33",
+        "Gathering.ts": "c05e6dfa8ec1a5a8e65a93c16995e6e31f757117510d9763e325f61a4be6f3f7",
+        "GatheringTravel.ts": "4d7177a1a722ba1e1ddfb7e65d92adda3731d246fd8835b4a088f7bf811e372d",
+        "LoginSessions.ts": "3dd3bbddc37bd79e30d183d97f7499eb1d28bf08af1759dc7f6cd12bcf1f7182",
+        "LoginWorker.ts": "1e48783df4ed313e6f193ff754286a6b18a8f307c915cd87c56527eaacff3fbe",
+        "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+        "Mining.ts": "bb5ad48c052be6f3e1255f935e262062f1478c81673707921a35ce1214ccb1f9",
+        "MiningResources.ts": "002b6d37f7e393f4fdb86aa3268d9ca75e61c011a5e5ad66c5590074866f522e",
+        "NativeActions.ts": "329066d6c4b59d20fbc670f6ce973893573a6d8e52ca818614af3b17b3df6c43",
+        "NativeObservation.ts": "c75738b89699036769e776e9d9b47d979329eb570127dbad6c28af06385d81a2",
+        "NativeScene.ts": "b2811450b683710880435f2c7401531a3097bd70585bc337d98781ae983df8bf",
+        "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+        "NavigationGoals.ts": "21fe2074f81ba7f0903b4c115d01d95a7eed013e9521865aca3e67b813afe43d",
+        "NavigationPlanner.ts": "8d97c9e2e814d86253fd0f6a1b30553bb625974e78baea9ade4a261ab1b5568f",
+        "NavigationSafety.ts": "61fc5b94dbcfd47556a3e8bfaa03aecfc42d57a7f61caaf8374a6ec2b46d7f90",
+        "NavigationSources.ts": "9aff3c8720c2c13992ce919e02fc9719625be4fba76c0273c04481e7956c76be",
+        "NavigationTransitions.ts": "a31dcce4daba836c925afb8772496652c0175f0613838cde6fed2e8f7a24525d",
+        "NpcDropIndex.ts": "53cf2befcf506524ba11a1885db385a27b719e2b37e481774a63f1d5aded1a25",
+        "NpcDropTypes.ts": "4fad9a9de7c05c0837bcb8aedeb15e992aaa13b416e79cefd55c6d2312c37f56",
+        "PlanObservation.ts": "070d12b03a969889c1f4ad1485621ead8841827a5391cc27e2a4651bae1ff54d",
+        "PlayerbotRuntime.ts": "ec005f3d252391bcd13413597066b8fde38ba55b720a2b563c640e8dac164cc7",
+        "Population.ts": "a9a84413dbc7979b5970d3dc9559ab437c00bd6bd37e052b682e984b7293b4da",
+        "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+        "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+        "RandomEventInteractions.ts": "d7ff4a92cc3f8ce0bf2a7cb424da0cd601bac63615e1037ab716b784c31035f2",
+        "RandomEventRecovery.ts": "a235168c45ec9351e9f680809e752e42a32650648941efa9faa0e68b2e613a0f",
+        "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+        "RandomEvents.ts": "f77295447c5b5f40245ca2b8df6f0f36ab0a8ebea4512ceb37203b0d69b865ad",
+        "RegionalPolicy.ts": "163ed5d602a1989e1487a3b9ef369ba26c794ccd5e8535dfc64dd444dc60dce8",
+        "Regions.ts": "486a5eefd6953da2e3011120f23b4ee6bbcdb40c58bfe09e78667e122f2675b0",
+        "ResourceAcquisition.ts": "701c22edafb8290222d8c138733603e8039f3d9a7c352b0551549cac0c47034f",
+        "ResourceGoals.ts": "8aa0ff5c11e835d94facd98449f2575504642df8ce4af56da69b5d5cd103b51a",
+        "ResourceInventory.ts": "086c1b01c6f5685bb02e9c7aa979fb16c6777c0754ecdab3b24604691ddf7e56",
+        "ResourcePlanner.ts": "6cfced9a33737302494d31d94b054bc8ebdc13eb6abf3a59a7a105136e2a4d5a",
+        "ResourceSources.ts": "5b6dbb46f25929ff50a9c12b6776c09714b7ff397bbf73c3ecbbd6193a060617",
+        "Resources.ts": "4a88f4311c5c285d8f91f7a5352f6798d7fed8db0249745fed66a51ccf826a34",
+        "Safety.ts": "5da3bb923183e0ec11caa41dbe6304e9e890ac999aceae4150344c6214d3ca30",
+        "TrainingSites.ts": "3ec1bc963e7fb8a614f3e345d52d0b18e3be4814998d0114671abaec98fb6521",
+        "Travel.ts": "5de8ad18ed032a95721617253d9520635c656ff6d772a51275a4f2a53cc6c917",
+        "Woodcutting.ts": "cea64c66b09f43c904eef5389357317a62fb96c4e246104c75265a12a5a2e9a1",
+        "WorldGraph.ts": "ae778b35ba279a49788a67b1e1cb78272b82dbf48fbd12503474e4ecbe29d6fa",
+        "WorldNavigation.ts": "26075758824206ee47fb7abe008703c489825a0141917277b00e759cf4996beb",
+        "npc-drop-index.json": "872d39b02c67f5a881160f12a9090f4a8c80da6acdc3accdb6e1c597f0b0cfb1",
+        "paths.mjs": "0c5a417540c84fd585b5a7b1d7e17a5c552138467ac388ed15b93b0be246a06c",
+        "world-navigation-index.json": "da6e78fe3660b3b9b76ecfd3cce20638666010067b29ee789476b2475f891d10"
+      },
+      "started": "2026-12-14T14:47:57.018Z",
+      "finished": "2026-12-14T15:19:24.809Z",
+      "characters": 100,
+      "observedHoldSeconds": 1800.914,
+      "nativeXpGained": 89258.1,
+      "xpGainedBySkill": {
+        "attack": 7304,
+        "hitpoints": 2391.1,
+        "prayer": 1233,
+        "woodcutting": 30595,
+        "fishing": 24180,
+        "mining": 23555
+      },
+      "nativeSaveDigestBefore": "c9980f43dfe76dd4b5c34f7b7c4f37397953e46417aeb31c09a8db483e7c65b5",
+      "nativeSaveDigestAfter": "85d6b98e9a0aa896f7ac66b0fd8d11db04a8f7738a254954883642bbe6e12748",
+      "exactNativeSaves": 100,
+      "failedSaves": 0,
+      "unreleasedOwners": 0,
+      "controllerErrors": 0,
+      "completedLogouts": 100,
+      "performance": {
+        "tick": {
+          "count": 3106,
+          "mean": 37.47488731487444,
+          "p95": 80,
+          "p99": 117,
+          "max": 249,
+          "window": 512
+        },
+        "wholeCampaignTicks": {
+          "count": 3106,
+          "mean": 37.47488731487444,
+          "p95": 68,
+          "p99": 109,
+          "max": 249
+        },
+        "fullPopulationTicks": {
+          "count": 3000,
+          "mean": 37.220666666666666,
+          "p95": 68,
+          "p99": 114,
+          "max": 249
+        },
+        "overruns": 0,
+        "peakSampledRssMiB": 986.1796875,
+        "cpuQuota": "200000 100000"
+      },
+      "productivity": {
+        "windowTicks": 300,
+        "failureGraceTicks": 600,
+        "inactivityTicks": 1200,
+        "progressWithinWindow": 67,
+        "sustainedInactivity": 18,
+        "stalledAssignments": 0,
+        "recoveryAttempts": 30,
+        "activitySwitches": 0,
+        "confirmedProductiveSwitches": 0
+      },
+      "endurance": {
+        "deathAttempts": 0,
+        "verifiedRespawns": 0,
+        "deathInterventions": 2,
+        "eventRetries": 0,
+        "bankRetries": 0,
+        "failureReasons": {
+          "RESOURCE_INTERRUPTED": 76,
+          "RESOURCE_UNREACHABLE": 34,
+          "NO_REACHABLE_TREE": 6,
+          "NO_SUITABLE_RESOURCE": 51,
+          "NO_REACHABLE_RESOURCE": 58,
+          "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+          "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+          "ATTACK_UNREACHABLE_OR_REJECTED": 4,
+          "TARGET_INTERRUPTED": 4,
+          "UNSUPPORTED_NATIVE_EVENT_MAZE": 2,
+          "TARGET_NOT_REACHABLE": 1,
+          "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+        },
+        "categories": {
+          "productive": 63,
+          "waiting": 13,
+          "intervention": 7,
+          "operatorPaused": 0,
+          "unproductive": 17
+        }
+      },
+      "randomEvents": {
+        "encountered": 29,
+        "solved": 14,
+        "failed": 1,
+        "escaped": 4,
+        "interventions": 7,
+        "deaths": 0,
+        "teleports": 4,
+        "itemChanges": 34,
+        "resumptions": 17,
+        "boxesSolved": 4
+      },
+      "nativeTotals": {
+        "xpTenthsBySkill": {
+          "mining": 235375,
+          "attack": 71560,
+          "hitpoints": 23430,
+          "woodcutting": 305575,
+          "prayer": 12240,
+          "fishing": 239700
+        },
+        "resourcesByType": {
+          "iron_ore": 424,
+          "copper_ore": 209,
+          "silver_ore": 14,
+          "tin_ore": 256,
+          "raw_shrimp": 977,
+          "raw_anchovies": 355,
+          "uncut_emerald": 1,
+          "uncut_sapphire": 1,
+          "uncut_ruby": 1
+        },
+        "killsByType": {
+          "goblin": 73,
+          "chicken": 178,
+          "guard1": 36
+        },
+        "lootByType": {
+          "bones": 272,
+          "feather": 935,
+          "raw_chicken": 152
+        },
+        "bankedByType": {
+          "oak_logs": 380,
+          "iron_ore": 333,
+          "logs": 441,
+          "willow_logs": 27,
+          "raw_shrimp": 843,
+          "raw_anchovies": 299,
+          "copper_ore": 143,
+          "tin_ore": 205,
+          "silver_ore": 15,
+          "uncut_emerald": 1,
+          "uncut_sapphire": 1,
+          "feather": 120,
+          "raw_chicken": 27
+        },
+        "foodConsumed": 5,
+        "suppliesWithdrawn": 0,
+        "retreats": 4,
+        "interactionFailures": 118
+      },
+      "simulation": {
+        "navigationFailures": 1,
+        "navigationRecoveryAttempts": 16,
+        "deaths": 2,
+        "respawns": 2,
+        "completedBankCycles": 176,
+        "resupplyWithdrawals": 0,
+        "completedGoals": 176,
+        "abandonedGoals": 0,
+        "unreachableActivities": 4,
+        "unsupportedActivities": 0,
+        "population": {
+          "combatTiers": {
+            "16–40": 29,
+            "41–70": 36,
+            "3–15": 16,
+            "71–100": 14,
+            "101–126": 5
+          },
+          "regions": {
+            "draynor": 25,
+            "lumbridge": 22,
+            "falador": 17,
+            "edgeville": 12,
+            "al-kharid": 10,
+            "varrock": 14
+          },
+          "physicalRegions": {
+            "lumbridge": 25,
+            "draynor": 13,
+            "varrock": 11,
+            "journey-or-unregistered": 31,
+            "rimmington": 8,
+            "falador": 5,
+            "al-kharid": 5,
+            "edgeville": 2
+          },
+          "trainingSites": {
+            "lumbridge-melee": 18,
+            "draynor-trees": 5,
+            "varrock-east-trees": 4,
+            "varrock-west-mine": 6,
+            "varrock-east-mine": 9,
+            "al-kharid-mine": 4,
+            "varrock-west-trees": 4,
+            "rimmington-mine": 6,
+            "falador-trees": 5,
+            "rimmington-small-net": 11,
+            "lumbridge-goblins": 5,
+            "edgeville-trees": 3,
+            "lumbridge-trees": 4,
+            "varrock-melee-guards": 1,
+            "al-kharid-small-net": 9,
+            "draynor-small-net": 5,
+            "falador-melee-guards": 1
+          },
+          "physicalOperatingRegions": {
+            "outside-operating-regions": 91,
+            "lumbridge": 6,
+            "draynor": 3
+          },
+          "activities": {
+            "combat": 22,
+            "woodcutting": 25,
+            "mining": 25,
+            "fishing": 25,
+            "navigation": 3
+          }
+        }
+      },
+      "cooking": {
+        "attempts": 0,
+        "successes": 0,
+        "burns": 0,
+        "xpTenths": 0,
+        "rawConsumed": 0,
+        "prepared": 0,
+        "deposited": 0,
+        "withdrawn": 0,
+        "rawWithdrawn": 0,
+        "completedChains": 0,
+        "blockedChains": 0
+      },
+      "finalFailureReasons": {
+        "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+        "NO_LEGAL_TARGET": 7,
+        "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+        "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+        "STALLED_RECOVERY_LIMIT": 5,
+        "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2,
+        "TARGET_INTERRUPTED": 1,
+        "UNSUPPORTED_NATIVE_EVENT_MAZE": 2,
+        "RESOURCE_INTERRUPTED": 1,
+        "NO_REACHABLE_RESOURCE": 1
+      },
+      "withoutRecentProgress": [
+        {
+          "phase": "SELECT_MONSTER",
+          "activity": "combat",
+          "site": "lumbridge-melee",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "RETURN_TO_TRAINING",
+          "activity": "woodcutting",
+          "site": "varrock-east-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "mining",
+          "site": "varrock-west-mine",
+          "reason": "OWNED_EVENT_NPC_UNAVAILABLE",
+          "count": 1
+        },
+        {
+          "phase": "FIND_RESOURCE",
+          "activity": "woodcutting",
+          "site": "varrock-east-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "FIND_RESOURCE",
+          "activity": "mining",
+          "site": "varrock-east-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVEL_TO_BANK",
+          "activity": "mining",
+          "site": "al-kharid-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "SELECT_MONSTER",
+          "activity": "combat",
+          "site": "lumbridge-melee",
+          "reason": "NO_LEGAL_TARGET",
+          "count": 3
+        },
+        {
+          "phase": "RETURN_TO_TRAINING",
+          "activity": "mining",
+          "site": "rimmington-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "combat",
+          "site": "lumbridge-goblins",
+          "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+          "count": 3
+        },
+        {
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "woodcutting",
+          "site": "edgeville-trees",
+          "reason": "NATIVE_EVENT_INTERACTION_LIMIT",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "mining",
+          "site": "rimmington-mine",
+          "reason": "STALLED_RECOVERY_LIMIT",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "site": "lumbridge-trees",
+          "reason": "STALLED_RECOVERY_LIMIT",
+          "count": 1
+        },
+        {
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "navigation",
+          "site": "lumbridge-melee",
+          "reason": "DEATH_WITH_UNRESOLVED_SAFETY_HOLD",
+          "count": 2
+        },
+        {
+          "phase": "TRAVEL_TO_BANK",
+          "activity": "mining",
+          "site": "rimmington-mine",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "combat",
+          "site": "lumbridge-melee",
+          "reason": "TARGET_INTERRUPTED",
+          "count": 1
+        },
+        {
+          "phase": "RETURN_TO_TRAINING",
+          "activity": "woodcutting",
+          "site": "lumbridge-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "woodcutting",
+          "site": "lumbridge-trees",
+          "reason": "RESOURCE_INTERRUPTED",
+          "count": 1
+        },
+        {
+          "phase": "TRAVEL_TO_BANK",
+          "activity": "woodcutting",
+          "site": "lumbridge-trees",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "mining",
+          "site": "varrock-east-mine",
+          "reason": "UNSUPPORTED_NATIVE_EVENT_MAZE",
+          "count": 1
+        },
+        {
+          "phase": "TRAVEL_TO_BANK",
+          "activity": "fishing",
+          "site": "rimmington-small-net",
+          "reason": "ALTERNATE_SITE_SAME_GOAL",
+          "count": 1
+        },
+        {
+          "phase": "TRAVELING",
+          "activity": "navigation",
+          "site": "falador-melee-guards",
+          "reason": "ALTERNATE_SITE_SAME_GOAL",
+          "count": 1
+        },
+        {
+          "phase": "FIND_RESOURCE",
+          "activity": "fishing",
+          "site": "draynor-small-net",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "TRAVEL_TO_MONSTER",
+          "activity": "combat",
+          "site": "lumbridge-melee",
+          "reason": "ALTERNATE_SITE_SAME_GOAL",
+          "count": 1
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "fishing",
+          "site": "rimmington-small-net",
+          "reason": "STALLED_RECOVERY_LIMIT",
+          "count": 2
+        },
+        {
+          "phase": "ACTIVITY_WAITING",
+          "activity": "combat",
+          "site": "lumbridge-melee",
+          "reason": "STALLED_RECOVERY_LIMIT",
+          "count": 1
+        },
+        {
+          "phase": "FIND_RESOURCE",
+          "activity": "fishing",
+          "site": "al-kharid-small-net",
+          "reason": "SELECTED_SESSION",
+          "count": 1
+        },
+        {
+          "phase": "MANUAL_INTERVENTION_REQUIRED",
+          "activity": "fishing",
+          "site": "al-kharid-small-net",
+          "reason": "OWNED_EVENT_NPC_UNAVAILABLE",
+          "count": 1
+        }
+      ],
+      "stateCounts": {
+        "SELECT_MONSTER": 11,
+        "FIND_RESOURCE": 23,
+        "RETURN_TO_TRAINING": 14,
+        "MANUAL_INTERVENTION_REQUIRED": 7,
+        "TRAVEL_TO_BANK": 14,
+        "WAIT_FOR_NATIVE_ACTION": 12,
+        "ACTIVITY_WAITING": 11,
+        "WAITING_FOR_NATIVE_ACTION": 1,
+        "FIGHTING": 2,
+        "TRAVEL_TO_RESOURCE": 1,
+        "BURY_BONES": 1,
+        "TRAVELING": 1,
+        "TRAVEL_TO_MONSTER": 1,
+        "EVENT_DETECTED": 1
+      },
+      "productiveSites": 15,
+      "productiveRegions": 8,
+      "samples": [
+        {
+          "at": "2026-12-14T14:48:08.508Z",
+          "tick": 5,
+          "active": 0,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 0,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {},
+            "categories": {
+              "productive": 0,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 0
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 5,
+              "mean": 43,
+              "p95": 66,
+              "p99": 66,
+              "max": 66,
+              "window": 5
+            },
+            "overruns": 0,
+            "rssMiB": 895.08984375
+          }
+        },
+        {
+          "at": "2026-12-14T14:48:38.839Z",
+          "tick": 55,
+          "active": 49,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 13,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {},
+            "categories": {
+              "productive": 13,
+              "waiting": 6,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 30
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 55,
+              "mean": 41.54545454545455,
+              "p95": 66,
+              "p99": 82,
+              "max": 82,
+              "window": 55
+            },
+            "overruns": 0,
+            "rssMiB": 971.43359375
+          }
+        },
+        {
+          "at": "2026-12-14T14:49:09.173Z",
+          "tick": 106,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 16,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 1
+            },
+            "categories": {
+              "productive": 16,
+              "waiting": 18,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 66
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 106,
+              "mean": 44.66981132075472,
+              "p95": 64,
+              "p99": 76,
+              "max": 82,
+              "window": 106
+            },
+            "overruns": 0,
+            "rssMiB": 983.41796875
+          }
+        },
+        {
+          "at": "2026-12-14T14:49:39.625Z",
+          "tick": 157,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 20,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 1,
+              "RESOURCE_UNREACHABLE": 1
+            },
+            "categories": {
+              "productive": 20,
+              "waiting": 1,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 79
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 157,
+              "mean": 42.42675159235669,
+              "p95": 64,
+              "p99": 82,
+              "max": 96,
+              "window": 157
+            },
+            "overruns": 0,
+            "rssMiB": 986.1796875
+          }
+        },
+        {
+          "at": "2026-12-14T14:50:10.227Z",
+          "tick": 207,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 26,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 1,
+              "RESOURCE_UNREACHABLE": 3
+            },
+            "categories": {
+              "productive": 26,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 74
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 207,
+              "mean": 43.16425120772947,
+              "p95": 69,
+              "p99": 96,
+              "max": 146,
+              "window": 207
+            },
+            "overruns": 0,
+            "rssMiB": 745.45703125
+          }
+        },
+        {
+          "at": "2026-12-14T14:50:40.820Z",
+          "tick": 258,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 28,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 1,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1
+            },
+            "categories": {
+              "productive": 27,
+              "waiting": 1,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 72
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 258,
+              "mean": 41.666666666666664,
+              "p95": 69,
+              "p99": 96,
+              "max": 146,
+              "window": 258
+            },
+            "overruns": 0,
+            "rssMiB": 761.4453125
+          }
+        },
+        {
+          "at": "2026-12-14T14:51:11.296Z",
+          "tick": 309,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 33,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 1,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 1
+            },
+            "categories": {
+              "productive": 33,
+              "waiting": 0,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 67
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 309,
+              "mean": 40.81229773462783,
+              "p95": 68,
+              "p99": 84,
+              "max": 146,
+              "window": 309
+            },
+            "overruns": 0,
+            "rssMiB": 783.94140625
+          }
+        },
+        {
+          "at": "2026-12-14T14:51:42.015Z",
+          "tick": 360,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 34,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 6,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 2,
+              "NO_REACHABLE_RESOURCE": 1
+            },
+            "categories": {
+              "productive": 30,
+              "waiting": 6,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 64
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 360,
+              "mean": 40.83888888888889,
+              "p95": 68,
+              "p99": 114,
+              "max": 166,
+              "window": 360
+            },
+            "overruns": 0,
+            "rssMiB": 776.3515625
+          }
+        },
+        {
+          "at": "2026-12-14T14:52:12.502Z",
+          "tick": 411,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 34,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 6,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 3,
+              "NO_REACHABLE_RESOURCE": 5
+            },
+            "categories": {
+              "productive": 30,
+              "waiting": 5,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 65
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 411,
+              "mean": 39.819951338199516,
+              "p95": 68,
+              "p99": 96,
+              "max": 166,
+              "window": 411
+            },
+            "overruns": 0,
+            "rssMiB": 784.02734375
+          }
+        },
+        {
+          "at": "2026-12-14T14:52:42.922Z",
+          "tick": 462,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 41,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 6,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 6,
+              "NO_REACHABLE_RESOURCE": 8
+            },
+            "categories": {
+              "productive": 37,
+              "waiting": 5,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 58
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 462,
+              "mean": 39.55411255411256,
+              "p95": 67,
+              "p99": 96,
+              "max": 166,
+              "window": 462
+            },
+            "overruns": 0,
+            "rssMiB": 739.1171875
+          }
+        },
+        {
+          "at": "2026-12-14T14:53:13.360Z",
+          "tick": 512,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 47,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 7,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 9
+            },
+            "categories": {
+              "productive": 44,
+              "waiting": 3,
+              "intervention": 0,
+              "operatorPaused": 0,
+              "unproductive": 53
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 512,
+              "mean": 39.4609375,
+              "p95": 68,
+              "p99": 96,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 777.390625
+          }
+        },
+        {
+          "at": "2026-12-14T14:53:43.787Z",
+          "tick": 563,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 52,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 8,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 9,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1
+            },
+            "categories": {
+              "productive": 49,
+              "waiting": 2,
+              "intervention": 1,
+              "operatorPaused": 0,
+              "unproductive": 48
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 563,
+              "mean": 38.95737122557726,
+              "p95": 68,
+              "p99": 98,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 778.9375
+          }
+        },
+        {
+          "at": "2026-12-14T14:54:14.269Z",
+          "tick": 614,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 56,
+            "sustainedInactivity": 0,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 8,
+              "RESOURCE_UNREACHABLE": 4,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 9,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1
+            },
+            "categories": {
+              "productive": 54,
+              "waiting": 1,
+              "intervention": 1,
+              "operatorPaused": 0,
+              "unproductive": 44
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 614,
+              "mean": 38.5228013029316,
+              "p95": 67,
+              "p99": 98,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 780.45703125
+          }
+        },
+        {
+          "at": "2026-12-14T14:54:44.729Z",
+          "tick": 664,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 63,
+            "sustainedInactivity": 8,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 9,
+              "RESOURCE_UNREACHABLE": 5,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 9,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1
+            },
+            "categories": {
+              "productive": 60,
+              "waiting": 1,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 37
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 664,
+              "mean": 38.0210843373494,
+              "p95": 67,
+              "p99": 98,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 788.0078125
+          }
+        },
+        {
+          "at": "2026-12-14T14:55:15.194Z",
+          "tick": 715,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 61,
+            "sustainedInactivity": 26,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 12,
+              "RESOURCE_UNREACHABLE": 5,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 10,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1
+            },
+            "categories": {
+              "productive": 59,
+              "waiting": 0,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 39
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 715,
+              "mean": 37.77762237762238,
+              "p95": 62,
+              "p99": 96,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 839.76171875
+          }
+        },
+        {
+          "at": "2026-12-14T14:55:45.606Z",
+          "tick": 766,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 61,
+            "sustainedInactivity": 31,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 0,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 12,
+              "RESOURCE_UNREACHABLE": 5,
+              "NO_REACHABLE_TREE": 1,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 13,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1
+            },
+            "categories": {
+              "productive": 58,
+              "waiting": 2,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 38
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 766,
+              "mean": 37.43994778067885,
+              "p95": 62,
+              "p99": 98,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 842.23046875
+          }
+        },
+        {
+          "at": "2026-12-14T14:56:16.134Z",
+          "tick": 817,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 60,
+            "sustainedInactivity": 30,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 15,
+              "RESOURCE_UNREACHABLE": 7,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 7,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1
+            },
+            "categories": {
+              "productive": 56,
+              "waiting": 7,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 35
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 817,
+              "mean": 37.283965728274175,
+              "p95": 61,
+              "p99": 98,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 848.5703125
+          }
+        },
+        {
+          "at": "2026-12-14T14:56:46.674Z",
+          "tick": 867,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 62,
+            "sustainedInactivity": 27,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 15,
+              "RESOURCE_UNREACHABLE": 9,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 9,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1
+            },
+            "categories": {
+              "productive": 60,
+              "waiting": 4,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 34
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 867,
+              "mean": 37.11072664359862,
+              "p95": 58,
+              "p99": 96,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 855.12109375
+          }
+        },
+        {
+          "at": "2026-12-14T14:57:17.173Z",
+          "tick": 918,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 68,
+            "sustainedInactivity": 24,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 15,
+              "RESOURCE_UNREACHABLE": 11,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 9,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1
+            },
+            "categories": {
+              "productive": 68,
+              "waiting": 2,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 28
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 918,
+              "mean": 36.99782135076253,
+              "p95": 58,
+              "p99": 96,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 856.86328125
+          }
+        },
+        {
+          "at": "2026-12-14T14:57:47.809Z",
+          "tick": 969,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 77,
+            "sustainedInactivity": 17,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 17,
+              "RESOURCE_UNREACHABLE": 11,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 12,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1,
+              "TARGET_INTERRUPTED": 1
+            },
+            "categories": {
+              "productive": 75,
+              "waiting": 4,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 19
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 969,
+              "mean": 36.85552115583075,
+              "p95": 57,
+              "p99": 90,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 860.3125
+          }
+        },
+        {
+          "at": "2026-12-14T14:58:18.287Z",
+          "tick": 1020,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 77,
+            "sustainedInactivity": 16,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 20,
+              "RESOURCE_UNREACHABLE": 12,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 16,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 1,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1,
+              "TARGET_INTERRUPTED": 1
+            },
+            "categories": {
+              "productive": 71,
+              "waiting": 8,
+              "intervention": 2,
+              "operatorPaused": 0,
+              "unproductive": 19
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1020,
+              "mean": 36.67254901960784,
+              "p95": 56,
+              "p99": 85,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 857.90234375
+          }
+        },
+        {
+          "at": "2026-12-14T14:58:48.969Z",
+          "tick": 1071,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 79,
+            "sustainedInactivity": 16,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 20,
+              "RESOURCE_UNREACHABLE": 12,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 19,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1,
+              "TARGET_INTERRUPTED": 1
+            },
+            "categories": {
+              "productive": 73,
+              "waiting": 7,
+              "intervention": 3,
+              "operatorPaused": 0,
+              "unproductive": 17
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1071,
+              "mean": 36.60690943043884,
+              "p95": 56,
+              "p99": 90,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 862.03515625
+          }
+        },
+        {
+          "at": "2026-12-14T14:59:19.583Z",
+          "tick": 1122,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 78,
+            "sustainedInactivity": 17,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 22,
+              "RESOURCE_UNREACHABLE": 17,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 24,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 1,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1
+            },
+            "categories": {
+              "productive": 71,
+              "waiting": 7,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 18
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1122,
+              "mean": 36.819964349376114,
+              "p95": 58,
+              "p99": 101,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 862.08984375
+          }
+        },
+        {
+          "at": "2026-12-14T14:59:50.096Z",
+          "tick": 1173,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 79,
+            "sustainedInactivity": 14,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 23,
+              "RESOURCE_UNREACHABLE": 17,
+              "NO_REACHABLE_TREE": 3,
+              "NO_SUITABLE_RESOURCE": 25,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1
+            },
+            "categories": {
+              "productive": 75,
+              "waiting": 6,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 15
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1173,
+              "mean": 36.56351236146632,
+              "p95": 57,
+              "p99": 101,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 864.03125
+          }
+        },
+        {
+          "at": "2026-12-14T15:00:20.813Z",
+          "tick": 1224,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 84,
+            "sustainedInactivity": 11,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 30,
+              "RESOURCE_UNREACHABLE": 18,
+              "NO_REACHABLE_TREE": 4,
+              "NO_SUITABLE_RESOURCE": 26,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1
+            },
+            "categories": {
+              "productive": 78,
+              "waiting": 8,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 10
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1224,
+              "mean": 36.35375816993464,
+              "p95": 56,
+              "p99": 93,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 865.03125
+          }
+        },
+        {
+          "at": "2026-12-14T15:00:51.462Z",
+          "tick": 1275,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 85,
+            "sustainedInactivity": 10,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 30,
+              "RESOURCE_UNREACHABLE": 19,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 30,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 80,
+              "waiting": 7,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 9
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1275,
+              "mean": 36.23372549019608,
+              "p95": 56,
+              "p99": 90,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 865.66796875
+          }
+        },
+        {
+          "at": "2026-12-14T15:01:22.010Z",
+          "tick": 1326,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 84,
+            "sustainedInactivity": 9,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 2,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 31,
+              "RESOURCE_UNREACHABLE": 19,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 32,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 80,
+              "waiting": 6,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 10
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1326,
+              "mean": 36.12217194570136,
+              "p95": 57,
+              "p99": 93,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 865.73046875
+          }
+        },
+        {
+          "at": "2026-12-14T15:01:52.759Z",
+          "tick": 1378,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 79,
+            "sustainedInactivity": 9,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 6,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 33,
+              "RESOURCE_UNREACHABLE": 19,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 33,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 75,
+              "waiting": 8,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 13
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1378,
+              "mean": 36.19521044992743,
+              "p95": 61,
+              "p99": 90,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 865.0234375
+          }
+        },
+        {
+          "at": "2026-12-14T15:02:23.273Z",
+          "tick": 1428,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 76,
+            "sustainedInactivity": 10,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 7,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 34,
+              "RESOURCE_UNREACHABLE": 20,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 35,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 72,
+              "waiting": 8,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 16
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1428,
+              "mean": 36.05532212885154,
+              "p95": 60,
+              "p99": 89,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 865.1015625
+          }
+        },
+        {
+          "at": "2026-12-14T15:02:54.006Z",
+          "tick": 1480,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 72,
+            "sustainedInactivity": 9,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 9,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 36,
+              "RESOURCE_UNREACHABLE": 20,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 35,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 69,
+              "waiting": 8,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 19
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1480,
+              "mean": 36.34662162162162,
+              "p95": 66,
+              "p99": 94,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 867.76171875
+          }
+        },
+        {
+          "at": "2026-12-14T15:03:24.500Z",
+          "tick": 1530,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 70,
+            "sustainedInactivity": 10,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 9,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 36,
+              "RESOURCE_UNREACHABLE": 20,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 37,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 69,
+              "waiting": 6,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 21
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1530,
+              "mean": 36.236601307189545,
+              "p95": 66,
+              "p99": 94,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 878.94140625
+          }
+        },
+        {
+          "at": "2026-12-14T15:03:55.089Z",
+          "tick": 1581,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 69,
+            "sustainedInactivity": 10,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 9,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 38,
+              "RESOURCE_UNREACHABLE": 20,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 39,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 2,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 66,
+              "waiting": 10,
+              "intervention": 4,
+              "operatorPaused": 0,
+              "unproductive": 20
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1581,
+              "mean": 36.1157495256167,
+              "p95": 64,
+              "p99": 89,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 878.98828125
+          }
+        },
+        {
+          "at": "2026-12-14T15:04:25.599Z",
+          "tick": 1632,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 64,
+            "sustainedInactivity": 12,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 9,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 42,
+              "RESOURCE_UNREACHABLE": 20,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 39,
+              "NO_REACHABLE_RESOURCE": 14,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 60,
+              "waiting": 11,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 24
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1632,
+              "mean": 35.939950980392155,
+              "p95": 58,
+              "p99": 87,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 877.78125
+          }
+        },
+        {
+          "at": "2026-12-14T15:04:56.362Z",
+          "tick": 1684,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 63,
+            "sustainedInactivity": 14,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 9,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 43,
+              "RESOURCE_UNREACHABLE": 21,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 39,
+              "NO_REACHABLE_RESOURCE": 18,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 59,
+              "waiting": 10,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 26
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1684,
+              "mean": 35.86342042755344,
+              "p95": 61,
+              "p99": 88,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 880.1484375
+          }
+        },
+        {
+          "at": "2026-12-14T15:05:26.962Z",
+          "tick": 1735,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 68,
+            "sustainedInactivity": 13,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 11,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 45,
+              "RESOURCE_UNREACHABLE": 21,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 39,
+              "NO_REACHABLE_RESOURCE": 21,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 64,
+              "waiting": 10,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 21
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1735,
+              "mean": 35.83112391930836,
+              "p95": 61,
+              "p99": 87,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 879.95703125
+          }
+        },
+        {
+          "at": "2026-12-14T15:05:57.590Z",
+          "tick": 1786,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 73,
+            "sustainedInactivity": 13,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 11,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 49,
+              "RESOURCE_UNREACHABLE": 21,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 39,
+              "NO_REACHABLE_RESOURCE": 24,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 1
+            },
+            "categories": {
+              "productive": 66,
+              "waiting": 12,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 17
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1786,
+              "mean": 35.8505039193729,
+              "p95": 58,
+              "p99": 88,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 880.171875
+          }
+        },
+        {
+          "at": "2026-12-14T15:06:28.022Z",
+          "tick": 1836,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 74,
+            "sustainedInactivity": 14,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 12,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 50,
+              "RESOURCE_UNREACHABLE": 21,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 39,
+              "NO_REACHABLE_RESOURCE": 28,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 69,
+              "waiting": 9,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 17
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1836,
+              "mean": 35.751633986928105,
+              "p95": 58,
+              "p99": 87,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 881.42578125
+          }
+        },
+        {
+          "at": "2026-12-14T15:06:58.448Z",
+          "tick": 1887,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 73,
+            "sustainedInactivity": 13,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 12,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 50,
+              "RESOURCE_UNREACHABLE": 22,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 41,
+              "NO_REACHABLE_RESOURCE": 29,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 1,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 72,
+              "waiting": 5,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 18
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1887,
+              "mean": 35.70005299417064,
+              "p95": 57,
+              "p99": 87,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 877.69140625
+          }
+        },
+        {
+          "at": "2026-12-14T15:07:28.892Z",
+          "tick": 1938,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 71,
+            "sustainedInactivity": 13,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 50,
+              "RESOURCE_UNREACHABLE": 24,
+              "NO_REACHABLE_TREE": 5,
+              "NO_SUITABLE_RESOURCE": 41,
+              "NO_REACHABLE_RESOURCE": 32,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 69,
+              "waiting": 6,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 20
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1938,
+              "mean": 35.663570691434465,
+              "p95": 57,
+              "p99": 87,
+              "max": 166,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 881.671875
+          }
+        },
+        {
+          "at": "2026-12-14T15:07:59.353Z",
+          "tick": 1989,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 77,
+            "sustainedInactivity": 12,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 52,
+              "RESOURCE_UNREACHABLE": 28,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 42,
+              "NO_REACHABLE_RESOURCE": 33,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 73,
+              "waiting": 10,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 12
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 1989,
+              "mean": 35.76621417797888,
+              "p95": 56,
+              "p99": 88,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 882.35546875
+          }
+        },
+        {
+          "at": "2026-12-14T15:08:30.060Z",
+          "tick": 2040,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 80,
+            "sustainedInactivity": 12,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 53,
+              "RESOURCE_UNREACHABLE": 28,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 45,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 76,
+              "waiting": 9,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 10
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2040,
+              "mean": 35.944117647058825,
+              "p95": 57,
+              "p99": 95,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 879.80078125
+          }
+        },
+        {
+          "at": "2026-12-14T15:09:00.678Z",
+          "tick": 2091,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 76,
+            "sustainedInactivity": 12,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 53,
+              "RESOURCE_UNREACHABLE": 29,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 45,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 75,
+              "waiting": 5,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 15
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2091,
+              "mean": 36.02104256336681,
+              "p95": 61,
+              "p99": 95,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 881.22265625
+          }
+        },
+        {
+          "at": "2026-12-14T15:09:31.274Z",
+          "tick": 2142,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 78,
+            "sustainedInactivity": 12,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 53,
+              "RESOURCE_UNREACHABLE": 30,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 47,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 75,
+              "waiting": 8,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 12
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2142,
+              "mean": 35.915499533146594,
+              "p95": 61,
+              "p99": 95,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 883.859375
+          }
+        },
+        {
+          "at": "2026-12-14T15:10:01.745Z",
+          "tick": 2193,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 72,
+            "sustainedInactivity": 13,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 56,
+              "RESOURCE_UNREACHABLE": 30,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 48,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 2,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 69,
+              "waiting": 8,
+              "intervention": 5,
+              "operatorPaused": 0,
+              "unproductive": 18
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2193,
+              "mean": 35.82307341541268,
+              "p95": 57,
+              "p99": 95,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 881.25
+          }
+        },
+        {
+          "at": "2026-12-14T15:10:32.239Z",
+          "tick": 2243,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 64,
+            "sustainedInactivity": 14,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 60,
+              "RESOURCE_UNREACHABLE": 30,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 50,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 62,
+              "waiting": 7,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 25
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2243,
+              "mean": 35.762371823450735,
+              "p95": 58,
+              "p99": 117,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 882.69921875
+          }
+        },
+        {
+          "at": "2026-12-14T15:11:02.871Z",
+          "tick": 2294,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 64,
+            "sustainedInactivity": 14,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 14,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 60,
+              "RESOURCE_UNREACHABLE": 31,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 64,
+              "waiting": 7,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 23
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2294,
+              "mean": 35.84132519616391,
+              "p95": 62,
+              "p99": 117,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 882.125
+          }
+        },
+        {
+          "at": "2026-12-14T15:11:33.417Z",
+          "tick": 2345,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 65,
+            "sustainedInactivity": 15,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 18,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 63,
+              "RESOURCE_UNREACHABLE": 32,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 62,
+              "waiting": 10,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 22
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2345,
+              "mean": 35.88997867803838,
+              "p95": 63,
+              "p99": 117,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 882.078125
+          }
+        },
+        {
+          "at": "2026-12-14T15:12:03.905Z",
+          "tick": 2396,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 62,
+            "sustainedInactivity": 16,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 20,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 63,
+              "RESOURCE_UNREACHABLE": 32,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 62,
+              "waiting": 7,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 25
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2396,
+              "mean": 35.88146911519198,
+              "p95": 65,
+              "p99": 117,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 880.7890625
+          }
+        },
+        {
+          "at": "2026-12-14T15:12:34.464Z",
+          "tick": 2447,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 64,
+            "sustainedInactivity": 16,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 24,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 63,
+              "RESOURCE_UNREACHABLE": 32,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 64,
+              "waiting": 8,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 22
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2447,
+              "mean": 35.84715978749489,
+              "p95": 62,
+              "p99": 117,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 882.1953125
+          }
+        },
+        {
+          "at": "2026-12-14T15:13:05.194Z",
+          "tick": 2498,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 60,
+            "sustainedInactivity": 21,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 24,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 63,
+              "RESOURCE_UNREACHABLE": 33,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 34,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 2,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 60,
+              "waiting": 8,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 26
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2498,
+              "mean": 35.95276220976781,
+              "p95": 65,
+              "p99": 91,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 883.5703125
+          }
+        },
+        {
+          "at": "2026-12-14T15:13:35.981Z",
+          "tick": 2550,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 56,
+            "sustainedInactivity": 25,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 24,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 65,
+              "RESOURCE_UNREACHABLE": 33,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 35,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 3,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 52,
+              "waiting": 12,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 30
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2550,
+              "mean": 36.36196078431372,
+              "p95": 71,
+              "p99": 108,
+              "max": 203,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 880.92578125
+          }
+        },
+        {
+          "at": "2026-12-14T15:14:06.053Z",
+          "tick": 2600,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 55,
+            "sustainedInactivity": 24,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 24,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 65,
+              "RESOURCE_UNREACHABLE": 33,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 35,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 3,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 54,
+              "waiting": 9,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 31
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2600,
+              "mean": 37.00576923076923,
+              "p95": 84,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 883.6953125
+          }
+        },
+        {
+          "at": "2026-12-14T15:14:36.999Z",
+          "tick": 2651,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 58,
+            "sustainedInactivity": 24,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 24,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 65,
+              "RESOURCE_UNREACHABLE": 33,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 35,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 3,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 58,
+              "waiting": 8,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 28
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2651,
+              "mean": 37.37382119954734,
+              "p95": 89,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 880.96875
+          }
+        },
+        {
+          "at": "2026-12-14T15:15:07.527Z",
+          "tick": 2702,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 58,
+            "sustainedInactivity": 27,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 24,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 67,
+              "RESOURCE_UNREACHABLE": 33,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 35,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 3,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 56,
+              "waiting": 10,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 28
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2702,
+              "mean": 37.50148038490008,
+              "p95": 91,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 880.9296875
+          }
+        },
+        {
+          "at": "2026-12-14T15:15:38.155Z",
+          "tick": 2753,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 63,
+            "sustainedInactivity": 22,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 26,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 68,
+              "RESOURCE_UNREACHABLE": 33,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 36,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 3,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 62,
+              "waiting": 10,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 22
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2753,
+              "mean": 37.5630221576462,
+              "p95": 91,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 883.734375
+          }
+        },
+        {
+          "at": "2026-12-14T15:16:08.840Z",
+          "tick": 2804,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 70,
+            "sustainedInactivity": 17,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 26,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 71,
+              "RESOURCE_UNREACHABLE": 34,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 36,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 3,
+              "TARGET_INTERRUPTED": 3,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 68,
+              "waiting": 11,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 15
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2804,
+              "mean": 37.54101283880171,
+              "p95": 90,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 882.62890625
+          }
+        },
+        {
+          "at": "2026-12-14T15:16:39.554Z",
+          "tick": 2856,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 77,
+            "sustainedInactivity": 17,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 26,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 71,
+              "RESOURCE_UNREACHABLE": 34,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 36,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 4,
+              "TARGET_INTERRUPTED": 4,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 76,
+              "waiting": 10,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 8
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2856,
+              "mean": 37.58578431372549,
+              "p95": 91,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 884.0859375
+          }
+        },
+        {
+          "at": "2026-12-14T15:17:10.491Z",
+          "tick": 2907,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 79,
+            "sustainedInactivity": 16,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 26,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 73,
+              "RESOURCE_UNREACHABLE": 34,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 36,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 4,
+              "TARGET_INTERRUPTED": 4,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 77,
+              "waiting": 12,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 5
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2907,
+              "mean": 37.72858617131063,
+              "p95": 93,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 881.2890625
+          }
+        },
+        {
+          "at": "2026-12-14T15:17:41.230Z",
+          "tick": 2958,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 72,
+            "sustainedInactivity": 17,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 28,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 73,
+              "RESOURCE_UNREACHABLE": 34,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 40,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 4,
+              "TARGET_INTERRUPTED": 4,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 70,
+              "waiting": 11,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 13
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 2958,
+              "mean": 37.7052062204192,
+              "p95": 93,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 884.20703125
+          }
+        },
+        {
+          "at": "2026-12-14T15:18:11.881Z",
+          "tick": 3009,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 70,
+            "sustainedInactivity": 17,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 30,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 75,
+              "RESOURCE_UNREACHABLE": 34,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 44,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 4,
+              "TARGET_INTERRUPTED": 4,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 1,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 66,
+              "waiting": 13,
+              "intervention": 6,
+              "operatorPaused": 0,
+              "unproductive": 15
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 3009,
+              "mean": 37.68594217347956,
+              "p95": 93,
+              "p99": 151,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 884.14453125
+          }
+        },
+        {
+          "at": "2026-12-14T15:18:42.537Z",
+          "tick": 3061,
+          "active": 100,
+          "productivity": {
+            "windowTicks": 300,
+            "failureGraceTicks": 600,
+            "inactivityTicks": 1200,
+            "progressWithinWindow": 71,
+            "sustainedInactivity": 19,
+            "stalledAssignments": 0,
+            "recoveryAttempts": 30,
+            "activitySwitches": 0,
+            "confirmedProductiveSwitches": 0
+          },
+          "endurance": {
+            "deathAttempts": 0,
+            "verifiedRespawns": 0,
+            "deathInterventions": 2,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_INTERRUPTED": 75,
+              "RESOURCE_UNREACHABLE": 34,
+              "NO_REACHABLE_TREE": 6,
+              "NO_SUITABLE_RESOURCE": 51,
+              "NO_REACHABLE_RESOURCE": 53,
+              "NATIVE_EVENT_INTERACTION_LIMIT": 3,
+              "OWNED_EVENT_NPC_UNAVAILABLE": 2,
+              "ATTACK_UNREACHABLE_OR_REJECTED": 4,
+              "TARGET_INTERRUPTED": 4,
+              "UNSUPPORTED_NATIVE_EVENT_MAZE": 2,
+              "TARGET_NOT_REACHABLE": 1,
+              "DEATH_WITH_UNRESOLVED_SAFETY_HOLD": 2
+            },
+            "categories": {
+              "productive": 66,
+              "waiting": 13,
+              "intervention": 7,
+              "operatorPaused": 0,
+              "unproductive": 14
+            }
+          },
+          "cooking": {
+            "attempts": 0,
+            "successes": 0,
+            "burns": 0,
+            "xpTenths": 0,
+            "rawConsumed": 0,
+            "prepared": 0,
+            "deposited": 0,
+            "withdrawn": 0,
+            "rawWithdrawn": 0,
+            "completedChains": 0,
+            "blockedChains": 0
+          },
+          "performance": {
+            "tick": {
+              "count": 3061,
+              "mean": 37.57301535445933,
+              "p95": 87,
+              "p99": 134,
+              "max": 249,
+              "window": 512
+            },
+            "overruns": 0,
+            "rssMiB": 883.19921875
+          }
+        }
+      ]
+    }
+  ],
+  "restarts": []
+}

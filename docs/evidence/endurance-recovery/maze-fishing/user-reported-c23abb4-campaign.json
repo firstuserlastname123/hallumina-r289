@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "provenance": "Independent VirtualBox campaign measurements supplied by the user; private evidence not accessed and no per-character state inferred",
+  "commit": "c23abb4de99b89e1299e5bc8433a152bd7b649c4",
+  "population": 100,
+  "consecutiveObservedFullPopulationTicks": 24001,
+  "populationDips": 0,
+  "observedHoldSeconds": 14400.6,
+  "nativeXpGained": 880323.1,
+  "exactNativeSaves": 100,
+  "completedLogouts": 100,
+  "failedSaves": 0,
+  "unreleasedOwners": 0,
+  "controllerErrors": 0,
+  "tickOverruns": 0,
+  "averageTickMs": 38,
+  "p99TickMs": 63,
+  "peakRssMiB": 1043.87,
+  "recentNativeProgress": 73,
+  "productiveCategory": 70,
+  "sustainedInactive": 20,
+  "interventionHeld": 17,
+  "deaths": 3,
+  "verifiedNativeRespawns": 3,
+  "bankingCycles": 2070,
+  "randomEvents": {
+    "encountered": 255,
+    "solved": 187,
+    "escaped": 40,
+    "resumptions": 227
+  },
+  "productivityRecoveryAttempts": 63,
+  "recordedActivitySwitches": 0,
+  "finalInterventions": {
+    "UNSUPPORTED_NATIVE_EVENT_MAZE": 15,
+    "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED": 2
+  }
+}

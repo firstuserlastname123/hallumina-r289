@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "scenario": "death-location",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "recovery": {
+      "state": "manual",
+      "reason": "INVALID_NATIVE_RESPAWN",
+      "attempts": 1,
+      "windowAt": 1800000007200,
+      "nativeScriptCompleted": true
+    },
+    "nativeDeathQueue": true
+  }
+}

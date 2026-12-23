@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "scenario": "bank-stack-full",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "nativeStackWithdrawal": true,
+    "protectedItemsRetained": true
+  }
+}

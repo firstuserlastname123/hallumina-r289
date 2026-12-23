@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "scenario": "death-item-mutation",
+  "syntheticInitialPrerequisites": true,
+  "details": {
+    "recovery": {
+      "state": "manual",
+      "reason": "UNEXPLAINED_RESPAWN_STATE",
+      "attempts": 1,
+      "windowAt": 1800000007200,
+      "nativeScriptCompleted": true
+    },
+    "nativeDeathQueue": true
+  }
+}

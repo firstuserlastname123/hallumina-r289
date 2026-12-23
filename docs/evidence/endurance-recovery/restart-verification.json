@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "finalGameplayCommit": "28774add551385f9fbb316e13a909b3e28f7626b",
+  "changedRuntimeModulesAfterInitial30Minutes": [
+    "Gathering.ts",
+    "Woodcutting.ts"
+  ],
+  "exactNativeRestartCharacters": {
+    "ordinary": 100,
+    "depletedFood": 25
+  },
+  "manualHoldsRestoredWithExactReasons": 7,
+  "depletedFoodOriginalGoalsPreserved": 25,
+  "nativeCases": 27,
+  "parentTests": 54,
+  "nativeCookingRegressionTests": 3,
+  "nativeRegionalActivityTests": 10,
+  "nativeRegionalPlanningTests": 5,
+  "upstreamSuite": {
+    "passed": 12448,
+    "skipped": 355,
+    "failed": 2,
+    "isolatedLoginKeyFilePassed": 12
+  },
+  "allPinnedUpstreamsUnchanged": true
+}

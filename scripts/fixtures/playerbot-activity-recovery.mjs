@@ -36,6 +36,9 @@ try {
     function setup({ preferences = ['woodcutting', 'mining', 'fishing'], assignment, disabled = [], caps = {}, storeDirectory, location = [3222, 3222], legacy = false } = {}) {
         World.currentTick = 0;
         const rt = new PlayerbotRuntime(() => now), id = randomUUID();
+        // Exercise the legacy assignment contract independently of the host
+        // world's regional-planning setting; regional restart tests cover PR14.
+        rt.planning={...rt.planning,enabled:false};
         rt.world = World; rt.ready = true;
         rt.config.localDensityLimit = 1000;
         rt.activities = validateActivities({ enabled: true, ...Object.fromEntries(['woodcutting', 'mining', 'fishing', 'combat'].map(activity =>

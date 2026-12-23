@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "testedGameplayCommit": "898dbe5958b41bab24df1c943712b503ca3eb907",
+  "scope": "Documentation and anonymous aggregate evidence only; no gameplay build/test or campaign executed in this finalization.",
+  "priorEvidencePreservation": {
+    "result": "PASS",
+    "existingFiles": 302,
+    "baseCommit": "898dbe5958b41bab24df1c943712b503ca3eb907",
+    "manifestSha256": "3e243c1abedc6f8c22feb0aab9d51d2a20ba27c6332be64a2c918004dd492d3f",
+    "manifestFormat": "UTF-8 JSON mapping repository-relative docs/evidence file paths to SHA-256 content digests; sorted keys, indent=2, trailing newline. Includes all evidence tracked at baseCommit.",
+    "allPriorFilesByteIdentical": true
+  },
+  "checks": {
+    "campaignReceiptMetricsAndArithmetic": "PASS",
+    "sixHistoricalRecordBodiesPreserved": "PASS",
+    "markdownRelativeFileLinks": "PASS",
+    "comparisonSourcePathsExist": "PASS",
+    "documentationOnlyDiff": "PASS",
+    "upstreamPinsAndCleanSources": "PASS",
+    "gitDiffCheck": "PASS"
+  },
+  "runtimeChanges": false,
+  "populationCampaignExecuted": false,
+  "persistentWorldAccessed": false,
+  "merged": false,
+  "deployed": false,
+  "knownBaselineFailuresRerun": false
+}

@@ -1,0 +1,100 @@
+{
+  "source": "Retained unseeded native fixture failure, not authenticated population evidence",
+  "fixture": "regional-activities:sites",
+  "syntheticInitialPrerequisites": true,
+  "unchangedRerunPassed": true,
+  "site": "lumbridge-goblins",
+  "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+  "state": "ACTIVITY_WAITING",
+  "initialNativeResourceObservation": {
+    "siteId": "lumbridge-goblins",
+    "travelCost": 0,
+    "bankCost": 786,
+    "resources": 13,
+    "congestion": 0,
+    "threat": 0
+  },
+  "kills": 0,
+  "failedInteractions": 8,
+  "attacksInitiated": 1,
+  "nativeDamageObserved": 0,
+  "lastEvents": [
+    {
+      "name": "combat_target_retry",
+      "reason": "TARGET_INTERRUPTED",
+      "uid": 6556479,
+      "x": 3246,
+      "z": 3251,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556466,
+      "x": 3247,
+      "z": 3245,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556465,
+      "x": 3248,
+      "z": 3247,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556462,
+      "x": 3248,
+      "z": 3245,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556465,
+      "x": 3248,
+      "z": 3247,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556466,
+      "x": 3247,
+      "z": 3246,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556469,
+      "x": 3247,
+      "z": 3248,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_target_retry",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED",
+      "uid": 6556469,
+      "x": 3248,
+      "z": 3247,
+      "hp": 5,
+      "ownRetaliation": false
+    },
+    {
+      "name": "combat_waiting",
+      "reason": "ATTACK_UNREACHABLE_OR_REJECTED"
+    }
+  ],
+  "combatSourceSha256": "126e90a70fee76d6c6c5f4e8ab88ce53e5175006ee54128bfeae6cec1ca9b17a"
+}

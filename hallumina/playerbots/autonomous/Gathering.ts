@@ -71,7 +71,7 @@ export class Gathering implements BehaviorController {
     private counts(player:Player){return new Map(this.method.products.map(id=>[id,player.invTotal(InvType.INV,id)]));}
     private signature(player:Player){return protectedItems(player,[...this.method.products,...(this.method.stock?.items??[])],this.retained);}
     private stockCount(p:Player){return this.method.stock?.items.reduce((n,id)=>n+p.invTotal(InvType.INV,id),0)??0;}
-    suspendNavigation(p:Player){this.navigator?.suspend(p);}
+    suspendNavigation(p:Player){if(this.navigator&&this.navigator.state!=='SUSPENDED_BY_EVENT')this.navigator.suspend(p);}
     approvedNavigationTransition(from:Tile,to:Tile,tick:number){return this.navigator?.approvedNavigationTransition(from,to,tick)??false;}
     private bankable(player:Player){return this.method.products.reduce((n,id)=>n+Math.max(0,player.invTotal(InvType.INV,id)-(this.retained.get(id)??0)),0);}
     locationSupported(p:Tile){return this.method.circuit.permitted(p);}
