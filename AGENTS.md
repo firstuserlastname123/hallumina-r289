@@ -1,5 +1,10 @@
 # Hallumina r289 working rules
 
+## Project continuity
+
+- At the start of every development session, read [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current milestone, exact evidence anchors, review findings, roadmap and next approved action. Verify current Git refs and PR state rather than treating the snapshot as live status.
+- Update `PROJECT_STATUS.md` in each meaningful PR or acceptance handoff: distinguish implemented, tested, endurance-accepted, merged and deployed; record tested commits, results, failures, decisions and remaining work. Do not treat context loss as authorization to skip a gate, merge or deploy.
+
 ## Architecture and scope
 
 - The parent repository owns orchestration, documentation and Hallumina-specific
