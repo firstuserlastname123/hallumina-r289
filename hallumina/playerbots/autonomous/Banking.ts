@@ -41,7 +41,11 @@ export class Banking {
         if (!this.booth) {
             if (!this.discover()) return 'working';
             const area=this.policy.area;
-            this.booth=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).filter(loc=>!this.failedBooths.has(loc)&&LocType.get(loc.type).debugname==='bankbooth' && loc.isValid() && safeTile(loc,player)).sort((a,b)=>distance(player,a)-distance(player,b) || Math.hypot(player.x-a.x,player.z-a.z)-Math.hypot(player.x-b.x,player.z-b.z))[0];
+            const booths=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).filter(loc=>LocType.get(loc.type).debugname==='bankbooth' && loc.isValid() && safeTile(loc,player));
+            booths.sort((a,b)=>distance(player,a)-distance(player,b) || Math.hypot(player.x-a.x,player.z-a.z)-Math.hypot(player.x-b.x,player.z-b.z));
+            // Prefer an alternate booth. If every booth has been tried, the
+            // existing bounded retry can reobserve the nearest temporary failure.
+            this.booth=booths.find(loc=>!this.failedBooths.has(loc))??booths[0];
             if (!this.booth) return 'BANK_UNREACHABLE';
         }
         if (!bankVisible(player)) {
@@ -81,7 +85,9 @@ export class Banking {
             if (player.invFreeSpace(InvType.INV)<1) return 'INVENTORY_BLOCKED';
             const id=bank.items[slot]!.id, before=player.invTotal(InvType.getId('bank'),id);
             if(!this.budget())return 'working';
-            if (!inventoryAction(player,'bank_main:inv',slot,id,1) || player.invTotal(InvType.INV,id)<1 || before-player.invTotal(InvType.getId('bank'),id)!==1) return 'BANK_REJECTED';
+            const carried=player.invTotal(InvType.INV,id);
+            if (!inventoryAction(player,'bank_main:inv',slot,id,1)) return 'BANK_REJECTED';
+            if(player.invTotal(InvType.INV,id)-carried!==1||before-player.invTotal(InvType.getId('bank'),id)!==1)return 'INVENTORY_CHANGED';
             this.protectedItems=this.protectedSnapshot(player);
             this.event('native_tool_withdrawn',{item:id});
         }

@@ -105,11 +105,11 @@ function restart(){
 }
 for(let i=0;i<12;i++)step(false);
 let other,otherIdentity,otherOriginal;
-if(['maze-concurrent','maze-with-genie'].includes(scenario)){
+if(['maze-concurrent','maze-with-genie','fish-shared-spot'].includes(scenario)){
  const db=new DatabaseSync('../playerbots/registry.sqlite',{readOnly:true});otherIdentity=db.prepare("SELECT id,username,save_ref FROM playerbot WHERE provisioning_state='ready' AND id<>? ORDER BY id LIMIT 1").get(identity.id);db.close();assert(otherIdentity,'requires two fresh native saves');otherOriginal=fs.readFileSync(otherIdentity.save_ref);
  const q=PlayerLoading.load(otherIdentity.username,new Packet(otherOriginal),null);q.slot=2;q.uid=((Number(q.username37&0x1fffffn)<<11)|2)>>>0;q.isActive=true;World.players[2]=q;World.playerLoop.add(q.username37,q);World.gameMap.getZone(q.x,q.z,q.level).enter(q);rsbuf.addPlayer(2);q.onLogin();
- const intent=createIntent(otherIdentity.id,['woodcutting'],rt.planning);beginPlan(intent,'lumbridge-trees',characterFacts(q,2),otherIdentity.id,rt.planning);intent.session.minimumMs=7200000;intent.session.durationMs=7200000;
- other={...s,id:otherIdentity.id,username:q.username,player:q,token:randomUUID(),plan:intent,controller:undefined,events:undefined,deathRecovery:undefined,activity:'woodcutting',approach:true};rt.sessions.set(other.id,other);rt.tokens.set(other.token,other);rt.players.set(q,other);rt.inventory.push({id:other.id,username:q.username,archetype:'skiller',preferences:['woodcutting']});rt.target=2;for(const a of ['woodcutting','fishing','mining','combat'])rt.activities[a].maxActive=2;rt.entered(q);
+ const intent=createIntent(otherIdentity.id,[goalActivity],rt.planning);beginPlan(intent,goalActivity==='fishing'?'draynor-small-net':'lumbridge-trees',characterFacts(q,2),otherIdentity.id,rt.planning);intent.session.minimumMs=7200000;intent.session.durationMs=7200000;
+ other={...s,id:otherIdentity.id,username:q.username,player:q,token:randomUUID(),plan:intent,controller:undefined,events:undefined,deathRecovery:undefined,activity:goalActivity,approach:true};rt.sessions.set(other.id,other);rt.tokens.set(other.token,other);rt.players.set(q,other);rt.inventory.push({id:other.id,username:q.username,archetype:'skiller',preferences:[goalActivity]});rt.target=2;for(const a of ['woodcutting','fishing','mining','combat'])rt.activities[a].maxActive=2;rt.entered(q);
  for(let i=0;i<8;i++)step(false);other.controller.stop?.(q);other.events.capture(q);
 }
 let details;
@@ -124,7 +124,7 @@ if(scenario.startsWith('maze')){
  const entered={x:p.x,z:p.z,level:p.level};let interrupted=false,restarted=false,restartReceipt,reverseIssued=false;
  if(scenario==='maze-restored-legacy')s.events.restoreHold({kind:'maze',id:8,reason:'UNSUPPORTED_NATIVE_EVENT_MAZE'});
  if(scenario==='maze-retry-limit'){s.events.restoreHold({kind:'maze',id:8,reason:'NATIVE_EVENT_INTERRUPTED_ON_LOGOUT',maze:{ticks:1201,inputs:64}});}
- let previousCross,desynced=false,overlap=false;
+ let previousCross,desynced=false,overlap=false,reverseCooldown;
  const originalBudget=s.events.budget,originalDiscovery=s.events.discover;
  if(scenario==='maze-aged-dialogue'){let gate=false;s.events.budget=()=>gate&&originalBudget();s.events.discover=()=>gate&&originalDiscovery();for(let i=0;i<650;i++)step();assert.notEqual(s.events.state,'MANUAL_INTERVENTION_REQUIRED');gate=true;}
  afterController=()=>{
@@ -138,7 +138,20 @@ if(scenario.startsWith('maze')){
   if(scenario==='maze-desync'&&!desynced&&maze?.moving&&!p.activeScript&&!p.delayed){const side=[[-1,0],[0,1],[1,0],[0,-1]].find(([dx,dz])=>canTravel(0,p.x,p.z,dx,dz,1,0,CollisionType.NORMAL)&&inMaze({x:p.x+dx,z:p.z+dz,level:0}));assert(side);cancelAction(p);p.queueWaypoints([CoordGrid.packCoord(0,p.x+side[0],p.z+side[1])]);desynced=true;}
   if(scenario==='maze-unrelated-dialogue'&&!overlap&&maze?.metrics.doorCrossings>1&&!p.activeScript&&!p.delayed&&!p.protect){native('[proc,mesbox]',['Unrelated native dialogue must not be continued.']);overlap=true;}
   if(scenario==='maze-overlap'&&!overlap&&maze?.metrics.doorCrossings>1&&!p.activeScript&&!p.delayed&&!p.protect){native('[proc,macro_event_general_spawn]',[2]);assert.equal(p.vars[Vars.getId('macro_event')],8,'native content must reject overlapping general events');overlap=true;}
-  if(q?.door&&q.done&&!previousCross&&(['maze-backtrack','maze-backtrack-route'].includes(scenario)?LocType.get(q.door.type).debugname==='macro_maze_walllow':(LocType.get(q.door.type).debugname??'').includes('safe')))previousCross={...q,at:World.currentTick};
+  if(q?.door&&q.done&&!previousCross&&(['maze-backtrack','maze-backtrack-route','maze-backtrack-cooldown'].includes(scenario)?LocType.get(q.door.type).debugname==='macro_maze_walllow':(LocType.get(q.door.type).debugname??'').includes('safe')))previousCross={...q,at:World.currentTick};
+  if(scenario==='maze-backtrack-cooldown'&&previousCross&&!reverseCooldown&&World.currentTick-previousCross.at>=4){
+   const {door,to}=previousCross;
+   if(World.getLoc(door.loc.x,door.loc.z,0,door.type)){
+    // Model the directional cooldown produced by two interrupted inputs. Suppress
+    // the primary route during this interval to exercise the native fallback.
+    const until=World.currentTick+12,id=door.id+':'+to,route=maze.route.bind(maze);
+    maze.cooldowns.set(id,until);maze.route=actor=>World.currentTick<until?null:route(actor);
+    reverseCooldown={until,doorInputs:maze.metrics.doorInputs,backtracks:maze.metrics.backtrackAttempts};
+   }
+  }else if(reverseCooldown&&World.currentTick<reverseCooldown.until){
+   assert.equal(maze.metrics.doorInputs,reverseCooldown.doorInputs,'Maze fallback issued a native input during the directional door cooldown');
+   assert.equal(maze.metrics.backtrackAttempts,reverseCooldown.backtracks,'Maze fallback selected an unavailable directional door');
+  }
  };
 
  for(let i=0;i<1300&&s.events.metrics.resumptions===round&&s.events.state!=='MANUAL_INTERVENTION_REQUIRED';i++){
@@ -160,18 +173,30 @@ if(scenario.startsWith('maze')){
  if(scenario==='maze-aged-dialogue'){assert(history.ageTicks>=650);assert(history.maze.budgetWaits>0);}
  if(['maze-backtrack','maze-backtrack-route'].includes(scenario)){assert(reverseIssued);assert(history.maze.backtracks>0);if(scenario==='maze-backtrack-route')assert(history.maze.backtrackAttempts>0);}
  if(scenario==='maze-desync'){assert(desynced);assert(history.maze.walkRetries>0);}
+ if(scenario==='maze-backtrack-cooldown')assert(reverseCooldown,'a live native door must enter the directional cooldown reproduction');
  if(scenario==='maze-shrine-cancel'){assert(interrupted);assert(history.maze.shrineRetries>0);assert(history.maze.shrineInputs>1);}
  if(other){for(let i=0;i<1200&&other.events.metrics.resumptions===0&&other.events.state!=='MANUAL_INTERVENTION_REQUIRED';i++)step();assert.equal(other.events.metrics.resumptions,1,JSON.stringify(other.events.snapshot(World.currentTick)));const xp=other.player.stats[8];for(let i=0;i<1200&&other.player.stats[8]===xp;i++)step();assert(other.player.stats[8]>xp);const bytes=Buffer.from(other.player.save()),loaded=PlayerLoading.load(otherIdentity.username,new Packet(bytes),null);assert(Buffer.from(loaded.save()).equals(bytes));assert(fs.readFileSync(otherIdentity.save_ref).equals(otherOriginal));}
 
  const before=p.stats[8];for(let i=0;i<1600&&p.stats[8]===before;i++)step();assert(p.stats[8]>before,JSON.stringify(s.controller.snapshot(p)));
- exactSave();details={entered,nativeMaze:history.maze,nativeReturn:true,goalPreserved:true,nativeXpTenthsAfter:p.stats[8]-before,saveRoundTrip:true,restart:restartReceipt??null,concurrent:other?{actors:2,otherEvent:scenario==='maze-concurrent'?'maze':'genie',nativeCompletion:true,subsequentNativeXp:true,saveRoundTrip:true}:null};
+ exactSave();details={entered,nativeMaze:history.maze,nativeReturn:true,goalPreserved:true,nativeXpTenthsAfter:p.stats[8]-before,saveRoundTrip:true,backtrackCooldownExercised:Boolean(reverseCooldown),restart:restartReceipt??null,concurrent:other?{actors:2,otherEvent:scenario==='maze-concurrent'?'maze':'genie',nativeCompletion:true,subsequentNativeXp:true,saveRoundTrip:true}:null};
  }
  repetitions.push(details);
  }
  if(scenario==='maze-repeat')details={repetitions,saveRoundTrip:true};
+}else if(scenario==='fish-ended-after-progress'){
+ const before=p.stats[10];for(let i=0;i<2000&&p.stats[10]===before;i++)step();
+ assert(p.stats[10]>before&&p.target&&'nid' in p.target,'initial native catch and target required');
+ const goal=structuredClone(plan.goal),caught=p.stats[10],interruptions=s.controller.metrics.failedInteractions;
+ cancelAction(p);
+ for(let i=0;i<15&&!events.some(e=>e.name==='native_gathering_action_ended');i++)step();
+ assert(events.some(e=>e.name==='native_gathering_action_ended'),'settled catch must end with a native progress observation');
+ assert.equal(s.controller.metrics.failedInteractions,interruptions);
+ for(let i=0;i<700&&p.stats[10]===caught;i++)step();
+ assert(p.stats[10]>caught);assert.deepEqual(plan.goal,goal);exactSave();
+ details={nativeXpBeforeInterruption:caught-before,nativeXpAfterInterruption:p.stats[10]-caught,goalPreserved:true,saveRoundTrip:true};
 }else if(scenario.startsWith('fish')){
  const before=p.stats[10];
- for(let i=0;i<2000&&(p.stats[10]===before||!p.target||!('nid' in p.target));i++)step();
+ for(let i=0;i<2000&&(p.stats[10]===before||!p.target||!('nid' in p.target)||other&&(!other.player.target||distance(other.player,p)>4));i++)step();
  assert(p.stats[10]>before,JSON.stringify({failure:'native fishing must precede the event',tools:p.getInventory(Inv.INV).items,plan,event:s.events.snapshot(World.currentTick),controller:s.controller.snapshot(p)}));assert(p.invTotal(Inv.INV,Obj.getId('net'))>0);
  const acquisition=scenario==='fish-banked'?await bankedSpare():null;
  if(acquisition){for(let i=0;i<600&&(!p.target||!('nid' in p.target));i++)step();assert(p.target&&'nid' in p.target);}
@@ -183,8 +208,29 @@ if(scenario.startsWith('maze')){
  };
  const rng=JavaRandom.nextDouble;JavaRandom.nextDouble=()=>0;
  const spot=p.target;cancelAction(p);assert(npcAction(p,spot,1),'ordinary Net click required');
+ const bystanderXp=other?.player.stats[10];
+ if(other){
+  const q=other.player;cancelAction(q);assert(npcAction(q,spot,1),'second angler must use the same native spot');assert.equal(q.target,spot);
+  // Observe the native variant on the second angler's target before either
+  // controller gets another turn to invalidate the transformed fishing spot.
+  const {detectEvent}=await at('hallumina/RandomEventDetector');
+  const processInteraction=q.processInteraction.bind(q);
+  q.processInteraction=()=>{};
+  const advance=World.processPlayers.bind(World);let sawBigFish=false;
+  World.processPlayers=()=>{
+   advance();
+   if(NpcType.get(spot.type).debugname==='macro_bigfish'&&q.target===spot){
+    sawBigFish=true;
+    assert.notEqual(detectEvent(q,()=>false)?.kind,'big_fish','shared native spot does not prove this angler lost their tool');
+    q.processInteraction=processInteraction;
+   }
+  };
+  afterController=()=>{if(sawBigFish){World.processPlayers=advance;afterController=()=>{};}};
+  other.sharedSpotObserved=()=>sawBigFish;
+ }
  for(let i=0;i<40&&!nestedFishSource;i++){const timer=p.timers.get(Scripts.getByName('[timer,general_macro_events]').id);p.afkEventReady=!(timer&&World.currentTick+1>=timer.clock+timer.interval);step();}
  JavaRandom.nextDouble=rng;p.afkEventReady=false;assert(nestedFishSource,'nested native Big Fish procedure must execute');
+ if(other)assert(other.sharedSpotObserved(),'the second angler must observe the transformed spot while still targeting it');
  let cancelled=false,restartReceipt;
  if(['fish-expired','fish-banked'].includes(scenario)){for(let i=0;i<180;i++)step(false);}
  if(scenario==='fish-restart'){for(let i=0;i<40&&(p.activeScript||p.delayed||p.protect);i++){eventContinue(p,true);step(false);}restartReceipt=restart();}
@@ -199,7 +245,17 @@ if(scenario.startsWith('maze')){
  if(scenario!=='fish-banked')assert.equal(p.invTotal(Inv.INV,Obj.getId('net')),1);assert(events.some(e=>e.name==='native_big_fish_tool_loss'));assert.deepEqual(plan.goal,goal);if(scenario!=='fish-banked')assert.equal(JSON.stringify(p.getInventory(Inv.getId('bank')).items),bank);
  const after=p.stats[10];for(let i=0;i<700&&p.stats[10]===after;i++)step();assert(p.stats[10]>after,'native Fishing XP must resume after genuine tool recovery');
  if(scenario==='fish-banked'){assert.equal(p.invTotal(Inv.INV,Obj.getId('net')),1);assert.equal(p.invTotal(Inv.getId('bank'),Obj.getId('net')),0);assert(events.some(e=>e.name==='native_tool_withdrawn'));}
- exactSave();details={acquisition,nestedFishSource,nativeLossObserved:true,ownedDropRecovered:scenario!=='fish-banked',bankedSpareWithdrawn:scenario==='fish-banked',nativeXpTenthsAfter:p.stats[10]-after,goalPreserved:true,saveRoundTrip:true,cancelled};
+ let concurrent=null;
+ if(other){
+  const q=other.player;
+  for(let i=0;i<700&&q.stats[10]===bystanderXp;i++)step();
+  assert(q.stats[10]>bystanderXp,'the second angler must continue earning native Fishing XP');
+  assert.equal(other.events.metrics.encountered,0);assert.equal(q.invTotal(Inv.INV,Obj.getId('net')),1);
+  const bytes=Buffer.from(q.save());assert(Buffer.from(PlayerLoading.load(otherIdentity.username,new Packet(bytes),null).save()).equals(bytes));
+  assert(fs.readFileSync(otherIdentity.save_ref).equals(otherOriginal));
+  concurrent={actors:2,bystanderNativeXpTenths:q.stats[10]-bystanderXp,bystanderEventEncounters:0,bystanderSaveRoundTrip:true};
+ }
+ exactSave();details={acquisition,nestedFishSource,nativeLossObserved:true,ownedDropRecovered:scenario!=='fish-banked',bankedSpareWithdrawn:scenario==='fish-banked',nativeXpTenthsAfter:p.stats[10]-after,goalPreserved:true,saveRoundTrip:true,cancelled,concurrent};
  }
 }else if(scenario==='recovery-cross'){
  const initial=p.stats[8];for(let i=0;i<900&&p.stats[8]===initial;i++)step();assert(p.stats[8]>initial);

@@ -81,11 +81,13 @@ export class MazeRecovery {
     private bank:Items;
     private xp:number[];
     reason:string|null=null;
+    lastAttempt:string|null=null;
+    lastSuccess:string|null=null;
     readonly metrics={observations:0,walks:0,doorInputs:0,doorCrossings:0,rejections:0,interruptedInputs:0,shrineInputs:0,rewardOperations:0,dialogues:0,budgetWaits:0,resyncs:0,backtracks:0,backtrackAttempts:0,walkRetries:0,shrineRetries:0};
     constructor(p:Player,private started:number,private budget:()=>boolean,private discover:()=>boolean,private input:()=>void){
         this.returnTo=CoordGrid.unpackCoord(playerVar(p,'macro_event_target_coord'));this.bank=bankItems(p);this.xp=[...p.stats];
     }
-    snapshot(){return {...this.metrics,observedTiles:this.seen.size,rejectedSides:this.rejected.size,nativeShrineCompleted:this.rootDone,nativeExitCompleted:this.exited,reason:this.reason};}
+    snapshot(){return {...this.metrics,observedTiles:this.seen.size,rejectedSides:this.rejected.size,coolingSides:this.cooldowns.size,nativeShrineCompleted:this.rootDone,nativeExitCompleted:this.exited,reason:this.reason,lastAttempt:this.lastAttempt,lastSuccess:this.lastSuccess};}
     message(message:ServerGameMessage){
         if(this.pending?.door&&message instanceof IfSetText&&message.text==="I don't think that's the right way.")this.pending.refused=true;
     }
@@ -107,11 +109,11 @@ export class MazeRecovery {
         const pending=this.pending;if(!pending||pending.done||!sameLoc(context?.loc,pending.identity))return;
         if(pending.door&&name==='[oploc1,_macro_maze_wall_door]'){
             if(this.backtrackPlan?.door.id===pending.door.id)this.backtrackPlan=undefined;
-            if(inMaze(p)&&key(p.x,p.z)===pending.to){this.metrics.doorCrossings++;if(this.lastDoor?.id===pending.door.id&&this.lastDoor.to===pending.from)this.metrics.backtracks++;this.lastDoor={id:pending.door.id,from:pending.from,to:pending.to};this.resyncs=0;pending.done=true;}
+            if(inMaze(p)&&key(p.x,p.z)===pending.to){this.lastSuccess=`Maze door ${pending.door.id}`;this.metrics.doorCrossings++;if(this.lastDoor?.id===pending.door.id&&this.lastDoor.to===pending.from)this.metrics.backtracks++;this.lastDoor={id:pending.door.id,from:pending.from,to:pending.to};this.resyncs=0;pending.done=true;}
             else {const id=pending.door.id+':'+pending.from;if(pending.refused){this.rejected.add(id);this.metrics.rejections++;}else {this.metrics.interruptedInputs++;if((this.attempts.get(id)??0)>=2)this.cooldowns.set(id,World.currentTick+12);}pending.done=true;}
         }else if(!pending.door&&name==='[oploc1,macro_maze_complete]'&&!inMaze(p)){
             if(this.rewardPotential===undefined||this.operations!==(this.rewardPotential>0?3:0)){this.reason='NATIVE_MAZE_REWARD_UNVERIFIED';return;}
-            this.rootDone=true;pending.done=true;
+            this.lastSuccess='Maze shrine';this.rootDone=true;pending.done=true;
         }else if(!pending.door&&name==='[oploc1,macro_maze_complete]'){this.reason='NATIVE_MAZE_COMPLETION_UNVERIFIED';}
     }
     private observe(p:Player){
@@ -135,10 +137,14 @@ export class MazeRecovery {
         }
         this.metrics.observations++;
     }
+    private doorAvailable(door:Door,from:number,tick:number){
+        const id=door.id+':'+from;
+        return !this.rejected.has(id)&&(this.cooldowns.get(id)??0)<=tick;
+    }
     private route(p:Player):Edge[]|null {
         const start=key(p.x,p.z),doorEdges=new Map<number,Edge[]>();
         for(const d of this.doors.values())for(const [from,to] of [[d.a,d.b],[d.b,d.a]]){
-            if(!this.seen.has(from)||!this.seen.has(to)||this.rejected.has(d.id+':'+from)||(this.cooldowns.get(d.id+':'+from)??0)>World.currentTick)continue;
+            if(!this.seen.has(from)||!this.seen.has(to)||!this.doorAvailable(d,from,World.currentTick))continue;
             const es=doorEdges.get(from)??[];es.push({to,door:d});doorEdges.set(from,es);
         }
         return observedMazeRoute<Edge>(start,n=>[...(this.walks.get(n)??[]).map(to=>({to})),...(doorEdges.get(n)??[])],n=>{
@@ -167,7 +173,7 @@ export class MazeRecovery {
             const script=p.activeScript,scripts=[script.script,...script.frames.slice(0,script.fp).map(f=>f.script)];
             if(!scripts.some(s=>s.fileName==='macro_event_maze.rs2'))return this.fail('NATIVE_MAZE_UNRELATED_DIALOGUE');
             if(!this.budget()){this.metrics.budgetWaits++;return 'working';}
-            if(eventContinue(p)){this.input();this.metrics.dialogues++;this.busySince=undefined;return 'working';}
+            if(eventContinue(p)){this.lastAttempt='Continue Maze dialogue';this.input();this.metrics.dialogues++;this.busySince=undefined;return 'working';}
         }
         if(p.activeScript||p.protect||p.delayed){this.busySince??=tick;if(tick-this.busySince>60)return this.fail('NATIVE_MAZE_ACTION_TIMEOUT');return 'working';}
         this.busySince=undefined;
@@ -194,13 +200,14 @@ export class MazeRecovery {
             }else if(progress==='retry')return 'working';
             else {cancelAction(p);if(!this.resync())return this.fail('NATIVE_MAZE_RESYNC_LIMIT');}
         }
+        if(this.backtrackPlan&&!this.doorAvailable(this.backtrackPlan.door,this.backtrackPlan.entry,tick))return 'working';
         if(!this.discover())return 'working';this.observe(p);
         let route=this.backtrackPlan?this.backtrackRoute(p,this.backtrackPlan):this.route(p);
         if(!route&&!this.backtrackPlan&&this.lastDoor){
             // solveMaze's bounded previous-door step-back, rebuilt from the
             // observed position. A learned wrong-side edge is never retried.
             const last=this.lastDoor,d=this.doors.get(last.id),id=last.id+':'+last.to;
-            if(d&&!this.rejected.has(id)&&!this.backtracked.has(id)){
+            if(d&&this.doorAvailable(d,last.to,tick)&&!this.backtracked.has(id)){
                 const back=observedMazeRoute<Edge>(key(p.x,p.z),n=>(this.walks.get(n)??[]).map(to=>({to})),n=>n===last.to,()=>null);
                 if(back&&this.resync()){this.backtracked.add(id);this.metrics.backtrackAttempts++;this.backtrackPlan={door:d,entry:last.to,exit:last.from};route=[...back,{to:last.from,door:d}];}
             }
@@ -210,12 +217,13 @@ export class MazeRecovery {
         if(!first){
             if(!this.shrine||!this.budget())return 'working';
             if(this.metrics.shrineInputs>=6)return this.fail('NATIVE_MAZE_INTERACTION_LIMIT');
-            this.pending={from:key(p.x,p.z),to:-1,at:tick,loc:this.shrine,identity:{x:this.shrine.x,z:this.shrine.z,level:0,type:this.shrine.type,angle:this.shrine.angle,shape:this.shrine.shape},done:false};this.operations=0;this.input();this.metrics.shrineInputs++;
+            this.lastAttempt='Maze shrine';this.pending={from:key(p.x,p.z),to:-1,at:tick,loc:this.shrine,identity:{x:this.shrine.x,z:this.shrine.z,level:0,type:this.shrine.type,angle:this.shrine.angle,shape:this.shrine.shape},done:false};this.operations=0;this.input();this.metrics.shrineInputs++;
             if(!locationAction(p,this.shrine,1,true)){this.failedStands.add(key(p.x,p.z));this.metrics.shrineRetries++;this.pending=undefined;this.settleUntil=tick+1;}
         }else if(first.door){
             const d=first.door,from=key(p.x,p.z),id=d.id+':'+from;
+            if(!this.doorAvailable(d,from,tick))return 'working';
             const loc=World.getLoc(d.loc.x,d.loc.z,0,d.type);if(!loc){return 'working';}
-            if(!this.budget())return 'working';this.attempts.set(id,(this.attempts.get(id)??0)+1);this.input();this.metrics.doorInputs++;
+            if(!this.budget())return 'working';this.lastAttempt=`Maze door ${d.id}`;this.attempts.set(id,(this.attempts.get(id)??0)+1);this.input();this.metrics.doorInputs++;
             this.pending={door:d,from,to:first.to,at:tick,loc,identity:{x:loc.x,z:loc.z,level:0,type:loc.type,angle:loc.angle,shape:loc.shape},done:false};
             if(!locationAction(p,loc,1,true)){if((this.attempts.get(id)??0)>=2)this.cooldowns.set(id,tick+12);this.metrics.interruptedInputs++;this.pending=undefined;this.settleUntil=tick+1;}
         }else {
