@@ -1,5 +1,7 @@
 # PR #18 native recovery validation
 
+> Historical first pass. The December 26 owner campaign failed. See [targeted corrections and updated owner commands](pr18-targeted-recovery.md) for the new diagnostic schema, failure export and follow-up evidence.
+
 The [rs2b0t capability comparison](pr18-rs2b0t-parity.md) records source, compatibility, prerequisites and follow-up priorities. The base is merged `main` at `f4e730cff216fd214b6dd79ad54e7fc058cff138`. The four-hour acceptance wrapper and upstream gitlinks retain their PR #17 revisions. The December 21 aggregate, historical receipts and failed attempts remain in the PR #17 evidence files.
 
 ## Corrections and limits

@@ -1,7 +1,9 @@
 # Hallumina r289
 
 PR #18 compares the pinned [rs2b0t capabilities and native runtime](docs/pr18-rs2b0t-parity.md)
-and adds [recovery corrections, validation and independent acceptance commands](docs/pr18-native-recovery-validation.md).
+and adds [native recovery corrections](docs/pr18-native-recovery-validation.md).
+The December 26 independent run **failed** on one tick overrun. See the
+[targeted fixes, regression evidence and current owner commands](docs/pr18-targeted-recovery.md).
 
 PR #17's [final acceptance and manual merge review](docs/pr17-final-acceptance.md)
 records the December 21 independent four-hour campaign at `898dbe5`: infrastructure

@@ -1,6 +1,6 @@
 # Hallumina r289 — Project status, roadmap and session handoff
 
-**Last reviewed:** 2026-12-26 (America/New_York).  
+**Last reviewed:** 2026-12-26 (America/New_York), after the independent PR18 run.
 **Repository:** https://github.com/firstuserlastname123/hallumina-r289  
 **Status:** Living project record. Update this file in every significant PR or acceptance handoff. This is a navigation and decision record, not a replacement for executable code, source-bound receipts, or owner approval.
 
@@ -11,7 +11,7 @@
 3. Continue the current approved milestone; do not open an unrelated feature PR just because context was lost. If acceptance evidence is missing, request it or provide the existing independent-run commands. Do not declare a pass from an aggregate or invented output.
 4. Read the phase table below and its linked design docs before starting the next phase. One bounded, independently testable vertical slice per PR; record new dependencies, tested SHA, outcomes, unresolved gaps and next action here. Preserve historical evidence with links, not wholesale copies.
 5. User preference: reproduce defects deterministically and use accelerated native fixtures, then concurrent native fixtures. Reserve authenticated 100-bot four-real-hour runs for meaningful release gates, not every patch. Give the owner exact commands for unattended VM campaigns and review anonymized results on return; do not consume agent time watching a timer.
-6. Never merge or deploy automatically. Do not modify or access the persistent worlds without explicit approval. This handoff update is documentation only.
+6. Never merge or deploy automatically. Do not modify or access the persistent worlds without explicit approval. Stay on the approved PR18 recovery work until a separate decision.
 
 ## 2. What we are building and what we are not
 
@@ -21,7 +21,7 @@ The previous r254 project was [Lost City Singleplayer Progressive](https://githu
 
 **Non-negotiable:** no fabricated XP, injected resources/equipment/rewards, forced quest completion, arbitrary teleportation or collision bypass, hidden puzzle answers, direct DB/progression edits, duplicate items/sessions, suppressed random events, or silent clearing of safety holds. Initial provisioning is not earned progression. Native death proof is not event-completion proof. Use ordinary supported actions and verify their resulting native state. Observe legitimate inventory deltas, eligible targets, native restrictions, conservation and saves. Preserve upstream license notices; do not copy proprietary assets/content. Source presence does not prove a playable or bot-trainable feature.
 
-## 3. Verified baseline at this review
+## 3. Baseline at the first PR18 handoff (historical)
 
 | Item | Exact state before this documentation update |
 | --- | --- |
@@ -61,7 +61,7 @@ Do not update pins incidentally. Main does not contain PR18 gameplay as of the r
 
 Use the PR links and historical docs for scope; summaries do not prove broad functionality.
 
-## 4. Latest independent endurance evidence — PR17, not PR18
+## 4. Historical PR17 endurance evidence
 
 [Final acceptance](docs/pr17-final-acceptance.md) and [comparison](docs/pr18-rs2b0t-parity.md). Four user-operated, separate four-hour campaigns with 100 logged-in actors earned a combined 3,366,029.2 native XP. Independent campaign results (not controlled head-to-head experiments):
 
@@ -74,9 +74,22 @@ Use the PR links and historical docs for scope; summaries do not prove broad fun
 
 Latest: 14,400.6567 seconds, uninterrupted 100 over 24,001 tick observations, 100/100 exact saves/logouts; zero failed saves, controller errors, unreleased owners or tick overruns; mean/P99/max 39.007/65/246 ms, peak sampled process RSS 1,044.43 MiB. Infrastructure PASS; autonomy missed prior 80% goal. Seven `NATIVE_EVENT_RETRY_LIMIT`, two `NATIVE_FISHING_TOOL_LOSS_UNOBSERVED`, one `UNRESOLVED_EVENT_AFTER_RESPAWN`. The PR18 report includes 73 recovery attempts / 71 selections / 49 confirmed recoveries and 97/118 final-hour observations at 70+ producers (82.2%). These are aggregate owner-reported observations; event types and individual timelines are absent. Do not equate the seven holds to Maze or count recoveries as distinct people/cross-activity switches. Recent progress, inactivity and holds can overlap. Earlier evidence is preserved; never overwrite historical runs.
 
-## 5. PR18 review: decision and outstanding work
+## 5. PR18 decision and independent endurance evidence
 
-**Recommendation: do not merge yet.** PR18's corrections are narrow and consistent with native safety, but four-hour infrastructure and autonomy acceptance are missing. No new native runs were executed in this review. The review compared the PR, changed-file patches, committed receipts and prior roadmap, not an exhaustive audit of all functions or private VM logs.
+**Keep PR18 open in draft. Infrastructure FAIL. Autonomy targets missed.** The owner ran the December 26, 2026 VirtualBox campaign at exact draft head [`1035a8fba9a614516946b5cc741a447c28b3cc84`](https://github.com/firstuserlastname123/hallumina-r289/commit/1035a8fba9a614516946b5cc741a447c28b3cc84). Main remained `f4e730cff216fd214b6dd79ad54e7fc058cff138`. This is owner-reported evidence. The private VM artifacts were not supplied. Preserve the original **FAIL** and `native_tick_budget_overrun` regardless of subsequent fixes.
+
+| December 26 measure | Result |
+| --- | --- |
+| Authenticated observation | 14,400.358 seconds, 100 uninterrupted characters, 24,000 observations, 933,460.2 authentic XP |
+| Persistence and shutdown | 100 exact saves and completed logouts, zero failed saves, unreleased owners or controller errors, graceful exit |
+| Productivity and recovery | 79 recent, 15 sustained inactive, 11 held. 38 confirmed same-activity recoveries, zero confirmed cross-activity. 90.68% of final-hour observations reached 70 recent producers, exceeding 90%. |
+| Native performance | 40.139 ms full-population mean, 70 ms full-population P99, 72 ms whole-campaign P99. Peak sampled RSS 1,034.51 MiB. 24,132 tick measurements recovered, zero conflicts. One **640 ms** tick at measurement index 17548, next longest 319 ms. The zero-overrun gate failed. |
+
+Nine Maze deadlines (8–15 inputs each), one lost axe reconciliation failure and one missing owned net accounted for the eleven final holds. See the [targeted corrections, anonymous reproductions, limitations and owner procedure](docs/pr18-targeted-recovery.md). No longer campaign was run in development. No merge, persistent deployment or PR19 authorization.
+
+### Initial review (before the December 26 campaign)
+
+The initial handoff reviewed the following changes before independent PR18 results were available. The review compared the PR, changed-file patches, committed receipts and prior roadmap, not an exhaustive audit of all functions or private VM logs.
 
 | Change (native controller under `hallumina/playerbots/autonomous/`) | Review disposition |
 | --- | --- |
@@ -96,13 +109,13 @@ Read [source-backed parity matrix](docs/pr18-rs2b0t-parity.md), [74-script inven
 - 8,350 unchanged targeted upstream tests passed, 329 skipped; full suite: 12,449 pass, 355 skip, one AccountLeveler default timeout; isolated 9/9 matrix passed. 87 Hallumina unit/coordinator checks passed; seven native ownership/assignment/productivity groups passed after correct staging. Engine/client/staged typechecks, fresh Content build, startup smoke, stopped-world overlay upgrade and shutdown recorded as passed. Staged lint **649 errors / 15 warnings** remains; known baseline login-key issues disclosed. No blanket all-green claim.
 - Controlled native fixtures exercise actual scripts and saves with injected **test setup conditions**, not artificial production progression. Concurrent native Maze, Fishing, banking and 15-Woodcutter contention (14 with XP, 39 depletions, 38 regenerations) support local mechanisms. Fixture source hashes are version-specific; do not silently attribute all intermediate receipts to the final SHA.
 - Short authenticated operation at gameplay SHA `30f8955`: 12 actors, 45.829 seconds, 77 native observations, 51.5 native XP, 12 exact saves/logouts, zero failures/owners/errors/overruns, one recent producer, mean/P95/P99 41.675/84/246 ms. P99 equals maximum at 77 observations; above proposed 150 ms. This validates login, persistence and export, **not full population autonomy or performance**.
-- **Review finding (diagnostics):** `RandomEvents.finish` emits `random_event_completed` with outcome; `PlayerbotRuntime.controllerEvent` increments trace `verifiedCompletions` for all non-unknown completed kinds, without distinguishing `NATIVE_RESOLUTION`, `NATIVE_ESCAPE`, `NATIVE_EVENT_LIFETIME_ENDED` or `NATIVE_PENALTY_TELEPORT`. Thus this field counts verified terminal settlements, not necessarily successful solves. Do not use it alone to infer solution rates. Add an outcome-specific counter and focused positive/escape/penalty regression or explicitly label the existing metric as settlement before claiming solve-rate improvement. Likewise `native_xp_after_recovery` is a subsequent observed XP marker, not attribution to a specific event. Keep original `solved`, `failed`, `escaped`, hold and productivity metrics distinct. This is a source-level reporting concern, not proof of an unsafe gameplay bypass.
+- **Historical review finding (diagnostics at 1035a8f):** `RandomEvents.finish` emits `random_event_completed` with outcome; `PlayerbotRuntime.controllerEvent` increments trace `verifiedCompletions` for all non-unknown completed kinds, without distinguishing `NATIVE_RESOLUTION`, `NATIVE_ESCAPE`, `NATIVE_EVENT_LIFETIME_ENDED` or `NATIVE_PENALTY_TELEPORT`. Thus this field counts verified terminal settlements, not necessarily successful solves. Do not use it alone to infer solution rates. Add an outcome-specific counter and focused positive/escape/penalty regression or explicitly label the existing metric as settlement before claiming solve-rate improvement. Likewise `native_xp_after_recovery` is a subsequent observed XP marker, not attribution to a specific event. Keep original `solved`, `failed`, `escaped`, hold and productivity metrics distinct. This is a source-level reporting concern, not proof of an unsafe gameplay bypass.
 - No certainty that the eight corrections address all ten historical holds. Real-world attribution and durability of productivity improvement remain unverified.
 
 ### Next action and PR18 acceptance gates
 
-1. Review the exact current PR head; if incorporating additional code, reproduce and test only the relevant failures first (especially outcome telemetry). Do not rerun long campaigns just to check docs.
-2. On the owner's VirtualBox VM, independently execute the existing [four-hour procedure](docs/pr18-native-recovery-validation.md#independent-four-hour-virtualbox-acceptance) against the exact chosen full head SHA with a **fresh disposable** source/runtime/evidence parent. Let it run unattended. Verify pins, clean source, adequate free disk/RAM and unused ports. Use head from current review, not a stale historical SHA. Do not run in or overwrite any old test or persistent world.
+1. Review the correction evidence and the exact PR head. The December 26 result remains FAIL. The slow tick cannot be attributed from aggregate timing alone.
+2. On the owner's VirtualBox VM, independently execute the [post-correction procedure](docs/pr18-targeted-recovery.md#owner-run-acceptance) against the exact chosen full head SHA with a **fresh disposable** source/runtime/evidence parent. Let it run unattended. Verify pins, clean source, adequate free disk/RAM and unused ports. Use head from current review, not a stale historical SHA. Do not run in or overwrite any old test or persistent world.
 3. Review anonymous summary, campaign/audit records and trace coverage. Record actual SHA, duration and hardware; report unknowns, dropped traces and all failures. No automatic retries or threshold relaxation.
 4. PR18 proposed gates: 100 uninterrupted at native tick resolution, 14,400+ measured real seconds after full activation, 100 exact native saves and acknowledged logouts, zero controller errors/failed saves/ownership leaks/tick overruns; P99 <=150 ms; >=85 recently productive, <=5 intervention-held, <=10 sustained inactive at endpoint; >=90% final-hour samples with >=70 producers. Compare genuine XP/hold types/region/activity/recovery outcomes, not endpoints alone.
 5. If withheld thresholds or safety proofs fail, isolate actual distinct failures using trace/event/receipt context; add targeted regressions and rerun focused tiers. Any exception requires explicit owner review. Once satisfied, present merge recommendation; owner merges separately. Deployment also separate approval.
@@ -161,4 +174,6 @@ Reference: [PR18 parity matrix and follow-up](docs/pr18-rs2b0t-parity.md), [coop
 - **2026-12-21:** latest independently reported PR17 100/4h campaign at `898dbe5`: infrastructure PASS, autonomy shortfall 78 recent / 12 inactive / 10 held. 
 - **2026-12-22 ET / 23 UTC:** PR17 merged; PR18 opened as behavioral parity and targeted recovery.
 - **2026-12-24:** comprehensive assessment/roadmap completed; concluded native infrastructure strong, long-term solo community incomplete. Prioritize earned supplies and personal controls after PR18.
-- **2026-12-26:** fresh read-only PR18 source/diff and receipt review at `e60e987c`: still draft and unmerged, no independent 100/4h acceptance found, added event-settlement interpretation finding. This Markdown and its AGENTS pointer are documentation-only; no changes to runtime, tests, pins, worlds or deployments. **Next owner action: finish PR18 focused review and independent acceptance; then decide merge.** Append/update this log after each milestone. 
+- **2026-12-26:** fresh read-only PR18 source/diff and receipt review at `e60e987c`: still draft and unmerged, no independent 100/4h acceptance found, added event-settlement interpretation finding. This Markdown and its AGENTS pointer are documentation-only; no changes to runtime, tests, pins, worlds or deployments. This entry predates the independent run.
+- **2026-12-26, independent owner test:** draft `1035a8fba9a614516946b5cc741a447c28b3cc84` failed the zero-overrun gate. See section 5. Recent, held and inactive endpoints also missed their proposed targets.
+- **2026-12-26, targeted correction:** gameplay and diagnostics [`1aa5c9cdbd802bf58283f66c43e32d8201b1fb20`](https://github.com/firstuserlastname123/hallumina-r289/commit/1aa5c9cdbd802bf58283f66c43e32d8201b1fb20) reproduce the deadline under contention, missed nested axe split and an expired net before first pickup. The runtime schedules a denied event within existing caps, reconciles exact split/repair receipts and verifies owned drops and bank spares. First-hold snapshots, separate settlement outcomes, bounded slow ticks and a failure-only export support the next review. The original VM outlier has no identified cause. See [focused evidence and the next independent procedure](docs/pr18-targeted-recovery.md). These are controlled mechanisms. The surviving December evidence cannot establish one cause for all nine Maze holds.
