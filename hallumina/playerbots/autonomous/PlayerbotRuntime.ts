@@ -51,6 +51,7 @@ import {trainingSites,trainingSite,atSite,physicalRegion,geographicContext,type 
 
 import {DeathRecovery,RecoveryRecords,nativeDead,type RecoveryRecord} from './EnduranceRecovery.js';
 import {EnduranceTimeline} from './EnduranceTimeline.js';
+import {WorldStat} from '#/engine/WorldStat.js';
 import {RecoveryTrace} from './RecoveryTrace.js';
 
 type NativeWorld = typeof import('#/engine/World.js').default;
@@ -91,6 +92,7 @@ type Session = {
     trace?:RecoveryTrace;
     lastEventScript?:{name:string;source:string;state:string};
     traceState?:string;
+    eventWaitSince?:number;
     recoveryRecord?:RecoveryRecord;
     id: string;
     token: string;
@@ -168,6 +170,8 @@ export class PlayerbotRuntime {
     private authSamples = new Samples();
     private logoutSamples = new Samples();
     private overruns = 0;
+    private timing={controllers:0,maze:0,trace:0,logging:0,scene:0};
+    private slowTicks:Record<string,number>[]=[];
     private fullTickMs = 0;
     private pendingSaveTimes = new Map<string, number>();
     private cpuAt = process.cpuUsage();
@@ -338,7 +342,7 @@ export class PlayerbotRuntime {
             humans: this.world ? Array.from(this.world.playerLoop.all()).filter(player => !this.manages(player)).length : 0,
             regions: Object.fromEntries(Array.from(this.sessions.values()).filter(current => current.region).reduce((counts, current) => counts.set(current.region!.id, (counts.get(current.region!.id) ?? 0) + 1), new Map<string, number>())),
             unresolvedSessions: Array.from(this.sessions.values()).filter(current => current.aborting || current.saveAt).length,
-            performance: { tick: this.tickSamples.summary(), tickWindow: this.tickSamples.window(), authentication: this.authSamples.summary(), logout: this.logoutSamples.summary(), overruns: this.overruns, tickIntervalMs: this.world?.tickRate, cpuPercent: this.cpuPercent, memory: process.memoryUsage(), saveQueueAgeMs: this.saveAge(), nativeLoginQueue: this.world?.loginRequests?.size ?? 0, nativeSaveQueue: this.world?.logoutRequests?.size ?? 0 },
+            performance: { slowTicks:this.slowTicks, tick: this.tickSamples.summary(), tickWindow: this.tickSamples.window(), authentication: this.authSamples.summary(), logout: this.logoutSamples.summary(), overruns: this.overruns, tickIntervalMs: this.world?.tickRate, cpuPercent: this.cpuPercent, memory: process.memoryUsage(), saveQueueAgeMs: this.saveAge(), nativeLoginQueue: this.world?.loginRequests?.size ?? 0, nativeSaveQueue: this.world?.logoutRequests?.size ?? 0 },
             service: this.service, configuration: this.config, activities: { configuration: this.activities, activeWoodcutters: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'woodcutting').length, activeFishermen: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'fishing').length, activeMiners: Array.from(this.sessions.values()).filter(s => s.desired && s.activity === 'mining').length, activeCombatants: Array.from(this.sessions.values()).filter(s=>s.desired&&s.activity==='combat').length, history: this.activityHistory } };
     }
 
@@ -356,11 +360,15 @@ export class PlayerbotRuntime {
     }
 
     private event(event: string, extra: Record<string, unknown> = {}, s = this.session) {
+        const start=performance.now();
         console.log(JSON.stringify({ component: 'playerbot-runtime', event, id: s?.id, username: s?.username || undefined, tick: this.world?.currentTick ?? 0, state: s?.phase ?? 'OFFLINE', ...extra }));
+        this.timing.logging+=performance.now()-start;
     }
 
     tick(world: NativeWorld) {
         if (!pilotEnabled()) return;
+        const controllerStart=performance.now();
+        this.timing={controllers:0,maze:0,trace:0,logging:0,scene:0};
         this.world = world; this.ticks++;
         this.metrics.maxWorldTickMs = Math.max(this.metrics.maxWorldTickMs, world.lastCycleStats[0]);
         if (populationEnabled()) this.reconcile(world);
@@ -368,8 +376,21 @@ export class PlayerbotRuntime {
         if (this.routeTick !== world.currentTick) { this.routeTick = world.currentTick; this.routesLeft = this.pressure.paused ? 1 : this.config.routeBudgetPerTick; this.discoveriesLeft = this.pressure.paused ? 1 : this.activities.discoveryBudgetPerTick; }
         const ordered = Array.from(this.sessions.values());
         const offset = this.routeAfter ? (ordered.findIndex(s => s.id === this.routeAfter) + 1) % (ordered.length || 1) : 0;
-        for (let index = 0; index < ordered.length; index++) {
-            const s = ordered[(index + offset) % ordered.length];
+        if(offset)ordered.push(...ordered.splice(0,offset));
+        // A scan and its input need grants on the same turn. The ordinary
+        // cursor moves on either grant, so it can repeatedly skip a two-tick
+        // event. Let at most one previously denied, due event go first.
+        // Leave every third single-slot tick in ordinary rotation.
+        if(Math.min(this.discoveriesLeft,this.routesLeft)>1||world.currentTick%3!==0){
+            let first:Session|undefined;
+            for(const candidate of ordered){
+                if(candidate.eventWaitSince===undefined||!candidate.desired||!candidate.player?.isActive||
+                    !candidate.events?.dueForBudget(world.currentTick))continue;
+                if(!first||candidate.eventWaitSince<first.eventWaitSince!)first=candidate;
+            }
+            if(first){first.eventWaitSince=undefined;ordered.unshift(...ordered.splice(ordered.indexOf(first),1));}
+        }
+        for (const s of ordered) {
             this.metrics.stateTicks[s.phase] = (this.metrics.stateTicks[s.phase] ?? 0) + 1;
             if (s.phase === 'ACTIVATING' && this.now() - s.requestedAt > 30_000) { this.metrics.failedActivations++; this.recordFailure(s, 'activation_timeout'); this.stop('activation_timeout', s); }
             if (s.aborting && this.now() >= s.retryAt) this.abort(s);
@@ -386,6 +407,8 @@ export class PlayerbotRuntime {
                 if (position !== s.lastPosition) { s.lastPosition = position; s.progressTick = world.currentTick; }
                 if (!s.events?.kind && (!populationEnabled() || s.phase === 'WANDERING') && world.currentTick - s.progressTick > (populationEnabled() ? 200 : 100)) { this.recordFailure(s, 'behavior_stalled'); this.stop('behavior_stalled', s); continue; }
                 const started = performance.now();
+                const mazeTurn=s.events?.kind==='maze';
+                if(!s.events?.timeCritical)s.eventWaitSince=undefined;
                 try {
                     if (player.stats && s.nativeXp) {
                         const gained = Array.from(player.stats).some((value, index) => value > s.nativeXp![index]);
@@ -441,13 +464,16 @@ export class PlayerbotRuntime {
                 const death=s.deathRecovery?.snapshot();
                 const reason=interventionReason({phase:s.phase,deathRecovery:death,randomEvent:event,activity:s.controller?.snapshot?.(player) as {reason?:string}});
                 if(s.trace){
+                    const tracing=performance.now();
                     s.trace.advance(world.currentTick,s.phase,Boolean(event?.kind||death&&death.state!=='idle'||s.pendingProductivityRecovery));
-                    const state=event?.kind||death&&death.state!=='idle'?`${event?.kind}:${s.phase}:${event?.attempts}:${event?.maze?.coolingSides}:${reason}:${death?.state}:${s.lastEventScript?.name}:${s.lastEventScript?.state}`:undefined;
+                    const state=reason?'held:'+reason:event?.kind||death&&death.state!=='idle'?`${event?.kind}:${s.phase}:${event?.attempts}:${event?.maze?.coolingSides}:${reason}:${death?.state}:${s.lastEventScript?.name}:${s.lastEventScript?.state}`:undefined;
                     if(state&&state!==s.traceState)this.recordTrace(s,'recovery_state',reason??undefined);
                     s.traceState=state;
+                    this.timing.trace+=performance.now()-tracing;
                 }
                 this.timeline.intervention(s.id,reason,event?.kind??null,world.currentTick,this.now());
                 const elapsed = performance.now() - started;
+                if(mazeTurn)this.timing.maze+=elapsed;
                 this.metrics.controllerMs += elapsed; this.metrics.maxControllerMs = Math.max(this.metrics.maxControllerMs, elapsed);
             }
             if (player?.isActive && !s.desired) player.requestLogout = true;
@@ -456,9 +482,14 @@ export class PlayerbotRuntime {
         if (this.ticks - this.lastSummary >= 100 && Date.now() - this.lastSummaryTime >= 60_000) {
             this.lastSummary = this.ticks; this.lastSummaryTime = Date.now(); this.event('pilot_metrics', this.status());
         }
+        this.timing.controllers=performance.now()-controllerStart;
     }
 
-    nativeScene(world:NativeWorld){for(const s of this.sessions.values())if(s.player?.isActive&&!s.player.loggingOut)updateNativeScene(s.player);}
+    nativeScene(world:NativeWorld){
+        const start=performance.now();
+        for(const s of this.sessions.values())if(s.player?.isActive&&!s.player.loggingOut)updateNativeScene(s.player);
+        this.timing.scene=performance.now()-start;
+    }
     beforeNpcScript(npc:Npc,name:string,source:string){
         const uid=npcVar(npc,'npc_macro_event_target')>>>0;
         const player=this.world?.getPlayer(uid&0x7ff);
@@ -468,11 +499,15 @@ export class PlayerbotRuntime {
         const s=this.players.get(player);
         if(!s)return;
         s.deathRecovery?.script(player,name,aborted,source,completed);
+        const leaf=context?.calls.at(-1);
+        const script={name:leaf?.name??name,source:leaf?.source??source??'',state:aborted?'aborted':completed?'finished':'yielded'};
+        // A housekeeping timer can fire hundreds of times after a failure.
+        // Keep the relevant script even if it failed before the next tick.
+        const relevant=aborted||!name.startsWith('[timer,')&&
+            (!completed||/macro_event|macro_maze|death|opobj|opheld/.test(name)||context?.calls.some(c=>c.source.startsWith('macro_event_')));
+        if(relevant&&(s.events?.kind||s.deathRecovery?.state==='waiting'))s.lastEventScript=script;
         s.events?.nativeScript(player,name,aborted,source,completed,context);
-        if(s.events?.kind||s.deathRecovery?.state==='waiting'){
-            const leaf=context?.calls.at(-1);
-            s.lastEventScript={name:leaf?.name??name,source:leaf?.source??source??'',state:aborted?'aborted':completed?'finished':'yielded'};
-        }
+        if(relevant&&s.events?.kind)s.lastEventScript=script;
         s.controller?.nativeScript?.(name,aborted,source);
     }
     nativeDamage(player:Player,damage:number){const s=this.players.get(player);if(s)this.beginDeathRecovery(s,player);this.players.get(player)?.events?.damage(player,damage);this.players.get(player)?.controller?.nativeDamage?.(player,damage);}
@@ -699,6 +734,9 @@ export class PlayerbotRuntime {
         const active=s.player.activeScript;
         s.trace.record({tick,action,kind:event?.kind??null,activity:s.activity??event?.triggeringActivity??'wander',phase:event?.state??s.phase,
             region:physicalRegion(s.player),site:s.plan?.site??null,goal:goal?{kind:goal.kind,target:goal.target}:null,reason:reason??event?.reason??s.deathRecovery?.reason??null,
+            elapsedTicks:event?.kind?event.ageTicks:null,elapsedLimit:event?.kind?1200:null,
+            maze:event?.maze?.route??null,tool:event?.tool??null,
+            outcome:action==='random_event_waiting'||action==='death_recovery_blocked'||action==='recovery_state'&&reason?'UNRESOLVED_INTERVENTION':event?.outcome??null,
             attempts:event?.kind?event.attempts:s.deathRecovery?.state==='waiting'?s.deathRecovery.snapshot().attempts:null,
             attemptLimit:event?.kind?64:s.deathRecovery?.state==='waiting'?2:null,temporaryReason:event?.maze?.coolingSides?'MAZE_DOOR_COOLDOWN':null,
             lastAttempt:event?.maze?.lastAttempt??event?.lastInteraction??null,
@@ -711,7 +749,7 @@ export class PlayerbotRuntime {
             if(kind&&(name==='random_event_preempted_box'||name==='random_event_detected'&&!extra?.resumedExisting)){
                 s.lastEventScript=undefined;s.trace.encounter(kind);
             }
-            if(kind&&kind!=='unknown'&&name==='random_event_completed'&&Number.isSafeInteger(extra?.ageTicks))s.trace.completed(kind,Number(extra?.ageTicks));
+            if(kind&&kind!=='unknown'&&name==='random_event_completed'&&Number.isSafeInteger(extra?.ageTicks))s.trace.completed(kind,Number(extra?.ageTicks),extra?.outcome);
             if(name==='death_recovery_verified')s.trace.recovered();
             if(name==='random_event_native_completion'||name==='random_event_native_termination'||name==='random_event_completed')s.trace.lastSuccess=String(extra?.script??name);
             if(name.startsWith('random_event_')||name.startsWith('death_recovery_')||['native_respawn_state_verified','native_big_fish_tool_loss','native_tool_withdrawn','bank_retry','navigation_retry','navigation_blocked'].includes(name))this.recordTrace(s,name,typeof extra?.reason==='string'?extra.reason:undefined);
@@ -810,14 +848,19 @@ export class PlayerbotRuntime {
 
     private installController(s: Session, player: Player, entering = false) {
         s.siteProgressXp=[...player.stats];
+        const denied = () => {
+            if(s.events?.timeCritical)s.eventWaitSince??=this.world!.currentTick;
+            return false;
+        };
         const budget = () => {
-            if (this.routesLeft <= 0) return false;
+            if (this.routesLeft <= 0) return denied();
             this.routesLeft--;
+            s.eventWaitSince=undefined;
             this.routeAfter = s.id;
             return true;
         };
         const discover = () => {
-            if (this.discoveriesLeft <= 0) return false;
+            if (this.discoveriesLeft <= 0) return denied();
             this.discoveriesLeft--;
             this.routeAfter = s.id;
             return true;
@@ -1263,6 +1306,18 @@ export class PlayerbotRuntime {
     recordWorldTick(duration: number) {
         if (!populationEnabled()) return;
         this.fullTickMs = duration; this.tickSamples.add(duration);
+        // Profile outliers only. The existing world timer encloses both
+        // engine phases and the controller. Subtimings overlap.
+        if(duration>=150&&this.world?.cycleStats){
+            const c=this.world.cycleStats;
+            const sample={index:this.tickSamples.count-1,duration,...this.timing,
+                world:c[WorldStat.WORLD],npc:c[WorldStat.NPC],player:c[WorldStat.PLAYER],
+                zone:c[WorldStat.ZONE],login:c[WorldStat.LOGIN],logout:c[WorldStat.LOGOUT],
+                clientIn:c[WorldStat.CLIENT_IN],clientOut:c[WorldStat.CLIENT_OUT],cleanup:c[WorldStat.CLEANUP]};
+            this.slowTicks.push(sample);
+            this.slowTicks.sort((a,b)=>b.duration-a.duration);
+            if(this.slowTicks.length>16)this.slowTicks.pop();
+        }
         if (this.world && this.world.tickRate > 0 && duration > this.world.tickRate) this.overruns++;
     }
     private inFlight() { return Array.from(this.sessions.values()).filter(s => s.phase === 'ACTIVATING' || s.aborting).length; }

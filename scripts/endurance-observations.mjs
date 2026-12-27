@@ -1,3 +1,4 @@
+import {anonymousTrace} from './endurance-diagnostics.mjs';
 import {interventionReason} from '../hallumina/playerbots/autonomous/EnduranceState.ts';
 import assert from 'node:assert/strict';
 
@@ -19,16 +20,9 @@ export class CampaignObservations {
   if(value.traces){
    for(const trace of value.traces){
     const character=this.ids.get(trace.id);assert(character,'trace_for_unselected_character');
-    assert.equal(trace.schemaVersion,1,'unknown_recovery_trace_schema');
+    assert.equal(trace.schemaVersion,2,'unknown_recovery_trace_schema');
     assert(trace.entries.length<=32,'unbounded_recovery_trace');
-    const entries=trace.entries.map(({tick,action,kind,activity,phase,region,site,goal,reason,temporaryReason,attempts,attemptLimit,lastAttempt,lastSuccess,script,items,xpTenths})=>({
-     tick,action,kind,activity,phase,region,site,goal:goal?{kind:goal.kind,target:goal.target}:null,reason,temporaryReason,attempts,attemptLimit,lastAttempt,lastSuccess,
-     script:script?{name:script.name,source:script.source,state:script.state}:null,items:items.map(({inventory,item,count})=>({inventory,item,count})),xpTenths
-    }));
-    const eventTypes=Object.fromEntries(Object.entries(trace.eventTypes).map(([kind,{encounters,verifiedCompletions,duration}])=>[kind,{encounters,verifiedCompletions,
-     duration:duration?{minimum:duration.minimum,maximum:duration.maximum,total:duration.total,histogram:duration.histogram}:null}]));
-    const {training,banking,traveling,waiting,recovering}=trace.workTicks;
-    this.recoveryTraces.set(character,{character,dropped:trace.dropped,entries,eventTypes,workTicks:{training,banking,traveling,waiting,recovering}});
+    this.recoveryTraces.set(character,anonymousTrace(trace,character));
     this.completionTickBounds=trace.completionTickBounds;
    }
   }
@@ -56,6 +50,6 @@ export class CampaignObservations {
   }
   return {at:new Date(at).toISOString(),tick:status.tick,active:status.active,productive:status.productivity.progressWithinWindow,intervention:held.length,reasons,unresolvedEvents:events,geography,productivityByActivity,productivityByRegion,activityProgress:structuredClone(this.activityProgress),nativeHoldings:status.nativeHoldings,recoveryOutcomes:status.productivity?.recoveryOutcomes??null};
  }
- result(){return {schemaVersion:2,polls:this.polls,minimumSampledActive:this.minimumSampledActive,peakSampledRss:this.peakSampledRss,nativeCoverage:this.coverage,transitions:this.transitions,activityProgress:this.activityProgress,
+ result(){return {schemaVersion:3,polls:this.polls,minimumSampledActive:this.minimumSampledActive,peakSampledRss:this.peakSampledRss,nativeCoverage:this.coverage,transitions:this.transitions,activityProgress:this.activityProgress,
   recoveryDiagnostics:{completionTickBounds:this.completionTickBounds??null,charactersObserved:this.recoveryTraces.size,charactersExpected:this.ids.size,characters:[...this.recoveryTraces.values()]}};}
 }

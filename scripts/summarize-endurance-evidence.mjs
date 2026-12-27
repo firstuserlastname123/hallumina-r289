@@ -1,8 +1,13 @@
+import {failedDiagnostics,slowTicks} from './endurance-diagnostics.mjs';
 // Export anonymous campaign measurements. Raw account/session evidence stays private.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 const files=process.argv.slice(2);assert(files.length>0,'pass completed campaign.json files');
+if(files[0]==='--failed'){
+ assert.equal(files.length,2,'pass --failed and one campaign.json');
+ console.log(JSON.stringify(failedDiagnostics(JSON.parse(fs.readFileSync(files[1]))),null,2));
+}else{
 const skills=['attack','defence','strength','hitpoints','ranged','prayer','magic','cooking','woodcutting','fletching','fishing','firemaking','crafting','smithing','mining','herblore','agility','thieving','stat18','stat19','runecraft'];
 const campaigns=files.map(file=>JSON.parse(fs.readFileSync(file)));
 const quantiles=values=>{
@@ -33,8 +38,10 @@ const result=campaigns.map(e=>{
  for(const trace of e.observations?.recoveryDiagnostics?.characters??[]){
   for(const [work,ticks] of Object.entries(trace.workTicks))workTicks[work]=(workTicks[work]??0)+ticks;
   for(const [kind,count] of Object.entries(trace.eventTypes)){
-   const total=eventTypes[kind]??={encounters:0,verifiedCompletions:0,duration:null};
-   total.encounters+=count.encounters;total.verifiedCompletions+=count.verifiedCompletions;
+   const total=eventTypes[kind]??={encounters:0,verifiedSettlements:0,outcomes:count.outcomes?{resolved:0,escaped:0,expired:0,penalized:0,other:0}:null,duration:null};
+   total.encounters+=count.encounters;total.verifiedSettlements+=count.verifiedSettlements??count.verifiedCompletions;
+   if(total.outcomes&&count.outcomes)for(const name of Object.keys(total.outcomes))total.outcomes[name]+=count.outcomes[name];
+   else total.outcomes=null;
    if(count.duration){
     const d=total.duration??={minimum:count.duration.minimum,maximum:count.duration.maximum,total:0,histogram:count.duration.histogram.map(()=>0)};
     d.minimum=Math.min(d.minimum,count.duration.minimum);d.maximum=Math.max(d.maximum,count.duration.maximum);d.total+=count.duration.total;
@@ -58,7 +65,7 @@ const result=campaigns.map(e=>{
   bankItemChanges:Object.fromEntries([...new Set([...Object.keys(bankBefore),...Object.keys(bankAfter)])].map(k=>[k,(bankAfter[k]??0)-(bankBefore[k]??0)]).filter(([,n])=>n!==0)),
   nativeXpGained:e.xpTenthsGained/10,xpGainedBySkill:Object.fromEntries(skills.map((skill,i)=>[skill,e.after.reduce((sum,p,n)=>sum+p.xpTenths[i]-e.before[n].xpTenths[i],0)/10]).filter(([,xp])=>xp!==0)),
   nativeSaveDigestBefore:saveDigest(e.before),nativeSaveDigestAfter:saveDigest(e.after),exactNativeSaves:e.after.filter(s=>s.exactNativeRoundTrip).length,failedSaves:e.drain.metrics.failedSaves,unreleasedOwners:e.unreleasedOwners,controllerErrors:e.final.metrics.controllerErrors,completedLogouts:e.drain.metrics.completedLogouts,
-  performance:{tick,wholeCampaignTicks,...(e.observations?{observationTicksAfterFirstFullPopulation:fullPopulationTicks}:{fullPopulationTicks}),overruns:(e.observations?e.drain:e.final).performance.overruns,peakSampledRssMiB:Math.max(e.observations?.peakSampledRss??0,...e.samples.map(s=>s.performance.memory.rss),e.final.performance.memory.rss)/2**20,cpuQuota:e.cgroupStart?.cpuMax},
+  performance:{tick,slowTicks:slowTicks(e.drain?.performance),wholeCampaignTicks,...(e.observations?{observationTicksAfterFirstFullPopulation:fullPopulationTicks}:{fullPopulationTicks}),overruns:(e.observations?e.drain:e.final).performance.overruns,peakSampledRssMiB:Math.max(e.observations?.peakSampledRss??0,...e.samples.map(s=>s.performance.memory.rss),e.final.performance.memory.rss)/2**20,cpuQuota:e.cgroupStart?.cpuMax},
   productivity:e.final.productivity,endurance:e.final.endurance,randomEvents,eventTypes:e.observations?.recoveryDiagnostics?eventTypes:null,workTicks:e.observations?.recoveryDiagnostics?workTicks:null,nativeTotals:e.final.nativeTotals,simulation:e.final.simulation,cooking:e.final.cooking,finalFailureReasons:failures,
   withoutRecentProgress:[...inactive.values()],stateCounts:e.final.sessions.reduce((m,s)=>(m[s.phase]=(m[s.phase]??0)+1,m),{}),
   productiveSites:[...new Set(e.final.sessions.filter(s=>s.productivity?.progressWithinWindow).map(s=>s.plan?.site).filter(Boolean))].length,
@@ -74,4 +81,5 @@ for(let i=1;i<campaigns.length;i++){
   exactHashes:comparable&&before.every((s,n)=>s.sha256===after[n].sha256),
   exactNativeState:comparable&&before.every((s,n)=>JSON.stringify(s)===JSON.stringify(after[n]))});
 }
-console.log(JSON.stringify({schemaVersion:1,campaigns:result,restarts},null,2));
+console.log(JSON.stringify({schemaVersion:2,campaigns:result,restarts},null,2));
+}

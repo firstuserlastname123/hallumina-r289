@@ -44,7 +44,7 @@ export class RandomEvents {
     private attempts=0;
     private retryPending=false;
     private receipts:ItemChange[]=[];
-    private frames:{context?:ScriptContext;nativeReceipts:ItemChange[];items:Items;ground:Map<number,number>;box:number;owned?:{npc:Npc;uid:number;kind:string;macro:number}}[]=[];
+    private frames:{context?:ScriptContext;split?:{handle:number;tool:number;inventory:number};nativeReceipts:ItemChange[];items:Items;ground:Map<number,number>;box:number;owned?:{npc:Npc;uid:number;kind:string;macro:number}}[]=[];
     private baseline:Items;
     private view=new EventInterfaceView();
     private gift=false;
@@ -74,6 +74,20 @@ export class RandomEvents {
     private threat:unknown=null;
     private completedNpcs=new Map<number,NonNullable<Detection['npc']>>();
     private originalTool?:number;
+    private reattached=false;
+    private toolState={lossTick:0,scans:0,discoveryDenied:0,actionDenied:0,ownedSeen:0,lastSeenTick:0,bankSpare:false};
+    get timeCritical(){
+        return !this.reason&&['maze','big_fish','lost_axe','lost_pickaxe'].includes(this.kind??'');
+    }
+    dueForBudget(tick:number){return this.timeCritical&&tick>=this.next;}
+    private toolScan(){
+        if(!this.discover()){this.toolState.discoveryDenied++;return false;}
+        this.toolState.scans++;return true;
+    }
+    private toolInput(){
+        if(this.budget())return true;
+        this.toolState.actionDenied++;return false;
+    }
     private fishScriptComplete=false;
     private fishOrigin?:Tile;
     private fishReturn?:Travel;
@@ -87,8 +101,10 @@ export class RandomEvents {
     restoreHold(hold:EventHold){
         this.restoredHold=true;
         this.current={kind:hold.kind,id:hold.id};this.reason=hold.reason;this.state='MANUAL_INTERVENTION_REQUIRED';this.detectedAt=World.currentTick;
-        if(hold.kind==='maze'&&['UNSUPPORTED_NATIVE_EVENT_MAZE','NATIVE_EVENT_INTERRUPTED_ON_LOGOUT'].includes(hold.reason)&&inMaze(this.player)){
+        if(hold.kind==='maze'){
             this.attempts=hold.maze?.inputs??0;this.detectedAt=World.currentTick-(hold.maze?.ticks??0);
+        }
+        if(hold.kind==='maze'&&['UNSUPPORTED_NATIVE_EVENT_MAZE','NATIVE_EVENT_INTERRUPTED_ON_LOGOUT'].includes(hold.reason)&&inMaze(this.player)){
             if(this.attempts>=64||(hold.maze?.ticks??0)>1200){this.reason='NATIVE_EVENT_RETRY_LIMIT';return;}
             this.reason=null;this.state='EVENT_DETECTED';
         }
@@ -145,11 +161,14 @@ export class RandomEvents {
             this.history.push({...this.snapshot(tick),history:undefined,outcome:'NATIVE_DEATH_RECOVERED',activityResumed:false});
             if(this.history.length>16)this.history.shift();
         }
-        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.deathBank=undefined;this.restoredHold=false;this.escape=undefined;this.maze=undefined;this.originalTool=undefined;this.fishScriptComplete=false;this.fishOrigin=undefined;this.fishReturn=undefined;this.head=undefined;this.mime=undefined;this.threat=null;
+        this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.deathBank=undefined;this.restoredHold=false;this.escape=undefined;this.maze=undefined;this.originalTool=undefined;this.reattached=false;this.fishScriptComplete=false;this.fishOrigin=undefined;this.fishReturn=undefined;this.head=undefined;this.mime=undefined;this.threat=null;
         this.activity=activity;this.capture(p);this.state='RESUMING_ACTIVITY';
     }
     capture(p:Player){this.player=p;this.baseline=eventItems(p);this.previousPosition={x:p.x,z:p.z,level:p.level};}
-    snapshot(tick:number){return {kind:this.current?.kind??null,nativeId:this.current?.id??null,maze:this.maze?.snapshot()??null,fishScriptComplete:this.fishScriptComplete,npc:this.current?.npc?{type:NpcType.get(this.current.npc.type).debugname,uid:this.current.npc.uid}:null,state:this.current?this.state:null,reason:this.reason,triggeringActivity:this.activity.activity??'wander',ageTicks:this.current?tick-this.detectedAt:0,attempts:this.attempts,lastInteraction:this.lastInteraction,outcome:this.outcome,health:health(this.player),xpTenthsGained:this.current?Array.from(this.player.stats,(n,i)=>n-(this.xp[i]??n)):[],damageReceived:this.damageReceived,teleportDestination:this.lastTeleport,threat:this.threat,items:this.receipts.map(c=>({inventory:c.inventory,item:ObjType.get(c.id).debugname,count:c.count})),metrics:{...this.metrics},history:this.history};}
+    snapshot(tick:number){return {kind:this.current?.kind??null,nativeId:this.current?.id??null,maze:this.maze?.snapshot()??null,
+        tool:this.kind&&['big_fish','lost_axe','lost_pickaxe'].includes(this.kind)?{...this.toolState,
+            pendingUntil:this.head?.obj.isActive?this.head.deadline:null,item:this.originalTool===undefined?null:ObjType.get(this.originalTool).debugname??null}:null,
+        fishScriptComplete:this.fishScriptComplete,npc:this.current?.npc?{type:NpcType.get(this.current.npc.type).debugname,uid:this.current.npc.uid}:null,state:this.current?this.state:null,reason:this.reason,triggeringActivity:this.activity.activity??'wander',ageTicks:this.current?tick-this.detectedAt:0,attempts:this.attempts,lastInteraction:this.lastInteraction,outcome:this.outcome,health:health(this.player),xpTenthsGained:this.current?Array.from(this.player.stats,(n,i)=>n-(this.xp[i]??n)):[],damageReceived:this.damageReceived,teleportDestination:this.lastTeleport,threat:this.threat,items:this.receipts.map(c=>({inventory:c.inventory,item:ObjType.get(c.id).debugname,count:c.count})),metrics:{...this.metrics},history:this.history};}
     message(message:ServerGameMessage){
         this.maze?.message(message);
         this.view.message(message);
@@ -177,6 +196,24 @@ export class RandomEvents {
         if(this.penaltyPending&&completed&&source==='macro_events.rs2'&&name==='[queue,macro_event_fail_teleport]'&&playerVar(p,'macro_event')===0){this.terminalConfirmed=true;this.penaltyPending=false;this.event('random_event_native_penalty_completed',{kind:this.current?.kind});}
         if(!before)return;
         const changes=itemChanges(before.items,eventItems(p));
+        // A skilling label can enter the spawn proc, delete the tool,
+        // replace its slot and yield, all under a non-event entry source.
+        // Match one split to that exact execution segment, once. INV_SETSLOT
+        // on worn gear has no INV_ADD callback, so verify the actual slot.
+        if(before.split){
+            const {tool,handle,inventory}=before.split;
+            const expected=[{id:tool,inventory,count:-1},{id:handle,inventory,count:1}];
+            const worn=inventory===InvType.WORN;
+            if(!this.current&&this.originalTool===undefined&&
+                before.nativeReceipts.length===(worn?1:2)&&
+                (!worn||p.getInventory(InvType.WORN)?.items[3]?.id===handle)&&
+                reconcileItemReceipts(before.items,eventItems(p),expected)&&
+                reconcileItemReceipts(before.items,eventItems(p),worn?[...before.nativeReceipts,expected[1]]:before.nativeReceipts)){
+                this.originalTool=tool;this.reattached=false;this.startToolLoss();
+                this.receipt(expected);
+            }else if(this.current)this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');
+            return;
+        }
         if(!this.current&&context?.calls.some(c=>c.name==='[proc,macro_event_bigfish_spawn]'&&c.source==='macro_event_big_fish.rs2'))this.beginFish(p,eventItems(p));
         if(this.current?.kind==='big_fish'&&this.originalTool!==undefined&&completed&&before.context?.calls.some(c=>c.name==='[proc,macro_event_bigfish_spawn]'&&c.source==='macro_event_big_fish.rs2'))this.fishScriptComplete=true;
         if(this.current?.kind==='maze'&&this.maze){
@@ -210,15 +247,22 @@ export class RandomEvents {
             // DeathRecovery alone validates the complete script, bank and XP.
             // Its verified handoff supplies these receipts exactly once.
             return;
-        }else if(/macro_event_lost_(axe|pickaxe)/.test(source??name)){
-            const removed=changes.find(c=>c.count===-1&&itemParam(c.id,'axe_head')>=0||c.count===-1&&itemParam(c.id,'pickaxe_head')>=0);
-            const handle=changes.find(c=>c.count===1&&['macro_hatchethandle','macro_pickaxehandle'].includes(ObjType.get(c.id).debugname??''));
-            if(changes.length===2&&removed&&handle&&removed.inventory===handle.inventory){accepted=true;this.originalTool=removed.id;}
-            const part=changes.find(c=>c.count===-1&&/head$/.test(ObjType.get(c.id).debugname??''));
-            const fixed=changes.find(c=>c.count===1&&part&&c.id===itemParam(part.id,'fixed'));
-            if(changes.length===3&&part&&fixed&&changes.every(c=>c.inventory===InvType.INV)&&changes.some(c=>c.count===-1&&['macro_hatchethandle','macro_pickaxehandle'].includes(ObjType.get(c.id).debugname??'')))accepted=true;
-        }else if(this.head&&changes.length===1&&changes[0].inventory===InvType.INV&&changes[0].id===this.head.obj.type&&changes[0].count===1&&/opobj|take|pickup/.test(name)){
+        }else if(this.head&&completed&&source==='pickup.rs2'&&name==='[opobj3,_]'&&
+            changes.length===1&&changes[0].inventory===InvType.INV&&changes[0].id===this.head.obj.type&&changes[0].count===1){
             accepted=true;
+        }else if(this.kind==='lost_axe'||this.kind==='lost_pickaxe'){
+            const axe=this.kind==='lost_axe';
+            const handle=ObjType.getId(axe?'macro_hatchethandle':'macro_pickaxehandle');
+            const tool=this.originalTool;
+            if(tool!==undefined&&source===(axe?'macro_event_lost_axe.rs2':'macro_event_lost_pickaxe.rs2')&&
+                completed&&!this.reattached&&this.lastInteraction==='Use native head with handle'){
+                const part=itemParam(tool,axe?'axe_head':'pickaxe_head');
+                if(part>=0&&itemParam(part,'fixed')===tool&&changes.length===3&&
+                    changes.every(c=>c.inventory===InvType.INV&&(
+                        (c.id===handle||c.id===part)&&c.count===-1||c.id===tool&&c.count===1))){
+                    this.reattached=true;accepted=true;
+                }
+            }
         }else if(/macro_cube/.test(name)&&boxReceipt(changes,before.box)){
             accepted=true;if(changes.some(c=>c.id===ObjType.getId('macro_cube')&&c.count===-1))this.metrics.boxesSolved++;
         }else if(this.gift){
@@ -235,20 +279,39 @@ export class RandomEvents {
     nativeInventory(p:Player,o:InventoryObservation){
         const frame=this.frames.at(-1);if(!frame)return;
         if(this.current?.kind==='maze'&&this.maze){const changes=this.maze.inventory(o);if(changes)frame.nativeReceipts.push(...changes);return;}
+        const leaf=o.context.calls.at(-1);
+        const axe=leaf?.name==='[proc,macro_event_lost_axe_spawn]'&&leaf.source==='macro_event_lost_axe.rs2';
+        if(axe||leaf?.name==='[proc,macro_event_lost_pickaxe_spawn]'&&leaf.source==='macro_event_lost_pickaxe.rs2'){
+            if(o.operation==='del'&&o.requested===1&&o.delta===-1&&(o.inventory===InvType.INV||o.inventory===InvType.WORN)){
+                const part=itemParam(o.item,axe?'axe_head':'pickaxe_head');
+                if(part>=0&&itemParam(part,'fixed')===o.item){
+                    frame.split={tool:o.item,inventory:o.inventory,handle:ObjType.getId(axe?'macro_hatchethandle':'macro_pickaxehandle')};
+                }
+            }
+            frame.nativeReceipts.push({inventory:o.inventory,id:o.item,count:o.delta});
+            return;
+        }
         if(o.operation!=='del'||o.inventory!==InvType.INV||o.requested!==1||o.delta!==-1||
             !o.context.calls.some(c=>c.name==='[proc,macro_event_bigfish_spawn]'&&c.source==='macro_event_big_fish.rs2')||
             !['net','fishing_rod','fly_fishing_rod','big_net','harpoon','lobster_pot'].includes(ObjType.get(o.item).debugname??''))return;
         if(this.current&&this.current.kind!=='big_fish'){this.wait('OVERLAPPING_NATIVE_EVENT');return;}
         if(!this.current)this.beginFish(p,new Map(frame.items));
         if(this.originalTool!==undefined&&this.originalTool!==o.item){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return;}
-        this.originalTool=o.item;this.fishScriptComplete=false;this.fishOrigin={x:p.x,z:p.z,level:p.level};frame.nativeReceipts.push({inventory:o.inventory,id:o.item,count:o.delta});
+        this.originalTool=o.item;this.startToolLoss();
+        this.toolState.bankSpare=p.invTotal(InvType.getId('bank'),o.item)>0;
+        this.fishScriptComplete=false;this.fishOrigin={x:p.x,z:p.z,level:p.level};frame.nativeReceipts.push({inventory:o.inventory,id:o.item,count:o.delta});
         this.event('native_big_fish_tool_loss',{item:ObjType.get(o.item).debugname});
+    }
+    private startToolLoss(){
+        this.toolState={lossTick:World.currentTick,scans:0,discoveryDenied:0,actionDenied:0,ownedSeen:0,lastSeenTick:0,bankSpare:false};
     }
     private beginFish(p:Player,baseline:Items){
         // The first suspended native macro segment may follow a genuine catch
         // in the same outer script. Capture that boundary, retaining prior
         // verified reward deltas for the activity's protected signature.
         for(const c of this.receipts){const k=`${c.inventory}:${c.id}`;baseline.set(k,(baseline.get(k)??0)-c.count);}
+        this.lastInteraction=null;
+        this.toolState={lossTick:0,scans:0,discoveryDenied:0,actionDenied:0,ownedSeen:0,lastSeenTick:0,bankSpare:false};
         this.baseline=baseline;this.current={kind:'big_fish',id:0};this.detectedAt=World.currentTick;this.metrics.encountered++;this.xp=[...p.stats];
         this.previousPosition={x:p.x,z:p.z,level:p.level};this.reason=null;this.state='EVENT_DETECTED';this.suspended=false;this.attempts=0;this.outcome=null;this.interacted=false;this.rewardConfirmed=false;this.terminalConfirmed=false;this.fishScriptComplete=false;
         this.event('random_event_detected',this.snapshot(World.currentTick));
@@ -264,6 +327,7 @@ export class RandomEvents {
     private finish(p:Player,tick:number){
         if(p.activeScript||p.delayed||p.protect)return;
         const kind=this.current?.kind;
+        if((kind==='lost_axe'||kind==='lost_pickaxe')&&!this.reattached){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return;}
         if(kind==='big_fish'&&(!this.fishScriptComplete||playerVar(p,'macro_event')!==0)){this.wait('NATIVE_FISHING_EVENT_COMPLETION_UNVERIFIED');return;}
         if(kind&&['genie','dwarf','old_man','plant'].includes(kind)&&(!(this.rewardConfirmed||this.terminalConfirmed)||playerVar(p,'macro_event')!==0)){this.wait('NATIVE_EVENT_COMPLETION_UNVERIFIED');return;}
         const other=detectEvent(p,()=>false,new Set(this.completedNpcs.keys()));
@@ -279,7 +343,7 @@ export class RandomEvents {
         this.history.push({...this.snapshot(tick),history:undefined,xpTenthsGained:p.stats.map((n,i)=>n-(this.xp[i]??n)),damageTaken:this.damageReceived,destination:{x:p.x,z:p.z,level:p.level},activityResumed:resumed});if(this.history.length>16)this.history.shift();
         this.event('random_event_completed',{kind:this.current?.kind,outcome:this.outcome,activityResumed:resumed,ageTicks:tick-this.detectedAt});
         if(this.current?.npc&&this.current.uid!==undefined)this.completedNpcs.set(this.current.uid,this.current.npc);
-        this.escape=undefined;this.maze=undefined;this.mime=undefined;this.threat=null;this.originalTool=undefined;this.fishScriptComplete=false;this.fishOrigin=undefined;this.fishReturn=undefined;this.head=undefined;
+        this.escape=undefined;this.maze=undefined;this.mime=undefined;this.threat=null;this.originalTool=undefined;this.reattached=false;this.fishScriptComplete=false;this.fishOrigin=undefined;this.fishReturn=undefined;this.head=undefined;
         this.current=null;this.receipts=[];this.reason=null;this.retryPending=false;this.restoredHold=false;this.deathBank=undefined;this.capture(p);
     }
     tick(p:Player,tick:number):boolean {
@@ -356,16 +420,23 @@ export class RandomEvents {
                 this.finish(p,tick);return true;
             }
             if(this.head&&visibleDrop(p,this.head.obj,false)&&tick<this.head.deadline)return true;
-            this.head=undefined;if(!this.discover())return true;
+            this.head=undefined;if(!this.toolScan())return true;
             const drops:Obj[]=[];
-            for(let x=(p.x-15)&~7;x<=p.x+15;x+=8)for(let z=(p.z-15)&~7;z<=p.z+15;z+=8)for(const o of World.gameMap.getZone(x,z,p.level).getAllObjsSafe())if(o.type===this.originalTool&&visibleDrop(p,o,false))drops.push(o);
+            for(let x=(p.x-15)&~7;x<=p.x+15;x+=8)for(let z=(p.z-15)&~7;z<=p.z+15;z+=8)for(const o of World.gameMap.getZone(x,z,p.level).getAllObjsSafe())if(o.type===this.originalTool&&o.lastLifecycleTick===this.toolState.lossTick&&visibleDrop(p,o,false))drops.push(o);
             const drop=drops[0];if(!drop){
-                if(tick-this.detectedAt>30){
-                    if(this.fishScriptComplete&&p.invTotal(InvType.getId('bank'),this.originalTool)>0){this.event('native_big_fish_banked_replacement_pending',{item:ObjType.get(this.originalTool).debugname});this.finish(p,tick);}
+                // Native OBJ_ADD precedes INV_DEL and lasts lootdrop_duration / 2.
+                // A missed scan is not proof of expiry. Wait through its 100
+                // ticks before handing off to an owned bank spare or holding.
+                if(tick-this.toolState.lossTick>=100){
+                    if(this.fishScriptComplete&&this.toolState.bankSpare&&p.invTotal(InvType.getId('bank'),this.originalTool)>0){
+                        this.event('native_big_fish_banked_replacement_pending',{item:ObjType.get(this.originalTool).debugname});
+                        this.outcome='NATIVE_BANK_REPLACEMENT_PENDING';this.finish(p,tick);
+                    }
                     else this.wait('OWNED_FISHING_TOOL_UNAVAILABLE');
                 }return true;
             }
-            if(!this.budget())return true;
+            this.toolState.ownedSeen++;this.toolState.lastSeenTick=tick;
+            if(!this.toolInput())return true;
             this.attempts++;this.lastInteraction='Take owned fishing tool';this.head={obj:drop,deadline:tick+60};
             if(!groundAction(p,drop,tile=>this.fishTile(tile))){this.head=undefined;if(this.attempts>=4)this.wait('FISHING_TOOL_OUTSIDE_APPROVED_ROUTE');}
             return true;
@@ -374,16 +445,17 @@ export class RandomEvents {
             p.clearPendingAction();p.clearWaypoints();this.state='WAITING_FOR_NATIVE_ACTION';
             const n=this.current.npc,loc=this.current.loc;
             const present=kind==='mining_gas'?loc&&LocType.get(loc.type).category===CategoryType.getId('mining_rock_macro_gas')&&World.getLoc(loc.x,loc.z,loc.level,loc.type)===loc:n?.isActive&&(kind==='ent'?(NpcType.get(n.type).debugname??'').startsWith('macro_ent_'):(NpcType.get(n.type).debugname??'').startsWith('macro_whirlpool_'));
-            if(!present)this.finish(p,tick);return true;
+            if(!present){this.outcome='NATIVE_EVENT_LIFETIME_ENDED';this.finish(p,tick);}return true;
         }
         if(kind==='lost_axe'||kind==='lost_pickaxe'){
             if(!this.head){p.clearPendingAction();p.clearWaypoints();}
+            if(this.originalTool===undefined){this.wait('UNEXPLAINED_EVENT_INVENTORY_CHANGE');return true;}
             const handle=ObjType.getId(kind==='lost_axe'?'macro_hatchethandle':'macro_pickaxehandle');
             const items=p.getInventory(InvType.INV)?.items??[];
             const handleSlot=items.findIndex(i=>i?.id===handle);
             if(p.invTotal(InvType.WORN,handle)>0){
                 if(p.invFreeSpace(InvType.INV)===0){this.wait('TOOL_HANDLE_INVENTORY_FULL');return true;}
-                if(!this.budget())return true;
+                if(!this.toolInput())return true;
                 const before=eventItems(p);this.attempts++;this.lastInteraction='Remove native tool handle';
                 if(!inventoryAction(p,'wornitems:wear',3,handle,1)){this.wait('TOOL_HANDLE_REMOVE_REFUSED');return true;}
                 const changes=itemChanges(before,eventItems(p));
@@ -391,10 +463,10 @@ export class RandomEvents {
             }
             if(handleSlot<0){this.finish(p,tick);return true;}
             const partSlot=items.findIndex(i=>i&&(ObjType.get(i.id).debugname??'').startsWith('macro_')&&(ObjType.get(i.id).debugname??'').endsWith(kind==='lost_axe'?'hatchethead':'pickaxehead')&&(!this.originalTool||itemParam(i.id,'fixed')===this.originalTool));
-            if(partSlot>=0){if(!this.budget())return true;this.attempts++;this.lastInteraction='Use native head with handle';if(!heldUse(p,handleSlot,handle,partSlot,items[partSlot]!.id))this.wait('NATIVE_TOOL_REATTACH_REFUSED');return true;}
+            if(partSlot>=0){if(!this.toolInput())return true;this.attempts++;this.lastInteraction='Use native head with handle';if(!heldUse(p,handleSlot,handle,partSlot,items[partSlot]!.id))this.wait('NATIVE_TOOL_REATTACH_REFUSED');return true;}
             if(this.head&&visibleDrop(p,this.head.obj,false)&&tick<this.head.deadline)return true;
             this.head=undefined;
-            if(!this.discover())return true;
+            if(!this.toolScan())return true;
             const drops:Obj[]=[];
             for(let x=(p.x-15)&~7;x<=p.x+15;x+=8)for(let z=(p.z-15)&~7;z<=p.z+15;z+=8)for(const o of World.gameMap.getZone(x,z,p.level).getAllObjsSafe()){
                 const name=ObjType.get(o.type).debugname??'';
@@ -402,7 +474,8 @@ export class RandomEvents {
             }
             const drop=drops.sort((a,b)=>Math.max(Math.abs(p.x-a.x),Math.abs(p.z-a.z))-Math.max(Math.abs(p.x-b.x),Math.abs(p.z-b.z)))[0];
             if(!drop){if(tick-this.detectedAt>30)this.wait('OWNED_TOOL_HEAD_UNAVAILABLE');return true;}
-            if(!this.budget())return true;
+            this.toolState.ownedSeen++;this.toolState.lastSeenTick=tick;
+            if(!this.toolInput())return true;
             this.attempts++;this.lastInteraction='Take owned native tool head';this.head={obj:drop,deadline:tick+60};
             if(!groundAction(p,drop,tile=>Boolean(this.activity.locationSupported?.(tile)))){this.head=undefined;if(this.attempts>=4)this.wait('TOOL_HEAD_OUTSIDE_APPROVED_ROUTE');}
             return true;
