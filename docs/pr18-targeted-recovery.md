@@ -85,6 +85,10 @@ For future campaigns, the runtime stores at most 16 of the longest ticks of at l
 
 All three upstream gitlinks match the compatibility manifest. The pinned Engine, rs2b0t and staged Engine typechecks and fresh cache build passed. The unchanged upstream random-event and guardian selection passed 231 tests. The Hallumina routing, observation, failure export and runtime overlay selection passed 39. Three native assignment and ownership groups covered token fencing, SQLite row mismatches, actual write failures, acknowledgement and release. Eight additional native event regressions passed their assertions, including an expected safe hold after a native penalty. Historical lint issues and the prior broad upstream timeout remain documented in the [earlier validation](pr18-native-recovery-validation.md). This phase did not rerun broad lint or certify global test health.
 
+The two primary fixture groups passed 11 and 17 selected cases. Seven critical cases were replayed on the committed modules after diagnostic cleanup. The replay overlaps the primary groups.
+
+A separate startup smoke passed cache, client assets, native TCP handshake and graceful SIGTERM. At clean commit `49da99c4a237290e7feee7a7e79b7d35ba3291ba`, the authenticated check kept all six characters active for 42 native observations over 25.155 seconds. All six were traveling and earned zero XP. After a full stop, the next login used byte-identical saves and matching decoded state for all six. The second observation lasted 95.777 seconds with 161 uninterrupted observations and 130.3 native XP. Each run had six exact saves, six completed logouts, six anonymous traces, clean server exit, zero unreleased owners, failed saves, controller errors or tick overruns. Whole-run P99 was 96 ms in both checks. These short checks cover authentication and persistence. They cannot predict four-hour performance or autonomy.
+
 During setup, a fixture invocation overlapped provisioning and correctly refused the runtime lock. Plain Node strip-only mode also rejected TypeScript parameter properties. The corrected commands wait for provisioning and use the repository's tsx loader. Early pressure runs saturated discovery during travel and two Fishing actors selected Woodcutting before the trigger. The final Fishing fixture uses the ordinary population budgets until Big Fish starts and asserts prior native Fishing XP and target. This isolates recovery. It does not solve unrelated pre-event route or activity switching. The initial hold snapshot could still identify a periodic Maze timer. The committed version ignores completed background timers and the cutoff check records the actual door script. These are accelerated, source-bound regressions with deliberate fault cases. There is no long-duration result for the corrected code.
 
 ## Reproduce the targeted checks
@@ -102,8 +106,8 @@ work=$(mktemp -d "$HOME/hallumina-pr18-focused.XXXXXX")
 export HALLUMINA_RUNTIME_DIR="$work/world"
 export HALLUMINA_EVIDENCE_DIR="$work/receipts"
 node scripts/runtime.mjs prepare --disposable-playerbots
-HALLUMINA_TEST_PLANNING=1 node scripts/regional-test-setup.mjs
 node scripts/runtime.mjs build
+HALLUMINA_TEST_PLANNING=1 node scripts/regional-test-setup.mjs
 (cd "$HALLUMINA_RUNTIME_DIR/engine" && node node_modules/typescript/bin/tsc --noEmit)
 node scripts/accounts.mjs init --offline-sql
 node scripts/playerbots.mjs create --batch native-follow-up-fixtures --count 15 --seed maze-fish-native-v1
