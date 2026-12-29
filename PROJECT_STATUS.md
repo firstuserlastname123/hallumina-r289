@@ -1,8 +1,22 @@
 # Hallumina r289 — Project status, roadmap and session handoff
 
-**Last reviewed:** 2026-12-28, after the PR18 merge.
+**Last reviewed:** 2026-12-29, PR19 development handoff after the PR18 merge.
 **Repository:** https://github.com/firstuserlastname123/hallumina-r289  
 **Status:** Living project record. Update this file in every significant PR or acceptance handoff. This is a navigation and decision record, not a replacement for executable code, source-bound receipts, or owner approval.
+
+## PR19 review and next action
+
+**Implemented and validated in focused native tests. Independent endurance acceptance is pending.** No merge or persistent deployment. Main was verified at PR18 merge `bd100c5d14bc03d5107253a6b5ff79870c52dffd`. All three pins in section 3 are unchanged. The exact clean gameplay and test commit is `fdbad4291c7ae4009c69d41a503342ab0cc5a673`. Later documentation and receipts are separate. See the [native capability matrix, test commands and development failures](docs/pr19-progression.md), [anonymous receipts](docs/evidence/pr19-progression/checks.json) and [owner VM procedure](docs/pr19-acceptance.md).
+
+Two controlled actors earned 35 coins each from owned goblin drops. Starting at zero, a woodcutter bought a missing bronze axe for 16 and gained 25 Woodcutting XP. A fighter withdrew its own 25, paid 56 for an iron axe, wielded it and earned 20 melee XP with a kill. Both native logout payloads reloaded with exact holdings and no duplicate purchase. The fixture captures login transport and simulates acknowledgements. A separate sale of a freshly cut log returned one coin. Five buyers depleted shared iron axe stock at rising prices. The sixth retained all funds.
+
+Two short authenticated checks with eight ordinary profiles ran for 60.358 and 35.322 seconds, gaining 275.8 and 369.2 native XP. Both had eight exact saves and acknowledged logouts, zero dips, save failures, unreleased owners, controller errors or overruns. All eight save hashes and decoded states matched across restart. Two woodcutters independently selected iron axes, withdrew 25 coins each and resumed the same funding work after restart without a second withdrawal. Both were still short of the price. No earned coins, purchases or sales were recorded in those short checks.
+
+The clean tree passed pin checks, Engine, staged and rs2b0t typechecks, fresh builds and startup smoke, 96 Hallumina unit checks, ten acquisition cases, 11 recovery and banking cases, ten Maze, fishing and axe cases, seven assignment, contention and ownership checks and 1,162 upstream checks with 200 skips. Compiler, module load and shop reopening problems were corrected. Eleven tests initially refused a provisioned world and passed in an unprovisioned one. A redundant upgrade demonstration was discarded and an owned-weapon veto added. Attack rejection and an earning timeout deferred without purchase. The first push hit GitHub email privacy protection. Reissuing the local commit with the existing no-reply address left the tree unchanged and all ten native receipts reproduced.
+
+The planner flag defaults off. Coverage is limited to supported axes, a missing bronze pickaxe path and existing food and fishing mechanisms. Unexplained losses stay held. Broader gear, purchasing, automatic selling, crafting and player trade are future work.
+
+**Owner action** — review the draft and run the independent procedure once in a new VM test parent. Preserve the ordinary 100-character campaign and separate controlled cohort. Keep the original infrastructure and autonomy gates, including 85 recent and 90% of final-hour samples. Require at least one earned, purchased and productively used tool in the ordinary cohort, exact authenticated reload and the separate melee, sale, contention and interruption proofs. Preserve failures and require explicit owner acceptance of any exceptions.
 
 ## 1. Start here in a new Codex session
 
@@ -34,7 +48,7 @@ The previous r254 project was [Lost City Singleplayer Progressive](https://githu
 | rs2b0t main | `27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb` |
 | Toolchain | Node 24.22.3, npm 11.19.1, Bun 1.4.5; [compatibility manifest](hallumina/compatibility.json) |
 
-Do not update pins incidentally. Main does not contain PR18 gameplay as of the review. If this file is read later, query GitHub again.
+Do not update pins incidentally. This table predates the PR18 merge. Section 5 records the verified baseline.
 
 ### Development history (merged milestones)
 
@@ -151,7 +165,7 @@ Advance by dependency and proof, not calendar or arbitrary PR number. New PR sho
 | Phase / illustrative PR | Prerequisites | Vertical slice and acceptance outcome |
 | --- | --- | --- |
 | A / #18 — recovery | PR17 main | Merged after owner acceptance with two autonomy exceptions, see section 5. |
-| B / #19 — earned gear and supplies | A | Real loot or lawful sales -> coins -> native shop purchase (one tool/gear) -> eligible equip -> train -> exact save/restart. Need-aware bank, food and currency; failed/insufficient funds/stock/requirements, conservation and two simultaneous actors. Start with `AccountLeveler/{equipment,shopping,planner}.ts`, native shop scripts, existing ResourceGoals, Banking and AutonomousPlans. No new gear catalog, PvP or full economy. |
+| B / #19 — earned gear and supplies | A | Focused native checks passed, independent acceptance pending. Real loot or lawful sales -> coins -> native shop purchase (one tool/gear) -> eligible equip -> train -> exact save/restart. Need-aware bank, food and currency; failed/insufficient funds/stock/requirements, conservation and two simultaneous actors. Start with `AccountLeveler/{equipment,shopping,planner}.ts`, native shop scripts, existing ResourceGoals, Banking and AutonomousPlans. No new gear catalog, PvP or full economy. |
 | C / #20 — personal gameplay usability | A; independent of B | Verify human login, manual play, supported rs2b0t scripts, start/stop and handoff/relog, saves and MultiBox distinct accounts. Diagnose Fisher and provide supported script matrix. No replacement UI/API, no duplicate account ownership. |
 | D / #21 — processing and broader skilling | B | Native ore -> bar -> usable item -> bank/consumption; general Cooking and other verified artisan skills in separate slices. Native recipe eligibility, input/output/XP receipts, tool access, contention, restart. |
 | E / #22 — persistent goals and personalities | B,D | Extend present traits with durable individual goals, preferences/risk/savings, honest opportunity selection, dependency graph and independent progression histories. Test simultaneous divergent paths and exact persistence; do not fake personality by only renaming profiles. |
@@ -194,3 +208,4 @@ Reference: [PR18 parity matrix and follow-up](docs/pr18-rs2b0t-parity.md), [coop
 - **2026-12-26, validation:** pin, typecheck, build and isolated startup checks passed, along with 231 upstream regressions, 39 local checks, 28 accelerated Maze/tool cases, seven overlapping final-module replays, eight other native event checks and three ownership/assignment groups. At [`49da99c4a237290e7feee7a7e79b7d35ba3291ba`](https://github.com/firstuserlastname123/hallumina-r289/commit/49da99c4a237290e7feee7a7e79b7d35ba3291ba) six authenticated actors earned zero XP in transit over 25.155 seconds, then reloaded six byte-identical saves and earned 130.3 native XP over 95.777 seconds. Both checks had six exact saves and logouts with zero unreleased owners, failed saves, controller errors or overruns. See [the source-bound results](docs/evidence/pr18-native-recovery/targeted.json). The next gate is independent owner acceptance at the reviewed draft head. No corrected four-hour result exists.
 
 - **2026-12-28:** PR18 merged after independent acceptance. PR19 authorized on the verified merge with pins unchanged.
+- **2026-12-29:** PR19 native tool and melee fixtures validated on the published gameplay revision. Next step is independent owner review and acceptance, with merge and deployment separate.
