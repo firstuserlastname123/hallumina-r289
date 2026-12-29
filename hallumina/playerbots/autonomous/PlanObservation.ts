@@ -50,16 +50,16 @@ function siteNpcs(site:TrainingSite){
  for(let x=site.area.minX&~7;x<=site.area.maxX;x+=8)for(let z=site.area.minZ&~7;z<=site.area.maxZ;z+=8)for(const n of World.gameMap.getZone(x,z,0).getAllNpcsSafe())if(n.isActive&&n.levels[3]>0&&n.x>=site.area.minX&&n.x<=site.area.maxX&&n.z>=site.area.minZ&&n.z<=site.area.maxZ)found.push(n);
  return found;
 }
-export function liveSiteResources(site:TrainingSite,p:Player){
+export function liveSiteResources(site:TrainingSite,p:Player,obtainable=false){
  if(site.activity==='mining')return nearbyLocations(site.area.minX,site.area.maxX,site.area.minZ,site.area.maxZ).filter(l=>{const r=rockMetadata().get(l.type);return l.isValid()&&r&&r.level<=p.levels[14]&&site.products.includes(ObjType.get(r.product).debugname??'')&&safeTile(l,p);}).length;
  if(site.activity==='fishing')return siteNpcs(site).filter(n=>compatibleFishingSpot(n,site.fishingMethod??'small-net')).length;
  if(site.activity==='combat')return siteNpcs(site).filter(n=>site.products.includes(NpcType.get(n.type).debugname??'')&&NpcType.get(n.type).op?.[1]?.toLowerCase()==='attack'&&(site.navigation==='graph'||NpcType.get(n.type).vislevel<=Math.min(2,p.getCombatLevel()))).length;
- const tool=usableAxe(p),stored=axes().filter(id=>p.invTotal(InvType.getId('bank'),id)>0),metadata=treeMetadata();
+ const tool=usableAxe(p)??(obtainable?ObjType.getId('bronze_axe'):undefined),stored=axes().filter(id=>p.invTotal(InvType.getId('bank'),id)>0),metadata=treeMetadata();
  return nearbyLocations(site.area.minX,site.area.maxX,site.area.minZ,site.area.maxZ).filter(loc=>{const t=metadata.get(loc.type);return loc.isValid()&&t&&t.level<=p.levels[8]&&site.products.includes(ObjType.get(t.product).debugname??'')&&(!ObjType.get(t.product).members||p.members)&&(tool!==undefined?t.axes.has(tool):stored.some(id=>t.axes.has(id)))&&safeTile(loc,p);}).length;
 }
 export function inspectSite(site:TrainingSite,p:Player,facts:CharacterFacts,congestion:number):{observation?:SiteObservation;reason?:string}{
  if(siteEligibility(site.id,facts))return {reason:'SITE_INELIGIBLE'};
- const resources=liveSiteResources(site,p);if(!resources)return {reason:'NO_CURRENT_NATIVE_RESOURCE'};
+ const resources=liveSiteResources(site,p,facts.obtainable?.[site.activity]);if(!resources)return {reason:'NO_CURRENT_NATIVE_RESOURCE'};
  const graph=worldGraph(),access=navigationAccess(graph,p);
  if(!access.tile(p)||!access.tile(site.anchor)||!safeTile(site.anchor,p))return {reason:'SITE_ACCESS_OR_SAFETY_REJECTED'};
  const travel=planNavigation(graph,p,site.anchor,access,new Set(),2048);if(!travel.plan)return {reason:'NO_VERIFIED_TRAINING_ROUTE'};

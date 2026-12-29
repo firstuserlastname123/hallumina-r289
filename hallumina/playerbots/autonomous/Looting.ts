@@ -14,17 +14,26 @@ export type LootMetrics={dropsObserved:number;pickupAttempts:number;successfulPi
 export function visibleDrop(p:Player,o:Obj,allowPublic:boolean){return o.isValid(p.hash64)&&World.getObj(o.x,o.z,o.level,o.type,p.hash64)===o&&(o.receiver64===p.hash64||allowPublic&&o.receiver64===Obj.NO_RECEIVER);}
 export class Looting {
     state:'FIND_LOOT'|'PICKUP_LOOT'|'BURY_BONES'='FIND_LOOT';
-    private target?:{obj:Obj;before:number;deadline:number};
+    private target?:{obj:Obj;before:number;deadline:number;count:number;privateDrop:boolean;picked?:boolean};
     private seen=new Set<Obj>();
     private rejected=new Set<Obj>();
     private next=0;
     private bury?:{before:number;xp:number;deadline:number};
     private failures=0;
     constructor(private kill:Tile,private tickAtKill:number,private allowPublic:boolean,private buryBones:boolean,private permitted:TravelPolicy,private budget:()=>boolean,private discover:()=>boolean,private metrics:LootMetrics,private event:(name:string,extra?:Record<string,unknown>)=>void,private policy:LootPolicy={priorityIds:[],allowedIds:lootIds()}){this.policy=validateLootPolicy(policy);}
+    observePickup(name:string,source:string|undefined,completed:boolean){
+        if(this.target&&completed&&name==='[opobj3,_]'&&source==='pickup.rs2')this.target.picked=true;
+    }
+    ownedCoinReceipt(p:Player) {
+        const t=this.target;
+        if(t?.privateDrop&&t.picked&&t.obj.type===ObjType.getId('coins')&&t.count>0&&
+            p.invTotal(InvType.INV,t.obj.type)-t.before===t.count&&!visibleDrop(p,t.obj,false))
+            return {inventory:InvType.INV,id:t.obj.type,count:t.count};
+    }
     tick(p:Player,tick:number):'working'|'complete'|'INVENTORY_FULL'|'BURY_REJECTED'{
         if(this.target){
             const {obj,before,deadline}=this.target,delta=p.invTotal(InvType.INV,obj.type)-before;
-            if(delta>0){const name=ObjType.get(obj.type).debugname??String(obj.type);this.metrics.successfulPickups++;this.metrics.itemsCollected[name]=(this.metrics.itemsCollected[name]??0)+delta;this.event('native_pickup',{item:name,count:delta});this.target=undefined;this.rejected.add(obj);this.next=tick+1;}
+            if(delta>0){const name=ObjType.get(obj.type).debugname??String(obj.type);this.metrics.successfulPickups++;this.metrics.itemsCollected[name]=(this.metrics.itemsCollected[name]??0)+delta;this.event('native_pickup',{item:name,count:delta,ownedCoinReceipt:!!this.ownedCoinReceipt(p)});this.target=undefined;this.rejected.add(obj);this.next=tick+1;}
             else if(!visibleDrop(p,obj,this.allowPublic)||tick>=deadline){this.metrics.lootDisappeared++;cancelAction(p);this.rejected.add(obj);this.target=undefined;this.next=tick+2;}
             else{this.state='PICKUP_LOOT';return 'working';}
         }
@@ -56,7 +65,7 @@ export class Looting {
         if(p.invFreeSpace(InvType.INV)===0&&(!ObjType.get(obj.type).stackable||p.invTotal(InvType.INV,obj.type)===0))return 'INVENTORY_FULL';
         if(!this.budget())return 'working';
         const before=p.invTotal(InvType.INV,obj.type);this.metrics.pickupAttempts++;
-        if(groundAction(p,obj,this.permitted)){this.target={obj,before,deadline:tick+30};this.state='PICKUP_LOOT';}
+        if(groundAction(p,obj,this.permitted)){this.target={obj,before,deadline:tick+30,count:obj.count,privateDrop:obj.receiver64===p.hash64};this.state='PICKUP_LOOT';}
         else{this.rejected.add(obj);this.metrics.failedInteractions++;this.next=tick+2;}
         return 'working';
     }

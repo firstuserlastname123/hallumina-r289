@@ -17,7 +17,7 @@ node --input-type=module <<'JS'
 import fs from 'node:fs';
 import path from 'node:path';
 const file=path.join(process.env.HALLUMINA_RUNTIME_DIR,'engine/data/config/playerbot-planning.json');
-const config=JSON.parse(fs.readFileSync(file));config.nativeFoodSupply=true;
+const config=JSON.parse(fs.readFileSync(file));config.nativeFoodSupply=true;config.nativeAcquisition=true;
 fs.writeFileSync(file,JSON.stringify(config,null,2)+'\n',{mode:0o600});
 JS
 node scripts/playerbots.mjs create --batch endurance-four-hour --count 100 \

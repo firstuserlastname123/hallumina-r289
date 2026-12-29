@@ -1,4 +1,4 @@
-import {failedDiagnostics,slowTicks} from './endurance-diagnostics.mjs';
+import {failedDiagnostics,slowTicks,acquisitionSummary} from './endurance-diagnostics.mjs';
 // Export anonymous campaign measurements. Raw account/session evidence stays private.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -59,7 +59,7 @@ const result=campaigns.map(e=>{
  }
  const finalHour=e.samples.filter(s=>Date.parse(s.at)>=Date.parse(e.final?e.holdStarted:e.started)+(e.observedHoldSeconds-3600)*1000);
  const bankTotals=rows=>{const m={};for(const s of rows)for(const i of s.inventories.bank)m[i.item]=(m[i.item]??0)+i.count;return m;},bankBefore=bankTotals(e.before),bankAfter=bankTotals(e.after);
- return {result:e.result,sourceCommit:e.sourceCommit,sourceDirty:e.sourceDirty,sources:e.sources,gameplay:e.gameplay??null,started:e.started,finished:e.finished,characters:e.count,observedHoldSeconds:e.observedHoldSeconds,wallClockSeconds:e.wallClockSeconds??null,utcElapsedSeconds:e.utcElapsedSeconds??null,
+ return {result:e.result,acquisitions:acquisitionSummary(e),sourceCommit:e.sourceCommit,sourceDirty:e.sourceDirty,sources:e.sources,gameplay:e.gameplay??null,started:e.started,finished:e.finished,characters:e.count,observedHoldSeconds:e.observedHoldSeconds,wallClockSeconds:e.wallClockSeconds??null,utcElapsedSeconds:e.utcElapsedSeconds??null,
   populationCoverage:e.observations?{...e.observations.nativeCoverage,observedWallClockSeconds:(e.observations.nativeCoverage.lastAt-e.observations.nativeCoverage.startedAt)/1000,minimumSampledActiveIncludingActivation:e.observations.minimumSampledActive,uninterruptedAtNativeTickResolution:e.observations.nativeCoverage.minimumActive===e.count}:null,
   observations:e.observations??null,hourly,targets:e.observations?{finalRecentlyProductive:e.final.productivity.progressWithinWindow,finalSustainedInactive:e.final.productivity.sustainedInactivity??null,finalIntervention:e.final.endurance.categories.intervention,finalHourSamplesAtLeast70:finalHour.filter(s=>s.productivity.progressWithinWindow>=70).length,finalHourSamples:finalHour.length}:null,
   bankItemChanges:Object.fromEntries([...new Set([...Object.keys(bankBefore),...Object.keys(bankAfter)])].map(k=>[k,(bankAfter[k]??0)-(bankBefore[k]??0)]).filter(([,n])=>n!==0)),

@@ -77,7 +77,7 @@ export function failedDiagnostics(e){
   samples.filter(s=>Date.parse(s.at)>=start+(e.observedHoldSeconds-3600)*1000&&Number.isFinite(s.productivity?.progressWithinWindow)):null;
  const rss=[e.observations?.peakSampledRss,...samples.map(s=>s.performance?.memory?.rss),final?.performance?.memory?.rss].filter(Number.isFinite);
  const exact=Array.isArray(e.after)?e.after.filter(row=>row?.exactNativeRoundTrip===true).length:null;
- return {schemaVersion:1,result:'FAIL',diagnosticOnly:true,accepted:false,
+ return {schemaVersion:1,result:'FAIL',diagnosticOnly:true,accepted:false,acquisitions:acquisitionSummary(e),
   failure:typeof e.error==='string'&&e.error.includes('native_tick_budget_overrun')?'native_tick_budget_overrun':'other_failure',
   sourceCommit:typeof e.sourceCommit==='string'&&/^[a-f0-9]{40}$/.test(e.sourceCommit)?e.sourceCommit:null,
   sourceDirty:typeof e.sourceDirty==='boolean'?e.sourceDirty:null,
@@ -90,4 +90,51 @@ export function failedDiagnostics(e){
   saveRows:Array.isArray(e.after)?e.after.length:null,exactNativeSaves:exact,...fields(drain?.metrics,'completedLogouts failedSaves'),
   overruns:numeric(drain?.performance?.overruns),measurements:measurements(e),
   recoveryDiagnostics:{charactersObserved:characters.length,completionTickBounds:counts(traces?.completionTickBounds),characters}};
+}
+
+// Only an observed native receipt counts as a transaction. Save comparison
+// independently checks retention, including inventory, bank and worn items.
+export function acquisitionSummary(e){
+ const sessions=e.final?.sessions;
+ if(!e.gameplay?.planning?.nativeAcquisition||!Array.isArray(sessions))return null;
+ const goods=['bronze_axe','iron_axe','steel_axe','bronze_pickaxe'];
+ const count=(s,key)=>{const n=s.acquisitions?.counts?.[key];return Number.isSafeInteger(n)&&n>0?n:0;};
+ const sum=key=>sessions.reduce((n,s)=>n+count(s,key),0);
+ const actors=key=>sessions.filter(s=>count(s,key)>0).length;
+ const owned=(row,name)=>Object.values(row.inventories).flat().filter(i=>i.item===name).reduce((n,i)=>n+i.count,0);
+ const failures={},outstanding={},items={},recent=[];
+ let checked=0,retained=0,coinResiduals=0,unmatchedItems=0;
+ for(const s of sessions){
+  const work=s.plan?.acquisition;
+  if(Number.isSafeInteger(s.character)&&s.acquisitions?.recent?.length){
+   const rows=s.acquisitions.recent.slice(-16).map(row=>({
+    action:label(row.action),item:goods.includes(row.item)?row.item:null,need:label(row.need),reason:reason(row.reason),
+    ...Object.fromEntries(Object.entries(fields(row,'tick ticks cash count price stock stockDelta itemDelta coinDelta earned initialCoins remaining spent xpTenths')).filter(([,n])=>n!==null))
+   }));
+   recent.push({character:s.character,rows});
+  }
+  if(work&&['active','requested','deferred','held','resumed'].includes(work.state))outstanding[work.state]=(outstanding[work.state]??0)+1;
+  for(const [key,n] of Object.entries(s.acquisitions?.failures??{})){
+   if(reason(key)&&Number.isSafeInteger(n)&&n>0)failures[key]=(failures[key]??0)+n;
+  }
+  if(!count(s,'purchase_verified')&&!count(s,'earned'))continue;
+  const index=s.character-1,before=e.before?.[index],after=e.after?.[index];
+  if(!before?.exactNativeRoundTrip||!after?.exactNativeRoundTrip||after.character!==s.character||before.character!==s.character)continue;
+  checked++;
+  if(owned(after,'coins')-owned(before,'coins')!==count(s,'earned')-count(s,'spent'))coinResiduals++;
+  for(const item of goods){
+   const n=count(s,'bought_'+item);
+   if(n===0)continue;
+   items[item]=(items[item]??0)+n;
+   if(owned(after,item)-owned(before,item)===n)retained+=n;
+   else unmatchedItems+=n;
+  }
+ }
+ return {cost:fields(e.final.planning,'assessments assessmentMs maxAssessmentMs'),objectives:sum('objective_selected'),ownedAlternatives:sum('ownedAlternative'),insufficientFunds:sum('insufficient_funds'),
+  recent,shopsReached:sum('shop_reached'),withdrawals:sum('native_acquisition_withdrawal'),resumptions:sum('objective_resumed'),
+  earners:actors('earned'),coinsEarned:sum('earned'),earnedSpenders:actors('earnedSpent'),earnedCoinsSpent:sum('earnedSpent'),
+  purchaseRequests:sum('purchase_requested'),verifiedPurchases:sum('purchase_verified'),verifiedSales:sum('sale_verified'),
+  coinsSpent:sum('spent'),toolsPurchased:sum('tools'),equipmentChanges:sum('equipment_verified'),purchasedEquipmentUpgrades:sum('purchasedEquipment'),
+  productiveBuyers:actors('productivePurchase'),resumedWithXp:actors('acquisition_productive'),outstanding,failures,
+  saveAudit:{checked,retained,unmatchedItems,coinResiduals,items}};
 }

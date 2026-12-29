@@ -1,0 +1,11 @@
+{
+  "commit": "bd100c5d14bc03d5107253a6b5ff79870c52dffd",
+  "support": {
+    "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+    "Banking.ts": "274d190ef8c238cb6c81255953b9608c10eecc9a1da9df6ed57ac8a7c557d330",
+    "Combat.ts": "126e90a70fee76d6c6c5f4e8ab88ce53e5175006ee54128bfeae6cec1ca9b17a",
+    "Looting.ts": "91921b1df704e447c4345df45336fefa141347c674dddcd80fceac34f407a9c9",
+    "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101",
+    "PlayerbotRuntime.ts": "1003ed869a32802a718160665357ab0f24f827b4ca86c52710a20ae38bd443f1"
+  }
+}

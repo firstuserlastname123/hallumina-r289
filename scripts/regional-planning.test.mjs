@@ -7,7 +7,7 @@ import {randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 const modules=fs.mkdtempSync(path.join(os.tmpdir(),'regional-modules-'));
 fs.writeFileSync(path.join(modules,'package.json'),'{"type":"module"}');
-for(const name of ['AutonomousPlans','TrainingSites','Regions','Population','Cooperation'])fs.copyFileSync(new URL('../hallumina/playerbots/autonomous/'+name+'.ts',import.meta.url),path.join(modules,name+'.ts'));
+for(const name of ['AutonomousPlans','AcquisitionPolicy','TrainingSites','Regions','Population','Cooperation'])fs.copyFileSync(new URL('../hallumina/playerbots/autonomous/'+name+'.ts',import.meta.url),path.join(modules,name+'.ts'));
 fs.copyFileSync(new URL('../hallumina/playerbots/paths.mjs',import.meta.url),path.join(modules,'paths.mjs'));
 const {createIntent,validatePlanning,siteEligibility,scoreSite,selectSite,beginPlan,continueSession,goalComplete,sessionReviewDue,failSite,dependencyOrder,AutonomousPlans,validateIntent}=await import(pathToFileURL(path.join(modules,'AutonomousPlans.ts')));
 const {trainingSites,trainingSite,physicalRegion,geographicContext}=await import(pathToFileURL(path.join(modules,'TrainingSites.ts')));

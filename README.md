@@ -1,9 +1,18 @@
 # Hallumina r289
 
-PR #18 compares the pinned [rs2b0t capabilities and native runtime](docs/pr18-rs2b0t-parity.md)
-and adds [native recovery corrections](docs/pr18-native-recovery-validation.md).
-The December 26 independent run **failed** on one tick overrun. See the
-[targeted fixes, regression evidence and current owner commands](docs/pr18-targeted-recovery.md).
+The [PR19 account progression draft](docs/pr19-progression.md) adds optional
+`nativeAcquisition` work to regional planning. Controlled characters earned
+coins from owned goblin drops, bought a missing Woodcutting axe and an eligible
+melee upgrade at Bob's, resumed training and reloaded native saves.
+The [anonymous measurements](docs/evidence/pr19-progression/checks.json)
+distinguish those fixtures from authenticated play. The feature defaults off.
+The [owner's four-hour VM check](docs/pr19-acceptance.md) is still required.
+
+PR #18 merged after the owner's December 28 run passed with two accepted
+autonomy exceptions. [Project status](PROJECT_STATUS.md) records the figures
+and preserves the December 26 tick-overrun failure. See the pinned
+[rs2b0t comparison](docs/pr18-rs2b0t-parity.md), [native recovery validation](docs/pr18-native-recovery-validation.md)
+and [targeted fixes](docs/pr18-targeted-recovery.md).
 
 PR #17's [final acceptance and manual merge review](docs/pr17-final-acceptance.md)
 records the December 21 independent four-hour campaign at `898dbe5`: infrastructure
