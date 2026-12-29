@@ -51,7 +51,8 @@ try{
   const measured=observations.sample(s,Date.now());evidence.observations=observations.result();
   if(s.active===count&&!holdAt){holdAt=Date.now();holdMonotonic=performance.now();evidence.holdStarted=new Date(holdAt).toISOString();evidence.initial=s;persist();}
   if(performance.now()>=nextSample){evidence.samples.push({...measured,cgroup:cgroup(),productivity:s.productivity,endurance:s.endurance,cooking:s.cooking,nativeTotals:s.nativeTotals,simulation:s.simulation,planning:s.planning,performance:s.performance});nextSample=performance.now()+30000;persist();console.log(JSON.stringify({tick:s.tick,active:s.active,productive:s.productivity.progressWithinWindow,intervention:measured.intervention,reasons:measured.reasons}));}
-  if(holdAt&&performance.now()-holdMonotonic>=seconds*1000){evidence.observedHoldSeconds=(performance.now()-holdMonotonic)/1000;evidence.final=s;break;}await delay(1000);
+  if(holdAt&&performance.now()-holdMonotonic>=seconds*1000){evidence.observedHoldSeconds=(performance.now()-holdMonotonic)/1000;for(const session of s.sessions)session.character=observations.ids.get(session.id);
+   evidence.final=s;break;}await delay(1000);
  }
  assert(evidence.final,'population_or_hold_timeout');evidence.observationFinished=new Date().toISOString();evidence.drain=await drain();evidence.after=saves();assert.deepEqual(hashes(),evidence.sources,'source_drift');verifyPlayerbotOverlay(runtime);
  evidence.xpTenthsGained=evidence.after.reduce((sum,p,i)=>sum+p.xpTenths.reduce((n,x,j)=>n+x-evidence.before[i].xpTenths[j],0),0);

@@ -8,5 +8,6 @@
   "reviewTicks": 100,
   "failureCooldownMs": 600000,
   "maxDependencyAttempts": 2,
-  "nativeFoodSupply": false
+  "nativeFoodSupply": false,
+  "nativeAcquisition": false
 }
