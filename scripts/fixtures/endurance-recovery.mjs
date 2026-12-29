@@ -41,8 +41,10 @@ Object.assign(p,{x:3100,z:3253,level:0,isActive:true});p.members=true;
 for(const stat of [0,1,2,3,8,10,14])p.setLevel(stat,30);
 p.vars[Vars.getId('tutorial')]=1000;
 for(const item of ['bronze_axe','bronze_pickaxe','net','copper_ore','raw_shrimp'])p.invAdd(Inv.INV,Obj.getId(item),1);
+if(scenario==='death-box-carried'){p.invClear(Inv.INV);p.invAdd(Inv.INV,Obj.getId('bronze_axe'),1);}
 if(scenario==='resource-banked-route'){p.invDel(Inv.INV,Obj.getId('bronze_axe'),1);p.invAdd(Inv.getId('bank'),Obj.getId('bronze_axe'),1);}
-p.invAdd(Inv.INV,Obj.getId('coins'),5);p.invAdd(Inv.getId('bank'),Obj.getId('feather'),10);
+if(scenario!=='death-box-carried')p.invAdd(Inv.INV,Obj.getId('coins'),5);
+p.invAdd(Inv.getId('bank'),Obj.getId('feather'),10);
 World.players[1]=p;World.playerLoop.add(1n,p);World.gameMap.getZone(p.x,p.z,0).enter(p);rsbuf.addPlayer(1);p.onLogin();
 const id='00000000-0000-4000-8000-000000000017',plan=createIntent(id,['woodcutting'],rt.planning);
 beginPlan(plan,'draynor-trees',characterFacts(p,2),id,rt.planning);
@@ -142,6 +144,12 @@ if(scenario==='death-two-native'){
  if(scenario==='death-stale-proof'){s.deathRecovery.validated=true;s.deathRecovery.completed=true;}
  if(['death-unsafe','death-stale-proof'].includes(scenario))s.events.restoreHold({kind:'maze',id:8,reason:'UNSUPPORTED_NATIVE_EVENT_MAZE'});
  if(scenario==='death-restored-hold')s.events.restoreHold({kind:'genie',id:2,reason:'OWNED_EVENT_NPC_UNAVAILABLE'});
+ if(scenario==='death-box-carried'){
+  const {default:Component}=await at('cache/config/Component');
+  native('[proc,give_strange_box]');
+  for(let i=0;i<30&&!p.isComponentVisible(Component.getByName('macro_cube:question'));i++)step(()=>{rt.routesLeft=8;rt.discoveriesLeft=4;s.events.tick(p,World.currentTick);});
+  assert.equal(s.events.current?.kind,'box');assert(p.isComponentVisible(Component.getByName('macro_cube:question')),'native puzzle must be open before death');
+ }
  if(['death-event-live','death-event-dwarf-live','death-event-unverified','death-event-repeat-waiting','death-event-limit-held','death-event-bank-after-handoff'].includes(scenario)){
   native('[proc,macro_event_general_spawn]',[scenario.includes('dwarf')?3:2]);s.events.tick(p,World.currentTick);
   s.events.wait(scenario==='death-event-limit-held'?'NATIVE_EVENT_INTERACTION_LIMIT':'OWNED_EVENT_NPC_UNAVAILABLE');
@@ -164,7 +172,8 @@ if(scenario==='death-two-native'){
   p.levels[3]=1;native('[proc,macro_event_general_spawn]',[1]);s.events.budget=()=>false;
   if(scenario==='death-event-held'){s.events.tick(p,World.currentTick);s.events.wait('OWNED_EVENT_NPC_UNAVAILABLE');}
   for(let i=0;i<350&&s.deathRecovery.state==='idle';i++)step(()=>s.events.tick(p,World.currentTick));
- }else p.applyDamage(999,0);
+ }else if(scenario==='death-box-carried')native('[proc,damage_self]',[999]);
+ else p.applyDamage(999,0);
  assert.notEqual(s.deathRecovery.state,'idle');
  if(scenario==='death-stale-proof'){assert(!s.deathRecovery.snapshot().nativeStateVerified);assert(!s.deathRecovery.snapshot().nativeScriptCompleted);}
  const pending=rt.recoveryRecords.read(id);
@@ -174,7 +183,7 @@ if(scenario==='death-two-native'){
  }else if(scenario==='death-timeout'){
   rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'NATIVE_RESPAWN_TIMEOUT');
  }else{
-  if(!['death-event','death-event-held'].includes(scenario))p.enqueueScript(Scripts.getByName('[queue,player_death]'),PlayerQueueType.ENGINE);
+  if(!['death-event','death-event-held','death-box-carried'].includes(scenario))p.enqueueScript(Scripts.getByName('[queue,player_death]'),PlayerQueueType.ENGINE);
   if(scenario==='death-interrupted'){s.deathRecovery.beforeScript(p);s.deathRecovery.script(p,'[queue,player_death]',true,'death.rs2',false);}
   for(let i=0;i<30;i++)step();
   assert(p.levels[3]>0);assert.equal(p.vars[Vars.getId('death')],0);
@@ -184,6 +193,10 @@ if(scenario==='death-two-native'){
   if(scenario==='death-xp-mutation')p.stats[8]++;
   if(scenario==='death-location')Object.assign(p,{x:3228,z:3228});
   if(scenario==='death-no-receipt')s.deathRecovery.completed=false;
+  if(scenario==='death-box-carried'){
+   assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),1,'native death must keep the carried puzzle');
+   assert(s.events.canHandoffDeath(p),JSON.stringify(s.events.snapshot(World.currentTick)));
+  }
   rt.deathRecoveryTick(s,p,World.currentTick);
   if(scenario==='death-event-repeat-waiting'){
    assert.equal(s.deathRecovery.state,'waiting');assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);
@@ -201,7 +214,7 @@ if(scenario==='death-two-native'){
     assert(p.stats[8]>before,JSON.stringify(s.controller.snapshot(p)));details.nativeXpTenthsAfterHostileDeath=p.stats[8]-before;
    }
   }else if(scenario==='death-event-unverified'){assert.equal(s.deathRecovery.state,'waiting');assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);rt.deathRecoveryTick(s,p,World.currentTick+121);assert.equal(s.deathRecovery.reason,'UNRESOLVED_EVENT_AFTER_RESPAWN');assert(s.events.current);assert.equal(rt.enduranceMetrics.verifiedRespawns,0);}
-  else if(['death-event-live','death-event-dwarf-live','death-event-limit-held','death-event-bank-after-handoff'].includes(scenario)){
+  else if(['death-event-live','death-event-dwarf-live','death-event-limit-held','death-event-bank-after-handoff','death-box-carried'].includes(scenario)){
    assert.equal(s.deathRecovery.state,'idle',JSON.stringify(s.deathRecovery.snapshot()));assert.equal(rt.enduranceMetrics.nativeRespawnProofs,1);assert.equal(rt.enduranceMetrics.verifiedRespawns,0,'event handoff is not a completed recovery');assert.equal(s.pendingEventDeathRecoveries,1);assert(s.events.current);assert(rt.recoveryRecords.read(id).event,'unresolved event intent must survive restart');
    assert.deepEqual(plan.goal,goal);assert.deepEqual(plan.session,commitment);
    if(scenario==='death-event-limit-held'){
@@ -212,6 +225,7 @@ if(scenario==='death-two-native'){
     if(scenario==='death-event-bank-after-handoff'){assert.equal(s.events.reason,'UNEXPLAINED_EVENT_BANK_CHANGE');assert.equal(rt.enduranceMetrics.verifiedRespawns,0);assert(!s.events.deathEvidenceSafe(p));}
     else {
      assert.equal(s.events.metrics.resumptions,1,JSON.stringify(s.events.snapshot(World.currentTick)));assert.equal(rt.enduranceMetrics.verifiedRespawns,1);assert.equal(rt.enduranceMetrics.eventCompletedRespawns,1);assert.equal(s.pendingEventDeathRecoveries,0);assert(!rt.recoveryRecords.read(id).event);
+     if(scenario==='death-box-carried'){assert.equal(s.events.metrics.boxesSolved,1);assert.equal(p.invTotal(Inv.INV,Obj.getId('macro_cube')),0);details.carriedBoxSolvedAfterNativeRespawn=true;}
      const before=p.stats[8];for(let i=0;i<900&&p.stats[8]===before;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
      assert(p.stats[8]>before,JSON.stringify({activity:s.controller.snapshot(p),event:s.events.snapshot(World.currentTick)}));details.nativeXpTenthsAfterEventDeath=p.stats[8]-before;
     }
@@ -343,24 +357,66 @@ if(scenario==='death-two-native'){
  const protectedBefore=p.invTotal(Inv.INV,keep),owned=p.invTotal(Inv.INV,ore)+p.invTotal(Inv.getId('bank'),ore);
  if(scenario==='bank-protected-full'){p.invClear(Inv.INV);p.invAdd(Inv.INV,Obj.getId('logs'),28);}
  if(['bank-missing-tool','bank-stored-tool'].includes(scenario)){p.invDel(Inv.INV,keep,1);if(scenario==='bank-stored-tool')p.invAdd(Inv.getId('bank'),keep,1);}
- const bank=new Banking(()=>true,()=>true,(name,extra)=>events.push({name,...extra}),{resources:[ore],tools:()=>[keep],area:fishingCircuit.bankArea,permitted:fishingCircuit.permitted});
+ let area=fishingCircuit.bankArea,otherBooth;
+ if(['bank-single-booth-interrupted','bank-concurrent'].includes(scenario)){
+  const {nearbyLocations}=await at('hallumina/Resources'),{default:LocType}=await at('cache/config/LocType');
+  const booths=nearbyLocations(area.minX,area.maxX,area.minZ,area.maxZ).filter(l=>l.isValid()&&LocType.get(l.type).debugname==='bankbooth');
+  const [booth,alternate]=booths;assert(booth);otherBooth=alternate;
+  area={minX:booth.x,maxX:booth.x,minZ:booth.z,maxZ:booth.z};
+ }
+ let other,otherBank,otherResult='working',overlap=false;
+ const allowInput=actor=>!other||overlap||!bankVisible(actor);
+ const policy={resources:[ore],tools:()=>[keep],area,permitted:fishingCircuit.permitted};
+ const bank=new Banking(()=>allowInput(p),()=>true,(name,extra)=>events.push({name,...extra}),policy);
+ if(scenario==='bank-concurrent'){
+  assert(otherBooth);
+  const {default:LocType}=await at('cache/config/LocType'),{isMapBlocked,reachedLoc}=await at('engine/GameMap');
+  const {x,z,level,width,length,angle,shape,type}=otherBooth;
+  const firstStand=[[-1,0],[1,0],[0,-1],[0,1]].map(([dx,dz])=>({x:x+dx,z:z+dz,level})).find(t=>
+   !isMapBlocked(t.x,t.z,level)&&fishingCircuit.permitted(t)&&reachedLoc(level,t.x,t.z,x,z,width,length,1,angle,shape,LocType.get(type).forceapproach));assert(firstStand);
+  other=new Player('bank_other',2n,2n);
+  Object.assign(other,{slot:2,uid:4098,isActive:true,members:true,...firstStand});
+  // Match the first actor's initial eligibility for the Draynor hazard policy.
+  for(const stat of [0,1,2,3])other.setLevel(stat,p.baseLevels[stat]);
+  other.vars[Vars.getId('tutorial')]=1000;
+  other.invAdd(Inv.INV,ore,3);other.invAdd(Inv.INV,keep,1);
+  World.players[2]=other;World.playerLoop.add(other.username37,other);World.gameMap.getZone(other.x,other.z,other.level).enter(other);rsbuf.addPlayer(2);other.onLogin();
+  for(let i=0;i<12;i++)step(()=>{other.resetEntity(false);if(other.containsModalInterface())cancelAction(other);});
+  assert(other.canAccess(),'second native actor must have finished login before banking');
+  otherBank=new Banking(()=>allowInput(other),()=>true,()=>{},{...policy,area:{minX:x,maxX:x,minZ:z,maxZ:z}});
+ }
  let r,interrupted=false;
  for(let i=0;i<500;i++){
-  r=step(()=>bank.tick(p,World.currentTick,['bank-missing-tool','bank-stored-tool'].includes(scenario)));
+  r=step(()=>{
+   // Delay deposits at the shared input budget until both ordinary opens land.
+   overlap ||= Boolean(other&&bankVisible(p)&&bankVisible(other));
+   const result=r==='complete'?r:bank.tick(p,World.currentTick,['bank-missing-tool','bank-stored-tool'].includes(scenario));
+   if(other&&otherResult==='working'){other.resetEntity(false);otherResult=otherBank.tick(other,World.currentTick,false);}
+   if(scenario==='bank-single-booth-interrupted'&&!interrupted&&events.some(e=>e.name==='bank_interaction')){cancelAction(p);interrupted=true;}
+   return result;
+  });
   if(scenario==='bank-interrupted'&&!interrupted&&bank.deposited>0){cancelAction(p);interrupted=true;}
   if(scenario==='bank-unreachable'&&!bankVisible(p))cancelAction(p);
   if(scenario==='bank-mutation'&&bank.deposited>0&&!interrupted){p.invAdd(Inv.INV,keep,1);interrupted=true;}
-  if(r!=='working')break;
+  if(r!=='working'&&(!other||otherResult!=='working'))break;
  }
  if(scenario==='bank-protected-full'){assert.equal(r,'INVENTORY_BLOCKED');assert.equal(p.invTotal(Inv.INV,Obj.getId('logs')),28);}
  else if(scenario==='bank-missing-tool')assert.equal(r,'MISSING_TOOL');
  else if(scenario==='bank-stored-tool'){assert.equal(r,'complete');assert.equal(p.invTotal(Inv.INV,keep),1);assert.equal(p.invTotal(Inv.getId('bank'),keep),0);}
  else if(scenario==='bank-unreachable')assert.equal(r,'BANK_UNREACHABLE');
  else if(scenario==='bank-mutation')assert.equal(r,'INVENTORY_CHANGED');
- else {assert.equal(r,'complete');assert.equal(p.invTotal(Inv.INV,ore),0);assert.equal(p.invTotal(Inv.INV,keep),protectedBefore);}
+ else {assert.equal(r,'complete',JSON.stringify({second:otherResult,overlap,secondPosition:other?[other.x,other.z]:null,secondBankVisible:other?bankVisible(other):null}));assert.equal(p.invTotal(Inv.INV,ore),0);assert.equal(p.invTotal(Inv.INV,keep),protectedBefore);}
  if(scenario!=='bank-protected-full')assert.equal(p.invTotal(Inv.INV,ore)+p.invTotal(Inv.getId('bank'),ore),owned);
- if(scenario==='bank-interrupted')assert(events.some(e=>e.name==='bank_retry'));
- details={result:r,bankRetries:events.filter(e=>e.name==='bank_retry').length,oreConserved:true};exactSave();
+ if(['bank-interrupted','bank-single-booth-interrupted'].includes(scenario)){assert(interrupted);assert(events.some(e=>e.name==='bank_retry'));}
+ let concurrent=null;
+ if(other){
+  assert(overlap,JSON.stringify({failure:'both native bank interfaces must be open on the same tick',first:r,second:otherResult,secondVisible:bankVisible(other)}));assert.equal(otherResult,'complete');
+  assert.equal(other.invTotal(Inv.INV,ore),0);assert.equal(other.invTotal(Inv.getId('bank'),ore),3);assert.equal(other.invTotal(Inv.INV,keep),1);
+  assert.equal(p.invTotal(Inv.getId('bank'),ore),owned);
+  const bytes=Buffer.from(other.save());assert(PlayerLoading.verify(new Packet(bytes)));assert(Buffer.from(PlayerLoading.load(other.username,new Packet(bytes),null).save()).equals(bytes));
+  concurrent={actors:2,overlappingBankInterfaces:true,independentNativeDeposits:true,saveRoundTrip:true};
+ }
+ details={result:r,bankRetries:events.filter(e=>e.name==='bank_retry').length,oreConserved:true,concurrent};exactSave();
 }else if(['resource-alternate','resource-expired-cooldown','resource-regeneration'].includes(scenario)){
  const goal=structuredClone(plan.goal),commitment=structuredClone(plan.session),oldSite=plan.site;
  s.controller.resume(World.currentTick,p);s.events.capture(p);
@@ -393,6 +449,51 @@ if(scenario==='death-two-native'){
  for(let i=0;i<1600&&rt.planMetrics.productiveRecoveries===0;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
  assert(p.stats[8]>before,JSON.stringify(s.controller.snapshot(p)));assert.equal(rt.planMetrics.productiveRecoveries,1);assert.equal(s.productivity.recovery.switches,0,'same-activity site recovery is not an activity switch');
  details={nativeXpTenths:p.stats[8]-before,from:oldSite,to:plan.site,goalPreserved:true,budgetPreserved:true,productiveRecoveries:rt.planMetrics.productiveRecoveries,sameActivityProductiveRecoveries:rt.planMetrics.sameActivityProductiveRecoveries,nativeRegenerationObserved:scenario==='resource-regeneration'};exactSave();
+}else if(scenario==='navigation-stalled-leg'){
+ const {WorldGraph,sameTile}=await at('hallumina/WorldGraph');
+ const {navigationAccess,validateNavigationRoute}=await at('hallumina/NavigationSafety');
+ const {findPath}=await at('engine/GameMap');
+ const full=worldGraph(),node=full.at(p),access=navigationAccess(full,p);assert(node);
+ const edge=full.outgoing.get(node.id).find(e=>e.status==='confirmed'&&!e.transition&&!sameTile(p,e.exit)&&access.tile(e.entry)&&
+  validateNavigationRoute(p,findPath(p.level,p.x,p.z,e.exit.x,e.exit.z),e.exit,access));assert(edge);
+ // Keep one real r289 walking edge in the test graph. All walking, access and
+ // collision checks along it still use the pinned engine and world map.
+ const graph=new WorldGraph({...full.index,nodes:[{...node,id:0},{...full.nodes[edge.to],id:1}],edges:[{...edge,id:0,from:0,to:1}]});
+ const navigation=new NavigationExecutor(edge.entry,graph,()=>true,()=>true);
+ let canceled=false,coolingUntil=0,waited=0;
+ for(let i=0;i<150&&navigation.state!=='ARRIVED';i++)step(()=>{
+  navigation.tick(p,World.currentTick);
+  if(!canceled&&p.hasWaypoints()){cancelAction(p);canceled=true;}
+  const cooling=navigation.snapshot().coolingEdges[0];if(cooling)coolingUntil=cooling[1];
+  if(cooling&&World.currentTick<coolingUntil){assert.equal(navigation.state,'REPLANNING');assert(!p.hasWaypoints());waited++;}
+ });
+ assert(canceled&&waited>0);assert.equal(navigation.state,'ARRIVED',JSON.stringify(navigation.snapshot()));assert(sameTile(p,edge.entry));
+ assert.equal(navigation.metrics.replans,1);exactSave();details={canceledNativeWaypoints:true,coolingTicksObserved:waited,arrivedViaNativeWalking:true,saveRoundTrip:true};
+}else if(scenario==='resource-site-rescan'){
+ const {trainingSites,atSite}=await at('hallumina/TrainingSites');
+ const {nearbyLocations,treeMetadata}=await at('hallumina/Resources');
+ const {liveSiteResources}=await at('hallumina/PlanObservation');
+ const {scoreSite}=await at('hallumina/AutonomousPlans');
+ const candidates=trainingSites.filter(site=>['draynor-trees','lumbridge-trees','varrock-west-trees'].includes(site.id));
+ for(const site of trainingSites)site.enabled=candidates.includes(site);
+ const goal=structuredClone(plan.goal),facts=characterFacts(p,2,plan.training?.risk);
+ delete plan.site;plan.stage='select';s.planReviewTick=0;
+ const estimates=candidates.map(site=>({site,score:scoreSite({siteId:site.id,travelCost:Math.max(Math.abs(p.x-site.anchor.x),Math.abs(p.z-site.anchor.z)),bankCost:30,resources:site.density,congestion:0,threat:0},plan,facts,p.username,rt.planning)}));
+ estimates.sort((a,b)=>b.score-a.score||a.site.id.localeCompare(b.site.id));
+ for(const {site} of estimates.slice(0,2)){
+  const {minX,maxX,minZ,maxZ}=site.area;
+  for(const loc of nearbyLocations(minX,maxX,minZ,maxZ))if(loc.isValid()&&treeMetadata().has(loc.type))World.removeLoc(loc,20);
+  assert.equal(liveSiteResources(site,p),0,'native depletion must remove the preferred resources');
+ }
+ rt.routesLeft=8;rt.discoveriesLeft=4;rt.reviewGoal(s,p,World.currentTick);
+ assert.equal(plan.reason,'WAITING_FOR_SITE_OBSERVATIONS');assert.equal(rt.planMetrics.observations,2);
+ step(()=>{rt.routesLeft=8;rt.discoveriesLeft=4;rt.reviewGoal(s,p,World.currentTick);});
+ const next=estimates[2].site;
+ assert.equal(plan.site,next.id,JSON.stringify(plan));assert.equal(rt.planMetrics.observations,3);assert.deepEqual(plan.goal,goal);
+ const before=p.stats[8];
+ for(let i=0;i<1800&&p.stats[8]===before;i++)step(()=>{rt.discoveriesLeft=4;rt.routesLeft=8;if(!s.events.tick(p,World.currentTick)){rt.reviewGoal(s,p,World.currentTick);s.controller.tick(p,World.currentTick);s.events.capture(p);}});
+ assert(p.stats[8]>before&&atSite(next,p),JSON.stringify({plan,state:s.controller.snapshot(p)}));
+ exactSave();details={sitesDepleted:2,observationsBeforeNextTick:2,selectedRemainingSite:next.id,goalPreserved:true,nativeXpTenths:p.stats[8]-before,saveRoundTrip:true};
 }else if(scenario==='resource'){
  for(const reason of ['NO_SUITABLE_RESOURCE','NO_REACHABLE_RESOURCE','NO_REACHABLE_TREE']){
   const observation=new Productivity(0);for(let i=0;i<3;i++)observation.failure(reason);

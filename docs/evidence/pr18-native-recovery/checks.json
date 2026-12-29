@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "f4e730cff216fd214b6dd79ad54e7fc058cff138",
+  "gameplayCommit": "30f8955612d0614623ca5b16a563d674dbba60ae",
+  "pins": {
+    "engine": "ddd01b3f32f0a04a18f05a468da962f57d0a1708",
+    "content": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe",
+    "rs2b0t": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+  },
+  "baselineReproductions": [
+    {
+      "scenario": "maze-backtrack-cooldown",
+      "result": "FAIL_AS_EXPECTED",
+      "observed": "A previous-door fallback was selected with its directional cooldown still active. The scenario supplies the existing cooldown and makes the primary route temporarily unavailable."
+    },
+    {
+      "scenario": "fish-shared-spot",
+      "result": "FAIL_AS_EXPECTED",
+      "observed": "The native NPC changed to Big Fish while both anglers targeted it. The bystander detector classified Big Fish without its own loss receipt."
+    }
+  ],
+  "unchangedUpstream": {
+    "targeted": {
+      "passed": 8350,
+      "skipped": 329,
+      "failed": 0
+    },
+    "fullAttempt": {
+      "passed": 12449,
+      "skipped": 355,
+      "failed": 1,
+      "failure": "every training adapter uses an installed script and supported settings timed out at the default 5 seconds"
+    },
+    "isolatedAccountLevelerIntegration": {
+      "passed": 9,
+      "skipped": 0,
+      "failed": 0
+    }
+  },
+  "hallumina": {
+    "unitAndCoordinatorPassed": 87,
+    "nativeGroupsPassedOnCorrectStaging": 7,
+    "checks": [
+      "pin verification",
+      "Content event source audit",
+      "Engine typecheck",
+      "rs2b0t typecheck",
+      "staged Engine typecheck",
+      "fresh content build",
+      "startup/protocol smoke",
+      "graceful shutdown",
+      "merged PR #17 overlay compatibility"
+    ],
+    "stagedLint": {
+      "errors": 649,
+      "warnings": 15
+    },
+    "nativeFixtureScope": "Controlled initial conditions and failures with real native script, movement, inventory and world updates. Source hashes distinguish intermediate staged gameplay from the authenticated gameplay commit.",
+    "regionalCasesPassed": [
+      "lumbridge-fly-20",
+      "lumbridge-goblins-10"
+    ],
+    "woodcuttingContention": {
+      "ticks": 1200,
+      "actors": 15,
+      "actorsWithNativeXp": 14,
+      "depletions": 39,
+      "regenerations": 38,
+      "failedInteractions": 0
+    },
+    "fixtures": [
+      {
+        "scenario": "maze-backtrack-cooldown",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "nativeMaze": {
+            "observations": 48,
+            "walks": 27,
+            "doorInputs": 16,
+            "doorCrossings": 16,
+            "rejections": 0,
+            "interruptedInputs": 0,
+            "shrineInputs": 1,
+            "rewardOperations": 3,
+            "dialogues": 1,
+            "budgetWaits": 0,
+            "resyncs": 0,
+            "backtracks": 0,
+            "backtrackAttempts": 0,
+            "walkRetries": 0,
+            "shrineRetries": 0,
+            "observedTiles": 2821,
+            "rejectedSides": 0,
+            "nativeShrineCompleted": true,
+            "nativeExitCompleted": true,
+            "reason": null,
+            "lastAttempt": "Maze shrine",
+            "lastSuccess": "Maze shrine"
+          },
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": true
+        }
+      },
+      {
+        "scenario": "maze-concurrent",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "nativeReturn": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "concurrent": {
+            "actors": 2,
+            "otherEvent": "maze",
+            "nativeCompletion": true,
+            "subsequentNativeXp": true,
+            "saveRoundTrip": true
+          }
+        }
+      },
+      {
+        "scenario": "maze-restart",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "nativeReturn": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "restart": {
+            "nativeLogout": true,
+            "capturedSaveAcknowledgement": true,
+            "newRuntimeAndNativeLoad": true,
+            "goalPreserved": true,
+            "budgetPreserved": true
+          }
+        }
+      },
+      {
+        "scenario": "fish-shared-spot",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": true,
+          "nativeXpTenthsAfter": 100,
+          "saveRoundTrip": true,
+          "concurrent": {
+            "actors": 2,
+            "bystanderNativeXpTenths": 200,
+            "bystanderEventEncounters": 0,
+            "bystanderSaveRoundTrip": true
+          }
+        }
+      },
+      {
+        "scenario": "fish-unobserved",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "held": true,
+          "reason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "saveRoundTrip": true
+        }
+      },
+      {
+        "scenario": "fish-banked",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "acquisition": {
+            "nativeMazeFunded": true,
+            "nativeShopPurchase": true,
+            "nativeBankDeposit": true
+          },
+          "nativeLossObserved": true,
+          "bankedSpareWithdrawn": true,
+          "nativeXpTenthsAfter": 100,
+          "saveRoundTrip": true
+        }
+      },
+      {
+        "scenario": "fish-ended-after-progress",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "nativeXpBeforeInterruption": 100,
+          "nativeXpAfterInterruption": 100,
+          "goalPreserved": true,
+          "saveRoundTrip": true
+        }
+      },
+      {
+        "scenario": "recovery-cross",
+        "result": "PASS",
+        "sourceHashes": {
+          "MazeRecovery.ts": "869e52b0eeef67b90f655689e2e8761b1bc12273bfbf5047c4c374ef2b26592d",
+          "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+        },
+        "fixtureSha256": "8bd2695570bbbef30a0d6ffbedb35d7b9764ac54fe2abf8c4920fe13e2be581f",
+        "receipt": {
+          "controlledCoordinatorExclusions": true,
+          "nativeFishingXpTenths": 100,
+          "confirmedNativeRecovery": 1,
+          "bankAndReplayedLabelCannotConfirm": true,
+          "saveRoundTrip": true
+        }
+      },
+      {
+        "scenario": "death-box-carried",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "carriedBoxSolvedAfterNativeRespawn": true,
+          "nativeXpTenthsAfterEventDeath": 375,
+          "recovery": {
+            "state": "idle",
+            "reason": null,
+            "attempts": 1,
+            "windowAt": 1800000009600,
+            "nativeScriptCompleted": false,
+            "nativeStateVerified": false
+          },
+          "recoveryMetrics": {
+            "deathAttempts": 1,
+            "nativeRespawnProofs": 1,
+            "verifiedRespawns": 1,
+            "eventPendingRespawns": 1,
+            "eventCompletedRespawns": 1,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1
+            }
+          },
+          "nativeDeathQueue": true
+        }
+      },
+      {
+        "scenario": "death-event-unverified",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "recovery": {
+            "state": "manual",
+            "reason": "UNRESOLVED_EVENT_AFTER_RESPAWN",
+            "attempts": 1,
+            "windowAt": 1800000007200,
+            "nativeScriptCompleted": true,
+            "nativeStateVerified": true
+          },
+          "recoveryMetrics": {
+            "deathAttempts": 1,
+            "nativeRespawnProofs": 1,
+            "verifiedRespawns": 0,
+            "eventPendingRespawns": 0,
+            "eventCompletedRespawns": 0,
+            "deathInterventions": 1,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "OWNED_EVENT_NPC_UNAVAILABLE": 1,
+              "UNRESOLVED_EVENT_AFTER_RESPAWN": 1
+            }
+          },
+          "pendingEventDeathRecoveries": 0,
+          "nativeDeathQueue": true
+        }
+      },
+      {
+        "scenario": "death-hostile-shade-delayed",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "nativeXpTenthsAfterHostileDeath": 375,
+          "recoveryMetrics": {
+            "deathAttempts": 1,
+            "nativeRespawnProofs": 1,
+            "verifiedRespawns": 1,
+            "eventPendingRespawns": 0,
+            "eventCompletedRespawns": 0,
+            "deathInterventions": 0,
+            "eventRetries": 0,
+            "bankRetries": 0,
+            "failureReasons": {
+              "RESOURCE_UNREACHABLE": 1
+            }
+          },
+          "nativeDeathQueue": true
+        }
+      },
+      {
+        "scenario": "bank-single-booth-interrupted",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "result": "complete",
+          "bankRetries": 1,
+          "oreConserved": true
+        }
+      },
+      {
+        "scenario": "navigation-stalled-leg",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "canceledNativeWaypoints": true,
+          "coolingTicksObserved": 12,
+          "arrivedViaNativeWalking": true,
+          "saveRoundTrip": true
+        }
+      },
+      {
+        "scenario": "resource-site-rescan",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "sitesDepleted": 2,
+          "observationsBeforeNextTick": 2,
+          "selectedRemainingSite": "varrock-west-trees",
+          "goalPreserved": true,
+          "nativeXpTenths": 375,
+          "saveRoundTrip": true
+        }
+      },
+      {
+        "scenario": "resource-regeneration",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "nativeXpTenths": 675,
+          "goalPreserved": true,
+          "sameActivityProductiveRecoveries": 1,
+          "nativeRegenerationObserved": true
+        }
+      },
+      {
+        "scenario": "resource-expired-cooldown",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "24f69e34c3e04fa00fd2f5d4e7696f74ac2ede082ab04a48d9d801d4663f2723",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "nativeXpTenths": 675,
+          "goalPreserved": true,
+          "budgetPreserved": true,
+          "sameActivityProductiveRecoveries": 1
+        }
+      },
+      {
+        "scenario": "bank-concurrent",
+        "result": "PASS",
+        "sourceHashes": {
+          "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+          "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+          "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+          "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+          "EnduranceTimeline.ts": "ce48f0b9acc4972c42ef36ed637a3f90c7b66abaa5aa9e92d305335b2ad9407e",
+          "EnduranceState.ts": "6bde2622887a7fe0efc90b403c0838c5b1238dd948d4d804a7c88a8c01ede344",
+          "AutonomousPlans.ts": "1af8ba0befdbd7d2f4a7a2ab4411fbd63902230c05460e686b1a4fc6578a17c6",
+          "Productivity.ts": "6668517d4d850217726c174324ade2508ae025701769c44460e8a182ad6655aa",
+          "PlanObservation.ts": "4347977425ce2c8a8b1586d0c4826b315187fe69a270b9b2ffc46f1ccc1f2101"
+        },
+        "receipt": {
+          "oreConserved": true,
+          "concurrent": {
+            "actors": 2,
+            "overlappingBankInterfaces": true,
+            "independentNativeDeposits": true,
+            "saveRoundTrip": true
+          }
+        }
+      }
+    ]
+  },
+  "authenticatedShortRun": {
+    "result": "PASS",
+    "sourceCommit": "30f8955612d0614623ca5b16a563d674dbba60ae",
+    "sourceDirty": false,
+    "characters": 12,
+    "observedHoldSeconds": 45.828742184,
+    "nativeXpGained": 51.5,
+    "exactNativeSaves": 12,
+    "completedLogouts": 12,
+    "failedSaves": 0,
+    "unreleasedOwners": 0,
+    "controllerErrors": 0,
+    "populationCoverage": {
+      "startedAt": 1797989228183,
+      "startedTick": 18,
+      "lastAt": 1797989273831,
+      "lastTick": 94,
+      "minimumActive": 12,
+      "observedTicks": 77,
+      "fullPopulationTicks": 77,
+      "dips": 0,
+      "target": 12,
+      "observedWallClockSeconds": 45.648,
+      "minimumSampledActiveIncludingActivation": 0,
+      "uninterruptedAtNativeTickResolution": true
+    },
+    "workTicks": {
+      "training": 48,
+      "banking": 0,
+      "traveling": 924,
+      "waiting": 18,
+      "recovering": 0
+    },
+    "eventTypes": {},
+    "targets": {
+      "finalRecentlyProductive": 1,
+      "finalSustainedInactive": 0,
+      "finalIntervention": 0,
+      "finalHourSamplesAtLeast70": 0,
+      "finalHourSamples": 2
+    },
+    "fullPopulationTickMs": {
+      "count": 77,
+      "mean": 41.675324675324674,
+      "p95": 84,
+      "p99": 246,
+      "max": 246
+    },
+    "worldTickOverruns": 0,
+    "anonymousNumericAliases": 12,
+    "identityLabelsInTrace": 0
+  },
+  "independentFourHourAcceptance": "PENDING"
+}

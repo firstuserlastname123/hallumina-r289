@@ -9,7 +9,8 @@ export function npcEvent(name:string):EventKind|undefined {
     if(name.startsWith('macro_dryhadguardian_'))return 'dryad';
     if(name.startsWith('macro_ent_'))return 'ent';
     if(name.startsWith('macro_rivertrollguardian_'))return 'troll';
-    if(name==='macro_bigfish')return 'big_fish';
+    // Big Fish changes a shared fishing spot. Only the affected player's
+    // native Big Fish script and inventory observation establish the event.
     if(name.startsWith('macro_whirlpool_'))return 'whirlpool';
     if(name.startsWith('macro_golemguardian_'))return 'golem';
     if(/^macro_zombie[1-6]$/.test(name))return 'zombie';

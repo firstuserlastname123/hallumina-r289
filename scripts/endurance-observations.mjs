@@ -1,10 +1,11 @@
+import {anonymousTrace} from './endurance-diagnostics.mjs';
 import {interventionReason} from '../hallumina/playerbots/autonomous/EnduranceState.ts';
 import assert from 'node:assert/strict';
 
 // Poll measurements are labelled sampled. Native tick-level coverage and hold
 // transitions come from the runtime cursor; neither is inferred from a timer.
 export class CampaignObservations {
- constructor(ids){this.ids=new Map(ids.map((id,i)=>[id,i+1]));this.after=0;this.transitions=[];this.polls=0;this.minimumSampledActive=null;this.peakSampledRss=0;this.lastXp=new Map();this.activityProgress={};}
+ constructor(ids){this.ids=new Map(ids.map((id,i)=>[id,i+1]));this.after=0;this.transitions=[];this.polls=0;this.minimumSampledActive=null;this.peakSampledRss=0;this.lastXp=new Map();this.activityProgress={};this.recoveryTraces=new Map();}
  timeline(value){
   assert(!value.gap,'native_observation_cursor_gap');
   for(const entry of value.entries){
@@ -16,6 +17,15 @@ export class CampaignObservations {
   }
   assert.equal(this.after,value.sequence,'incomplete_native_observation');
   this.coverage=value.coverage;
+  if(value.traces){
+   for(const trace of value.traces){
+    const character=this.ids.get(trace.id);assert(character,'trace_for_unselected_character');
+    assert.equal(trace.schemaVersion,2,'unknown_recovery_trace_schema');
+    assert(trace.entries.length<=32,'unbounded_recovery_trace');
+    this.recoveryTraces.set(character,anonymousTrace(trace,character));
+    this.completionTickBounds=trace.completionTickBounds;
+   }
+  }
  }
  sample(status,at){
   this.polls++;this.minimumSampledActive=Math.min(this.minimumSampledActive??status.active,status.active);
@@ -27,14 +37,19 @@ export class CampaignObservations {
    this.lastXp.set(s.id,[...s.nativeXpTenths]);
   }
   const held=status.sessions.filter(s=>s.active&&interventionReason(s)!==null);
-  const reasons={},events={},geography={};
+  const reasons={},events={},geography={},productivityByActivity={},productivityByRegion={};
   for(const s of held){const reason=interventionReason(s);reasons[reason]=(reasons[reason]??0)+1;}
   if(status.endurance?.categories)assert.equal(held.length,status.endurance.categories.intervention,'inconsistent_intervention_observation');
   for(const s of status.sessions.filter(s=>s.active)){
    if(s.randomEvent?.kind)events[s.randomEvent.kind]=(events[s.randomEvent.kind]??0)+1;
    const key=s.geography?.context??(s.geography?.nativeEvent?'native-event':s.geography?.journey?'journey':s.geography?.mapped?'mapped':'unclassified');geography[key]=(geography[key]??0)+1;
+   const activity=s.activity?.activity??s.assignedActivity??'unknown',region=s.geography?.physicalRegion??'unknown';
+   for(const row of [productivityByActivity[activity]??={active:0,recentlyProductive:0},productivityByRegion[region]??={active:0,recentlyProductive:0}]){
+    row.active++;if(s.productivity?.progressWithinWindow)row.recentlyProductive++;
+   }
   }
-  return {at:new Date(at).toISOString(),tick:status.tick,active:status.active,productive:status.productivity.progressWithinWindow,intervention:held.length,reasons,unresolvedEvents:events,geography,activityProgress:structuredClone(this.activityProgress),nativeHoldings:status.nativeHoldings,recoveryOutcomes:status.productivity?.recoveryOutcomes??null};
+  return {at:new Date(at).toISOString(),tick:status.tick,active:status.active,productive:status.productivity.progressWithinWindow,intervention:held.length,reasons,unresolvedEvents:events,geography,productivityByActivity,productivityByRegion,activityProgress:structuredClone(this.activityProgress),nativeHoldings:status.nativeHoldings,recoveryOutcomes:status.productivity?.recoveryOutcomes??null};
  }
- result(){return {schemaVersion:1,polls:this.polls,minimumSampledActive:this.minimumSampledActive,peakSampledRss:this.peakSampledRss,nativeCoverage:this.coverage,transitions:this.transitions,activityProgress:this.activityProgress};}
+ result(){return {schemaVersion:3,polls:this.polls,minimumSampledActive:this.minimumSampledActive,peakSampledRss:this.peakSampledRss,nativeCoverage:this.coverage,transitions:this.transitions,activityProgress:this.activityProgress,
+  recoveryDiagnostics:{completionTickBounds:this.completionTickBounds??null,charactersObserved:this.recoveryTraces.size,charactersExpected:this.ids.size,characters:[...this.recoveryTraces.values()]}};}
 }

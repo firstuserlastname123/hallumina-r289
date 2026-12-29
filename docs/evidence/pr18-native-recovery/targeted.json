@@ -1,0 +1,2847 @@
+{
+  "baseline": "1035a8fba9a614516946b5cc741a447c28b3cc84",
+  "corrected": "1aa5c9cdbd802bf58283f66c43e32d8201b1fb20",
+  "upstreamPins": {
+    "engine": "ddd01b3f32f0a04a18f05a468da962f57d0a1708",
+    "content": "a60809082bc9f8fbdaa00c7b1a1d3fd6134c18fe",
+    "rs2b0t": "27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb"
+  },
+  "fixtureSha256": "eceb0ee5b7fb7361e7987897ca8845849e37d179b2e75560ab3b0bc3a5915384",
+  "sourceSha256": {
+    "baseline": {
+      "RecoveryTrace.ts": "b1a4e340929693f21a10b29e74008806540ceba1047db3b8b94f0d939d9a506b",
+      "MazeRecovery.ts": "4e5671c91d3f43862132ea7489d07c26c9f442b103426e97a8a4fac7255a1bdf",
+      "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+      "RandomEvents.ts": "70b91e0553bfdd92872bd37eb12ace4bcd03b5ccc47069b0ac0fb99f60e81ec0",
+      "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+      "PlayerbotRuntime.ts": "70edb2cde7828bcc91527a6a81e0e3973ea13a226f9c56c0bc065401e5273f8a",
+      "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+      "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+    },
+    "corrected": {
+      "RecoveryTrace.ts": "a1790fdc6ec1da1baedac14dfc858c977d8a3e2e02f552d77afe82e1e707b417",
+      "MazeRecovery.ts": "e297342f3d151cd0485233dd9c8a956c230935becffcb0de3fd9e5dce4c8e8a3",
+      "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+      "RandomEvents.ts": "27a3932e11b1a2665cdd42a36adc9fa5ef809864799fc4f23f10ce9da9e9c5e4",
+      "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+      "PlayerbotRuntime.ts": "1003ed869a32802a718160665357ab0f24f827b4ca86c52710a20ae38bd443f1",
+      "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+      "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+    },
+    "beforeTraceCleanup": {
+      "RecoveryTrace.ts": "a1790fdc6ec1da1baedac14dfc858c977d8a3e2e02f552d77afe82e1e707b417",
+      "MazeRecovery.ts": "e297342f3d151cd0485233dd9c8a956c230935becffcb0de3fd9e5dce4c8e8a3",
+      "MazeRouting.ts": "3fc13d826fbf45eddcbc6c80b5496e0ec515d1443c3bcfadb39179c6a4d814de",
+      "RandomEvents.ts": "bff83222de59568501233286501367a1cd1d5791cf50dcd2ba50a3c8ec2b5320",
+      "NativeObservation.ts": "c3feecde48b2db59466c3648862c60b863daec0c45cd0987d9ae5473e60d7302",
+      "PlayerbotRuntime.ts": "1f74fc6a9a6f1dfabfcc166ef60f009ef7832eaf764bcc4f3d1a0db5c65741c8",
+      "EnduranceRecovery.ts": "791a6e4baa506e24caac3af07e7c74d3cf4efb7be59b1bd07ed09a5118c35441",
+      "TrainingSites.ts": "fc80cd47e8bf85f15d1baf5266511259e779e02bb4f1027f0bb2813f4e39ba21"
+    }
+  },
+  "scope": "Selected anonymous measurements. Native staged scripts with controlled triggers, accelerated ticks and captured transport. Pressure includes synthetic demand via actual native scans/routes. Inclusive elapsed timings overlap. Separate fresh identities. No owner VM artifacts.",
+  "originalFailures": {
+    "maze-pressure": {
+      "kind": "maze",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": "NATIVE_EVENT_RETRY_LIMIT",
+      "ageTicks": 1201,
+      "attempts": 16,
+      "lastInteraction": null,
+      "items": [],
+      "pressure": {
+        "actors": 15,
+        "discoveryPerTick": 1,
+        "routesPerTick": 2,
+        "producers": 11,
+        "denied": {
+          "route": 17,
+          "discovery": 455
+        },
+        "profile": {
+          "processWorld": {
+            "calls": 1210,
+            "totalMs": 1679.102741000158,
+            "maxMs": 30.964640000001964
+          },
+          "processNpcs": {
+            "calls": 1210,
+            "totalMs": 21222.711154000095,
+            "maxMs": 78.55235900000116
+          },
+          "processPlayers": {
+            "calls": 1210,
+            "totalMs": 339.8611699998719,
+            "maxMs": 13.148481000000174
+          },
+          "processZones": {
+            "calls": 1210,
+            "totalMs": 81.66135299998768,
+            "maxMs": 1.65064700000039
+          },
+          "processInfo": {
+            "calls": 1210,
+            "totalMs": 7476.233266999985,
+            "maxMs": 48.68116999999984
+          },
+          "processCleanup": {
+            "calls": 1210,
+            "totalMs": 2616.5661829999217,
+            "maxMs": 35.537890999999945
+          },
+          "trace": {
+            "calls": 116,
+            "totalMs": 2.443091000003733,
+            "maxMs": 0.19217099999968923
+          },
+          "controllers": {
+            "calls": 1202,
+            "totalMs": 2717.099936000088,
+            "maxMs": 56.696336999997584
+          },
+          "observe": {
+            "calls": 59,
+            "totalMs": 43.186790000001565,
+            "maxMs": 4.731227000000217
+          },
+          "route": {
+            "calls": 59,
+            "totalMs": 25.85758100000203,
+            "maxMs": 2.2939399999995658
+          }
+        }
+      },
+      "tile": [
+        2910,
+        4576
+      ],
+      "maze": {
+        "observations": 59,
+        "walks": 27,
+        "doorInputs": 15,
+        "doorCrossings": 15,
+        "rejections": 0,
+        "interruptedInputs": 0,
+        "shrineInputs": 0,
+        "rewardOperations": 0,
+        "dialogues": 1,
+        "budgetWaits": 0,
+        "resyncs": 0,
+        "backtracks": 0,
+        "backtrackAttempts": 0,
+        "walkRetries": 0,
+        "shrineRetries": 0,
+        "observedTiles": 2821,
+        "rejectedSides": 0,
+        "coolingSides": 0,
+        "nativeShrineCompleted": false,
+        "nativeExitCompleted": false,
+        "reason": null,
+        "lastAttempt": "Maze door 2912:4572:1:0",
+        "lastSuccess": "Maze door 2912:4572:1:0"
+      }
+    },
+    "fish-starved-pressure": {
+      "kind": "big_fish",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+      "ageTicks": 124,
+      "attempts": 0,
+      "lastInteraction": null,
+      "items": [
+        {
+          "inventory": 93,
+          "item": "net",
+          "count": -1
+        }
+      ],
+      "drop": {
+        "tick": 419,
+        "lifetime": 100,
+        "own": true,
+        "offset": [
+          0,
+          1
+        ],
+        "delayFromSpawn": 6,
+        "remaining": -1
+      },
+      "pressure": {
+        "actors": 15,
+        "discoveryPerTick": 1,
+        "routesPerTick": 2,
+        "producers": 8,
+        "denied": {
+          "route": 0,
+          "discovery": 58
+        },
+        "profile": {
+          "processWorld": {
+            "calls": 517,
+            "totalMs": 1191.3761619999977,
+            "maxMs": 60.49675600000046
+          },
+          "processNpcs": {
+            "calls": 517,
+            "totalMs": 19490.326559000023,
+            "maxMs": 144.05030200000328
+          },
+          "controllers": {
+            "calls": 517,
+            "totalMs": 3440.684239000113,
+            "maxMs": 53.3162599999996
+          },
+          "processPlayers": {
+            "calls": 517,
+            "totalMs": 562.7825370000364,
+            "maxMs": 49.28830999999991
+          },
+          "processZones": {
+            "calls": 517,
+            "totalMs": 54.011107000057564,
+            "maxMs": 4.291174000001774
+          },
+          "processInfo": {
+            "calls": 517,
+            "totalMs": 5406.324794000008,
+            "maxMs": 106.55438199999844
+          },
+          "processCleanup": {
+            "calls": 517,
+            "totalMs": 1943.7474120000015,
+            "maxMs": 54.083238999999594
+          },
+          "trace": {
+            "calls": 11,
+            "totalMs": 0.953191999999035,
+            "maxMs": 0.20495999999548076
+          }
+        }
+      }
+    },
+    "axe": {
+      "kind": "lost_axe",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+      "ageTicks": 14,
+      "attempts": 2,
+      "lastInteraction": "Use native head with handle",
+      "items": [
+        {
+          "inventory": 93,
+          "item": "macro_bronze_hatchethead",
+          "count": 0
+        },
+        {
+          "inventory": 93,
+          "item": "macro_hatchethandle",
+          "count": -1
+        },
+        {
+          "inventory": 93,
+          "item": "bronze_axe",
+          "count": 1
+        }
+      ],
+      "calls": [
+        [
+          [
+            93,
+            "macro_bronze_hatchethead",
+            1
+          ]
+        ],
+        [
+          [
+            93,
+            "macro_hatchethandle",
+            -1
+          ],
+          [
+            93,
+            "macro_bronze_hatchethead",
+            -1
+          ],
+          [
+            93,
+            "bronze_axe",
+            1
+          ]
+        ]
+      ],
+      "opcodes": [
+        [
+          "del",
+          "bronze_axe",
+          -1,
+          {
+            "name": "[proc,macro_event_lost_axe_spawn]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "add",
+          "macro_hatchethandle",
+          1,
+          {
+            "name": "[proc,macro_event_lost_axe_spawn]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "del",
+          "macro_hatchethandle",
+          -1,
+          {
+            "name": "[label,reattach_axe]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "del",
+          "macro_bronze_hatchethead",
+          -1,
+          {
+            "name": "[label,reattach_axe]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "add",
+          "bronze_axe",
+          1,
+          {
+            "name": "[label,reattach_axe]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ]
+      ]
+    },
+    "axe-worn": {
+      "kind": "lost_axe",
+      "state": "MANUAL_INTERVENTION_REQUIRED",
+      "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+      "ageTicks": 9,
+      "attempts": 3,
+      "lastInteraction": "Use native head with handle",
+      "items": [
+        {
+          "inventory": 94,
+          "item": "macro_hatchethandle",
+          "count": -1
+        },
+        {
+          "inventory": 93,
+          "item": "macro_hatchethandle",
+          "count": 0
+        },
+        {
+          "inventory": 93,
+          "item": "macro_bronze_hatchethead",
+          "count": 0
+        },
+        {
+          "inventory": 93,
+          "item": "bronze_axe",
+          "count": 1
+        }
+      ],
+      "calls": [
+        [
+          [
+            94,
+            "macro_hatchethandle",
+            -1
+          ],
+          [
+            93,
+            "macro_hatchethandle",
+            1
+          ]
+        ],
+        [
+          [
+            93,
+            "macro_bronze_hatchethead",
+            1
+          ]
+        ],
+        [
+          [
+            93,
+            "macro_hatchethandle",
+            -1
+          ],
+          [
+            93,
+            "macro_bronze_hatchethead",
+            -1
+          ],
+          [
+            93,
+            "bronze_axe",
+            1
+          ]
+        ]
+      ],
+      "opcodes": [
+        [
+          "del",
+          "bronze_axe",
+          -1,
+          {
+            "name": "[proc,macro_event_lost_axe_spawn]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "del",
+          "macro_hatchethandle",
+          -1,
+          {
+            "name": "[label,reattach_axe]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "del",
+          "macro_bronze_hatchethead",
+          -1,
+          {
+            "name": "[label,reattach_axe]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ],
+        [
+          "add",
+          "bronze_axe",
+          1,
+          {
+            "name": "[label,reattach_axe]",
+            "source": "macro_event_lost_axe.rs2"
+          }
+        ]
+      ]
+    }
+  },
+  "native": {
+    "receipt": {
+      "sources": "beforeTraceCleanup",
+      "checks": {
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cases": {
+        "axe-0": {
+          "opcodes": [
+            [
+              "del",
+              "bronze_axe",
+              -1,
+              {
+                "name": "[proc,macro_event_lost_axe_spawn]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "add",
+              "macro_hatchethandle",
+              1,
+              {
+                "name": "[proc,macro_event_lost_axe_spawn]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_hatchethandle",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_bronze_hatchethead",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "add",
+              "bronze_axe",
+              1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ]
+          ],
+          "calls": [
+            [
+              [
+                93,
+                "bronze_axe",
+                -1
+              ],
+              [
+                93,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_bronze_hatchethead",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_hatchethandle",
+                -1
+              ],
+              [
+                93,
+                "macro_bronze_hatchethead",
+                -1
+              ],
+              [
+                93,
+                "bronze_axe",
+                1
+              ]
+            ]
+          ],
+          "attempts": 2,
+          "items": [
+            {
+              "inventory": 93,
+              "item": "bronze_axe",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_hatchethandle",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_bronze_hatchethead",
+              "count": 0
+            }
+          ],
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "nativeXpTenthsAfter": 250
+        },
+        "axe-duplicate-0": {
+          "held": true,
+          "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+          "firstHold": {
+            "tick": 102,
+            "action": "random_event_waiting",
+            "kind": "lost_axe",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "lumbridge",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+            "elapsedTicks": 2,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 0,
+              "scans": 0,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 0,
+              "lastSeenTick": 0,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": null
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 0,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": null,
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,macro_randomwoodcutting]",
+              "source": "macro_event_woodcutting.rs2",
+              "state": "finished"
+            },
+            "items": [],
+            "xpTenths": null
+          },
+          "calls": [],
+          "saveRoundTrip": true
+        },
+        "axe-foreign-0": {
+          "held": true,
+          "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+          "firstHold": {
+            "tick": 102,
+            "action": "random_event_waiting",
+            "kind": "lost_axe",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "lumbridge",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+            "elapsedTicks": 2,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 0,
+              "scans": 0,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 0,
+              "lastSeenTick": 0,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": null
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 0,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": null,
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,macro_randomwoodcutting]",
+              "source": "macro_event_woodcutting.rs2",
+              "state": "finished"
+            },
+            "items": [],
+            "xpTenths": null
+          },
+          "calls": [],
+          "saveRoundTrip": true
+        },
+        "axe-foreign-reattach-0": {
+          "held": true,
+          "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+          "firstHold": {
+            "tick": 114,
+            "action": "random_event_waiting",
+            "kind": "lost_axe",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "lumbridge",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+            "elapsedTicks": 14,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 99,
+              "scans": 1,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 1,
+              "lastSeenTick": 102,
+              "bankSpare": false,
+              "pendingUntil": 162,
+              "item": "bronze_axe"
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 2,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": "Use native head with handle",
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,reattach_axe]",
+              "source": "macro_event_lost_axe.rs2",
+              "state": "finished"
+            },
+            "items": [
+              {
+                "inventory": 93,
+                "item": "bronze_axe",
+                "count": -1
+              },
+              {
+                "inventory": 93,
+                "item": "macro_hatchethandle",
+                "count": 1
+              },
+              {
+                "inventory": 93,
+                "item": "macro_bronze_hatchethead",
+                "count": 1
+              }
+            ],
+            "xpTenths": null
+          },
+          "calls": [
+            [
+              [
+                93,
+                "bronze_axe",
+                -1
+              ],
+              [
+                93,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_bronze_hatchethead",
+                1
+              ]
+            ]
+          ],
+          "saveRoundTrip": true
+        },
+        "axe-worn-0": {
+          "opcodes": [
+            [
+              "del",
+              "bronze_axe",
+              -1,
+              {
+                "name": "[proc,macro_event_lost_axe_spawn]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_hatchethandle",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_bronze_hatchethead",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "add",
+              "bronze_axe",
+              1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ]
+          ],
+          "calls": [
+            [
+              [
+                94,
+                "bronze_axe",
+                -1
+              ],
+              [
+                94,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                94,
+                "macro_hatchethandle",
+                -1
+              ],
+              [
+                93,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_bronze_hatchethead",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_hatchethandle",
+                -1
+              ],
+              [
+                93,
+                "macro_bronze_hatchethead",
+                -1
+              ],
+              [
+                93,
+                "bronze_axe",
+                1
+              ]
+            ]
+          ],
+          "attempts": 3,
+          "items": [
+            {
+              "inventory": 94,
+              "item": "bronze_axe",
+              "count": -1
+            },
+            {
+              "inventory": 94,
+              "item": "macro_hatchethandle",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_hatchethandle",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_bronze_hatchethead",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "bronze_axe",
+              "count": 1
+            }
+          ],
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "nativeXpTenthsAfter": 250
+        },
+        "fish-expired-0": {
+          "held": true,
+          "reason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+          "drop": {
+            "tick": 479,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "firstHold": {
+            "tick": 654,
+            "action": "random_event_waiting",
+            "kind": "big_fish",
+            "activity": "fishing",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "draynor",
+            "site": "draynor-small-net",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+            "elapsedTicks": 181,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 479,
+              "scans": 1,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 0,
+              "lastSeenTick": 0,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": "net"
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 0,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": null,
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,macro_event_fishing]",
+              "source": "macro_event_fishing.rs2",
+              "state": "finished"
+            },
+            "items": [
+              {
+                "inventory": 93,
+                "item": "net",
+                "count": -1
+              }
+            ],
+            "xpTenths": null
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "saveRoundTrip": true
+        },
+        "fish-pressure-0": {
+          "drop": {
+            "tick": 432,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "attempts": 1,
+          "ageTicks": 14,
+          "tool": {
+            "lossTick": 432,
+            "scans": 1,
+            "discoveryDenied": 1,
+            "actionDenied": 0,
+            "ownedSeen": 1,
+            "lastSeenTick": 436,
+            "bankSpare": false,
+            "pendingUntil": 496,
+            "item": "net"
+          },
+          "pressure": {
+            "actors": 15,
+            "discoveryPerTick": 1,
+            "routesPerTick": 2,
+            "producers": 8,
+            "denied": {
+              "route": 0,
+              "discovery": 1
+            },
+            "profile": {
+              "processWorld": {
+                "calls": 437,
+                "totalMs": 611.1262609999976,
+                "maxMs": 61.027014999999665
+              },
+              "processNpcs": {
+                "calls": 437,
+                "totalMs": 9325.767581000015,
+                "maxMs": 115.99241200000142
+              },
+              "controllers": {
+                "calls": 437,
+                "totalMs": 1294.3617560000212,
+                "maxMs": 80.19958199999928
+              },
+              "processPlayers": {
+                "calls": 437,
+                "totalMs": 221.72054000004755,
+                "maxMs": 46.65252700000019
+              },
+              "processZones": {
+                "calls": 437,
+                "totalMs": 52.06169299998328,
+                "maxMs": 10.189565000000584
+              },
+              "processInfo": {
+                "calls": 437,
+                "totalMs": 2770.2790769999583,
+                "maxMs": 90.16511400000127
+              },
+              "processCleanup": {
+                "calls": 437,
+                "totalMs": 925.847834999995,
+                "maxMs": 84.43731299999854
+              },
+              "trace": {
+                "calls": 10,
+                "totalMs": 0.8945030000031693,
+                "maxMs": 0.30668400000104157
+              }
+            }
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": true,
+          "bankedSpareWithdrawn": false,
+          "nativeXpTenthsAfter": 100,
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "cancelled": false
+        },
+        "fish-starved-pressure-0": {
+          "drop": {
+            "tick": 432,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "attempts": 1,
+          "ageTicks": 16,
+          "tool": {
+            "lossTick": 432,
+            "scans": 1,
+            "discoveryDenied": 1,
+            "actionDenied": 0,
+            "ownedSeen": 1,
+            "lastSeenTick": 436,
+            "bankSpare": false,
+            "pendingUntil": 496,
+            "item": "net"
+          },
+          "pressure": {
+            "actors": 15,
+            "discoveryPerTick": 1,
+            "routesPerTick": 2,
+            "producers": 8,
+            "denied": {
+              "route": 1,
+              "discovery": 2
+            },
+            "profile": {
+              "processWorld": {
+                "calls": 468,
+                "totalMs": 841.8157030000029,
+                "maxMs": 42.69873000000007
+              },
+              "processNpcs": {
+                "calls": 468,
+                "totalMs": 9273.602017000005,
+                "maxMs": 147.2244810000011
+              },
+              "controllers": {
+                "calls": 468,
+                "totalMs": 1231.9282599999906,
+                "maxMs": 40.7738530000006
+              },
+              "processPlayers": {
+                "calls": 468,
+                "totalMs": 168.2042139999985,
+                "maxMs": 9.752604000000247
+              },
+              "processZones": {
+                "calls": 468,
+                "totalMs": 38.065804999993816,
+                "maxMs": 0.552295999999842
+              },
+              "processInfo": {
+                "calls": 468,
+                "totalMs": 3129.93977299997,
+                "maxMs": 49.113108999999895
+              },
+              "processCleanup": {
+                "calls": 468,
+                "totalMs": 1379.5764549999712,
+                "maxMs": 41.171228999999585
+              },
+              "trace": {
+                "calls": 10,
+                "totalMs": 0.6351220000033209,
+                "maxMs": 0.18420900000091933
+              }
+            }
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": true,
+          "bankedSpareWithdrawn": false,
+          "nativeXpTenthsAfter": 100,
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "cancelled": false
+        },
+        "maze-concurrent-pressure-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 398,
+          "attempts": 18,
+          "pressure": {
+            "actors": 15,
+            "discoveryPerTick": 1,
+            "routesPerTick": 2,
+            "producers": 12,
+            "denied": {
+              "route": 3,
+              "discovery": 73
+            },
+            "profile": {
+              "processWorld": {
+                "calls": 1196,
+                "totalMs": 2379.220623999827,
+                "maxMs": 46.61443799999688
+              },
+              "processNpcs": {
+                "calls": 1196,
+                "totalMs": 37607.41898999997,
+                "maxMs": 329.1498159999901
+              },
+              "processPlayers": {
+                "calls": 1196,
+                "totalMs": 921.7770099999998,
+                "maxMs": 38.443161999999575
+              },
+              "processZones": {
+                "calls": 1196,
+                "totalMs": 191.56131099999857,
+                "maxMs": 35.60656799999924
+              },
+              "processInfo": {
+                "calls": 1196,
+                "totalMs": 13262.206209999926,
+                "maxMs": 374.03860800000257
+              },
+              "processCleanup": {
+                "calls": 1196,
+                "totalMs": 4051.0826279997755,
+                "maxMs": 85.09601900000416
+              },
+              "trace": {
+                "calls": 130,
+                "totalMs": 4.430882000040583,
+                "maxMs": 0.510920000000624
+              },
+              "controllers": {
+                "calls": 1188,
+                "totalMs": 5494.185875999928,
+                "maxMs": 60.340291000000434
+              },
+              "observe": {
+                "calls": 96,
+                "totalMs": 185.0436869999985,
+                "maxMs": 37.505637000002025
+              },
+              "route": {
+                "calls": 96,
+                "totalMs": 48.41151400002036,
+                "maxMs": 3.2723779999996623
+              }
+            }
+          },
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "concurrent": {
+            "actors": 2,
+            "otherEvent": "maze",
+            "nativeCompletion": true,
+            "subsequentNativeXp": true,
+            "saveRoundTrip": true
+          },
+          "observations": 48,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 61,
+          "actionDenied": 3,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-discovery-cutoff-0": {
+          "held": true,
+          "reason": "NATIVE_EVENT_RETRY_LIMIT",
+          "firstHold": {
+            "tick": 1222,
+            "action": "random_event_waiting",
+            "kind": "maze",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "journey-or-unregistered",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "NATIVE_EVENT_RETRY_LIMIT",
+            "elapsedTicks": 1201,
+            "elapsedLimit": 1200,
+            "maze": {
+              "stage": "discovery_budget",
+              "tile": 1127,
+              "destination": null,
+              "pending": null,
+              "pendingSince": null,
+              "lastProgressTick": 125,
+              "observations": 17,
+              "walks": 10,
+              "crossings": 7,
+              "rejections": 0,
+              "discoveryDenied": 549,
+              "actionDenied": 0,
+              "cooldowns": 0,
+              "resyncs": 0,
+              "routeLength": 19
+            },
+            "tool": null,
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 8,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": "Maze door 2896:4583:2:0",
+            "lastSuccess": "Maze door 2896:4583:2:0",
+            "script": {
+              "name": "[timer,macro_maze]",
+              "source": "macro_event_maze.rs2",
+              "state": "finished"
+            },
+            "items": [],
+            "xpTenths": null
+          },
+          "nativeProgressNeverFabricated": true,
+          "saveRoundTrip": true,
+          "shrineInputs": 0,
+          "shrineInputCanceled": false,
+          "unrelatedDialoguePresented": false,
+          "nativeShrineCompleted": false
+        },
+        "maze-pressure-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 380,
+          "attempts": 18,
+          "pressure": {
+            "actors": 15,
+            "discoveryPerTick": 1,
+            "routesPerTick": 2,
+            "producers": 11,
+            "denied": {
+              "route": 6,
+              "discovery": 52
+            },
+            "profile": {
+              "processWorld": {
+                "calls": 487,
+                "totalMs": 653.0454970000183,
+                "maxMs": 19.49277600000005
+              },
+              "processNpcs": {
+                "calls": 487,
+                "totalMs": 7993.717209999982,
+                "maxMs": 82.06586299999981
+              },
+              "processPlayers": {
+                "calls": 487,
+                "totalMs": 184.45902600000136,
+                "maxMs": 22.449350000000777
+              },
+              "processZones": {
+                "calls": 487,
+                "totalMs": 36.23067600001832,
+                "maxMs": 0.3705309999995734
+              },
+              "processInfo": {
+                "calls": 487,
+                "totalMs": 2754.035974999996,
+                "maxMs": 36.55258199999935
+              },
+              "processCleanup": {
+                "calls": 487,
+                "totalMs": 1057.7721729999776,
+                "maxMs": 27.596529000000373
+              },
+              "trace": {
+                "calls": 56,
+                "totalMs": 1.6836970000049405,
+                "maxMs": 0.2666129999997793
+              },
+              "controllers": {
+                "calls": 479,
+                "totalMs": 1057.336693999966,
+                "maxMs": 31.337946999999986
+              },
+              "observe": {
+                "calls": 50,
+                "totalMs": 33.92701099999249,
+                "maxMs": 2.1602069999999003
+              },
+              "route": {
+                "calls": 50,
+                "totalMs": 22.401926999989882,
+                "maxMs": 1.590874999999869
+              }
+            }
+          },
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 50,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 50,
+          "actionDenied": 6,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        }
+      }
+    },
+    "routes": {
+      "sources": "beforeTraceCleanup",
+      "checks": {
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cases": {
+        "fish-banked-0": {
+          "drop": {
+            "tick": 1199,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "attempts": 0,
+          "ageTicks": 181,
+          "tool": {
+            "lossTick": 1199,
+            "scans": 1,
+            "discoveryDenied": 0,
+            "actionDenied": 0,
+            "ownedSeen": 0,
+            "lastSeenTick": 0,
+            "bankSpare": true,
+            "pendingUntil": null,
+            "item": "net"
+          },
+          "acquisition": {
+            "nativeMazeFunded": true,
+            "nativeShopPurchase": true,
+            "nativeBankDeposit": true
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": false,
+          "bankedSpareWithdrawn": true,
+          "nativeXpTenthsAfter": 100,
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "cancelled": false
+        },
+        "fish-delayed-scan-0": {
+          "drop": {
+            "tick": 421,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "attempts": 1,
+          "ageTicks": 50,
+          "tool": {
+            "lossTick": 421,
+            "scans": 1,
+            "discoveryDenied": 0,
+            "actionDenied": 0,
+            "ownedSeen": 1,
+            "lastSeenTick": 461,
+            "bankSpare": false,
+            "pendingUntil": 521,
+            "item": "net"
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": true,
+          "bankedSpareWithdrawn": false,
+          "nativeXpTenthsAfter": 100,
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "cancelled": false
+        },
+        "fish-restart-0": {
+          "held": true,
+          "reason": "NATIVE_EVENT_INTERRUPTED_ON_LOGOUT",
+          "drop": {
+            "tick": 421,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": 98
+          },
+          "firstHold": {
+            "tick": 423,
+            "action": "recovery_state",
+            "kind": "big_fish",
+            "activity": "idle",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "draynor",
+            "site": "draynor-small-net",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "NATIVE_EVENT_INTERRUPTED_ON_LOGOUT",
+            "elapsedTicks": 1,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 0,
+              "scans": 0,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 0,
+              "lastSeenTick": 0,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": null
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 0,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": null,
+            "lastSuccess": null,
+            "script": null,
+            "items": [],
+            "xpTenths": null
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "saveRoundTrip": true,
+          "restart": {
+            "nativeLogout": true,
+            "capturedSaveAcknowledgement": true,
+            "newRuntimeAndNativeLoad": true,
+            "goalPreserved": true,
+            "budgetPreserved": false
+          }
+        },
+        "fish-shared-spot-0": {
+          "drop": {
+            "tick": 442,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "attempts": 1,
+          "ageTicks": 12,
+          "tool": {
+            "lossTick": 442,
+            "scans": 1,
+            "discoveryDenied": 0,
+            "actionDenied": 0,
+            "ownedSeen": 1,
+            "lastSeenTick": 444,
+            "bankSpare": false,
+            "pendingUntil": 504,
+            "item": "net"
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": true,
+          "bankedSpareWithdrawn": false,
+          "nativeXpTenthsAfter": 200,
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "cancelled": false,
+          "concurrent": {
+            "actors": 2,
+            "bystanderNativeXpTenths": 100,
+            "bystanderEventEncounters": 0,
+            "bystanderSaveRoundTrip": true
+          }
+        },
+        "fish-unobserved-0": {
+          "held": true,
+          "reason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+          "drop": {
+            "tick": 421,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": 97
+          },
+          "firstHold": {
+            "tick": 423,
+            "action": "random_event_waiting",
+            "kind": "big_fish",
+            "activity": "fishing",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "draynor",
+            "site": "draynor-small-net",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "NATIVE_FISHING_TOOL_LOSS_UNOBSERVED",
+            "elapsedTicks": 8,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 0,
+              "scans": 0,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 0,
+              "lastSeenTick": 0,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": null
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 0,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": null,
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,macro_event_fishing]",
+              "source": "macro_event_fishing.rs2",
+              "state": "finished"
+            },
+            "items": [],
+            "xpTenths": null
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "saveRoundTrip": true
+        },
+        "fish-unsafe-drop-0": {
+          "held": true,
+          "reason": "FISHING_TOOL_OUTSIDE_APPROVED_ROUTE",
+          "drop": {
+            "tick": 422,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              -1,
+              4
+            ],
+            "delayFromSpawn": 7,
+            "remaining": 89
+          },
+          "firstHold": {
+            "tick": 432,
+            "action": "random_event_waiting",
+            "kind": "big_fish",
+            "activity": "fishing",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "draynor",
+            "site": "draynor-small-net",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "FISHING_TOOL_OUTSIDE_APPROVED_ROUTE",
+            "elapsedTicks": 17,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 422,
+              "scans": 4,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 4,
+              "lastSeenTick": 432,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": "net"
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 4,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": "Take owned fishing tool",
+            "lastSuccess": null,
+            "script": {
+              "name": "[proc,mesbox]",
+              "source": "chat.rs2",
+              "state": "yielded"
+            },
+            "items": [
+              {
+                "inventory": 93,
+                "item": "net",
+                "count": -1
+              }
+            ],
+            "xpTenths": null
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "saveRoundTrip": true
+        },
+        "maze-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 268,
+          "attempts": 18,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-1": {
+          "entered": {
+            "x": 2933,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 318,
+          "attempts": 22,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 51,
+          "walks": 30,
+          "doorInputs": 20,
+          "doorCrossings": 20,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-2": {
+          "entered": {
+            "x": 2933,
+            "z": 4555,
+            "level": 0
+          },
+          "ageTicks": 256,
+          "attempts": 18,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 44,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-3": {
+          "entered": {
+            "x": 2891,
+            "z": 4555,
+            "level": 0
+          },
+          "ageTicks": 346,
+          "attempts": 20,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 55,
+          "walks": 36,
+          "doorInputs": 18,
+          "doorCrossings": 18,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-backtrack-cooldown-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 276,
+          "attempts": 18,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": true,
+          "observations": 48,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-cancel-door-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 300,
+          "attempts": 19,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 45,
+          "walks": 27,
+          "doorInputs": 17,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 1,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-desync-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 272,
+          "attempts": 18,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 45,
+          "walks": 28,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 1,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-missing-reward-0": {
+          "held": true,
+          "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+          "firstHold": {
+            "tick": 287,
+            "action": "random_event_waiting",
+            "kind": "maze",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "lumbridge",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 5
+            },
+            "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+            "elapsedTicks": 266,
+            "elapsedLimit": 1200,
+            "maze": {
+              "stage": "native_script",
+              "tile": 2016,
+              "destination": -1,
+              "pending": "shrine",
+              "pendingSince": 281,
+              "lastProgressTick": 281,
+              "observations": 44,
+              "walks": 27,
+              "crossings": 16,
+              "rejections": 0,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "cooldowns": 0,
+              "resyncs": 0,
+              "routeLength": 0
+            },
+            "tool": null,
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 18,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": "Maze shrine",
+            "lastSuccess": "Maze door 2910:4576:2:0",
+            "script": {
+              "name": "[oploc1,macro_maze_complete]",
+              "source": "macro_event_maze.rs2",
+              "state": "1"
+            },
+            "items": [],
+            "xpTenths": null
+          },
+          "nativeProgressNeverFabricated": true,
+          "saveRoundTrip": true,
+          "shrineInputs": 1,
+          "shrineInputCanceled": false,
+          "unrelatedDialoguePresented": false,
+          "nativeShrineCompleted": false
+        },
+        "maze-restart-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 269,
+          "attempts": 18,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "restart": {
+            "nativeLogout": true,
+            "capturedSaveAcknowledgement": true,
+            "newRuntimeAndNativeLoad": true,
+            "goalPreserved": true,
+            "budgetPreserved": true
+          },
+          "observations": 37,
+          "walks": 23,
+          "doorInputs": 13,
+          "doorCrossings": 13,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 1,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-shrine-cancel-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 486,
+          "attempts": 35,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 80,
+          "walks": 46,
+          "doorInputs": 30,
+          "doorCrossings": 28,
+          "rejections": 2,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 2,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        },
+        "maze-wrong-way-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 290,
+          "attempts": 20,
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 46,
+          "walks": 28,
+          "doorInputs": 17,
+          "doorCrossings": 16,
+          "rejections": 1,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 0,
+          "actionDenied": 0,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        }
+      }
+    },
+    "verified": {
+      "sources": "corrected",
+      "checks": {
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      },
+      "cases": {
+        "axe-0": {
+          "opcodes": [
+            [
+              "del",
+              "bronze_axe",
+              -1,
+              {
+                "name": "[proc,macro_event_lost_axe_spawn]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "add",
+              "macro_hatchethandle",
+              1,
+              {
+                "name": "[proc,macro_event_lost_axe_spawn]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_hatchethandle",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_bronze_hatchethead",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "add",
+              "bronze_axe",
+              1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ]
+          ],
+          "calls": [
+            [
+              [
+                93,
+                "bronze_axe",
+                -1
+              ],
+              [
+                93,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_bronze_hatchethead",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_hatchethandle",
+                -1
+              ],
+              [
+                93,
+                "macro_bronze_hatchethead",
+                -1
+              ],
+              [
+                93,
+                "bronze_axe",
+                1
+              ]
+            ]
+          ],
+          "attempts": 2,
+          "items": [
+            {
+              "inventory": 93,
+              "item": "bronze_axe",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_hatchethandle",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_bronze_hatchethead",
+              "count": 0
+            }
+          ],
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "nativeXpTenthsAfter": 250
+        },
+        "axe-foreign-reattach-0": {
+          "held": true,
+          "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+          "firstHold": {
+            "tick": 102,
+            "action": "random_event_waiting",
+            "kind": "lost_axe",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "lumbridge",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 2
+            },
+            "reason": "UNEXPLAINED_EVENT_INVENTORY_CHANGE",
+            "elapsedTicks": 7,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 94,
+              "scans": 1,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 1,
+              "lastSeenTick": 96,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": "bronze_axe"
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 2,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": "Use native head with handle",
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,reattach_axe]",
+              "source": "macro_event_lost_axe.rs2",
+              "state": "finished"
+            },
+            "items": [
+              {
+                "inventory": 93,
+                "item": "bronze_axe",
+                "count": -1
+              },
+              {
+                "inventory": 93,
+                "item": "macro_hatchethandle",
+                "count": 1
+              },
+              {
+                "inventory": 93,
+                "item": "macro_bronze_hatchethead",
+                "count": 1
+              }
+            ],
+            "xpTenths": null
+          },
+          "calls": [
+            [
+              [
+                93,
+                "bronze_axe",
+                -1
+              ],
+              [
+                93,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_bronze_hatchethead",
+                1
+              ]
+            ]
+          ],
+          "saveRoundTrip": true
+        },
+        "axe-worn-0": {
+          "opcodes": [
+            [
+              "del",
+              "bronze_axe",
+              -1,
+              {
+                "name": "[proc,macro_event_lost_axe_spawn]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_hatchethandle",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "del",
+              "macro_bronze_hatchethead",
+              -1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ],
+            [
+              "add",
+              "bronze_axe",
+              1,
+              {
+                "name": "[label,reattach_axe]",
+                "source": "macro_event_lost_axe.rs2"
+              }
+            ]
+          ],
+          "calls": [
+            [
+              [
+                94,
+                "bronze_axe",
+                -1
+              ],
+              [
+                94,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                94,
+                "macro_hatchethandle",
+                -1
+              ],
+              [
+                93,
+                "macro_hatchethandle",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_bronze_hatchethead",
+                1
+              ]
+            ],
+            [
+              [
+                93,
+                "macro_hatchethandle",
+                -1
+              ],
+              [
+                93,
+                "macro_bronze_hatchethead",
+                -1
+              ],
+              [
+                93,
+                "bronze_axe",
+                1
+              ]
+            ]
+          ],
+          "attempts": 3,
+          "items": [
+            {
+              "inventory": 94,
+              "item": "bronze_axe",
+              "count": -1
+            },
+            {
+              "inventory": 94,
+              "item": "macro_hatchethandle",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_hatchethandle",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "macro_bronze_hatchethead",
+              "count": 0
+            },
+            {
+              "inventory": 93,
+              "item": "bronze_axe",
+              "count": 1
+            }
+          ],
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "nativeXpTenthsAfter": 250
+        },
+        "fish-expired-0": {
+          "held": true,
+          "reason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+          "drop": {
+            "tick": 445,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              -1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "firstHold": {
+            "tick": 620,
+            "action": "random_event_waiting",
+            "kind": "big_fish",
+            "activity": "fishing",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "draynor",
+            "site": "draynor-small-net",
+            "goal": {
+              "kind": "skill",
+              "target": 2
+            },
+            "reason": "OWNED_FISHING_TOOL_UNAVAILABLE",
+            "elapsedTicks": 181,
+            "elapsedLimit": 1200,
+            "maze": null,
+            "tool": {
+              "lossTick": 445,
+              "scans": 1,
+              "discoveryDenied": 0,
+              "actionDenied": 0,
+              "ownedSeen": 0,
+              "lastSeenTick": 0,
+              "bankSpare": false,
+              "pendingUntil": null,
+              "item": "net"
+            },
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 0,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": null,
+            "lastSuccess": null,
+            "script": {
+              "name": "[label,macro_event_fishing]",
+              "source": "macro_event_fishing.rs2",
+              "state": "finished"
+            },
+            "items": [
+              {
+                "inventory": 93,
+                "item": "net",
+                "count": -1
+              }
+            ],
+            "xpTenths": null
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "saveRoundTrip": true
+        },
+        "fish-starved-pressure-0": {
+          "drop": {
+            "tick": 433,
+            "lifetime": 100,
+            "own": true,
+            "offset": [
+              0,
+              1
+            ],
+            "delayFromSpawn": 6,
+            "remaining": -1
+          },
+          "attempts": 1,
+          "ageTicks": 18,
+          "tool": {
+            "lossTick": 433,
+            "scans": 1,
+            "discoveryDenied": 1,
+            "actionDenied": 0,
+            "ownedSeen": 1,
+            "lastSeenTick": 437,
+            "bankSpare": false,
+            "pendingUntil": null,
+            "item": "net"
+          },
+          "pressure": {
+            "actors": 15,
+            "discoveryPerTick": 1,
+            "routesPerTick": 2,
+            "producers": 9,
+            "denied": {
+              "route": 2,
+              "discovery": 1
+            },
+            "profile": {
+              "processWorld": {
+                "calls": 435,
+                "totalMs": 736.1445880000038,
+                "maxMs": 44.02158000000054
+              },
+              "processNpcs": {
+                "calls": 435,
+                "totalMs": 8843.730211999982,
+                "maxMs": 281.75672399999894
+              },
+              "controllers": {
+                "calls": 435,
+                "totalMs": 1198.715933999988,
+                "maxMs": 44.47576599999957
+              },
+              "processPlayers": {
+                "calls": 435,
+                "totalMs": 226.22211699998206,
+                "maxMs": 37.34675300000163
+              },
+              "processZones": {
+                "calls": 435,
+                "totalMs": 38.772716999970726,
+                "maxMs": 3.859917999998288
+              },
+              "processInfo": {
+                "calls": 435,
+                "totalMs": 2821.4639069999585,
+                "maxMs": 98.51670300000114
+              },
+              "processCleanup": {
+                "calls": 435,
+                "totalMs": 1191.636319000003,
+                "maxMs": 72.50574399999823
+              },
+              "trace": {
+                "calls": 10,
+                "totalMs": 0.764724999999089,
+                "maxMs": 0.26399900000069465
+              }
+            }
+          },
+          "nestedFishSource": {
+            "name": "[label,macro_event_fishing]",
+            "source": "macro_event_fishing.rs2"
+          },
+          "nativeLossObserved": true,
+          "ownedDropRecovered": true,
+          "bankedSpareWithdrawn": false,
+          "nativeXpTenthsAfter": 100,
+          "goalPreserved": true,
+          "saveRoundTrip": true,
+          "cancelled": false
+        },
+        "maze-discovery-cutoff-0": {
+          "held": true,
+          "reason": "NATIVE_EVENT_RETRY_LIMIT",
+          "firstHold": {
+            "tick": 1222,
+            "action": "random_event_waiting",
+            "kind": "maze",
+            "activity": "woodcutting",
+            "phase": "MANUAL_INTERVENTION_REQUIRED",
+            "region": "journey-or-unregistered",
+            "site": "lumbridge-trees",
+            "goal": {
+              "kind": "skill",
+              "target": 2
+            },
+            "reason": "NATIVE_EVENT_RETRY_LIMIT",
+            "elapsedTicks": 1201,
+            "elapsedLimit": 1200,
+            "maze": {
+              "stage": "discovery_budget",
+              "tile": 1127,
+              "destination": null,
+              "pending": null,
+              "pendingSince": null,
+              "lastProgressTick": 125,
+              "observations": 17,
+              "walks": 10,
+              "crossings": 7,
+              "rejections": 0,
+              "discoveryDenied": 549,
+              "actionDenied": 0,
+              "cooldowns": 0,
+              "resyncs": 0,
+              "routeLength": 19
+            },
+            "tool": null,
+            "outcome": "UNRESOLVED_INTERVENTION",
+            "attempts": 8,
+            "attemptLimit": 64,
+            "temporaryReason": null,
+            "lastAttempt": "Maze door 2896:4583:2:0",
+            "lastSuccess": "Maze door 2896:4583:2:0",
+            "script": {
+              "name": "[oploc1,_macro_maze_wall_door]",
+              "source": "macro_event_maze.rs2",
+              "state": "finished"
+            },
+            "items": [],
+            "xpTenths": null
+          },
+          "nativeProgressNeverFabricated": true,
+          "saveRoundTrip": true,
+          "shrineInputs": 0,
+          "shrineInputCanceled": false,
+          "unrelatedDialoguePresented": false,
+          "nativeShrineCompleted": false
+        },
+        "maze-pressure-0": {
+          "entered": {
+            "x": 2891,
+            "z": 4597,
+            "level": 0
+          },
+          "ageTicks": 372,
+          "attempts": 18,
+          "pressure": {
+            "actors": 15,
+            "discoveryPerTick": 1,
+            "routesPerTick": 2,
+            "producers": 14,
+            "denied": {
+              "route": 8,
+              "discovery": 71
+            },
+            "profile": {
+              "processWorld": {
+                "calls": 1040,
+                "totalMs": 3213.76135300014,
+                "maxMs": 87.68329699999595
+              },
+              "processNpcs": {
+                "calls": 1040,
+                "totalMs": 36184.757019,
+                "maxMs": 284.74088800000027
+              },
+              "processPlayers": {
+                "calls": 1040,
+                "totalMs": 774.3721350000415,
+                "maxMs": 256.4487079999999
+              },
+              "processZones": {
+                "calls": 1040,
+                "totalMs": 195.08758199987642,
+                "maxMs": 34.86963199999445
+              },
+              "processInfo": {
+                "calls": 1040,
+                "totalMs": 14303.977801999845,
+                "maxMs": 286.0326560000103
+              },
+              "processCleanup": {
+                "calls": 1040,
+                "totalMs": 5561.102883999934,
+                "maxMs": 199.75214399999822
+              },
+              "trace": {
+                "calls": 32,
+                "totalMs": 1.510257999991154,
+                "maxMs": 0.19560599999749684
+              },
+              "controllers": {
+                "calls": 1032,
+                "totalMs": 4821.25529699992,
+                "maxMs": 119.71949299999687
+              },
+              "observe": {
+                "calls": 52,
+                "totalMs": 185.27006099999198,
+                "maxMs": 43.898175999998784
+              },
+              "route": {
+                "calls": 52,
+                "totalMs": 78.70079699998678,
+                "maxMs": 40.43047499999739
+              }
+            }
+          },
+          "nativeReturn": true,
+          "goalPreserved": true,
+          "nativeXpTenthsAfter": 250,
+          "saveRoundTrip": true,
+          "backtrackCooldownExercised": false,
+          "observations": 52,
+          "walks": 27,
+          "doorInputs": 16,
+          "doorCrossings": 16,
+          "rejections": 0,
+          "interruptedInputs": 0,
+          "walkRetries": 0,
+          "shrineInputs": 1,
+          "rewardOperations": 3,
+          "discoveryDenied": 44,
+          "actionDenied": 8,
+          "nativeShrineCompleted": true,
+          "nativeExitCompleted": true
+        }
+      }
+    }
+  },
+  "otherChecks": {
+    "ownership": {
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0
+    },
+    "regression": {
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0
+    },
+    "units": {
+      "pass": 39,
+      "fail": 0,
+      "skipped": 0
+    }
+  },
+  "ownership": [
+    "world: unanswered worker, timeout backoff, late replies, obsolete tokens and shutdown",
+    "service: cancellation before request arrival permanently fences its token",
+    "service: cancellation during authentication (still awaiting authentication)",
+    "service: cancellation during authentication (acquired just before cancel)",
+    "SQLite: account-missing cannot acknowledge or publish a save",
+    "SQLite: row-missing cannot acknowledge or publish a save",
+    "SQLite: other-world cannot acknowledge or publish a save",
+    "SQLite: other-profile cannot acknowledge or publish a save",
+    "SQLite: other-stamp cannot acknowledge or publish a save",
+    "SQLite: replacement-token cannot acknowledge or publish a save",
+    "SQLite: real zero-row retains the lease until a verified retry",
+    "SQLite: real write-failure retains the lease until a verified retry",
+    "SQLite: real database-busy retains the lease until a verified retry",
+    "SQLite: real commit-busy retains the lease until a verified retry",
+    "save/SQL boundary: before_save",
+    "save/SQL boundary: after_save",
+    "save/SQL boundary: before_update",
+    "save/SQL boundary: after_update",
+    "save/SQL boundary: before_commit",
+    "save/SQL boundary: before_ack"
+  ],
+  "legacyScenarios": [
+    {
+      "scenario": "box_with_genie",
+      "result": "PASS"
+    },
+    {
+      "scenario": "box_with_swarm",
+      "result": "PASS"
+    },
+    {
+      "scenario": "genie",
+      "result": "PASS"
+    },
+    {
+      "scenario": "swarm",
+      "result": "PASS"
+    },
+    {
+      "scenario": "penalty",
+      "result": "SAFE WAIT"
+    },
+    {
+      "scenario": "lost_axe",
+      "result": "PASS"
+    },
+    {
+      "scenario": "lost_pickaxe",
+      "result": "PASS"
+    },
+    {
+      "scenario": "big_fish",
+      "result": "PASS"
+    }
+  ],
+  "upstream": {
+    "suite": "bun test test/runtime/randomevents test/runtime/randomEventGuardian*.test.ts",
+    "result": [
+      "231 pass",
+      "0 fail",
+      "557 expect() calls"
+    ]
+  },
+  "shortAuthenticated": {
+    "result": "PASS",
+    "sourceCommit": "49da99c4a237290e7feee7a7e79b7d35ba3291ba",
+    "sourceDirty": false,
+    "characters": 6,
+    "observedHoldSeconds": 25.155176522,
+    "populationCoverage": {
+      "startedAt": 1798336023767,
+      "startedTick": 12,
+      "lastAt": 1798336048384,
+      "lastTick": 53,
+      "minimumActive": 6,
+      "observedTicks": 42,
+      "fullPopulationTicks": 42,
+      "dips": 0,
+      "target": 6,
+      "observedWallClockSeconds": 24.617,
+      "minimumSampledActiveIncludingActivation": 0,
+      "uninterruptedAtNativeTickResolution": true
+    },
+    "nativeXpGained": 0,
+    "exactNativeSaves": 6,
+    "completedLogouts": 6,
+    "failedSaves": 0,
+    "unreleasedOwners": 0,
+    "controllerErrors": 0,
+    "performance": {
+      "tick": {
+        "count": 56,
+        "mean": 32.964285714285715,
+        "p95": 74,
+        "p99": 96,
+        "max": 96,
+        "window": 56
+      },
+      "slowTicks": [],
+      "wholeCampaignTicks": {
+        "count": 56,
+        "mean": 32.964285714285715,
+        "p95": 74,
+        "p99": 96,
+        "max": 96
+      },
+      "observationTicksAfterFirstFullPopulation": {
+        "count": 41,
+        "mean": 29.51219512195122,
+        "p95": 47,
+        "p99": 95,
+        "max": 95
+      },
+      "overruns": 0,
+      "peakSampledRssMiB": 989.5234375,
+      "cpuQuota": "200000 100000"
+    },
+    "targets": {
+      "finalRecentlyProductive": 0,
+      "finalSustainedInactive": 0,
+      "finalIntervention": 0,
+      "finalHourSamplesAtLeast70": 0,
+      "finalHourSamples": 1
+    },
+    "serverExit": 0,
+    "xpGainedBySkill": {},
+    "terminalPhases": {
+      "TRAVELING": 4,
+      "RETURN_TO_TRAINING": 1,
+      "TRAVEL_TO_MONSTER": 1
+    },
+    "aliasesObserved": 6
+  },
+  "authenticatedReload": {
+    "result": "PASS",
+    "sourceCommit": "49da99c4a237290e7feee7a7e79b7d35ba3291ba",
+    "sourceDirty": false,
+    "characters": 6,
+    "observedHoldSeconds": 95.776938347,
+    "populationCoverage": {
+      "startedAt": 1798336081135,
+      "startedTick": 12,
+      "lastAt": 1798336177202,
+      "lastTick": 172,
+      "minimumActive": 6,
+      "observedTicks": 161,
+      "fullPopulationTicks": 161,
+      "dips": 0,
+      "target": 6,
+      "observedWallClockSeconds": 96.067,
+      "minimumSampledActiveIncludingActivation": 0,
+      "uninterruptedAtNativeTickResolution": true
+    },
+    "nativeXpGained": 130.3,
+    "exactNativeSaves": 6,
+    "completedLogouts": 6,
+    "failedSaves": 0,
+    "unreleasedOwners": 0,
+    "controllerErrors": 0,
+    "performance": {
+      "tick": {
+        "count": 175,
+        "mean": 29.474285714285713,
+        "p95": 49,
+        "p99": 96,
+        "max": 126,
+        "window": 175
+      },
+      "slowTicks": [],
+      "wholeCampaignTicks": {
+        "count": 175,
+        "mean": 29.474285714285713,
+        "p95": 49,
+        "p99": 96,
+        "max": 126
+      },
+      "observationTicksAfterFirstFullPopulation": {
+        "count": 160,
+        "mean": 28.60625,
+        "p95": 42,
+        "p99": 94,
+        "max": 96
+      },
+      "overruns": 0,
+      "peakSampledRssMiB": 942.2421875,
+      "cpuQuota": "200000 100000"
+    },
+    "targets": {
+      "finalRecentlyProductive": 2,
+      "finalSustainedInactive": 0,
+      "finalIntervention": 0,
+      "finalHourSamplesAtLeast70": 0,
+      "finalHourSamples": 4
+    },
+    "serverExit": 0,
+    "xpGainedBySkill": {
+      "attack": 4,
+      "hitpoints": 1.3,
+      "woodcutting": 125
+    },
+    "terminalPhases": {
+      "RETURN_TO_TRAINING": 2,
+      "TRAVELING": 3,
+      "FIGHTING": 1
+    },
+    "aliasesObserved": 6
+  },
+  "restartComparison": {
+    "from": 1,
+    "to": 2,
+    "characters": 6,
+    "samePopulationSize": true,
+    "exactHashes": true,
+    "exactNativeState": true
+  }
+}

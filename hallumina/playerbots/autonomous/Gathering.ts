@@ -20,7 +20,6 @@ import {reachableBank} from './NavigationSources.js';
 import {EventEscape} from './RandomEventRecovery.js';
 import {CoordGrid} from '#/engine/CoordGrid.js';
 import {reachedEntity} from '#/engine/GameMap.js';
-import {navigationAccess} from './NavigationSafety.js';
 
 export type ResourceTarget={entity:Loc|Npc;key:string;type:number;x:number;z:number;level:number;uid?:number;requiredLevel:number};
 export type GatheringMethod={
@@ -39,6 +38,7 @@ export class Gathering implements BehaviorController {
     paused=false;
     private next:number;
     private target?:ResourceTarget;
+    private targetXp=0;
     private route?:Tile[];
     private routePurpose:'resource'|'bank'='resource';
     private bank?:Banking;
@@ -128,7 +128,10 @@ export class Gathering implements BehaviorController {
             // finishes, so the next observed reward is still attributable.
             if(player.activeScript?.execution===ScriptState.SUSPENDED){this.stop(player);return;}
             if(this.activity==='fishing')this.metrics.relocations++;else this.metrics.depletions++;
-            this.cooldown.set(this.target.key,tick+20);this.stop(player);this.target=undefined;this.state='FIND_RESOURCE';this.metrics.interruptions++;this.next=Math.max(this.next,tick+2);
+            // Depleted rock types already disappear from candidate discovery.
+            // Allow the next native regeneration without a second cooldown.
+            if(this.activity==='fishing')this.cooldown.set(this.target.key,tick+20);
+            this.stop(player);this.target=undefined;this.state='FIND_RESOURCE';this.metrics.interruptions++;this.next=Math.max(this.next,tick+2);
         }
         if(tick<this.next||player.delayed)return;
         if(acknowledgeWoodcuttingLevel(player)){this.next=tick+2;return;}
@@ -181,11 +184,20 @@ export class Gathering implements BehaviorController {
         }
         if(this.target){
             if(player.target===this.target.entity){this.state=player.hasWaypoints()?'TRAVEL_TO_RESOURCE':'WAIT_FOR_NATIVE_ACTION';if(tick-this.lastGain>240)this.reject(player,tick,'NATIVE_ACTION_TIMEOUT');return;}
+            if(xp>this.targetXp&&tick-this.lastGain<=20){
+                this.event('native_gathering_action_ended',{activity:this.activity,xpTenths:xp-this.targetXp});
+                this.target=undefined;this.state='FIND_RESOURCE';this.next=tick+2;return;
+            }
             this.reject(player,tick,'RESOURCE_INTERRUPTED');return;
         }
         if(!player.canAccess()||player.hasWaypoints()||!this.discover())return;
         for(const [key,until] of this.cooldown)if(until<=tick)this.cooldown.delete(key);
-        const candidates=this.method.candidates(player).filter(target=>!this.cooldown.has(target.key)&&safeTile(target,player));
+        const eligible=this.method.candidates(player).filter(target=>safeTile(target,player));
+        const candidates=eligible.filter(target=>!this.cooldown.has(target.key));
+        if(eligible.length&&!candidates.length){
+            const retry=Math.min(...eligible.map(target=>this.cooldown.get(target.key)!));
+            this.wait(player,tick,'NO_REACHABLE_RESOURCE',false,retry);return;
+        }
         for(const target of candidates.slice(0,4)){
             if(!this.budget())return;
             this.metrics.targetsSelected++;
@@ -193,7 +205,7 @@ export class Gathering implements BehaviorController {
             const end=route.length?CoordGrid.unpackCoord(route[route.length-1]):player;
             const reachable=this.activity!=='fishing'||reachedEntity(player.level,end.x,end.z,target.x,target.z,(target.entity as Npc).width,(target.entity as Npc).length,player.width);
             if(!accepted||!reachable||!routePermitted(player,route,false,this.method.circuit.permitted)){cancelAction(player);this.cooldown.set(target.key,tick+400);this.metrics.failedInteractions++;continue;}
-            this.target=target;this.lastGain=tick;this.state='TRAVEL_TO_RESOURCE';this.metrics.successfulInteractions++;
+            this.target=target;this.targetXp=xp;this.lastGain=tick;this.state='TRAVEL_TO_RESOURCE';this.metrics.successfulInteractions++;
             this.event('resource_interaction',{activity:this.activity,target:target.key,requiredLevel:target.requiredLevel});return;
         }
         this.wait(player,tick,'NO_REACHABLE_RESOURCE');
@@ -201,5 +213,5 @@ export class Gathering implements BehaviorController {
     private journey(destination:Tile,purpose:'bank'|'resource'){this.navigationPurpose=purpose;this.navigator=new NavigationExecutor(destination,worldGraph(),this.budget,this.discover,this.event);this.state=purpose==='bank'?'TRAVEL_TO_BANK':'RETURN_TO_TRAINING';}
     private openBank(){this.bank=new Banking(this.budget,this.discover,this.event,{resources:this.method.products,tools:this.method.tools,retain:this.retained,area:this.bankArea??this.method.circuit.bankArea,permitted:this.method.circuit.permitted,stock:this.method.stock?{...this.method.stock,kind:'bait'}:undefined});}
     private reject(player:Player,tick:number,reason:string){if(this.target)this.cooldown.set(this.target.key,tick+60);this.metrics.failedInteractions++;this.failures++;this.wait(player,tick,reason);}
-    private wait(player:Player,tick:number,reason:string,permanent=false){this.stop(player);this.target=undefined;this.route=undefined;this.bank=undefined;this.navigator=undefined;this.state='ACTIVITY_WAITING';this.reason=reason;this.metrics.interruptions++;this.next=permanent?Infinity:tick+Math.min(200,20+this.failures*20);this.event('activity_waiting',{activity:this.activity,reason,retryTick:Number.isFinite(this.next)?this.next:null});}
+    private wait(player:Player,tick:number,reason:string,permanent=false,retryTick?:number){this.stop(player);this.target=undefined;this.route=undefined;this.bank=undefined;this.navigator=undefined;this.state='ACTIVITY_WAITING';this.reason=reason;this.metrics.interruptions++;this.next=permanent?Infinity:retryTick??tick+Math.min(200,20+this.failures*20);this.event('activity_waiting',{activity:this.activity,reason,retryTick:Number.isFinite(this.next)?this.next:null});}
 }

@@ -1,0 +1,14 @@
+{
+  "commit": "f4e730cff216fd214b6dd79ad54e7fc058cff138",
+  "support": {
+    "Banking.ts": "f0e430611d660fd12f55c02460fbc3d30355f7afba15cec83cb7aa9ddf93d215",
+    "CombatTargets.ts": "dbd8841bd3cde33e398f6e7cff016d2bcdfc8efc3bf5c2c0bbc39dba335b3576",
+    "Gathering.ts": "81f31e9c57ca9ce492bc3effe01434ccb5cab94e2f26d876d5e8d722a1c50fa6",
+    "MazeRecovery.ts": "86956c3dce3e8b179e4ce8bff2f45cec368dde5c703008938c47e85792b60843",
+    "NavigationExecutor.ts": "fbdfc8145ea7941306cc1bc0bf74ee667c2979a9849d83de7ff67cbb2305a52a",
+    "PlayerbotRuntime.ts": "5f9845f2acdadffd56f2a7669cc520f19c1963a041eb263f31cf320bbd18e4d0",
+    "RandomEventDetector.ts": "02ca026792f0b7b8c629b19f1f15a4e5421172316456bf18c2c462d46ece3f70",
+    "RandomEventRegistry.ts": "48d4acc86a5b9d332fd228383fc3af6d3dfaf61f99d0323093e69523ee3c5ca4",
+    "RandomEvents.ts": "a340dea2916208a0b96f5e439f2073c0f96ed862c85ac22c67481e880d02af08"
+  }
+}

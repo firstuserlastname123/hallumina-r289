@@ -46,7 +46,8 @@ try{
  let ready;for(let n=0;n<450;n++){try{ready=await control('status');if(ready.ready&&ready.eligible>=count)break;}catch{}assert.equal(exitCode,undefined,'early_server_exit');await delay(200);}assert(ready?.ready);await control('target',{target:count});
  let holdAt,holdMonotonic,nextSample=0;const deadline=performance.now()+seconds*1000+240000;
  while(performance.now()<deadline){const s=await control('status');assert.equal(exitCode,undefined,'server_exit');assert.equal(s.metrics.controllerErrors,0,'controller_error');assert.equal(s.metrics.failedSaves,0);
-  observations.timeline(await control('observe',{after:observations.after}));
+  const traces=performance.now()>=nextSample||holdMonotonic!==undefined&&performance.now()-holdMonotonic>=seconds*1000;
+  observations.timeline(await control('observe',{after:observations.after,traces}));
   const measured=observations.sample(s,Date.now());evidence.observations=observations.result();
   if(s.active===count&&!holdAt){holdAt=Date.now();holdMonotonic=performance.now();evidence.holdStarted=new Date(holdAt).toISOString();evidence.initial=s;persist();}
   if(performance.now()>=nextSample){evidence.samples.push({...measured,cgroup:cgroup(),productivity:s.productivity,endurance:s.endurance,cooking:s.cooking,nativeTotals:s.nativeTotals,simulation:s.simulation,planning:s.planning,performance:s.performance});nextSample=performance.now()+30000;persist();console.log(JSON.stringify({tick:s.tick,active:s.active,productive:s.productivity.progressWithinWindow,intervention:measured.intervention,reasons:measured.reasons}));}
@@ -57,6 +58,6 @@ try{
  evidence.xpTenthsBySkill=evidence.after[0].xpTenths.map((_,skill)=>evidence.after.reduce((sum,p,i)=>sum+p.xpTenths[skill]-evidence.before[i].xpTenths[skill],0));
  evidence.nativeSaveIntegrity=evidence.after.every(v=>v.exactNativeRoundTrip);assert(evidence.nativeSaveIntegrity,'native_save_integrity_failed');const owners=new DatabaseSync(path.join(engine,'db.sqlite'),{readOnly:true});try{evidence.unreleasedOwners=owners.prepare('SELECT count(*) n FROM account_login WHERE logged_in<>0').get().n;assert.equal(evidence.unreleasedOwners,0);}finally{owners.close();}evidence.result='PASS';
  assert.equal(evidence.drain.performance.overruns,0,'native_tick_budget_overrun');
-}catch(error){evidence.result='FAIL';evidence.error=error.stack;try{if(server&&exitCode===undefined)evidence.drain=await drain();}catch(e){evidence.drainError=e.message;}}
+}catch(error){evidence.result='FAIL';evidence.error=error.stack;try{if(server&&exitCode===undefined&&!evidence.drain)evidence.drain=await drain();}catch(e){evidence.drainError=e.message;}}
 finally{if(server&&exitCode===undefined){server.kill('SIGTERM');for(let n=0;n<450&&exitCode===undefined;n++)await delay(200);}release?.();evidence.serverExit=exitCode;evidence.finished=new Date().toISOString();evidence.wallClockSeconds=(performance.now()-campaignStartedMonotonic)/1000;evidence.utcElapsedSeconds=(Date.parse(evidence.finished)-Date.parse(evidence.started))/1000;evidence.cgroupEnd=cgroup();persist();console.log(JSON.stringify({result:evidence.result,resultFile,hold:evidence.observedHoldSeconds,xpTenthsGained:evidence.xpTenthsGained}));}
 if(evidence.result!=='PASS'||evidence.serverExit!==0)process.exitCode=1;

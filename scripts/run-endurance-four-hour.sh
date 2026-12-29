@@ -23,8 +23,18 @@ JS
 node scripts/playerbots.mjs create --batch endurance-four-hour --count 100 \
   --seed pr17-four-hour-corrections-v1 \
   --profiles hallumina/config/playerbot-diverse-disposable.example.json
-HALLUMINA_TEST_COUNT=100 HALLUMINA_TEST_SECONDS=14400 \
-  node scripts/regional-population-campaign.mjs
+if HALLUMINA_TEST_COUNT=100 HALLUMINA_TEST_SECONDS=14400 \
+  node scripts/regional-population-campaign.mjs; then
+  :
+else
+  failure=$?
+  # Preserve the original result and exit status even if evidence is partial.
+  if test -f "$HALLUMINA_EVIDENCE_DIR/campaign.json"; then
+    node scripts/summarize-endurance-evidence.mjs --failed "$HALLUMINA_EVIDENCE_DIR/campaign.json" \
+      > "$HALLUMINA_EVIDENCE_DIR/anonymous-failure.json" || printf 'Diagnostic export unavailable. Keep the private evidence.\n' >&2
+  fi
+  exit "$failure"
+fi
 node scripts/summarize-endurance-evidence.mjs "$HALLUMINA_EVIDENCE_DIR/campaign.json" \
   > "$HALLUMINA_EVIDENCE_DIR/anonymous-summary.json"
 printf 'Completed campaign and anonymous export: %s\n' "$HALLUMINA_EVIDENCE_DIR"

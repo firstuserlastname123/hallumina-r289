@@ -28,12 +28,18 @@ export function unclaimed(p:Player,n:Npc){
 }
 export function liveMonster(p:Player,t:Monster,circuit:Circuit){const n=t.entity;return World.getNpc(n.nid)===n&&n.uid===t.uid&&n.type===t.type&&n.isActive&&n.level===p.level&&within(circuit.area,n)&&n.levels[3]>0&&NpcType.get(n.type).op?.[1]?.toLowerCase()==='attack';}
 export function monsters(p:Player,circuit:Circuit,allowed:string[],maximumLevel=2,risk?:RiskPreference):Npc[]{
-    const found:Npc[]=[];
+    const found:{npc:Npc;reachable:boolean;score:number}[]=[];
+    const healing=risk?carriedHealing(p):0,combatLevel=p.getCombatLevel();
     for(let x=circuit.area.minX&~7;x<=circuit.area.maxX;x+=8)for(let z=circuit.area.minZ&~7;z<=circuit.area.maxZ;z+=8)for(const n of World.gameMap.getZone(x,z,p.level).getAllNpcsSafe()){
-        const type=NpcType.get(n.type);
-        if(within(circuit.area,n)&&n.isActive&&!n.delayed&&n.levels[3]>0&&allowed.includes(type.debugname??'')&&(risk?combatSuitability(p,n,risk,carriedHealing(p)).eligible:type.vislevel<=Math.min(maximumLevel,p.getCombatLevel()))&&distance(p,n)<=15&&type.op?.[1]?.toLowerCase()==='attack'&&unclaimed(p,n))found.push(n);
+        const type=NpcType.get(n.type),range=distance(p,n);
+        if(!within(circuit.area,n)||!n.isActive||n.delayed||n.levels[3]<=0||!allowed.includes(type.debugname??'')||range>15||type.op?.[1]?.toLowerCase()!=='attack'||!unclaimed(p,n))continue;
+        const suitability=risk?combatSuitability(p,n,risk,healing):undefined;
+        if(suitability?!suitability.eligible:type.vislevel>Math.min(maximumLevel,combatLevel))continue;
+        found.push({npc:n,reachable:reachedEntity(p.level,p.x,p.z,n.x,n.z,n.width,n.length,p.width),score:range-(suitability?.score??0)});
     }
-    return found.sort((a,b)=>distance(p,a)-distance(p,b)-(risk?combatSuitability(p,a,risk,carriedHealing(p)).score-combatSuitability(p,b,risk,carriedHealing(p)).score:0)||a.nid-b.nid);
+    // Prefer an owned encounter or an in-reach target before asking the native
+    // pathfinder for a route. Attack still rechecks live identity and ownership.
+    return found.sort((a,b)=>Number(ownedBy(p,b.npc))-Number(ownedBy(p,a.npc))||Number(b.reachable)-Number(a.reachable)||a.score-b.score||a.npc.nid-b.npc.nid).map(candidate=>candidate.npc);
 }
 export function attackMonster(p:Player,t:Monster,circuit:Circuit){
     if(!meleeEligible(p)||!liveMonster(p,t,circuit)||!unclaimed(p,t.entity)||!npcAction(p,t.entity,2))return false;

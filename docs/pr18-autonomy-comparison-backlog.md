@@ -1,5 +1,9 @@
 # PR #18 backlog: compare autonomous behavior with pinned rs2b0t
 
+The [implementation comparison and follow-up order](pr18-rs2b0t-parity.md) and
+[validation record](pr18-native-recovery-validation.md) update the status of the
+work proposed below. The original backlog preserves the PR #17 handoff.
+
 Status: prioritized follow-up plan only. No PR #18 implementation or campaign is started. The [December 21 PR #17 acceptance record](pr17-final-acceptance.md) anchors the observed gaps at `898dbe5958b41bab24df1c943712b503ca3eb907`: seven event retry-limit holds, two unobserved fishing-tool losses, one unresolved event after respawn, 78/100 recently productive against the recommended 80, and 49 confirmed productive training-site recoveries.
 
 Compare against existing rs2b0t `27e57fa331656df5a0d9b7b1cd1f4ec0c44519bb` and the unchanged pinned Engine/Content. The client bot and native server-side controller have different scheduling, scene, input and persistence models. Upstream behavior is a reference to inspect and reproduce, not proof that a direct port is safe or supported by r289 content. Record intentional differences as well as defects, and retain MIT attribution for any later adaptation.
